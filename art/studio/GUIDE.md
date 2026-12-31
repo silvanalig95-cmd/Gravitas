@@ -259,8 +259,12 @@ To compare two strengths on a few cards before you paint a whole group:
 ## The sounds
 
 **Sounds**, at the top beside **Pictures**, is the page for everything the game lets you hear: the fight, cards and
-sheets, and the road. ComfyUI makes the sounds with Stable Audio 3. Ambience and music are set aside: the page does not
-show them, and the game does not play any.
+sheets, the road, and ambience. ComfyUI makes the sounds with Stable Audio 3. Music is set aside: the page does not
+show it, and the game does not play any.
+
+**Recordings** stand first in a sound that has some. People recorded them; nobody made them here. Each has its name and its authors,
+and is used and taken out like any other take. While a recording is in the game, nothing counts as missing for that sound, and **Make the missing ones** leaves
+it out. **Two more takes** still makes a take for it if you want one. A recording that you take out stays on the page of this computer, to be put back.
 
 **Once, before the first sound:** update ComfyUI (0.22 or newer), and put the two files into its folders: the main model
 (9.2 GB) and the text encoder (1.2 GB). The box **ComfyUI** on the page lists each file that is missing, with its size,
@@ -281,6 +285,51 @@ models by turns.
 
 Only the takes in use are sent with the sync. All others stay on the computer that made them, in `sound/takes`, so
 listen and choose there.
+
+## The voices
+
+**Voices**, at the top beside **Sounds**, gives everybody who speaks in the game a voice, and records what they say.
+Every voice is made by a machine from a description in words. No real person is recorded or imitated.
+
+**Once, before the first voice:** press **Set up the voices** in the box **ComfyUI** (or double-click
+`art\studio\setup\Set Up Voices.cmd`). A black window opens with a small menu. It finds your ComfyUI, says what is missing,
+and looks at the free space and the graphics card first. Press Enter for **1, Set up what is missing**: it puts an add-on
+and a model (5 GB to download) into ComfyUI. If the download is cut off, start it again; it goes on where it stopped.
+Then close ComfyUI, start it again, and choose **2, Try it**: you hear one sentence, and the window says whether everything
+works. The model needs a graphics card with 8 GB of memory.
+
+**First the trial.** Press **Make the trial**: 20 lines by eleven speakers, loud and quiet. Nobody has heard yet whether the
+voices do what the directions say, so listen to these before you make anything else.
+
+**Then the voices.** **Make the missing voices** makes four clips for everybody who has none. The program chooses one of
+the four by measure: nothing cut off, nothing distorted, an even pace, no hiss in the pauses, and a pitch near that of the
+other three. That is no judgement of whether the voice suits the painting, so listen: open a group and press **Hear the new
+voices**. K uses the clip you hear, N goes to the next of the four. If none of them is right, change the description and
+press **Save and make four clips**. Every line of a speaker is made from the clip that is chosen, so choose before you make the
+lines. If you choose another clip later, the lines of that speaker count as missing; the game keeps the old ones until the
+new ones are made and kept.
+
+**Then the lines.** **Make the missing ones** makes them for one speaker or one group, and **Make the missing lines** for all.
+It can run over a night: whatever is made stays made, and if the program or the computer stops, a line at the top says how
+many still wait, with **Go on**. After the first five recordings the page says how long the rest will take, measured on your
+own graphics card. Lines that are heard only after many fights with the same enemy are left for last, with a button of
+their own.
+
+**Listen through** plays one recording after another. K keeps it, N turns it down, Space halts, and the arrow keys go back
+and forth. A recording that is kept is in the game at once. One that is turned down counts as missing and is made anew the
+next time. The program measures every recording. If one ends too early, is distorted, is much too long or too short for its
+words, or says something twice, it is made a second time by itself, and if that is no better, it is marked **doubtful** and
+comes first. **Keep all** keeps everything of a speaker that is not doubtful, and **None** turns down everything that waits.
+The program does not understand words: a wrong word is only found by listening.
+
+**Change the direction** below a line says how it is spoken: "whispered, bending down". It holds for this line alone.
+
+While voices are made, pictures wait, and voices wait while sounds are made: ComfyUI would otherwise load the models by
+turns. Only what you kept is sent with the sync. All other recordings stay on the computer that made them, in
+`sound/takes/voices`. ComfyUI keeps a copy of each in its own folder `output\gravitas-voices`, which you can delete at any
+time.
+
+In the game, **Sound levels** (the S key, the button in the corner, or the menu) has a level and a switch for the voices.
 
 ## Frames the painter adds
 
@@ -354,6 +403,10 @@ game**.
 | `art\originals\removed` | Every picture that was deleted or replaced: its original, and the picture the game had (`...final.png`) | no |
 | `art\studio\data\prompts-edited.json` | The prompts you changed on the page | yes |
 | `art\studio\data\settings.json` | The style strength you chose | yes |
+| `sound\voices` | The recorded lines the game plays, and `manifest.js`, the list of them | yes |
+| `design\voices\chosen` | The chosen clip of each voice, from which its lines are made | yes |
+| `design\voices\changes.json` | The descriptions and directions you changed on the page | yes |
+| `sound\takes\voices` | All clips and recordings that were made, whether you kept them or not | no |
 | `%LOCALAPPDATA%\GravitasArtStudio` | The program's own notes: the waiting line, the address of ComfyUI, a log | no |
 
 The program's own notes can be deleted at any time. The program then reads everything again from the folders above.

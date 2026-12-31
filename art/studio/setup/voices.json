@@ -1,0 +1,28 @@
+{
+  "about": "What Set-Up-Voices.ps1 puts into ComfyUI: one version of the add-on and one version of the model, so that it is the same today and in a year.",
+  "addon": {
+    "name": "ComfyUI-VoxCPM2",
+    "folder": "ComfyUI-VoxCPM2",
+    "version": "0.3.1",
+    "url": "https://github.com/Saganaki22/ComfyUI-VoxCPM2/archive/0e52a6cd006769e030d0e1ae907ffebbbfac4f5f.zip",
+    "sign": "voxcpm2_nodes.py",
+    "boxes": ["VoxCPM2_TTS", "VoxCPM2_Clone"]
+  },
+  "packages": ["librosa", "soundfile", "einops", "transformers", "safetensors", "huggingface_hub", "pydantic", "tqdm", "numpy"],
+  "model": {
+    "name": "VoxCPM2",
+    "folder": "models/tts/VoxCPM/VoxCPM2",
+    "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/7936080b41163874f38610f46f438e2c0757f9fd/",
+    "files": [
+      { "name": "config.json", "size": 4336, "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c" },
+      { "name": "special_tokens_map.json", "size": 1632, "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76" },
+      { "name": "tokenization_voxcpm2.py", "size": 2895, "sha256": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729" },
+      { "name": "tokenizer.json", "size": 3676772, "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20" },
+      { "name": "tokenizer_config.json", "size": 5059, "sha256": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b" },
+      { "name": "audiovae.pth", "size": 376951122, "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1" },
+      { "name": "model.safetensors", "size": 4580080592, "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d" }
+    ]
+  },
+  "memory_gb": 8,
+  "spare_gb": 3
+}

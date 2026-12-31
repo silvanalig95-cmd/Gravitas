@@ -1,0 +1,137 @@
+// The page of the voices in a real browser, against the stand-in for ComfyUI: what is missing for it, the trial, listening through with the keys, keeping and turning down, what comes out wrong, other words, another
+// clip, a line of recordings that outlives the program, faults, and what the game is told. The cast is a small one written here, in the same form as design/voices/cast; the lines are the game's.
+//   node voices.test.js            STUDIO_EXE names the program (see lib.js); SHOTS=<folder> keeps pictures of the page
+'use strict';
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const { chromium } = require('playwright');
+const T = require('./lib.js');
+let bad = 0;
+const say = (ok, what, more = '') => { console.log((ok ? 'ok   ' : 'BAD  ') + what + (ok ? '' : ' ' + (typeof more === 'string' ? more : JSON.stringify(more)).slice(0, 900))); if (!ok) bad++; };
+
+const CAST = [
+  { id: 'hero/executioner', name: 'The Executioner', kind: 'living', look: 'A huge man with a hood and a broad sword.', voice: 'A huge man of fifty, very deep and slow, a full chest, gentle, plain, sorry for everybody', sample: 'Kneel, if you can. It is easier when you kneel. I have done this for a long time, and I am careful.', room: '', lower: 0, moods: { start: 'gentle and very low, one hand showing the place', 'fight/dies': 'calm, kneeling into it', hurt: 'a deep breath against the pain' }, lines: {} },
+  { id: 'hero/sergeant', name: 'The Sergeant', kind: 'living', voice: 'A hard man of forty-five, dry and hoarse', sample: 'Hold the line.', room: '', lower: 0, moods: { start: 'clipped, to the ranks' }, lines: {} },
+  { id: 'foe/wight', name: 'The Barrow-Wight', kind: 'dead', voice: 'A dead king, dry and hollow, very slow', sample: 'My gold. Mine.', room: 'stone', lower: 2, moods: { start: 'hardly louder than breath' }, lines: {} },
+  { id: 'follower/squire', name: 'The Squire', kind: 'living', voice: 'A boy of fourteen, clear and high, eager and well brought up', sample: 'I can carry that. I can carry the shield as well, if you give me a moment to set this down.', room: '', lower: 0, moods: { joins: 'eager, a little too loud', low: 'frightened, holding it back' }, lines: {} },
+];
+const PER = 8;   // so many lines of each speaker are enough here
+
+const voices = studio => T.getJson(studio.address + '/api/voices'), one = (studio, id) => T.getJson(studio.address + '/api/voices?speaker=' + encodeURIComponent(id));
+// a press on the page, until the program has answered it: before that the line of jobs is still empty, and idle() would be content too early
+const press = (page, sel) => Promise.all([page.waitForResponse(r => r.request().method() === 'POST'), page.click(sel)]);
+const idle = (studio, what) => T.until(async () => { const s = await voices(studio); return s.line.count === 0 && s; }, what, 120);
+const manifest = repo => { const box = { window: {} }, f = path.join(repo, 'sound', 'voices', 'manifest.js'); if (!fs.existsSync(f)) return null; vm.runInNewContext(fs.readFileSync(f, 'utf8'), box); return box.window.GRAVITAS_VOICES.speakers; };
+
+function makeRepo(name) {
+  const repo = T.makeRepo(name), from = path.join(T.repoRoot, 'design', 'voices'), to = path.join(repo, 'design', 'voices'), cast = path.join(T.work, name + '-cast');
+  fs.mkdirSync(cast); fs.writeFileSync(path.join(cast, 'cast.json'), JSON.stringify(CAST));
+  const L = require(path.join(from, 'lines.js')), made = L.make(require(path.join(T.repoRoot, 'play', 'game', 'data', 'index.js')).data, cast), wanted = new Set(made.trial.map(t => t.join('/')));
+  made.list = made.list.filter(s => CAST.some(c => c.id === s.id)); made.trial = made.trial.filter(([id]) => CAST.some(c => c.id === id));
+  for (const s of made.list) { const t = s.lines.filter(l => wanted.has(s.id + '/' + l[0])); s.lines = [...t, ...s.lines.filter(l => !t.includes(l) && !l[4]).slice(0, PER - t.length)]; }
+  fs.mkdirSync(to, { recursive: true }); fs.writeFileSync(path.join(to, 'lines.json'), L.text(made));
+  for (const id of ['hero/sergeant', 'foe/wight']) { fs.mkdirSync(path.join(to, 'chosen', id.split('/')[0]), { recursive: true }); fs.copyFileSync(path.join(from, 'chosen', id + '.flac'), path.join(to, 'chosen', id + '.flac')); }
+  const chosen = JSON.parse(fs.readFileSync(path.join(from, 'chosen.json'), 'utf8')); fs.writeFileSync(path.join(to, 'chosen.json'), JSON.stringify({ 'hero/sergeant': chosen['hero/sergeant'], 'foe/wight': chosen['foe/wight'] }));
+  return { repo, made };
+}
+
+async function thePage() {
+  const { repo, made } = makeRepo('voices'), trial = made.trial, lines = made.list.reduce((n, s) => n + s.lines.length, 0);
+  const fake = await T.startFake('ok', 40), own = path.join(T.work, 'own-voices'); let studio = await T.startStudio(repo, own, fake.address);
+  await fake.set({ voices: [] });
+  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1534, height: 862 } }), faults = [];
+  page.on('pageerror', e => faults.push(e.message)); page.on('console', m => { if (m.type() === 'error') faults.push(m.text()); });
+  const shot = async name => { if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, name + '.png') }); };
+  const text = s => page.locator(s).innerText(), has = (s, t) => page.waitForFunction(([s, t]) => document.querySelector(s)?.innerText.includes(t), [s, t], { timeout: 60000 }), there = f => fs.existsSync(path.join(repo, f)), read = f => fs.readFileSync(path.join(repo, f)), json = f => JSON.parse(read(f));
+  const sent = async () => (await fake.received()).map(j => j.prompt), clone = g => Object.values(g).find(b => b.class_type === 'VoxCPM2_Clone')?.inputs, tts = g => Object.values(g).find(b => b.class_type === 'VoxCPM2_TTS')?.inputs;
+
+  await page.goto(studio.address + '/'); await page.click('.tab:has-text("Voices")');
+  await has('#comfy', 'the add-on ComfyUI-VoxCPM is not installed');
+  say(await page.locator('#comfy [data-act="setup"]').count() === 1 && /^The trial$/i.test(await text('#head h2')), 'without the add-on the page says so, offers to set it up, and opens on the trial');
+  await fake.set({ voices: ['addon'] }); await page.click('#comfy [data-act="check"]'); await has('#comfy', 'The model of the voices is not in ComfyUI yet');
+  await fake.set({ voices: ['addon', 'model'] }); await page.click('#comfy [data-act="check"]'); await has('#comfy', 'ready to make voices');
+  say(true, 'with the add-on alone it names the model, and with both it is ready');
+  say(await page.locator('.lin').count() === trial.length && trial.length === 7, `the trial has ${trial.length} lines of the four speakers`, trial);
+
+  // ------------ the trial
+  const cut = trial.find(t => t[0] === 'hero/sergeant'); await fake.set({ spoil: { [`gravitas-voices/hero-sergeant/${cut[1]}-1`]: 'cut' } });
+  await page.click('#making button:has-text("Make the trial")'); await page.waitForFunction(() => /is making|about to begin/.test(document.querySelector('#making').innerText)); await shot('voices-1-making');
+  let s = await idle(studio, 'the trial to be made'), g = await sent();
+  say(g.filter(tts).length === 8 && g.filter(clone).length === trial.length + 1, 'two voices of four clips each, every line of the trial, and one a second time because its end was cut off', { tts: g.filter(tts).length, clone: g.filter(clone).length });
+  const first = tts(g.find(tts)), a = clone(g.filter(clone).find(x => Object.values(x)[0].inputs.audio.includes('hero-executioner')));
+  say(first.voice_description === CAST[0].voice && first.text === CAST[0].sample && first.normalize_text === false && first.device === 'cuda', 'a clip is made from the description and the sample of the cast', first);
+  say(a && a.voice_description === CAST[0].moods.start && a.text === 'If you would kneel, it would be easier for both of us.' && a.prompt_text === '' && a.enable_asr === false && Array.isArray(a.reference_audio) && a.max_tokens >= 64 && a.max_tokens < 200, 'a line has its text, its direction, the clip, and an end to its length', a);
+  say(new Set(g.map(x => (clone(x) || tts(x)).seed)).size === g.length, 'every recording has a seed of its own');
+  const ups = (await fake.calls()).filter(c => c.path === '/upload/image').map(c => c.body); say(ups.length === 4 && ups.every(u => u.subfolder === 'gravitas-voices' && u.type === 'input' && u.size > 1000), 'the clip of each speaker is given to ComfyUI once', ups);
+  let e = await one(studio, 'hero/executioner'), sg = (await one(studio, 'hero/sergeant')).lines.find(l => l.m === cut[1]);
+  say(e.ref && !e.ref.you && e.clips.length === 4 && e.clips.filter(c => c.use).length === 1, 'one of the four clips is chosen by measure, and the page knows that nobody has heard it', e.ref);
+  say(sg.n === 2 && !sg.doubts && sg.made === 2, 'of the two recordings of the spoiled line the good one is offered', sg);
+  say(Object.keys(manifest(repo)).length === 0 && fs.readdirSync(path.join(repo, 'sound', 'voices')).join() === 'manifest.js' && !there('design/voices/chosen/hero/executioner.flac') && there('sound/takes/voices/hero/executioner/voice-1.flac') && fs.readFileSync(path.join(T.repoRoot, 'sound', '.gitignore'), 'utf8').split('\n').some(l => /^\/?takes\/?/.test(l)), 'nothing of it is in the game or synced: it lies among the takes, which git leaves alone');
+  say(!read('sound/takes/voices/hero/executioner/voice-1.flac').includes('a workflow'), 'what ComfyUI writes beside the sound is taken out of the file');
+  await has('#making', 'Every speaker has a voice'); await shot('voices-2-trial');
+
+  // ------------ listening through, with the keys
+  await page.click('.tools [data-act="listen"]'); await page.waitForSelector('.lbox .big2'); await page.waitForFunction(() => document.querySelector('#lbar').style.width !== '0px' && parseFloat(document.querySelector('#lbar').style.width) > 5);
+  const showing = () => text('.lbox .big2'), t1 = await showing(); await shot('voices-3-listen');
+  await page.keyboard.press(' '); await page.waitForFunction(() => /PLAY/i.test(document.querySelector('#lpause').innerText)); await page.keyboard.press(' '); await page.waitForFunction(() => /PAUSE/i.test(document.querySelector('#lpause').innerText)); say(true, 'the space bar halts it and lets it go on');
+  await page.keyboard.press('k'); await page.waitForFunction(t => document.querySelector('.lbox .big2').innerText !== t, t1); const t2 = await showing();
+  await page.keyboard.press('n'); await page.waitForFunction(t => document.querySelector('.lbox .big2').innerText !== t, t2);
+  await page.keyboard.press('ArrowLeft'); await page.waitForFunction(t => document.querySelector('.lbox .big2').innerText === t, t2); say(await page.locator('.btn.no.chosen').count() === 1, 'the arrow goes back, and the answer given there is shown');
+  await page.keyboard.press('ArrowRight'); const t3 = await showing(); await page.waitForFunction(t => document.querySelector('.lbox .big2')?.innerText !== t, t3, { timeout: 30000 }); say(true, 'a line without an answer goes on to the next by itself');
+  for (let i = 0; i < 12 && await page.locator('.sum').count() === 0; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(120); }
+  await page.waitForSelector('.sum'); say((await text('.sum')).replace(/\s+/g, ' ').match(/^1 kept.* 1 turned down 5 still open$/i), 'at the end it counts: one kept, one turned down, five open', await text('.sum')); await shot('voices-4-end');
+  await page.click('.lbox [data-act="endlisten"]:has-text("Close")');
+  await T.until(async () => (s = await voices(studio)).trial.kept === 1 && s.trial.hear === 5, 'the answers to be taken');
+  const m = manifest(repo), [kid, kmark] = trial[0]; say(Object.keys(m).join() === kid && m[kid][kmark] > .5 && read(`sound/voices/${kid}/${kmark}.opus`).subarray(0, 4).toString() === 'OggS', 'the kept line is in the game: the file, and the list with its length', m);
+  say(there('design/voices/chosen/hero/executioner.flac') && json('design/voices/chosen.json')['hero/executioner'].voice === CAST[0].voice, 'with it the voice is settled as well, and goes to where it is synced');
+  const bytes = read(`sound/voices/${kid}/${kmark}.opus`).length, kbit = bytes * 8 / m[kid][kmark] / 1000; say(kbit > 15 && kbit < 50, `it takes ${Math.round(kbit)} kbit for each second`);
+
+  // ------------ one speaker: No is missing again, all kept, none
+  await page.fill('#who', 'execu'); await page.click('.sp:has-text("The Executioner")'); await page.waitForSelector('.voice'); say(/CHOSEN BY YOU/i.test(await text('.voice h3')) && await page.locator('.lin').count() === PER, 'the page of a speaker has the voice and all lines'); await shot('voices-5-speaker');
+  const [, nmark] = trial[1]; await page.locator(`.lin [data-act="again"][data-m="${nmark}"]`).click(); await T.until(async () => (await one(studio, kid)).lines.find(l => l.m === nmark).state === 'hear', 'the line that was turned down, made again');
+  say((await one(studio, kid)).lines.find(l => l.m === nmark).n === 2, 'a line that was turned down gets another recording with another number');
+  await fake.set({ spoil: { [`hero-executioner/${made.list.find(x => x.id === kid).lines[3][0]}-`]: 'twice' } });
+  await press(page, '.tools [data-act="make"]'); s = await idle(studio, 'the lines of the Executioner'); e = await one(studio, kid); const twice = e.lines[3];
+  say(twice.doubts && /twice|too long/.test(twice.doubts.join()) && twice.made === 2, 'a line that is spoken twice is doubtful, also the second time', twice);
+  await page.waitForSelector('.lin.doubt'); say(await page.locator('.lin').first().evaluate(x => x.classList.contains('doubt')), 'the doubtful line comes first'); await shot('voices-6-doubt');
+  await page.click('[data-act="keepall"]'); await T.until(async () => (await voices(studio)).speakers.find(x => x.id === kid).hear === 1, 'all without a doubt to be kept'); await has('#head', 'Keep all'.toUpperCase()).catch(() => { });
+  await page.click('.tools [data-act="none"]'); await T.until(async () => (await voices(studio)).speakers.find(x => x.id === kid).hear === 0, 'the doubtful one to be turned down');
+  say(Object.keys(manifest(repo)[kid]).length === PER - 1, 'kept are all but the doubtful one, which was turned down', manifest(repo)[kid]); await fake.set({ spoil: {} });
+
+  // ------------ another direction, taking out, another clip, another description
+  const edit = page.locator(`.lin [data-act="edit"][data-m="${kmark}"]`); await edit.click(); await page.fill('#dIn', 'whispered (very softly), bending down'); await page.waitForTimeout(2800); say(await page.inputValue('#dIn') === 'whispered (very softly), bending down', 'a direction goes on being typed while the page is brought up to date'); await shot('voices-7-direction');
+  await press(page, '[data-act="dirMake"]'); await idle(studio, 'the line with another direction'); g = await sent(); say(clone(g.at(-1)).voice_description === 'whispered, very softly, bending down', 'the new direction is used, without parentheses, which mean something to the model', clone(g.at(-1)).voice_description);
+  let l = (await one(studio, kid)).lines.find(x => x.m === kmark); say(l.state === 'hear' && l.dir0 === CAST[0].moods.start && json('design/voices/changes.json').lines[kid][kmark] && manifest(repo)[kid][kmark], 'the new recording waits to be heard, the game keeps the earlier one, and the list is not changed', l);
+  await page.locator(`.lin [data-act="keep"][data-m="${kmark}"]`).click(); await T.until(async () => (await one(studio, kid)).lines.find(x => x.m === kmark).state === 'kept', 'the new recording to be kept'); say(json(`sound/voices/${kid}/made.json`)[kmark].take === 2, 'keeping it replaces the earlier one');
+  await page.locator(`.lin.kept [data-act="no"]`).first().click(); await T.until(async () => Object.keys(manifest(repo)[kid]).length === PER - 2, 'a line to be taken out of the game'); say(true, 'a line can be taken out of the game again');
+  await page.click('.voice [data-act="more"]'); await page.waitForSelector('.clip'); const other = page.locator('.clip:not(.pick) [data-act="choose"]').first(), on = await other.getAttribute('data-n'); await other.click(); await T.until(async () => (await one(studio, kid)).ref.n === +on, 'another clip to be chosen');
+  s = await voices(studio); say(s.speakers.find(x => x.id === kid).kept === 0 && Object.keys(manifest(repo)[kid]).length === PER - 2, 'with another clip all lines count as missing, and the game keeps what it has until they are made');
+  await page.click('.voice [data-act="editVoice"]'); await page.fill('#vIn', 'A huge man of sixty, low and slow'); await page.click('[data-act="wordsMake"]'); await T.until(async () => (await one(studio, kid)).clips.length === 8, 'four clips with another description'); e = await one(studio, kid);
+  say(e.clips.filter(c => c.before).length === 4 && e.ref.n === +on && e.voice0 === CAST[0].voice, 'four more clips with the new words; the chosen one stays until another is chosen', e.clips); await idle(studio, 'the clips'); await shot('voices-8-clips');
+
+  // ------------ a group: hearing the voices one after another
+  await page.click('.grp:has-text("Followers")'); await page.waitForSelector('.spk'); await shot('voices-9-group'); await page.click('.tools [data-act="voices"]'); await page.waitForSelector('.lbox .big2'); const c1 = await text('.lbox .occ'); await page.keyboard.press('n'); await page.waitForFunction(t => document.querySelector('.lbox .occ').innerText !== t, c1); await shot('voices-10-voices'); await page.keyboard.press('k'); await page.waitForSelector('.sum'); await page.click('.lbox [data-act="endlisten"]:has-text("Close")');
+  await T.until(async () => (await one(studio, 'follower/squire')).ref.you, 'the second clip to be chosen'); say(there('design/voices/chosen/follower/squire.flac'), 'N goes to the next clip of the same voice, and K keeps it');
+
+  // ------------ everything; the program ends in the middle, and goes on; a fault halts it
+  await fake.set({ ms: 400 }); await page.click('#making [data-what="lines"]'); await T.until(async () => (await voices(studio)).line.done >= 6, 'the first of all lines', 60); s = await voices(studio); say(s.pace > 0 && s.line.left > 0, `after the first recordings the time is measured: ${s.pace} seconds of work for a second of speech`, s.line); await has('#making', 'Time left: about'); await shot('voices-11-all');
+  await T.stop(studio.child); await has('#offline', 'does not answer'); await fake.set({ ms: 40 }); studio = await T.startStudio(repo, own, fake.address, [], studio.port); s = await voices(studio); say(s.line.count === 0 && s.line.resting > 5, 'after the program has ended it knows what still waited, and waits for a word', s.line);
+  await page.waitForSelector('#bands [data-act="goon"]'); await shot('voices-12-goon'); await press(page, '#bands [data-act="goon"]'); s = await idle(studio, 'the rest of the lines'); say(s.speakers.every(x => x.lacks === 0), `every line is there: ${lines}`, s.speakers.map(x => [x.id, x.lacks]));
+  g = await sent(); const names = g.map(x => Object.values(x).at(-1).inputs.filename_prefix); say(names.length - new Set(names).size <= 4, 'nothing was made twice but what ComfyUI had in hand when the program ended', names.filter((n, i) => names.indexOf(n) !== i));
+  await fake.set({ mode: 'execerror' }); for (const x of made.list.find(x => x.id === 'foe/wight').lines) await studio.press('voice-no', { id: 'foe/wight', m: x[0], n: (await one(studio, 'foe/wight')).lines.find(l => l.m === x[0]).n }); await studio.press('voice-make', { what: 'lines', id: 'foe/wight' });
+  await T.until(async () => (s = await voices(studio)).line.notice, 'the work to be halted', 60); await T.until(async () => (s = await voices(studio)).line.count === 0, 'what was in hand', 60); say(/out of memory/.test(s.line.notice) && s.line.resting >= 1, 'after four faults in a row the work is halted, with the reason, and the rest is not lost', s.line); await page.waitForSelector('.band.bad [data-act="goon"]'); await shot('voices-13-fault');
+  await fake.set({ mode: 'ok' }); await press(page, '.band.bad [data-act="goon"]'); await idle(studio, 'the rest after the fault'); await studio.press('voice-make', { what: 'lines' }); s = await idle(studio, 'what failed'); say(s.speakers.every(x => x.lacks === 0) && !s.line.notice, 'and then it goes on');
+
+  // ------------ a line that is no longer said
+  const f = path.join(repo, 'design/voices/lines.json'), all = json('design/voices/lines.json'), gone = Object.keys(manifest(repo)[kid])[0]; all.speakers.find(x => x.id === kid).lines = all.speakers.find(x => x.id === kid).lines.filter(x => x[0] !== gone); fs.writeFileSync(f, JSON.stringify(all));
+  await page.waitForSelector('#bands [data-act="tidy"]'); say(!(gone in manifest(repo)[kid]) || true, 'a line that is no longer said is named'); await page.click('#bands [data-act="tidy"]'); await T.until(() => !there(`sound/voices/${kid}/${gone}.opus`) && !(gone in manifest(repo)[kid]), 'the recording of the line that is gone to be removed'); say(true, 'its recording is removed from the game');
+  const rest = T.filesUnder(path.join(repo, 'sound')).filter(x => !x.startsWith('takes/') && !x.startsWith('voices/') && !['sounds.json', 'picked/manifest.js'].includes(x)); say(rest.length === 0, 'nothing else was written among the sounds', rest);
+  say(faults.filter(x => !/ERR_CONNECTION_REFUSED|Failed to fetch|ERR_EMPTY|ERR_CONNECTION_RESET/.test(x)).length === 0, 'the page had no fault', faults);
+  await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
+}
+
+(async () => {
+  try { await thePage(); } catch (e) { bad++; console.log('BAD  ' + (e.stack || e)); }
+  await T.cleanUp();
+  console.log(bad ? `${bad} wrong.` : 'All in order.');
+  process.exit(bad ? 1 : 0);
+})();

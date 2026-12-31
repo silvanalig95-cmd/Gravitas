@@ -3573,7 +3573,7 @@
    "group": "followers",
    "name": "The Sled Driver",
    "facts": {
-    "line": "She has a sled and six dogs.",
+    "line": "The dogs go straight for the next post house, drawing the sledge famously over ice and mire.",
     "does": "Adds The Team to your deck\nA path, a ford or a pass of 2 days or more takes 1 day fewer",
     "card": "The Team: Deal 3 3 times."
    }
@@ -3639,7 +3639,7 @@
    "group": "followers",
    "name": "The Bone-Cart Boy",
    "facts": {
-    "line": "He knows where everything is.",
+    "line": "The horses overthrew the cart, and left the bodies, some thrown out here, some there, in a dismal manner.",
     "does": "Adds Off the Cart to your deck",
     "card": "Off the Cart: Once in a fight. Take a card of your choice from your discard pile into your hand. It cannot be a Burden."
    }
@@ -4729,7 +4729,7 @@
    "facts": {
     "slot": "pack",
     "rarity": 1,
-    "line": "An iron box with flint and dry moss.",
+    "line": "In the coldest flint there is hot fire.",
     "does": "_Once in a fight, by its button:_ the cards in your hand cost 1 Effort less this round"
    }
   },
@@ -4777,7 +4777,7 @@
    "facts": {
     "slot": "pack",
     "rarity": 0,
-    "line": "Strong drink in a bark flask.",
+    "line": "I drank a good mouthful of my brandy and struggled on.",
     "does": "_Once in a fight, by its button:_ you draw 2 cards\n> Next round you have 1 less Effort"
    }
   },
@@ -4789,7 +4789,7 @@
    "facts": {
     "slot": "feet",
     "rarity": 2,
-    "line": "Skates cut from cattle bone.",
+    "line": "Some tie bones to their feet, and slide as swiftly as a bird flies in the air, or an arrow out of a crossbow.",
     "does": "_Once in a fight, by its button:_ no single attack deals more than 4 damage this round, yours or the enemy’s"
    }
   },
@@ -4897,7 +4897,7 @@
    "facts": {
     "slot": "off",
     "rarity": 2,
-    "line": "Earl Hargund carried it at Sable Lea.",
+    "line": "He cast away his sword, and took his shield in both hands, and went towards the door to meet him.",
     "does": "Guard at the start of every round [+2]\nNumbers on your Companion cards [+1]\n_Pair with Hargund’s Axe:_ Effort in the first round of every fight [+1]"
    }
   },
@@ -4933,7 +4933,7 @@
    "facts": {
     "slot": "body",
     "rarity": 1,
-    "line": "Hereward wore it when he still lived.",
+    "line": "The king took a very good cloak off his shoulders, and said he should not go back cloakless to his companions.",
     "does": "Guard at the start of every round [+2]\nMaximum Health [+3]\n_Pair with Hereward’s Horn:_ you see the cards the enemy will play in rounds 1 to 3 of every fight"
    }
   },
@@ -22608,7 +22608,7 @@
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
     "does": "Deals 9, and 1 more for every 2 Health you are missing (up to 6 more).",
-    "flavour": "It has had a long time to think about where.",
+    "flavour": "He saw the finger of the statue clenched fast in the palm, and was unable to force it off or to break it.",
     "playedBy": [
      "enemy/weepingsaint"
     ],
@@ -23743,7 +23743,7 @@
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
     "does": "Deals 4. If you have no Guard left after this attack, you are Crowded (next round you draw 1 card fewer).",
-    "flavour": "The soft parts first. It is nothing personal.",
+    "flavour": "There came flying birds from every part of the world, and all but pecked our eyes out.",
     "playedBy": [
      "enemy/crows"
     ],
@@ -24010,7 +24010,7 @@
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
     "does": "Deals 3 2 times.",
-    "flavour": "None of the bites is deep. That is not how it is done.",
+    "flavour": "The rats had eaten a great part of their hands and arms.",
     "playedBy": [
      "enemy/ratking"
     ],
@@ -25042,7 +25042,7 @@
     "type": "curse",
     "school": "Rivals, their signatures",
     "does": "Reads you. You gain 1 Hex, and 1 more for each 2 cards you play this round (up to 4 more).",
-    "flavour": "She ties while you are busy. Be less busy.",
+    "flavour": "The cord, with several names wrapped round it, will of itself be tied into several strange knots.",
     "playedBy": [
      "enemy/r-gwinoss"
     ],
@@ -25313,7 +25313,7 @@
     "rarity": null,
     "school": "Enemies, the common stock",
     "does": "Reads you. The enemy gains 6 Guard, and 3 more each time you play an attack card this round.",
-    "flavour": "Each one you put in, it grew a new one.",
+    "flavour": "They righted their shields, and took new spears and set them on their thighs, and stood still like a clump of wood.",
     "playedBy": [],
     "placeholderMotif": "bulwark"
    }
@@ -25328,7 +25328,7 @@
     "rarity": null,
     "school": "Enemies, the common stock",
     "does": "The enemy gains 6 Guard. The enemy loses half of the enemy’s Hex and half of the enemy’s Bleed.",
-    "flavour": "A wet dog, a large one.",
+    "flavour": "He broke the cords, as a thread of tow is broken when it touches the fire.",
     "playedBy": [],
     "placeholderMotif": "caltrops"
    }
@@ -28405,7 +28405,7 @@
    "group": "keepers",
    "name": "The Infirmarer",
    "facts": {
-    "line": "A man who studies revenge keeps his own wounds green.",
+    "line": "He was very faithful and ready in tending the sick and dying, till the moment of their departure.",
     "trade": "A healer",
     "is": "a man",
     "twist": "Leave him one of your people, and he gives you everything he has.",
@@ -28461,7 +28461,7 @@
    "group": "keepers",
    "name": "The Bell-Founder",
    "facts": {
-    "line": "The bell always says what the fool is thinking.",
+    "line": "The bishop ordered a big bell to be cast, and brought masters from the city, a good man among them.",
     "trade": "A smith",
     "is": "a man",
     "twist": "He melts two cards of yours together, and casts a better one.",
@@ -30536,7 +30536,7 @@
    "name": "Terms From the One Who Ran",
    "facts": {
     "line": "He ran from the gate. Now a boy brings his offer.",
-    "text": "The boy holds the purse out at arm’s length and keeps his weight on his back foot.",
+    "text": "The man who ran from you at the gate has sent a boy with a purse. The boy holds it out at arm’s length, ready to run.",
     "who": "figure/deserter",
     "fits": [
      "any"
@@ -30968,7 +30968,7 @@
    "name": "Unlearning",
    "facts": {
     "line": "He asks what you would rather not know how to do.",
-    "text": "A cell, a water jug, no bread. He fasts with you and looks better on it than you do.",
+    "text": "A hermit’s cell, a water jug, no bread. He says that whoever fasts here can forget what he does not want to know.",
     "who": "figure/hedge-priest",
     "fits": [
      "holy",
@@ -31295,7 +31295,7 @@
     ],
     "choices": [
      "Drown it",
-     "Drown it, and go out by the old adit",
+     "Drown it, and go out by the old side tunnel",
      "Throw in a coin for whoever is down there",
      "Step back from the edge"
     ]
@@ -31504,7 +31504,7 @@
    "name": "The False Beacon",
    "facts": {
     "line": "A lantern on a pole, swung where the harbour light should be.",
-    "text": "Men on the shingle with hooks and sacks, looking out at a sail.",
+    "text": "Men stand on the shingle with hooks and sacks, and swing a lantern on a pole. They are looking out at a sail.",
     "who": "figure/reaver-chief",
     "fits": [
      "water"
@@ -31904,7 +31904,7 @@
    "name": "The Press",
    "facts": {
     "line": "A sergeant with a list, and a quota he has not met.",
-    "text": "A sergeant with a list, and a quota he has not met. He looks at your shoulders, then at his list, and licks his pencil.",
+    "text": "A sergeant with a list, and a quota he has not met. He looks at your shoulders, then at his list, and dips his pen.",
     "who": "figure/sergeant",
     "fits": [
      "war",
@@ -32054,7 +32054,7 @@
    "name": "The Hollow Wall",
    "facts": {
     "line": "A stretch of wall that rings hollow when your scabbard knocks it.",
-    "text": "A stretch of wall that rings hollow when your scabbard knocks it. New mortar over old stone, and the old stone is scratched from the inside.",
+    "text": "Tapping the wall with your scabbard, you detect a hollow sound: there is some unsuspected cavity behind it. With picks and bars it could be broken open. The mortar is newer than the stones, and has a crack in it.",
     "fits": [
      "ruin",
      "under",
@@ -33259,7 +33259,7 @@
    "name": "The Unfinished Office",
    "facts": {
     "line": "Two dead priests sing in an empty church. A third voice is missing.",
-    "text": "They stop and look at you.",
+    "text": "In the choir two Brothers are singing the vigil out of one book. Both are already dead: they died four years before this time. A third voice is missing. They stop and look at you.",
     "who": "figure/hedge-priest",
     "fits": [
      "holy",
@@ -33280,7 +33280,7 @@
    "name": "One Body Too Many",
    "facts": {
     "line": "Women are washing the dead. They have counted one more than they were given.",
-    "text": "They ask you to look at the last one.",
+    "text": "Women are washing the dead. They have counted one more than they were given, and ask you to look at the last one.",
     "who": "figure/camp-follower",
     "fits": [
      "town",

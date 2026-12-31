@@ -12,6 +12,7 @@ const sounds = studio => T.getJson(studio.address + '/api/sounds');
 const idle = (studio, what) => T.until(async () => { const s = await sounds(studio); return s.line.count === 0 && s; }, what, 60);
 // the list as the Studio reads it: groups that are set aside are not in it. withAll: the same list with nothing set aside
 const inUse = repo => { const all = JSON.parse(fs.readFileSync(path.join(repo, 'sound', 'sounds.json'), 'utf8')); return all.sounds.filter(s => !all.aside.includes(s.group)); };
+const setAside = (repo, groups) => { const f = path.join(repo, 'sound', 'sounds.json'), all = JSON.parse(fs.readFileSync(f, 'utf8')); all.aside = groups; fs.writeFileSync(f, JSON.stringify(all, null, 1) + '\n'); return repo; };
 const withAll = repo => { const f = path.join(repo, 'sound', 'sounds.json'), all = JSON.parse(fs.readFileSync(f, 'utf8')); all.aside = []; fs.writeFileSync(f, JSON.stringify(all, null, 1) + '\n'); return repo; };
 const manifest = repo => { const box = { window: {} }; const f = path.join(repo, 'sound', 'picked', 'manifest.js'); if (!fs.existsSync(f)) return null; vm.runInNewContext(fs.readFileSync(f, 'utf8'), box); return box.window.GRAVITAS_SOUNDS.sounds; };
 
@@ -124,7 +125,7 @@ async function thePage() {
 
 // Ambience and music are set aside in the list: not shown, not made, no model asked for, not told to the game. What was chosen of them stays.
 async function aside() {
-  const repo = T.makeRepo('sounds-aside'), at = f => path.join(repo, 'sound', f), piece = Buffer.concat([Buffer.from('OggS'), Buffer.from('a town'), Buffer.alloc(100)]);
+  const repo = setAside(T.makeRepo('sounds-aside'), ['ambience', 'music']), at = f => path.join(repo, 'sound', f), piece = Buffer.concat([Buffer.from('OggS'), Buffer.from('a town'), Buffer.alloc(100)]);
   fs.writeFileSync(at('picked/mus-town__5.opus'), piece); fs.writeFileSync(at('picks.json'), JSON.stringify({ 'mus-town': [{ take: 5, way: 'c', prompt: 'a town' }] }));
   process.env.SOUND = 'medium,text'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-a'), fake.address), s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
@@ -142,6 +143,40 @@ async function aside() {
 }
 
 // The same list with nothing set aside: music has a workflow and a kind of file of its own.
+// Recordings made by people come with the repository: files, records with authors and a licence, numbers from 101 on.
+async function recorded() {
+  const repo = setAside(T.makeRepo('sounds-recorded'), ['music']), at = f => path.join(repo, 'sound', f), json = f => JSON.parse(fs.readFileSync(at(f), 'utf8')), there = f => fs.existsSync(at(f));
+  const data = (head, t) => Buffer.concat([Buffer.from(head), Buffer.from(t), Buffer.alloc(100)]), rec = (take, name, by, licence, prompt = 'a recording') => ({ way: 'recorded', name, prompt, by, licence, seconds: 0.5, made: '2026-12-31T00:00:00Z', take });
+  const picks = { sword: [rec(101, 'Blade into mail', 'Zoë Example, B. Someone', 'CC0 1.0, CC BY 4.0', 'a blade on mail, a thud below it'), rec(113, 'Short cut', 'B. Someone', 'CC BY 4.0')], 'amb-heath': [rec(101, 'Wind over grass', 'C. Other', 'CC0 1.0')] };
+  for (const [id, l] of Object.entries(picks)) for (const r of l) fs.writeFileSync(at(`picked/${id}__${r.take}.${id === 'sword' ? 'flac' : 'opus'}`), data(id === 'sword' ? 'fLaC' : 'OggS', id + r.take));
+  fs.writeFileSync(at('picks.json'), JSON.stringify(picks, null, 2) + '\n');
+  const fake = await T.startFake('ok', 40), own = path.join(T.work, 'own-sounds-r'); let studio = await T.startStudio(repo, own, fake.address);
+  await T.until(async () => (await sounds(studio)).comfy.state === 'ready', 'ComfyUI to be found'); const of = async id => (await sounds(studio)).sounds.find(x => x.id === id), told = id => ((manifest(repo) || {})[id] || { files: [] }).files.map(f => f.file).join();
+  let s = await of('sword'), perWay = s.takes;
+  say(s.recordings.map(r => [r.n, r.use, r.name, r.authors, r.licence].join('|')).join(' ') === '101|true|Blade into mail|Zoë Example, B. Someone|CC0 1.0, CC BY 4.0 113|true|Short cut|B. Someone|CC BY 4.0' && !s.old.length && s.ways.every(w => !w.made.length), 'recordings stand by themselves, with their names, authors, and licences, and not among the earlier takes', s);
+  say(s.lacks === 0 && s.ways.every(w => w.lacks === 0) && (await of('amb-heath')).lacks === 0 && (await of('axe')).lacks > 0, 'a sound with a recording in use lacks nothing, another one still does');
+  say(told('sword') === 'sword__101.flac,sword__113.flac' && told('amb-heath') === 'amb-heath__101.opus', 'the game is told of them', manifest(repo));
+  // the page
+  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1534, height: 862 } }), faults = []; page.on('pageerror', e => faults.push(e.message)); const shot = async name => { if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, name + '.png') }); };
+  await page.addInitScript(() => localStorage.setItem('gravitas-sounds-group', 'fight')); await page.goto(studio.address + '/sounds.html'); const box = page.locator('.snd[data-id="sword"]'); await box.waitFor();
+  const heads = await box.locator('.wn').allInnerTexts(), first = box.locator('.take.rec').first();
+  say(heads[0] === 'Recordings' && heads.length === s.ways.length + 1 && /Blade into mail\s+by Zoë Example, B\. Someone/.test(await first.innerText()) && /CC0 1\.0, CC BY 4\.0/.test(await first.getAttribute('title')) && await first.locator('.play').count() === 1 && !(await box.innerText()).includes('missing take'), 'on the page they stand at the top of their sound', heads);
+  await box.scrollIntoViewIfNeeded(); await shot('sounds-r1-in-use');
+  // making what is missing leaves it out; a take on purpose is made, and gets a number of its own that is not one of the recordings'
+  await studio.press('sound-make', { group: 'ambience' }); await idle(studio, 'the ambience'); s = (await sounds(studio)).sounds.filter(x => x.group === 'ambience');
+  say(s.find(x => x.id === 'amb-heath').ways.every(w => !w.made.length) && s.filter(x => x.id !== 'amb-heath').every(x => x.lacks === 0 && x.made > 0), '“Make the missing ones” leaves it out and makes the others');
+  say((await studio.press('sound-make', { id: 'sword' })).message.startsWith('Nothing is missing here'), 'also when it is asked for alone');
+  await studio.press('sound-more', { id: 'sword', way: 'a', count: 2 }); await idle(studio, 'two swords'); s = await of('sword');
+  say(s.ways[0].made.map(m => m.n).join() === '1,2' && s.recordings.length === 2, 'a take asked for on purpose is made, with the numbers of made takes', s.ways[0].made);
+  await studio.press('sound-pick', { id: 'sword', n: 1 }); say(JSON.stringify(json('picks.json').sword.slice(1)) === JSON.stringify(picks.sword) && JSON.stringify(json('picks.json')['amb-heath']) === JSON.stringify(picks['amb-heath']) && told('sword') === 'sword__1.flac,sword__101.flac,sword__113.flac', 'choosing beside them keeps their records whole, with authors, licence, and number', json('picks.json').sword);
+  // out of use, and back
+  const was = fs.readFileSync(at('picked/sword__101.flac')); await first.locator('[data-act="unpick"]').click(); await T.until(async () => !(await of('sword')).recordings[0].use, 'the recording to be out of use'); s = await of('sword');
+  say(!there('picked/sword__101.flac') && fs.readFileSync(at('takes/sword__101.flac')).equals(was) && !there('takes/removed/sword__101.flac') && s.recordings[0].authors === 'Zoë Example, B. Someone' && told('sword') === 'sword__1.flac,sword__113.flac' && !json('picks.json').sword.some(r => r.take === 101), 'taken out it stays on the page, with its file and its record');
+  await studio.press('sound-unpick', { id: 'sword', n: 113 }); s = await of('sword'); say(s.used === 1 && s.lacks === s.ways.length * perWay - 2, 'with no recording in use the sound lacks its takes again', [s.used, s.lacks]); await page.waitForFunction(() => /None of them is in the game now/.test(document.querySelector('.snd[data-id="sword"]').innerText)); await shot('sounds-r2-out');
+  await T.stop(studio.child); studio = await T.startStudio(repo, own, fake.address, [], studio.port); await first.locator('[data-act="pick"]').click(); await T.until(async () => (await of('sword')).recordings[0].use, 'the recording to be used again'); await studio.press('sound-pick', { id: 'sword', n: 113 });
+  say(JSON.stringify(json('picks.json').sword.slice(1)) === JSON.stringify(picks.sword) && fs.readFileSync(at('picked/sword__101.flac')).equals(was) && (await of('sword')).lacks === 0, 'put back after a new start of the program it is the same, record and file', json('picks.json').sword);
+  say(!faults.length, 'the page had no fault', faults); await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
+}
 async function music() {
   const repo = withAll(T.makeRepo('sounds-music')), fake = await T.startFake('ok', 40), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-mu'), fake.address), list = inUse(repo), there = f => fs.existsSync(path.join(repo, 'sound', f));
   await T.until(async () => (await sounds(studio)).comfy.state === 'ready', 'ComfyUI to be found');
@@ -174,7 +209,7 @@ async function sync() {
   await a.press('sound-pick', { id: 'sword', n: 3 }); await a.press('sound-remove', { id: 'sword', n: 4 });
   send(maker, 'the sword'); get(other);
   const sent = git(maker, 'ls-files', 'sound').trim().split('\n').map(f => f.slice(6)).sort();
-  say(sent.join() === '.gitignore,picked/manifest.js,picked/sword__3.flac,picks.json,sounds.json' && await of(a) === '1,2,3!', 'of what was made only what was chosen is synced', [sent, await of(a)]);
+  say(sent.join() === '.gitignore,picked/manifest.js,picked/sword__3.flac,picks.json,sounds.json,voices/manifest.js' && await of(a) === '1,2,3!', 'of what was made only what was chosen is synced', [sent, await of(a)]);
   say(await of(b) === '3!' && (await fetch(b.address + '/sound?id=sword&n=3')).status === 200 && Object.keys(manifest(other)).join() === 'sword', 'on the other computer the chosen one is there, under its direction', await of(b));
   say((await w0(b)).lacks === takes - 1, 'and it counts as made there', await w0(b));
   await b.press('sound-more', { id: 'sword', way, count: 1 }); await idle(b, 'one more there');
@@ -213,7 +248,7 @@ async function moved() {
   say(Object.keys(manifest(repo)).join() === 'sword' && !/<<<|>>>/.test(fs.readFileSync(at('picked/manifest.js'), 'utf8')), 'a list for the game that a sync left broken is right again after the start', fs.readFileSync(at('picked/manifest.js'), 'utf8'));
   const sword = (await sounds(studio)).sounds.find(x => x.id === 'sword'); say(sword.ways[0].made.map(m => m.n + (m.use ? '!' : '')).join() === '1,2!,3' && sword.ways[1].made.map(m => m.n).join() === '5', 'the page has them under their directions', sword);
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'the takes are out');
-  say(git(repo, 'ls-files', 'sound').trim().split('\n').map(f => f.slice(6)).sort().join() === '.gitignore,picked/manifest.js,picked/sword__2.flac,picks.json,sounds.json' && git(repo, 'status', '--short') === '' && fs.existsSync(at('takes/sword__1.flac')), 'with the next commit they are out of the repository, and still here', git(repo, 'ls-files', 'sound'));
+  say(git(repo, 'ls-files', 'sound').trim().split('\n').map(f => f.slice(6)).sort().join() === '.gitignore,picked/manifest.js,picked/sword__2.flac,picks.json,sounds.json,voices/manifest.js' && git(repo, 'status', '--short') === '' && fs.existsSync(at('takes/sword__1.flac')), 'with the next commit they are out of the repository, and still here', git(repo, 'ls-files', 'sound'));
   await T.stop(studio.child);
 }
 
@@ -300,7 +335,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, aside, music, moved, before, sync, other, pictures, missing };
+  const only = process.argv[2], all = { thePage, aside, recorded, music, moved, before, sync, other, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();

@@ -103,12 +103,21 @@ function drawHead() {
     ${group === 'trial' ? '' : `<div class="tools"><button class="btn small" data-act="make" ${l.some(s => s.lacks) ? '' : 'disabled'}>Make the missing ones of this group</button></div>`}`);
 }
 
+const useHtml = (s, m) => m.use ? `<button class="linkbtn" data-act="unpick" data-id="${s.id}" data-n="${m.n}">Take out</button>`
+      : `<button class="linkbtn" data-act="pick" data-id="${s.id}" data-n="${m.n}">Use this</button><button class="linkbtn rm" data-act="remove" data-id="${s.id}" data-n="${m.n}">Delete</button>`;
 function takeHtml(s, m) {
   const key = `${s.id} ${m.n}`;
   return `<div class="take ${m.use ? 'pick' : ''}"><button class="play" data-act="play" data-key="${key}" data-url="/sound?id=${s.id}&amp;n=${m.n}&amp;t=${m.t}" title="Play">${PLAY}</button>
-    <span class="tn">${m.n ? 'Take ' + m.n : 'In the game'}${m.before ? ` <span class="old" title="${esc(m.before)}">earlier words</span>` : ''}${m.by ? ` <span class="old" title="Made with the ${esc(m.by.toLowerCase())}. You can use it all the same.">${esc(m.by.split(' ')[0].toLowerCase())} model</span>` : ''}</span><span class="tb">${m.use ? `<button class="linkbtn" data-act="unpick" data-id="${s.id}" data-n="${m.n}">Take out</button>`
-      : `<button class="linkbtn" data-act="pick" data-id="${s.id}" data-n="${m.n}">Use this</button><button class="linkbtn rm" data-act="remove" data-id="${s.id}" data-n="${m.n}">Delete</button>`}</span><div class="seek" data-act="seek" data-key="${key}"><span><i></i></span></div></div>`;
+    <span class="tn">${m.n ? 'Take ' + m.n : 'In the game'}${m.before ? ` <span class="old" title="${esc(m.before)}">earlier words</span>` : ''}${m.by ? ` <span class="old" title="Made with the ${esc(m.by.toLowerCase())}. You can use it all the same.">${esc(m.by.split(' ')[0].toLowerCase())} model</span>` : ''}</span><span class="tb">${useHtml(s, m)}</span><div class="seek" data-act="seek" data-key="${key}"><span><i></i></span></div></div>`;
 }
+// A take that people recorded: its name and its authors; what it is made of and the licence stand in the tip.
+function recordingHtml(s, m) {
+  const key = `${s.id} ${m.n}`, tip = [m.of, m.licence && 'Licence: ' + m.licence, 'Take ' + m.n].filter(Boolean).join('\n');
+  return `<div class="take rec ${m.use ? 'pick' : ''}" title="${esc(tip)}"><button class="play" data-act="play" data-key="${key}" data-url="/sound?id=${s.id}&amp;n=${m.n}&amp;t=${m.t}" title="Play">${PLAY}</button>
+    <span class="tn">${esc(m.name)}${m.authors ? `<span class="who">by ${esc(m.authors)}</span>` : ''}</span><span class="tb">${useHtml(s, m)}</span><div class="seek" data-act="seek" data-key="${key}"><span><i></i></span></div></div>`;
+}
+const recordingsHtml = s => `<div class="way"><div class="wt"><div class="wh"><span class="wn">Recordings</span></div><p class="ws">${s.recordings.some(m => m.use) ? 'Recorded by people, not made here. While one of them is in the game, nothing is missing for this sound.' : 'Recorded by people, not made here. None of them is in the game now.'}</p></div>
+    <div class="takes">${s.recordings.map(m => recordingHtml(s, m)).join('')}</div></div>`;
 // The form for a direction: its words, for music its sections and the lines that are sung, its length; for one of your own its name and its model as well.
 function editHtml(s, w) {
   const fresh = !w, own = fresh || w.own, model = fresh ? s.model : w.model, sung = S.models[model].sung;
@@ -132,7 +141,7 @@ function rowHtml(s) {
   const fresh = editing === s.id + '/new';
   return `<div class="sh"><span class="nm">${esc(s.name)}</span><span class="use">${s.used > 1 ? `${s.used} takes in the game, by turns` : s.used ? '1 take in the game' : ''}</span>
     <span class="acts">${s.lacks ? `<button class="linkbtn small" data-act="makeOne" data-id="${s.id}">Make ${many(s.lacks, 'missing take', 'missing takes')}</button>` : ''}${fresh ? '' : `<button class="linkbtn small" data-act="edit" data-id="${s.id}" data-way="new">A direction of your own</button>`}</span></div>
-    ${s.ways.map(w => wayHtml(s, w)).join('')}${fresh ? `<div class="way open"><div class="wt"><div class="wh"><span class="wn">A direction of your own</span></div>${editHtml(s, null)}</div></div>` : ''}
+    ${s.recordings.length ? recordingsHtml(s) : ''}${s.ways.map(w => wayHtml(s, w)).join('')}${fresh ? `<div class="way open"><div class="wt"><div class="wh"><span class="wn">A direction of your own</span></div>${editHtml(s, null)}</div></div>` : ''}
     ${s.old.length ? `<div class="way"><div class="wt"><div class="wh"><span class="wn">Earlier takes</span></div><p class="ws">Made with words that are no longer in the list. You can use them all the same.</p></div><div class="takes">${s.old.map(x => takeHtml(s, x)).join('')}</div></div>` : ''}`;
 }
 function drawRows() {

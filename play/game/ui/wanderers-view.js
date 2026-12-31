@@ -48,7 +48,8 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
     if (o.card && X.CARDS[o.card]) named(X.CARDS[o.card].name, { card: o.card }); if (o.gear && R.D.gear[o.gear]) named(R.D.gear[o.gear].name, { rvGear: o.gear }); if (o.follower && R.D.followers[o.follower]) named(R.D.followers[o.follower].name, { rvFollower: o.follower });
     return head + h; }
   // ---- the sheet of a meeting ----
-  function meeting(M) { const s = S(), V = R.roadMeeting(s, M.who), m = s.me; if (!V) return ''; const n = V.opts.length, F1 = V.foe && F().FOES[V.foe], out = M.out && M.out.length ? env.outTiles(M.out) : '';
+  function meeting(M) { const s = S(), V = R.roadMeeting(s, M.who), m = s.me; if (!V) return ''; if (V.voice && root.GameVoice) root.GameVoice.say(V.foe ? 'foe/' + V.foe : 'stranger/' + V.id, V.voice);   // heard, if there is a recording (ui/voices.js)
+    const n = V.opts.length, F1 = V.foe && F().FOES[V.foe], out = M.out && M.out.length ? env.outTiles(M.out) : '';
     const facts = V.facts.map(f => `<span class="wv-f${f.bad ? ' bad' : f.good ? ' good' : ''}">${ic(f.icon)}<span>${esc(f.text)}</span></span>`).join('');
     return env.sheet(`town kt wv-meet h-${V.hue}${n === 4 ? ' four' : n === 2 ? ' two' : n === 1 ? ' one' : ''}${V.dead ? ' dead' : ''}`, `${face(V)}
       <div class="wv-head">${sign(V, true)}<h3${F1 ? ` class="term"${K.tip({ rvFoe: V.foe })}` : V.way ? ` class="term"${K.tip({ h: V.name, k: kindOf(V.id), t: [V.way], words: ['on the road'] })}` : ''}>${esc(V.name)}</h3><p class="text">${esc(V.line)}</p>${V.voice ? `<p class="wv-voice">“${esc(V.voice)}”</p>` : ''}<div class="wv-facts">${facts}</div>${out}</div>

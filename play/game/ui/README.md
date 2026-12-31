@@ -111,6 +111,8 @@ multiple, the next whole multiple is drawn and fitted. `Kit.pix(src, w, h, mul, 
 standing figure of 96 × 128 points. Pictures added to the page are painted by themselves; call `Kit.paint(element)` after changing sizes
 by hand.
 
+The 200 pictures asked for last are kept in memory (`KEPT`, `forget()` in kit.js; `Kit.toning.kept` says how many there are). Older ones are let go and read again from the disk when they are needed: a long run shows many hundreds, and each costs one to five megabytes.
+
 #### The place screen (place-view.js, place-view.css, signs.js)
 
 A town, a village, a gate, and a lone service open as one sheet with a list on the left and the open thing beside it (`PlaceView.make(env)`; block THE PLACE in
@@ -242,6 +244,15 @@ seconds, or with the player's next action or the next line. Over the sheet that 
 browser under `gravitas.voices`); the game's menu has the switch.
 
 <!-- EXPANSION 3V begin -->
+**A line that is heard** (`voices.js`, `window.GameVoice`). A line is spoken when it appears, if the Studio's list `sound/voices/manifest.js` has a recording of it;
+everything else is only read. The recording is found by who speaks and by the mark of the text, so a changed text is silent until it is recorded anew. One voice at
+a time: a newer line waits up to 2.5 seconds for the older one; if that is not enough, a line that opens or ends a fight, or is said near death, takes the word, and any other is only read. The box
+follows the voice: it stands while its line is spoken, also when the fight has gone on. A line that has left the screen may finish. Recordings are played by the browser's own
+player and not by `sound.js`, because a page opened from a folder may play a file and may not read it.
+
+**Sound levels** (`sound.js`, `panel`): All, Effects, Ambience, Music, Voices, always in this order; a kind without a recording is greyed and says "none yet". The panel opens with S, with
+the button in the corner, and from the menu, also in a fight, where the fight hears no keys meanwhile. While a voice is heard, ambience and music go down to 40 percent.
+
 **A line outside of a fight** (run-view.js, the block EXPANSION 3V; `voice-road.css`; chosen by `../voice-road.js`). One line in one fixed place, without a box: in the panel at the
 right, beside your character's picture, where the word "Schools" stands otherwise, and on the map under the strip with your name. It lies over no picture and no number, takes no clicks,
 and goes after you have moved on twice. A follower's line has the follower's name before it. It has room for 66 letters. On the screen where you choose a character, one line stands after

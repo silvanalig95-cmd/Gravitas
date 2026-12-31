@@ -39,6 +39,9 @@ sound effects in [its makers' report](https://arxiv.org/html/2605.17991). Takes 
 - **Two more takes** of a direction, **Change the words**, or **A direction of your own**, when none is good.
 - Sync with GitHub Desktop. Only the takes in use are uploaded (`sound\picked`). All other takes stay on the computer that made them (`sound\takes`).
 
+- **Recordings** stand first in a sound that has some. People recorded them; their authors and licences are in `CREDITS.md`. They are used and taken out like any other take, and while one is in the game, the Studio counts nothing as missing for that sound.
+- A recording that you take out moves to `sound\takes` on this computer and stays on the page, to be put back. Another computer no longer has it after the sync.
+
 ## Listening through a remote desktop
 
 A remote desktop squeezes the sound, so a take cannot be judged through it. Listen and choose at the computer that makes the sounds, or copy its folder
@@ -97,3 +100,5 @@ The button with the loudspeaker, at the top right beside the one for the full sc
 - The takes were synced for some hours on 30 December (9e7d501) and then no longer: they made the repository more than 500 MB larger, and remain in its history.
   They lay in `sound/incoming` then; the Studio moves them to `sound/takes` when it starts.
   Sounds that had takes by then got new seeds, so that new takes are not the old ones over again.
+- A recording has the way `recorded` in `picks.json`, with `by` and `licence`, and a number from 101 on. The Studio keeps these fields, and gives takes it makes other numbers.
+- `voices/` holds the recorded lines and the list of them (`manifest.js`), written by the Studio's page **Voices**.

@@ -19,6 +19,7 @@ JavaScript, no database. About 6,000 lines of C# and 1,900 lines of page.
 | `Play Gravitas.cmd` (repository root) | What the designer double-clicks to play the game from the repository. Calls the start file above with `--play`: the program starts as always (or the running one is found), and the browser is sent to `/repo/play/game/index.html`, the game beside its pictures, in place of the Studio's page. The game's saves are the browser's, kept under the server's address, so they depend on the port (8830 unless another program has taken it). |
 | `art/studio/app/` | The published program: `GravitasArtStudio.exe` (one file, self-contained, trimmed, win-x64), `build.txt`, `version.txt`. Written only by `tools/publish.py`. |
 | `art/studio/src/` | The program. `Core/` is everything that does not know about HTTP, `Hosting/` the web server and the start, `page/` the page (`app.js`, with `spares.js` for the shelf of spare pictures and `search.js` for the search), `workflow/` the ComfyUI workflow and the model's files. |
+| `art/studio/setup/` | What the designer double-clicks to set up ComfyUI for the voices. |
 | `art/studio/tests/Tests/` | Unit tests (xunit). |
 | `art/studio/tests/e2e/` | Tests that run the real program: against the trial script, in a browser, against a slow ComfyUI, with spare pictures, with the search, on folders of the versions 0.1.0 and 0.2.0, and of the delivery. |
 | `art/studio/tests/fake-comfy.js` | A stand-in for ComfyUI (Node, no packages). |
@@ -386,10 +387,12 @@ the pictures and nothing else.
 - A take is `sound/takes/<id>__<take>`, `.flac` for effects and `.opus` (192 kbit/s) for ambience and music, which would
   be large otherwise. The folder is not synced, only `sound/picked` is. `takes.json` says of which direction a take is. Its seed is the seed of the list plus its
   number, and the number of a deleted take is not used again. Takes of a direction that is gone are shown as earlier takes.
-- `aside` in `sounds.json` sets whole groups aside (ambience and music, since 30 December): they are neither shown nor made, the
+- `aside` in `sounds.json` sets whole groups aside (music, since 30 December; ambience was set aside with it for a day): they are neither shown nor made, the
   models only they need are not asked for, and `manifest.js` does not name them. What was chosen of them stays in `picked` and `picks.json`.
 - A take in use that was made on another computer has no file and no record in `takes`: its record is read from `picks.json`,
   it counts as made, and new takes go on from its number.
+- A recording is a take whose record in `picks.json` has the way `recorded`. People made it and it came with the repository, so the record also has `by` (its authors) and `licence`, which every writing keeps. Its number is
+  101 or higher; takes made here step over these numbers and do not count on from them. While one is in use, the sound lacks nothing. Taken out, it moves to `sound/takes` with its record, because it cannot be made again.
 - A sound may use several takes: copies in `sound/picked` under the same names, recorded in `sound/picks.json`;
   `sound/picked/manifest.js` (`v: 2`) tells the game, which plays them by turns. It has a line for each sound, so that git can join two
   computers' choices, and is written anew at every start if it is not right (a sync once left conflict markers in it).
@@ -400,6 +403,32 @@ the pictures and nothing else.
   `plan` that of ACE Music V1 Flash (15 steps, cfg 1, `ab3`), whose boxes ComfyUI has from 0.49 on. A model whose file or
   boxes are missing is left out, and the page says so. Both were tested against the stand-in only.
 - The test is `tests/e2e/sounds.test.js`.
+
+## The voices
+
+`Core/Voices.cs` (files, choosing, keeping) and `Core/Voices.Making.cs` (the line of jobs and the talk with ComfyUI) are the page **Voices**
+(`page/voices.html`, `voices.js`, `voices.css`). `Core/VoiceSound.cs` is the arithmetic on the samples, `Core/Flac.cs` reads what ComfyUI
+writes, and `Core/OpusFile.cs` writes what the game plays. No other program is needed.
+
+- What is spoken, by whom, and how stands in `design/voices/lines.json`. The program only reads it. `node design/voices/lines.js` writes it from the
+  game's data and the cast (`design/voices/cast/*.json`), and so does the game's build (`play/game/data/build.js`). `lines.js --check` fails when it is
+  out of date (`play/game/voice.test.js` runs that), `--gaps` names every speaker without a voice and every line without a direction. A line is known by its
+  mark, which is made from its text: a line whose words change is a new line, and the old recording is offered for removal.
+- The box is `VoxCPM2_TTS` for a clip of a voice (from the description) and `VoxCPM2_Clone` for a line (from the clip, with the direction). The boxes and their
+  inputs were read in version 0.3.1 of the add-on. An input a later version adds takes the value the box offers itself. The words of the clip are not given
+  to the model: with them it goes on in the manner of the clip and hears the direction less.
+- A recording as it came is `sound/takes/voices/<speaker>/<mark>-<take>.flac` without what ComfyUI writes beside the sound, and `.opus` is the same
+  finished: rumble off, silence cut, pauses of more than 0.6 seconds shortened, `lower` and `room` of the cast, and -18 LUFS with no peak above -1.5 dBFS. The
+  numbers are those of the approved samples. `takes.json` beside them holds what was measured and answered.
+- What is kept is copied to `sound/voices/<speaker>/<mark>.opus` (one channel, 32 kbit/s), noted in `made.json` beside it, and listed in `sound/voices/manifest.js`,
+  which has a line for each speaker so that git can join two computers' work. A chosen clip goes to `design/voices/chosen/<speaker>.flac` and `chosen.json`.
+- `VoiceSound.Measure` finds a cut end, distortion, silence, a length that does not fit the words, something said twice, and a pitch far from that of the
+  clip. A doubtful line is made once more by itself. There is no speech recogniser: the simple ones for Windows are further programs with models of their own.
+- `Voices.HeldBack` waits for the sounds, and the pictures wait for both.
+- `setup/` puts the add-on and the model into ComfyUI (`Set Up Voices.cmd`, `Set-Up-Voices.ps1`, `look.py`); `voices.json` names one version of each, and the
+  sum of every file of the model. Only packages that are missing are installed, and no package that is there may change.
+- Tests: `tests/Tests/VoiceTests.cs`, `tests/e2e/voices.test.js`, `tests/e2e/setup.test.js`, all against stand-ins (`tests/fake-voice.js`). The add-on and the model
+  themselves have not been run by any test.
 
 ## Local only
 
@@ -422,6 +451,9 @@ node --test art/studio/tests/e2e/workflow.test.js     the same job as the trial 
 node --test art/studio/tests/e2e/studio.test.js       the page in a browser, against the stand-in
 node --test art/studio/tests/e2e/spare.test.js        spare pictures, in a browser
 node --test art/studio/tests/e2e/search.test.js       the search field, in a browser
+node art/studio/tests/e2e/sounds.test.js              the page of the sounds, in a browser
+node art/studio/tests/e2e/voices.test.js              the page of the voices, in a browser
+node art/studio/tests/e2e/setup.test.js               setting up ComfyUI for the voices, against a make-believe one
 node --test art/studio/tests/e2e/busy.test.js         a ComfyUI that answers late, and one that falls silent
 node --test art/studio/tests/e2e/upgrade.test.js      a folder made by version 0.1.0 (needs STUDIO_OLD)
 node --test art/studio/tests/e2e/upgrade-0.2.0.test.js  a folder made by version 0.2.0 (needs STUDIO_OLD_020)
@@ -488,6 +520,11 @@ the version is held at 3.1.12. NuGet lists advisories against it; `src/KnownAdvi
 and why it does not concern a program that decodes only the PNG files its own ComfyUI painted. Read that file again
 before raising the version.
 
+## The Opus library
+
+`Concentus` 2.2.3 (BSD licence) writes the recordings for the game. It is Opus in C# alone; its search for a library of the system is turned off, so the
+same recording gives the same file on every computer. The file around it is written by `Core/OpusFile.cs`.
+
 ## The stand-ins for ComfyUI
 
 - `tests/fake-comfy.js` is a small web server that answers as ComfyUI does (`/system_stats`, `/object_info`,
@@ -496,5 +533,7 @@ before raising the version.
   mode, add a frame to a picture, and put a job of "someone else" into the queue. `lateMs` (or `LATE_MS`) makes every
   answer late by that much while a job runs, `firstMs` (`FIRST_MS`) makes the first job slower than the rest, and
   `silent` leaves every question without an answer.
+- `tests/fake-voice.js` gives it the boxes of the voices: it answers with sound that has the length, the pitch, and the pauses of speech, and spoils a recording
+  when a test asks for it (cut, said twice, silent, too short, too long, distorted).
 - `tests/Tests/FakeComfy.cs` is the same idea inside the unit tests, as an `HttpMessageHandler`, so the painting logic
   is tested without a network.

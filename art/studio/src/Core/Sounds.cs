@@ -21,6 +21,8 @@ namespace Gravitas.ArtStudio;
 /// </code>
 /// The list can set whole groups aside ("aside"): they are neither shown nor made, their models are not asked for, and the game is not told
 /// of them. What was chosen of them, and its records, stay where they are.
+/// A take whose record says way "recorded" was recorded by people, not made here: it came with the repository, has a name, its authors, and a licence, and a number
+/// from 101 on. A sound that has one in use lacks nothing.
 /// ComfyUI does one thing at a time. While takes wait here the pictures are held back (see <see cref="Busy"/>), so
 /// that ComfyUI does not load the picture model and the sound model by turns.
 /// </summary>
@@ -350,6 +352,13 @@ public sealed partial class Sounds : IAsyncDisposable
         return null;
     }
 
+    /// <summary>A take that people recorded. It belongs to no direction, and says by whom it is.</summary>
+    private const string Recorded = "recorded";
+    private bool IsRecorded(string id, int take) => Record($"{id}__{take}").Str("way") == Recorded;
+
+    /// <summary>The game uses a recording for this sound, so nothing has to be made for it.</summary>
+    private bool HasRecording(string id, Dictionary<string, SortedDictionary<int, long>> used) => used.TryGetValue(id, out SortedDictionary<int, long>? of) && of.Keys.Any(n => IsRecorded(id, n));
+
     private JsonObject RecordOf(string id, int take)
     {
         JsonObject r = takes.TryGetValue($"{id}__{take}", out JsonObject? known) ? (JsonObject)known.DeepClone() : [];
@@ -453,10 +462,19 @@ public sealed partial class Sounds : IAsyncDisposable
                 List<Way> directions = WaysOf(s);
                 var ways = new JsonArray();
                 var made = directions.ToDictionary(w => w.Id, _ => new JsonArray(), StringComparer.Ordinal);
-                var old = new JsonArray();
+                JsonArray old = [], recordings = [];
                 foreach ((int take, long t) in all)
                 {
                     JsonObject? r = Record($"{s.Id}__{take}");
+                    if (r.Str("way") == Recorded)
+                    {
+                        recordings.Put(new JsonObject
+                        {
+                            ["n"] = take, ["t"] = t.ToString(CultureInfo.InvariantCulture), ["use"] = inUse?.ContainsKey(take) == true, ["name"] = r.Str("name") ?? $"Take {take}",
+                            ["authors"] = r.Str("by"), ["licence"] = r.Str("licence"), ["of"] = r.Str("prompt"),
+                        });
+                        continue;
+                    }
                     Way? way = directions.Find(w => w.Id == r.Str("way"));
                     string? with = r.Str("prompt");
                     bool other = with != null && (way == null || with != way.Prompt || (r.Str("lyrics") ?? "") != way.Lyrics);
@@ -466,10 +484,11 @@ public sealed partial class Sounds : IAsyncDisposable
                     });
                 }
                 int lacking = 0;
+                bool recorded = HasRecording(s.Id, used);
                 foreach (Way w in directions)
                 {
                     Way? listed = s.Ways.FirstOrDefault(x => x.Id == w.Id);
-                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w, there, gone, used));
+                    int lacks = recorded ? 0 : Math.Max(0, s.Takes - Made(s.Id, w, there, gone, used));
                     lacking += lacks;
                     ways.Put(new JsonObject
                     {
@@ -481,7 +500,7 @@ public sealed partial class Sounds : IAsyncDisposable
                 sounds.Put(new JsonObject
                 {
                     ["id"] = s.Id, ["group"] = s.Group, ["name"] = s.Name, ["model"] = s.Model, ["trial"] = s.Trial, ["takes"] = s.Takes, ["seconds"] = s.Seconds,
-                    ["used"] = inUse?.Count ?? 0, ["made"] = all.Count, ["lacks"] = lacking, ["ways"] = ways, ["old"] = old,
+                    ["used"] = inUse?.Count ?? 0, ["made"] = all.Count, ["lacks"] = lacking, ["recordings"] = recordings, ["ways"] = ways, ["old"] = old,
                 });
             }
             var models = new JsonObject();
@@ -522,7 +541,7 @@ public sealed partial class Sounds : IAsyncDisposable
 
     /// <summary>
     /// Puts takes into the line until each direction of the choice (the trial, a group, a sound, or all) has as many as the list asks for.
-    /// Takes that were deleted count: they are not made again by this button.
+    /// Takes that were deleted count: they are not made again by this button. A sound with a recording in use is left out.
     /// </summary>
     public Said Make(string? group, bool trial, string? id = null)
     {
@@ -535,7 +554,7 @@ public sealed partial class Sounds : IAsyncDisposable
             List<string> order = [.. voices.Keys];
             // One model after the other: ComfyUI loads each of them once.
             foreach ((Sound s, Way w) in list.Where(s => trial ? s.Trial : !string.IsNullOrEmpty(id) ? s.Id == id : string.IsNullOrEmpty(group) || s.Group == group)
-                .SelectMany(s => WaysOf(s).Select(w => (s, w))).OrderBy(x => order.IndexOf(x.w.Model)).ToList())
+                .Where(s => !HasRecording(s.Id, used)).SelectMany(s => WaysOf(s).Select(w => (s, w))).OrderBy(x => order.IndexOf(x.w.Model)).ToList())
             {
                 int lacks = s.Takes - Made(s.Id, w, there, gone, used);
                 if (lacks <= 0) continue;
@@ -544,7 +563,7 @@ public sealed partial class Sounds : IAsyncDisposable
             }
             string rest = left.Count == 0 ? "" : $" What needs the {string.Join(" or the ", left.Select(n => n.ToLowerInvariant()))} was left out, because that file is missing.";
             if (added == 0 && left.Count > 0) return new Said(false, "Nothing was put into the line." + rest);
-            if (added == 0) return new Said(true, line.Count > 0 ? "These takes wait in the line already." : "Nothing is missing here: every direction has its takes.");
+            if (added == 0) return new Said(true, line.Count > 0 ? "These takes wait in the line already." : "Nothing is missing here: every sound has a recording in the game, or its takes.");
             Begin();
             return new Said(true, Count(added) + (added == 1 ? " was" : " were") + " put into the line." + rest);
         }
@@ -564,16 +583,22 @@ public sealed partial class Sounds : IAsyncDisposable
         }
     }
 
-    /// <summary>The numbers of deleted takes are not used again: their seed would give the same sound again.</summary>
+    /// <summary>
+    /// The numbers of deleted takes are not used again: their seed would give the same sound again. The numbers of recordings are stepped over and do not
+    /// count: the next recording that comes with the repository takes the number after them.
+    /// </summary>
     private int Add(Sound s, string way, int count, Dictionary<string, SortedDictionary<int, long>> there, Dictionary<string, SortedDictionary<int, long>> gone, bool first = false)
     {
         if (count <= 0) return 0;
-        int top = 0;
-        foreach (Dictionary<string, SortedDictionary<int, long>> where in new[] { there, gone, TakesThere(Picked) })
-            if (where.TryGetValue(s.Id, out SortedDictionary<int, long>? of) && of.Count > 0) top = Math.Max(top, of.Keys.Last());
-        foreach (Job j in line.Where(j => j.Id == s.Id)) top = Math.Max(top, j.Take);
+        var taken = new[] { there, gone, TakesThere(Picked) }.SelectMany(where => where.GetValueOrDefault(s.Id)?.Keys ?? Enumerable.Empty<int>()).ToHashSet();
+        int top = taken.Where(n => !IsRecorded(s.Id, n)).Concat(line.Where(j => j.Id == s.Id).Select(j => j.Take)).DefaultIfEmpty(0).Max();
         int at = first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, added = 0;
-        while (added < count && top < MostTakes) line.Insert(at + added++, new Job { Id = s.Id, Way = way, Take = ++top });
+        while (added < count)
+        {
+            do top++; while (taken.Contains(top));
+            if (top > MostTakes) break;
+            line.Insert(at + added++, new Job { Id = s.Id, Way = way, Take = top });
+        }
         if (added > 0) errors.Remove($"{s.Id}/{way}");
         return added;
     }
@@ -618,8 +643,15 @@ public sealed partial class Sounds : IAsyncDisposable
             Refresh();
             if (!byId.TryGetValue(id, out Sound? s) || take is < 0 or > MostTakes || FileIn(Picked, id, take) is not { } file) return new Said(false, "The game does not use that take.");
             string key = $"{id}__{take}";
-            // When the take itself is not here, its sound is kept with the deleted ones, and with it what it was made with.
+            // When the take itself is not here, its sound is kept with the deleted ones, and with it what it was made with. A recording goes to the takes:
+            // it cannot be made again, and stays on the page to be put back.
             if (FileIn(Incoming, id, take) != null) File.Delete(file);
+            else if (IsRecorded(id, take))
+            {
+                Directory.CreateDirectory(Incoming);
+                File.Move(file, Path.Combine(Incoming, Path.GetFileName(file)), overwrite: true);
+                if (picks.TryGetValue(key, out JsonObject? r)) { takes[key] = (JsonObject)r.DeepClone(); SaveTakes(); }
+            }
             else
             {
                 Aside(file);

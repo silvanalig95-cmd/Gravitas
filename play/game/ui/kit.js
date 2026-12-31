@@ -369,7 +369,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
 // ---------------------------------------------------------------------------------------------------------------- pictures
 // Small pixel pictures are drawn on a canvas at a whole multiple of their size, without smoothing. Where the size on screen is not a
 // whole multiple (a card that has risen, a window smaller than the design), the next whole multiple is drawn and fitted, so pixels stay even.
-const IMGS = new Map(); let ZOOM = 1;
+const IMGS = new Map(), KEPT = 200; let ZOOM = 1;   // the pictures loaded last, the latest at the end, and how many are kept
 
 // ---- finished pictures
 // The game shows a finished picture where there is one and the placeholder everywhere else. The finished pictures are listed by
@@ -515,7 +515,11 @@ function unfinish(cv) { cv._final = null; cv._aim = null; cv.style.objectPositio
 // The web pack lays several pictures on one sheet (pack-web.py), because a page there may hold only so many files. Such a picture's
 // address ends in '#y,w,h': the sheet is loaded once, and the picture is the part of it that begins y points down. Its `img` is then
 // no image but { naturalWidth, naturalHeight, sheet, y }, and whole() draws it.
-function load(src) { let r = IMGS.get(src); if (r) return r; r = { img: null, ok: null, wait: new Set(), then: null }; IMGS.set(src, r);
+// Every picture kept costs memory (as a file, and once more for each size and tone it is drawn in), and a long game shows many hundreds. The ones
+// not asked for the longest are let go. What stands on the screen stays there: it was drawn into a canvas of its own.
+function forget() { let over = IMGS.size - KEPT; for (const [src, r] of IMGS) { if (over <= 0) return; if (r.ok === null || r.wait.size) continue; IMGS.delete(src); over--;
+  for (const c of [...Object.values(r.tones || {}), ...Object.values(r.half || {}).flat()]) if (c && c !== r.img && c.getContext) c.width = c.height = 0; r.tones = r.half = null; } }
+function load(src) { let r = IMGS.get(src); if (r) { IMGS.delete(src); IMGS.set(src, r); return r; } r = { img: null, ok: null, wait: new Set(), then: null }; IMGS.set(src, r); if (IMGS.size > KEPT) forget();
   const done = ok => { r.ok = ok; r.wait.forEach(draw); r.wait.clear(); const l = r.then; r.then = null; if (l) l.forEach(f => f()); }, at = src.indexOf('#');
   if (at > 0) { const [y, w, h] = src.slice(at + 1).split(',').map(Number), s = load(src.slice(0, at)); r.img = { naturalWidth: w, naturalHeight: h, sheet: s.img, y };
     if (s.ok === null) (s.then = s.then || []).push(() => done(s.ok)); else r.ok = s.ok; return r; }
@@ -847,7 +851,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
 
 const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
-  TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
+  TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { kept: IMGS.size, pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place
 // One sign for every kind of site and of service, the same on the map and in every list: Kit.kind('healer') beside "A healer" in a town, in the

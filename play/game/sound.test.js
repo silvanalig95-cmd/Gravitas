@@ -35,7 +35,7 @@ const entry = (ids, n = 1) => Object.fromEntries(ids.map(id => [id, { group: 'x'
         // the levels
         await p.click('#snd'); await p.waitForSelector('#sndp:not([hidden])'); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
         const over = await p.evaluate(() => { const a = document.getElementById('snd').getBoundingClientRect(), f = document.getElementById('full').getBoundingClientRect(); return !document.getElementById('full').hidden && a.right > f.left; }); say(!over, 'the button stands beside the one for the full screen');
-        await p.locator('#sndp input').nth(2).fill('0'); say(await until(async () => (await state(p)).mus === null), 'music at nothing: the music ends');
+        await p.locator('#sndp input[data-lv="mus"]').fill('0'); say(await until(async () => (await state(p)).mus === null), 'music at nothing: the music ends');
         await p.click('#sndp button'); await p.evaluate(() => { GAME.state.me.coin += 1; }); say(await p.evaluate(() => JSON.parse(localStorage.getItem('gravitas.sound')).off === true && GameSound.play('bell') === false), 'turned off: nothing plays, and it is remembered');
         say(!errs.length, 'no fault', errs); await p.close(); },
       async fight() { const { p, errs, asked, at } = await page(entry(ALL.map(s => s.id)), '?try=ratcatcher&hero=sergeant'); const foes = await p.evaluate(() => Object.keys(Fight.FOES).slice(0, 1)); if (!(await p.locator('.gv').count())) await p.goto(at + '?try=' + foes[0] + '&hero=sergeant'); await p.waitForSelector('.gv .slot', { timeout: 15000 }); await p.mouse.click(20, 850); await p.waitForTimeout(500);
@@ -75,7 +75,7 @@ const entry = (ids, n = 1) => Object.fromEntries(ids.map(id => [id, { group: 'x'
     // as it is now: effects and ambience; music is set aside, and the committed list names none of it
     parts.effects = async () => { const { p, errs, asked } = await page(entry(ALL.filter(s => !AWAY.includes(s.group)).map(s => s.id))); await p.mouse.click(20, 850); await p.evaluate(() => { GAME.state = Run.newRun(5, 'sergeant'); });
       await p.click('#snd'); await p.waitForSelector('#sndp:not([hidden])'); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT.replace(/(\.\w+)$/, '-effects$1') });
-      const rows = await p.locator('#sndp label').allInnerTexts(); say(rows.map(r => r.trim()).join() === 'Effects,Ambience', 'effects and ambience: a level for each', rows);
+      const rows = await p.locator('#sndp label').allInnerTexts(); const nil = await p.locator('#sndp label.nil').allInnerTexts(); say(rows.map(r => r.trim().split(/\s/)[0]).join() === 'All,Effects,Ambience,Music,Voices' && nil.map(r => r.trim().split(/\s/)[0]).join() === 'Music,Voices', 'a level for each kind of sound; music and voices say that there is nothing yet', [rows, nil]);
       await p.evaluate(() => { GAME.state.me.coin += 7; GAME.state = GAME.state; }); say(await until(async () => (await played(p)).includes('coin-in')), 'the effects are heard', await played(p)); await p.waitForTimeout(400);
       const s = await state(p); say(/^amb-/.test(s.want.amb || '') && !s.mus && !s.want.mus && !asked.some(f => /^mus-/.test(f)) && !errs.length, 'the land is heard, and no music', [s.want, asked, errs]); await p.close(); };
     { const box = {}; new Function('window', fs.readFileSync(path.join(root, 'sound', 'picked', 'manifest.js'), 'utf8'))(box); const told = Object.entries(box.GRAVITAS_SOUNDS.sounds);

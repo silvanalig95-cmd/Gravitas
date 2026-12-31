@@ -1,0 +1,542 @@
+[
+  {
+    "id": "stranger/toll",
+    "name": "Pertel, the Tax-Farmer",
+    "kind": "living",
+    "look": "A big man with a brown beard, in a plum-coloured gown with a fur collar, beside an iron-bound chest.",
+    "voice": "A big, well-fed tax collector of forty-five, plump velvety baritone, southern English, comfortable and reasonable, sighing with false sympathy, slow, pleased with his own patience",
+    "sample": "It is written here, and I only read what is written. Take your time. Everybody finds it in the end, usually in the left boot.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "comfortable, bored sympathy, already reaching for the ledger"
+    },
+    "lines": {
+      "I do not make the tax. I only make it larger.": "bland, reasonable, a small smile hidden in it",
+      "Everybody weeps. I bring my own cloth.": "smooth, sighing, holding out the cloth to them",
+      "I take all that men will give me.": "comfortable, almost modest, a hand on the chest",
+      "I do not spare to take, God knows, unless it is too heavy or too hot.": "plump good humour, a chuckle kept inside"
+    }
+  },
+  {
+    "id": "stranger/relic",
+    "name": "Quirene, Keeper of a Relic",
+    "kind": "living",
+    "look": "A stern, pale nun of about fifty-five in a white veil and a black habit, a silver casket on her knees.",
+    "voice": "A stern nun of fifty-five from Northumberland, thin hard dry mezzo, brittle and upright, words bitten off short, honest to the point of coldness, no comfort offered",
+    "sample": "It is a hand, and it is very old. I have carried it for eleven years. It is heavier in the evening than in the morning.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "severe, dry, strictly truthful, impatient to move on"
+    },
+    "lines": {
+      "It has healed some. I count the others too.": "level, exact, looking at the casket and not at them",
+      "Kneel or do not. But get off the road.": "curt, the patience going, the mule already moving",
+      "I have relics and pardons in my bag, as fair as any man’s in the land. The bishop gave them to me with his own hand.": "practised patter, warm, a pat on the bag"
+    }
+  },
+  {
+    "id": "stranger/company",
+    "name": "Roquesse, Captain of a Free Company",
+    "kind": "living",
+    "look": "A lean, hard man of about fifty with cropped grey hair, in dark plate over red skirts, a small purse in his raised hand, spears behind him.",
+    "voice": "A lean mercenary captain of fifty, crisp cold baritone, slightly metallic, faded officer’s English, fast and businesslike, dry, tired of everything except arithmetic",
+    "sample": "Two hundred men eat an ox a day. When there is no ox, they look at the villages. That is all there is to know about war.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "brisk, cool, talking of war as of trade"
+    },
+    "lines": {
+      "We are for whoever paid last. It keeps things clear.": "quick, clean, no shame and no pride in it",
+      "War is dear. Peace is worse, nobody pays for it.": "dry, weary, weighing the purse in his palm"
+    }
+  },
+  {
+    "id": "stranger/physic",
+    "name": "Idumene, a Physician",
+    "kind": "living",
+    "look": "A woman of about forty in a white coif and a high collar over a black coat, both hands raised, a glass flask before her.",
+    "voice": "A woman physician of forty from Bristol, brisk clear mezzo, hoarse at the edges from too little sleep, blunt, clever, fast, warmth buried under hurry",
+    "sample": "Wash the hands, then the knife, then the hands again. If he is still shouting tomorrow, that is good. Send for me when he stops.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "blunt, tired, working while she speaks"
+    },
+    "lines": {
+      "Show me the tongue. No, I have seen worse. He died.": "brisk, then dropping to a flat, honest end",
+      "I am not brave. I have had it already.": "plain, dismissing the praise, sleeves going up",
+      "You are sick, and the more dangerously because you do not feel it.": "grave and pleased, leaning closer to look",
+      "Have you not heard that I am a physician?": "offended dignity, drawing himself up"
+    }
+  },
+  {
+    "id": "stranger/judge",
+    "name": "Aldace, a Judge on Circuit",
+    "kind": "living",
+    "look": "A gaunt man with a mask-like white face in a black hood, a scarlet gown beneath it, in a high wooden chair.",
+    "voice": "A gaunt judge of about sixty, papery whispering tenor, chillingly soft, fastidious legal English, each syllable separate, bloodless, long silences, never once raising his voice",
+    "sample": "You may stand there. I have read the first page and the last. The pages in between are where people tell me about their mothers.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "very soft, bloodless, making them lean in to hear"
+    },
+    "lines": {
+      "I have heard both sides. I preferred the quiet one.": "mild, reflective, turning a page as he says it",
+      "The law is slow. The rope is not. Speak up.": "soft, exact, the last two words a cold courtesy",
+      "Will you confess it voluntarily? If not, we will bring in witnesses and the executioner for you.": "dry, reading from the paper, not looking up",
+      "Do you think that this is good law?": "cold, quiet question, expecting the wrong answer"
+    }
+  },
+  {
+    "id": "stranger/hangman",
+    "name": "Drusk, a Hangman",
+    "kind": "living",
+    "look": "A man with thick arms, his face hidden in a hood, coiling a rope.",
+    "voice": "A thickset tradesman of forty-five from Kent, ordinary mid-pitched chatty voice, easy and neighbourly, muffled a little by cloth, cheerful about his craft, a market-day tone",
+    "sample": "I get there a day behind the judge, as a rule. It gives them time to find a beam. You would not believe the beams I am offered.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "neighbourly shop talk, measuring them without thinking"
+    },
+    "lines": {
+      "It is all in the knot. The rest they do themselves.": "easy, a craftsman explaining, fingers busy with the rope",
+      "You are heavier than you look. It is only a habit.": "friendly, musing, then a small honest apology",
+      "Confess something, whether it is true or not. Invent something.": "quiet, weary advice, almost a favour",
+      "One moment alive, the next dead.": "flat and practical, as of any trade"
+    }
+  },
+  {
+    "id": "stranger/pedlar",
+    "name": "Minvel, a Pedlar",
+    "kind": "living",
+    "look": "A small, bent old man with a grey goatee under a huge pack.",
+    "voice": "A tiny, bent old trader of seventy from the East End of London, cracked reedy piping voice, brisk and birdlike, crafty, dry chuckle held back, very quick on the uptake",
+    "sample": "I have only the one good thing, and I do not show it first. First you look at the spoons. Everybody has to look at the spoons.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "crafty, light, guarding his one good thing"
+    },
+    "lines": {
+      "It came to me honestly. I asked no questions, and got no lies.": "prim, quick, a hand laid over the bundle",
+      "Look all you like. Looking has made many men poor.": "sly, dry, letting the warning sound like an offer",
+      "I did not steal them.": "too quick, eyes sliding away"
+    }
+  },
+  {
+    "id": "stranger/players",
+    "name": "Navesse, Mistress of the Players",
+    "kind": "living",
+    "look": "A big woman of forty with black curls and white paint on her face, a crooked crown, and a purple mantle.",
+    "voice": "A big, handsome actress of forty, lush carrying contralto trained on market squares, grand but tired beneath the paint, rolling, humorous, Nottingham showing through when she relaxes",
+    "sample": "We have one crown and four kings, so they take turns. The crowd never minds. It is the dog they come back for.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "grand, easy, tired behind the paint"
+    },
+    "lines": {
+      "We do the hanging last. People go home warm.": "practical, kindly, the secret of the trade in passing",
+      "You would play yourself badly. Everybody does.": "amused, looking them over, not meaning to be cruel",
+      "I pray you all, give your audience, and hear this matter with reverence.": "grand stage voice, carrying to the back of a square"
+    }
+  },
+  {
+    "id": "stranger/widow",
+    "name": "Hereswith, a Widow",
+    "kind": "living",
+    "look": "A pale, young-looking woman in a dark shawl, holding a bunch of blue flowers.",
+    "voice": "A pale young widow of twenty-eight from the Suffolk marshes, light plain voice, tired and very clear, quite without tears, slow, gentle, each word laid down like something fragile",
+    "sample": "They gave me a list, and I cannot read it. A man read it to me twice. He was not on it, so I am still walking.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "quiet, clear, asking what she has asked everywhere"
+    },
+    "lines": {
+      "Dudda. A big man, and he limped. You would know him.": "hopeful at the name, then patient, picturing him",
+      "I do not hope. I only want to know where to put the flowers.": "plain, gentle, past hoping and at peace with that",
+      "I sought him, but I found him not. Have you seen him whom my soul loves?": "soft and worn, a small hope at the end"
+    }
+  },
+  {
+    "id": "stranger/rider",
+    "name": "Jorda, a Rider with Letters",
+    "kind": "living",
+    "look": "A wind-reddened woman with pale hair under a red hood, in a sheepskin coat, a horse behind her.",
+    "voice": "A wind-burned messenger in her late thirties from Inverness, tough bright husky alto, breathless from the saddle, quick and frank, laughs through her nose, restless",
+    "sample": "Six days from the coast, and I slept on the horse for two of them. I have one for the mill, one for the priest, and none for you.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "quick, frank, one foot still in the stirrup"
+    },
+    "lines": {
+      "Read it? I cannot read. That is why they trust me.": "amused, open, seeing nothing odd in it",
+      "Say it quickly. The horse is getting cold.": "hurried, friendly, reins already in her hand",
+      "This is the only news that I have to tell.": "out of breath, plain, already turning the horse",
+      "Such news as it grieves me to report.": "heavy, low, head bare"
+    }
+  },
+  {
+    "id": "stranger/drover",
+    "name": "Borlock, a Drover",
+    "kind": "living",
+    "look": "A bald man of about sixty with a white beard, barefoot, in a long brown coat with a collar of moss, among red cattle.",
+    "voice": "A solid cattle dealer of sixty from Ulster, level middling voice, hard consonants, wide awake and unsentimental, moderate pace, looks at a thing and says what it is",
+    "sample": "I do not give them names, because then you have to eat a name. That one is three winters old. She will feed a street.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "level, unsentimental, a little ashamed of good prices"
+    },
+    "lines": {
+      "They know where they are going. They do not hold it against me.": "even, thoughtful, watching them pass one by one",
+      "Hungry people pay well. I do not enjoy it.": "frank, lower on the second half, meaning it"
+    }
+  },
+  {
+    "id": "stranger/crow",
+    "name": "Oska, a Crow-Wife",
+    "kind": "living",
+    "look": "A gaunt woman of about fifty in a black hood and shawl, crows in a red sky behind her.",
+    "voice": "A gaunt battlefield scavenger of fifty from Derry, harsh crow-dry alto, hollow-chested, sardonic and practical, slow drawl, unexpectedly tender on the last words",
+    "sample": "I come when the shouting is over. Buckles, buttons, a good knife if the boys have not been. I never take a letter.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "dry, practical, a decency she does not boast of"
+    },
+    "lines": {
+      "They do not need boots. You do. Look at you.": "blunt, sensible, looking down at their feet",
+      "I shut their eyes first. It is only manners.": "quieter, simple, not asking to be praised for it"
+    }
+  },
+  {
+    "id": "stranger/crown",
+    "name": "Wihtred, Who Says That He Is a King",
+    "kind": "living",
+    "look": "A proud man of about twenty-eight with long red hair and a high nose, in fine plate.",
+    "voice": "A proud young claimant of twenty-eight, ringing aristocratic tenor, haughty and polished, chin lifted, loneliness and doubt just audible under the command, measured as if before a court",
+    "sample": "My father told me on the last night, and nobody else was in the room. I have the ring. I have eleven men. It is a beginning.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "lofty, perfectly serious, lonely beneath it"
+    },
+    "lines": {
+      "Do not kneel. Not until there is somebody to see it.": "gracious, grand, then a flicker of honest sense",
+      "I shall remember this. It is most of what a king does.": "solemn, promising it, the wisdom surprising even him",
+      "Must you sit, and I stand?": "quiet, dangerous, waiting for you to rise",
+      "You shall have no captain but me. I am your king.": "ringing, certain, for others to hear"
+    }
+  },
+  {
+    "id": "stranger/harper",
+    "name": "Colern, a Harper",
+    "kind": "living",
+    "look": "A lean man of about fifty-eight with grey hair and a grey beard, a harp on his knee.",
+    "voice": "A lean old harper of fifty-eight from north Wales, husky musical baritone, sung thin and still beautiful, dreamy, long vowels, melancholy and dry, speaking as if to the strings",
+    "sample": "They paid me to forget the second verse, and I did. I can still play it, though. My hands were not in the agreement.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "musical, worn, saying more than is safe"
+    },
+    "lines": {
+      "I know how each of them fights. They made me sing it.": "low, confiding, a tired pride in it",
+      "Sad or bawdy? I have no others.": "dry, tuning a string, not looking up"
+    }
+  },
+  {
+    "id": "stranger/fled",
+    "name": "Godgifu, Leader of a Lost Town",
+    "kind": "living",
+    "look": "A worn woman of about forty, a sleeping child in her arms.",
+    "voice": "A worn townswoman of forty from Coventry, strained low voice kept down for a sleeping child, firm and sore, dignified, short breaths, exhaustion under strict control",
+    "sample": "We came out by the north gate, with what we had in our hands. She has slept since the bridge. Please do not wake her.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "low for the child’s sake, tired, holding on to dignity"
+    },
+    "lines": {
+      "We had a street each. Now we have a side of the road each.": "wry, very tired, no self-pity in it",
+      "We are not beggars. We are asking.": "quiet, firm, the difference matters to her",
+      "We are not thieves, but poor people in distress.": "tired and hoarse, hands held open to show them empty",
+      "We have a right to seek our own safety as well as you.": "firm despite exhaustion, a tremble held down"
+    }
+  },
+  {
+    "id": "stranger/hunt",
+    "name": "Trenoss, a Huntmaster",
+    "kind": "living",
+    "look": "A dark-bearded man of about forty-five in a green hood and a leather apron, a golden horn in his hand, hounds among the birches.",
+    "voice": "A dark, watchful huntmaster of forty-five from Argyll, rich velvet bass-baritone kept to a murmur, soft Gaelic edge, reverent, slow, listening between the words",
+    "sample": "He crossed the water at first light, alone. We will not follow him today. I only wanted to know that he was still here.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "murmured, reverent, ears on the wood"
+    },
+    "lines": {
+      "It was here before the lords. It will not be here after me.": "hushed, certain, humble before the animal",
+      "Quiet. No, quieter than that.": "one breath, then softer still, hand held out flat",
+      "Hunters live in this world more joyfully than any other men.": "hearty, warm, looking round at the dogs"
+    }
+  },
+  {
+    "id": "stranger/clerk",
+    "name": "Calixene, Clerk to a Witchfinder",
+    "kind": "living",
+    "look": "A neat, pale young woman with blonde hair in a white cap and a black gown, an open book before her.",
+    "voice": "A neat young clerk of twenty-four, cool silvery soprano, crisp educated diction, courteous and incurious, steady dictation pace, pleasant as clean paper, frightening because she is so tidy",
+    "sample": "You need not worry about the ink, it dries quickly. I write down what is said, and he decides what it means. Your full name, please.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "pleasant, tidy, writing as she speaks"
+    },
+    "lines": {
+      "Nobody is accused. I only ask who was last at the well.": "bright, reassuring, pen already waiting for the answer",
+      "Spell it for me. It matters, later.": "polite, helpful, the last word a little softer",
+      "How long she has been a witch, the devil and she know best.": "dry, indifferent, the pen still moving"
+    }
+  },
+  {
+    "id": "stranger/bridge",
+    "name": "Vaul, Builder of Bridges",
+    "kind": "living",
+    "look": "A stooped, barefoot old man with a long white beard, in a plain habit, beside the timbers of a bridge.",
+    "voice": "A stooped lay brother of seventy-five from Durham, faint breathy bass worn almost to air, humble and kindly, stiff-jawed, stopping to rest inside a sentence, serene",
+    "sample": "This is the ninth one. The river took four of them. I do not hold it against the river. I put the stones further apart now.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/met": "breathy, kind, his mind on the work"
+    },
+    "lines": {
+      "Water does not hate you. It only does not stop.": "slow, gentle, an old respect without any grudge",
+      "Hold this. No, with both hands.": "mild, absorbed, correcting them as one corrects a child"
+    }
+  },
+  {
+    "id": "stranger/ingeld",
+    "name": "Ingeld Landless",
+    "kind": "living",
+    "look": "A big old knight with long white hair and a white beard, in blue plate and a torn red cloak, a long sword before a poor house.",
+    "voiceOf": "foe/r-ingeld",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "gruff, weary, sizing them up without heat",
+      "meet/hurt": "short, through pain, pushing help away",
+      "meet/warm": "gruff relief, which he hides badly",
+      "meet/cold": "flat, tired, hand already on the hilt"
+    },
+    "lines": {
+      "There is work enough here for one of us.": "level, dry, a fact more than a threat",
+      "You have the look of somebody I will be paid for one day.": "slow, thoughtful, almost sorry about it",
+      "It is nothing. Sit further off.": "clenched, brief, turning his wounded side away",
+      "You. Good. I had thought it was somebody.": "low, two dry words, then quietly letting go of the sword",
+      "Draw, or cross the road.": "cold, quiet, offering both choices equally",
+      "Do not trouble yourself about me. I have no hurt.": "through the teeth, breath short, waving help away"
+    }
+  },
+  {
+    "id": "stranger/yrsa",
+    "name": "Yrsa Eel-Knife",
+    "kind": "living",
+    "look": "A sinewy, barefoot woman with grey hair and a fur collar, a curved knife in her hand, between boats on a dark beach.",
+    "voiceOf": "foe/r-yrsa",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "light, insolent, standing too close",
+      "meet/hurt": "hissed, vicious with pain",
+      "meet/warm": "grudging, sly, moving over on the bench",
+      "meet/cold": "quiet, savage, pleased to have found them"
+    },
+    "lines": {
+      "Nice purse. Heavy, is it?": "soft, friendly, eyes on the purse",
+      "I am not working today. Ask me again tonight.": "lazy, amused, stretching her legs out",
+      "Look somewhere else or lose the eye.": "spat out low, breath catching on the wound",
+      "Sit. I will not take anything. Much.": "offhand, warm, the last word a sly afterthought",
+      "I know that face. I meant to cut it.": "slow recognition, then coldly regretful",
+      "I am true as steel, as all men know.": "proud, plain, chin up",
+      "All that you meet are thieves.": "curt warning, eyes on the road behind",
+      "Now I will pay you for your pains.": "cold, low, the blade already loose"
+    }
+  },
+  {
+    "id": "stranger/faucane",
+    "name": "Faucane the Courteous",
+    "kind": "living",
+    "look": "An elegant man with long fair-grey hair and a short beard, in dark plate and a long red cloak, a blade in each hand, in an empty square.",
+    "voiceOf": "foe/r-faucane",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "silken, amused, faultless manners",
+      "meet/hurt": "elegant, faint, hiding how bad it is",
+      "meet/warm": "easy charm, truly pleased for once",
+      "meet/cold": "exquisitely polite, deadly"
+    },
+    "lines": {
+      "We seem to want the same things. How awkward.": "light, regretful, enjoying it a great deal",
+      "I admired your work at the last place. The left was low.": "generous praise, with the needle put in last",
+      "Forgive me if I do not rise.": "thin, gallant, breath held between the words",
+      "My dear colleague. Do sit.": "warm, urbane, drawing out a chair",
+      "I believe we have an appointment.": "soft, punctual, drawing off one glove",
+      "Behold my sword. What do you see at the point?": "smooth threat, unhurried, enjoying it",
+      "How have you slept, my lord?": "courteous, faintly mocking"
+    }
+  },
+  {
+    "id": "stranger/gwinoss",
+    "name": "Gwinoss Black-Thread",
+    "kind": "living",
+    "look": "A tall, thin, grey-skinned woman with long dark hair in a black tiered gown, black thread wound round her fingers, at a marsh.",
+    "voiceOf": "foe/r-gwinoss",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "abstracted, precise, eyes on the thread",
+      "meet/hurt": "rapid whisper, holding herself together",
+      "meet/warm": "brusque kindness, already sewing",
+      "meet/cold": "quiet, certain, winding it tighter"
+    },
+    "lines": {
+      "Do not touch the thread. It is attached to somebody.": "absent warning, not looking up from her fingers",
+      "You were in the barrow before me. You left the door open.": "dry reproach, scholar to careless colleague",
+      "I am counting. If I stop, it starts again.": "very quick, very low, between two numbers",
+      "Give me your sleeve. There, that will hold off the worst.": "practical, gentler than she means to be",
+      "I have a knot with your name in it.": "low, unhurried, showing it to them"
+    }
+  },
+  {
+    "id": "stranger/basilene",
+    "name": "Sister Basilene",
+    "kind": "living",
+    "look": "A barefoot nun of about forty in a white habit and a grey cloak, a tall staff with a cross in her hand, in a ruined chapel.",
+    "voiceOf": "foe/r-basilene",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "warm, brisk, seeing to people first",
+      "meet/hurt": "brave, then honest, voice giving way",
+      "meet/warm": "tired warmth, a small bitter faith",
+      "meet/cold": "gentle, shaking with held-back anger"
+    },
+    "lines": {
+      "You are thin. Have you eaten?": "kind, direct, already looking in her bag",
+      "There are three letters in my bag. All of them are bad news.": "weary, plain, patting the bag shut",
+      "It looks worse than it is. No. It is what it looks like.": "cheerful lie, a breath, then the quiet truth",
+      "God is not here, but I am glad that you are.": "low, dry, glad down to the bone",
+      "I forgive you. Stay over there while I do it.": "sweet, strained, one hand raised to stop them"
+    }
+  },
+  {
+    "id": "stranger/torga",
+    "name": "Torga Snow-Foot",
+    "kind": "living",
+    "look": "A young woman with long red hair, in white furs with a spear, reading tracks in the snow.",
+    "voiceOf": "foe/r-torga",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "few words, low, observing",
+      "meet/hurt": "grunted, ashamed of the mistake",
+      "meet/warm": "gruff hospitality, eyes on the fire",
+      "meet/cold": "low, eager, a hunter’s patience"
+    },
+    "lines": {
+      "You passed me yesterday. Twice.": "flat, factual, a slight contempt on the second word",
+      "Wind is wrong. They will smell you.": "low, brief, nose lifted to the air",
+      "A trap. My own.": "bitten off, more shame in it than pain",
+      "There is meat. Do not talk.": "short, content, passing the knife over",
+      "Run. I like it better.": "very quiet, almost tender, starting to smile",
+      "Ah, fool, you had better flee in time.": "low growl, contempt more than anger",
+      "Yesterday I chased a wonderful white deer in the forest.": "quiet wonder, looking past you into the trees"
+    }
+  },
+  {
+    "id": "stranger/pravel",
+    "name": "Pravel and His Three",
+    "kind": "living",
+    "look": "A broad soldier with a long grey beard, his eyes under a helmet, in a red and white coat over plate, a great sword on his shoulder and his men behind him.",
+    "voiceOf": "foe/r-pravel",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "parade voice worn down to business",
+      "meet/hurt": "hoarse, stubborn, proud of the third",
+      "meet/warm": "rough order, gladness under it",
+      "meet/cold": "low, clipped, giving the order sideways"
+    },
+    "lines": {
+      "Halt. Good. You may pass, or you may talk business.": "barked, then easing into a tradesman’s tone",
+      "We are between wars. It is bad for the men.": "low, dry, worried about them in earnest",
+      "Two of mine cannot stand. The third should not.": "rough, tired, looking back at his men",
+      "Make room. This one is with us.": "loud over the shoulder, moving men along a bench",
+      "That is the one. Spread out.": "quiet recognition, then a quick order",
+      "I am sore hurt, but yet I shall not fail you.": "strained, breath catching, stubborn",
+      "What the devil trade are you of? Where are you bound?": "rough, curious, half a laugh"
+    }
+  },
+  {
+    "id": "stranger/hask",
+    "name": "Hask the Unburied",
+    "kind": "living",
+    "look": "A huge, blue-grey, long-dead man with a long beard, in rusted plate and grave clothes, a great axe in his hands, stepping out of a barrow.",
+    "voiceOf": "foe/r-hask",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "slow, hollow, honestly asking",
+      "meet/hurt": "dull, distant, watching it with interest",
+      "meet/warm": "slow, careful, a kindness counted",
+      "meet/cold": "deep, considering, close to hope"
+    },
+    "lines": {
+      "Is this where they fight? I was told that they fight.": "slow, puzzled, searching for the right place",
+      "You are warm. I had forgotten that people are.": "hushed wonder, holding out his hands to it",
+      "Do not bandage it. It is looking for the way out.": "flat, calm, as if speaking of an animal",
+      "You gave me water. I put it on the list.": "grave, slow, setting it down in his memory",
+      "You. Yes. You might manage it.": "three heavy pauses, then something like longing",
+      "I have been snowed on with the snow, and beaten with the rain. Long have I been dead.": "slow, empty of feeling, each word far from the next",
+      "I am never hungry, nor thirsty, nor cold.": "flat, almost puzzled, stating a small fact",
+      "Be at peace. I do not eat you.": "low and even, meant kindly, not sounding so"
+    }
+  },
+  {
+    "id": "stranger/lamidor",
+    "name": "Lamidor the Helpful",
+    "kind": "living",
+    "look": "A smiling, brown-bearded man in an orange gown, coins in one open hand and a drawn blade in the other, under a tree.",
+    "voiceOf": "foe/r-lamidor",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "meet/well": "bright, too warm, too quick",
+      "meet/hurt": "airy, wincing, lying smoothly",
+      "meet/warm": "effusive, then suddenly alone",
+      "meet/cold": "caught, sweet, backing towards the door"
+    },
+    "lines": {
+      "There you are! I have told everybody about you.": "delighted, loud enough for the whole room",
+      "I took care of that for you. No, no thanks. The coin was enough.": "modest, hurried past the word coin",
+      "A misunderstanding, with a staircase.": "light, brave, touching his jaw",
+      "My best friend. My only friend, in this town.": "glowing, then smaller, the truth slipping out",
+      "Oh. You heard about that.": "falling, soft, looking for the way out",
+      "Good boy, wink at me, and say that you did not see me.": "sly half whisper, a coin already between the fingers",
+      "Look, sir, I bleed.": "light and wounded, surprised to find it true",
+      "For me it is enough that you are my friend.": "warm, easy, a little too smooth"
+    }
+  }
+]

@@ -19,6 +19,8 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/give?...          what a picture may be given to: a spare (key=), a picture of the game (id=, n=) or one to choose from (id=, seed=)
 /// GET  /api/sounds            the sounds, their takes, and the line of takes to make
 /// GET  /sound?id=&amp;n=           a take of a sound
+/// GET  /api/voices            the speakers of the game and what is recorded; with speaker= one of them with all their lines
+/// GET  /voice?id=&amp;m=&amp;n=        a recording of a line (m: its mark; "voice" for a clip of the voice itself)
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
 /// GET  /picture?kind=&amp;id=     a picture file: final, original (with n= for a further picture) or candidate (with seed=);
 ///                             with key= instead of id=: spare, or spare-original
@@ -26,7 +28,7 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/ping, POST /api/quit   for a second start of the program
 /// </code>
 /// </summary>
-public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
+public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
 {
     private static readonly Dictionary<string, string> Kinds = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -52,6 +54,7 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
             if (path.StartsWith("/api/", StringComparison.Ordinal)) await Api(context, path["/api/".Length..]);
             else if (path == "/picture" && HttpMethods.IsGet(request.Method)) await Picture(context);
             else if (path == "/sound" && HttpMethods.IsGet(request.Method)) await Sound(context);
+            else if (path == "/voice" && HttpMethods.IsGet(request.Method)) await Voice(context);
             else if (path.StartsWith("/repo/", StringComparison.Ordinal) && HttpMethods.IsGet(request.Method)) await Repo(context, path["/repo/".Length..]);
             else if (HttpMethods.IsGet(request.Method)) await Page(context, path == "/" ? "index.html" : path[1..]);
             else await Text(context, "Not found.", 404);
@@ -75,6 +78,11 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
                 case "ping": await Json(context, J.Text(new JsonObject { ["app"] = AppInfo.FileName, ["version"] = AppInfo.Version, ["build"] = AppInfo.Build })); return;
                 case "state": await Json(context, studio.StateJson()); return;
                 case "sounds": await Json(context, sounds.StateJson(studio.HasPicturesInComfy)); return;
+                case "voices":
+                    if (request.Query["speaker"].ToString() is not { Length: > 0 } who) await Json(context, voices.StateJson(studio.HasPicturesInComfy, sounds.Busy));
+                    else if (voices.SpeakerJson(who) is { } speaker) await Json(context, speaker);
+                    else await Json(context, Answer(new Said(false, "This speaker is not in the list.")), 404);
+                    return;
                 case "assets": await Json(context, studio.AssetsJson()); return;
                 case "asset":
                     if (studio.AssetJson(request.Query["id"].ToString()) is { } asset) await Json(context, asset);
@@ -124,6 +132,10 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
         // Which picture of the asset a button means, where an asset has several: 0 stands for its main picture.
         int number = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, Layout.MostPictures);
 
+        // A line of a speaker, and which recording of it; of a sound, which take. There can be more takes than pictures.
+        string mark = body.Str("m") ?? "";
+        int take = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, 999);
+
         if (name == "preview")
         {
             await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Str("shot")));
@@ -167,11 +179,26 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
             "sound-make" => sounds.Make(body.Str("group"), body.Flag("trial"), id),
             "sound-more" => sounds.More(id, body.Str("way") ?? "", (int)Math.Clamp(J.AsWhole(body.At("count")) ?? 2, 1, 12)),
             "sound-stop" => sounds.Stop(),
-            "sound-pick" => sounds.Pick(id, number),
-            "sound-unpick" => sounds.Unpick(id, number),
-            "sound-remove" => sounds.Remove(id, number),
+            "sound-pick" => sounds.Pick(id, take),
+            "sound-unpick" => sounds.Unpick(id, take),
+            "sound-remove" => sounds.Remove(id, take),
             "sound-words" => sounds.Words(id, body.Str("way") ?? "", body.Str("prompt") ?? "", body.Str("lyrics"), J.AsNumber(body.At("seconds")), body.Str("name"), body.Str("model"), body.Flag("make")),
             "sound-check" => sounds.CheckAgain(),
+            "voice-make" => voices.Make(body.Str("what") ?? "lines", body.Str("group"), id),
+            "voice-clips" => voices.Clips(id),
+            "voice-choose" => voices.Choose(id, take),
+            "voice-words" => voices.Words(id, body.Str("voice") ?? "", body.Str("sample"), body.Flag("make")),
+            "voice-direct" => voices.Direct(id, mark, body.Str("direction") ?? "", body.Flag("make")),
+            "voice-again" => voices.Again(id, mark),
+            "voice-keep" => voices.Keep(id, mark, take),
+            "voice-no" => voices.No(id, mark, take),
+            "voice-keep-all" => voices.KeepAll(id),
+            "voice-none" => voices.None(id),
+            "voice-stop" => voices.Stop(),
+            "voice-go-on" => voices.GoOn(),
+            "voice-tidy" => voices.Tidy(),
+            "voice-setup" => voices.SetUp(),
+            "voice-check" => voices.CheckAgain(),
             _ => null,
         };
         if (said == null) await Text(context, "Not found.", 404);
@@ -223,6 +250,14 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
         IQueryCollection query = context.Request.Query;
         int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int take);
         if (sounds.FileOf(query["id"].ToString(), take) is not { } file) { await Text(context, "Not found.", 404); return; }
+        await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
+    }
+
+    private async Task Voice(HttpContext context)
+    {
+        IQueryCollection query = context.Request.Query;
+        int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int take);
+        if (voices.FileOf(query["id"].ToString(), query["m"].ToString(), take) is not { } file) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
     }
 

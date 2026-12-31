@@ -23,13 +23,13 @@ public static class StudioHost
     private const int PortsTried = 20;
 
     /// <summary>Builds the server, not yet started. Port 0 lets the computer choose a free one (the tests do).</summary>
-    public static WebApplication Build(Options options, Studio studio, Sounds sounds, OwnFolder own, RunningCopyHolder holder)
+    public static WebApplication Build(Options options, Studio studio, Sounds sounds, Voices voices, OwnFolder own, RunningCopyHolder holder)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.ConfigureKestrel(kestrel => kestrel.Listen(IPAddress.Loopback, options.Port));
         builder.Logging.ClearProviders();
         WebApplication app = builder.Build();
-        var web = new Web(studio, sounds, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
+        var web = new Web(studio, sounds, voices, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
         app.Run(web.Handle);
         return app;
     }
@@ -71,9 +71,12 @@ public static class StudioHost
 
         await using var studio = new Studio(repo, own, options.Tuning, AppInfo.Build);
         await using var sounds = new Sounds(repo, own, options.Tuning);
-        studio.HeldBack = () => sounds.Busy;
+        await using var voices = new Voices(repo, own, options.Tuning);
+        // One after the other: the sounds first, then the voices, then the pictures. Each has a model of its own to load.
+        voices.HeldBack = () => sounds.Busy;
+        studio.HeldBack = () => sounds.Busy || voices.Busy;
         var holder = new RunningCopyHolder();
-        await using WebApplication app = Build(options with { Port = port }, studio, sounds, own, holder);
+        await using WebApplication app = Build(options with { Port = port }, studio, sounds, voices, own, holder);
         await app.StartAsync();
         string address = AddressOf(app);
         var me = new RunningCopy(new Uri(address).Port, Environment.ProcessId, Convert.ToHexString(RandomNumberGenerator.GetBytes(16)), AppInfo.Build);
@@ -81,6 +84,7 @@ public static class StudioHost
         me.Write(own.RunningFile);
         studio.Start();
         sounds.Start();
+        voices.Start();
 
         own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}. Repository: {studio.Layout.Repo}. Its own folder: {own.Folder}.");
         Console.WriteLine($"{AppInfo.Name} {AppInfo.Version} is running.");

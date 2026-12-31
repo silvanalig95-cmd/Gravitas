@@ -6,23 +6,25 @@
 //   env LORAS=name1|name2   the LoRA files it says it has (besides testlora.safetensors)
 //   env HAVE=flux,zimage    the model families it says it has (default flux)
 //   env SOUND=sfx,medium,text,voice,sings  the files for sounds it says it has, and with "sings" the boxes for singing (default: all; empty: none)
+//   env VOICES=addon,model  what it has of the voices: the boxes of the add-on ComfyUI-VoxCPM, and its model (default: both; empty: neither)
 //   env MS=150              how long a picture takes, in milliseconds
 //
 // For the tests only (ComfyUI has none of these):
 //   GET  /test/received     every body posted to /prompt
 //   GET  /test/calls        every call that changes something: [{ method, path, body }]
 //   POST /test/set          { mode, ms, frame: 'pale'|'bars'|'', frameFor: 'part of a prefix', frameShare: 0.04,
-//                             failFor: 'part of a prefix', loras: [...],
+//                             failFor: 'part of a prefix', loras: [...], voices: ['addon', 'model'],
+//                             spoil: { 'part of a prefix': 'cut'|'twice'|'silent'|'short'|'long'|'loud' }: what comes out wrong in a voice,
 //                             lateMs: every answer comes this much later while a job runs (ComfyUI is busy painting),
 //                             firstMs: the first job takes this long (ComfyUI loads the model for it),
 //                             silent: true: no question is answered and none is refused, until it is set to false }
 //   env LATE_MS, FIRST_MS   the same two from the start
 //   POST /test/foreign      puts a job into the queue that the program did not send: { ms }
 'use strict';
-const http = require('http'), zlib = require('zlib');
+const http = require('http'), zlib = require('zlib'), voice = require('./fake-voice.js');
 
 const port = +process.argv[2] || 8188;
-const set = { mode: process.argv[3] || 'ok', tone: '', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '', lateMs: +process.env.LATE_MS || 0, firstMs: +process.env.FIRST_MS || 0, silent: false };
+const set = { mode: process.argv[3] || 'ok', tone: '', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '', voices: (process.env.VOICES ?? 'addon,model').split(',').filter(Boolean), spoil: {}, lateMs: +process.env.LATE_MS || 0, firstMs: +process.env.FIRST_MS || 0, silent: false };
 const soundHas = (process.env.SOUND ?? 'sfx,medium,text,voice,sings').split(',').filter(Boolean);
 // A sound is the first bytes of a FLAC or an Opus file and the words it was made with: nothing here is ever heard.
 const soundOf = (j, small) => Buffer.concat([Buffer.from(small ? 'OggS' : 'fLaC'), Buffer.from(JSON.stringify([j.prefix, j.graph && j.graph['3'] ? j.graph['3'].inputs.text || j.graph['3'].inputs.caption : ''])), Buffer.alloc(600)]);
@@ -32,6 +34,8 @@ const soundInfo = () => ({
   EmptyLatentAudio: { required: {} }, VAEDecodeAudio: { required: {} }, SaveAudio: { required: {} }, SaveAudioOpus: { required: {} },
   ...(soundHas.includes('sings') ? { TextEncodeAceMusicFlash: { required: {} }, EmptyAceMusicFlashLatentAudio: { required: {} }, ConditioningZeroOut: { required: {} } } : {}),
 });
+// the sounds that were put into its input folder (POST /upload/image)
+const uploads = new Map();
 const have = (process.env.HAVE || 'flux').split(',');
 
 // ---------------------------------------------------------------- a PNG
@@ -103,9 +107,13 @@ function tick() {
 setInterval(tick, 20);
 
 http.createServer((req, res) => {
-  const url = new URL(req.url, 'http://x'); let body = '';
-  req.on('data', d => body += d);
+  const url = new URL(req.url, 'http://x'), parts = []; let body = '';
+  req.on('data', d => parts.push(d));
   req.on('end', () => {
+    const whole = Buffer.concat(parts);
+    // a file that is sent, as a form of several parts: its place, and its bytes
+    if (url.pathname === '/upload/image') { const f = voice.form(whole, req.headers['content-type'] || ''); body = JSON.stringify({ name: f.image?.name, type: f.type?.text, subfolder: f.subfolder?.text, overwrite: f.overwrite?.text, size: f.image?.bytes.length }); if (f.image) uploads.set((f.subfolder?.text ? f.subfolder.text + '/' : '') + f.image.name, f.image.bytes); }
+    else body = whole.toString('utf8');
     const p = url.pathname;
     // A ComfyUI that is busy painting answers late, and one that hangs does not answer at all. The questions of the
     // tests themselves (/test/...) are always answered at once.
@@ -140,10 +148,13 @@ function answer(req, res, url, body) {
     }
 
     if (p === '/system_stats') return send(res, 200, { system: { comfyui_version: '0.50.0-fake' }, devices: [{ name: 'cuda:0 FAKE CARD', vram_total: 16 * 1024 ** 3, vram_free: 14 * 1024 ** 3 }] });
-    if (p.startsWith('/object_info/')) { const c = decodeURIComponent(p.slice(13)), all = { ...soundInfo(), ...info() }; return send(res, 200, all[c] ? { [c]: { input: all[c], name: c } } : {}); }
+    if (p.startsWith('/object_info/')) { const c = decodeURIComponent(p.slice(13)), all = { ...soundInfo(), ...info(), ...(set.voices.includes('addon') ? voice.boxes : {}), LoadAudio: { required: { audio: ['COMBO', { audio_upload: true, options: [...uploads.keys()].filter(k => !k.includes('/')) }] } } }; return send(res, 200, all[c] ? { [c]: { input: all[c], name: c } } : {}); }
+    if (p === '/upload/image') { const o = JSON.parse(body); return send(res, 200, { name: o.name, subfolder: o.subfolder, type: o.type }); }
+    if (p === '/models/tts') return set.voices.includes('addon') ? send(res, 200, set.voices.includes('model') ? ['VoxCPM\\VoxCPM2\\audiovae.pth', 'VoxCPM\\VoxCPM2\\model.safetensors'] : []) : send(res, 404, {});
     if (p === '/prompt' && req.method === 'POST') {
       const j = JSON.parse(body); received.push(j);
       if (set.mode === 'refuse') return send(res, 400, { error: { type: 'prompt_outputs_failed_validation', message: 'Prompt outputs failed validation', details: '' }, node_errors: { 1: { class_type: 'UNETLoader', errors: [{ message: 'Value not in list', details: "unet_name: 'x.safetensors' not in []" }] } } });
+      const wrong = voice.faults(j.prompt, uploads); if (wrong) return send(res, 400, wrong);
       const id = 'id-' + (++n); let prefix = '', w = 128, h = 128;
       for (const k of Object.keys(j.prompt)) {
         if (j.prompt[k].inputs.filename_prefix) prefix = j.prompt[k].inputs.filename_prefix;
@@ -166,7 +177,8 @@ function answer(req, res, url, body) {
     }
     if (p === '/view') {
       const f = url.searchParams.get('filename') || '', sub = url.searchParams.get('subfolder') || '';
-      if (/\.(flac|opus)$/.test(f)) { const s = jobs.find(x => x.state === 'done' && sub + '/' + f.replace(/\.\w+$/, '') === x.prefix + '_00001_'), small = f.endsWith('.opus'); return s ? send(res, 200, set.tone && !small ? require('fs').readFileSync(set.tone) : soundOf(s, small)) : send(res, 404, {}); }
+      if (/\.(flac|opus)$/.test(f)) { const s = jobs.find(x => x.state === 'done' && sub + '/' + f.replace(/\.\w+$/, '') === x.prefix + '_00001_'), small = f.endsWith('.opus'); if (s && voice.speaks(s.graph)) return send(res, 200, voice.flac(s.graph, (Object.entries(set.spoil).find(([part]) => s.prefix.includes(part)) || [])[1]));
+        return s ? send(res, 200, set.tone && !small ? require('fs').readFileSync(set.tone) : soundOf(s, small)) : send(res, 404, {}); }
       const j = jobs.find(x => x.state === 'done' && (sub ? sub + '/' : '') + f === x.prefix + '_00001_.png') || jobs.find(x => x.state === 'done' && f.startsWith(x.prefix.split('/').pop()));
       return j ? send(res, 200, paint(j.w, j.h, j.prefix, j.frame, j.share)) : send(res, 404, {});
     }

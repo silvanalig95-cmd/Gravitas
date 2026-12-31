@@ -15,6 +15,9 @@ namespace Gravitas.ArtStudio;
 ///                                    and only for jobs this program sent
 /// GET  /history/&lt;id&gt;               has a job finished, with which picture or which error
 /// GET  /view?filename=...            fetch the picture
+/// POST /upload/image                 put a sound into ComfyUI's input folder (the clip a voice is taken from), as
+///                                    ComfyUI's own page does it for a file that is dropped on it
+/// GET  /models/&lt;folder&gt;           the files in one of its model folders
 /// </code>
 /// </summary>
 public sealed class Comfy(HttpClient http)
@@ -116,6 +119,31 @@ public sealed class Comfy(HttpClient http)
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
             using var content = new StringContent(json, Encoding.UTF8, "application/json");
             using HttpResponseMessage response = await http.PostAsync(url, content, limit.Token);
+            var answer = new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
+            Heard(asked, true);
+            return answer;
+        }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException)
+        {
+            Heard(asked, false);
+            return new Answer(false, 0, Inner(e));
+        }
+    }
+
+    /// <summary>Puts a file into ComfyUI's input folder, in a folder of its own there. A file of the same name is replaced.</summary>
+    public async Task<Answer> Upload(string address, string name, string subfolder, byte[] bytes, double seconds = 60)
+    {
+        DateTime? asked = Asked(address + "/upload/image");
+        try
+        {
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+            using var content = new MultipartFormDataContent();
+            using var file = new ByteArrayContent(bytes);
+            content.Add(file, "\"image\"", $"\"{name}\"");
+            content.Add(new StringContent("input"), "\"type\"");
+            content.Add(new StringContent(subfolder), "\"subfolder\"");
+            content.Add(new StringContent("true"), "\"overwrite\"");
+            using HttpResponseMessage response = await http.PostAsync(address + "/upload/image", content, limit.Token);
             var answer = new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
             Heard(asked, true);
             return answer;

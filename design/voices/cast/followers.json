@@ -1,0 +1,753 @@
+[
+  {
+    "id": "follower/hired-blade",
+    "name": "The Hired Blade",
+    "kind": "living",
+    "look": "A bald man of about fifty with a short grey beard and a hard face, in mail and plate.",
+    "voice": "A hard professional soldier of about fifty from the Scottish Lowlands, flat, low, dry voice like a blade on a whetstone, clipped, no wasted words, cool and watchful",
+    "sample": "I ask for half before and half after. You would be surprised how many men think that I forget the second half.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "leaves": "cool, settled, no quarrel in it",
+      "low": "clipped, controlled, doing the sums",
+      "camp": "dry, hoarse from no sleep",
+      "back": "brisk, short, as if never gone",
+      "joins": "blunt terms, laid down once"
+    },
+    "lines": {
+      "Impossible to go on living like this.": "tired, final, buckling his belt while he speaks",
+      "You have done me right trusty service.": "stiff, formal, closer to thanks than he likes",
+      "There’s nothing for it now but to fight for life or death.": "calm, grim, drawing breath before the rush",
+      "I will die fighting.": "flat statement, no heroics, jaw set",
+      "There’s blood upon your face.": "low, curt, noticing more than he lets on",
+      "In your service I am wounded.": "through his teeth, a dry reminder of the bill",
+      "It was a rough night.": "hoarse, short, rubbing his neck in grey light",
+      "Up, and let us be going.": "quick, quiet order, boot against the bedroll",
+      "Give me bread to eat, and clothes to put on.": "level, unashamed, the price of an honest man"
+    }
+  },
+  {
+    "id": "follower/hound",
+    "name": "The Stray Hound",
+    "kind": "beast",
+    "look": "A lean grey stray hound.",
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/pilgrim",
+    "name": "The Pilgrim",
+    "kind": "living",
+    "look": "A lean man in his sixties with a white beard, a hat with a shell on it, and prayer beads.",
+    "voice": "A lean, sunburnt Irish pilgrim in his late sixties, light airy tenor worn thin by the road, gentle, cheerful and slightly out of breath, contented, in no hurry",
+    "sample": "I have been twice to the shrine, and nothing has happened yet. The walk is good, though. My knees have grown used to it.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "light, glad, out of breath from walking",
+      "camp": "quiet, thankful, feet aching"
+    },
+    "lines": {
+      "I will follow you wherever you go.": "simple gladness, staff tapping, no doubt in it",
+      "Two are better than one.": "warm, slow, moving over on the log",
+      "When shall I arise, and the night be gone?": "patient sigh, looking for the first grey light"
+    }
+  },
+  {
+    "id": "follower/squire",
+    "name": "The Squire",
+    "kind": "living",
+    "look": "A fair boy of about fourteen in a red hood, with a sword that is too long for him and a horse.",
+    "voice": "A well-bred boy of fourteen with a clear, bright, high voice just before it breaks, eager and quick, very correct, trying hard to sound braver and older than he is",
+    "sample": "I polished the shield twice this morning, and I have seen to the horse. If you need me, I am ready. I have been ready since four.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "low": "high, quick, bravery held up by both hands",
+      "camp": "sleepy, cross, still trying to be useful",
+      "back": "shaken, brave, talking too fast",
+      "joins": "eager, clear, stepping forward at once"
+    },
+    "lines": {
+      "All is not lost for us if we stand together.": "urgent, breaking, convincing himself as well",
+      "Everything seems doomed to go against us in this quest.": "small, honest, wishing somebody would deny it",
+      "Though I should die with you, I will not deny you.": "solemn, trembling, chin up",
+      "In your service I am wounded.": "gasped, proud and frightened together",
+      "We drink our water for money. Our wood is sold to us.": "offended on principle, pulling off his boots",
+      "How goes the night, boy?": "low, playing the captain to a younger one",
+      "Up, and let us be going.": "hoarse whisper, up too fast, still pale",
+      "I have seen your face. You are still alive.": "rushed joy, close to tears",
+      "And I only am escaped alone to tell you.": "toneless, lips dry, it has not sunk in",
+      "Where you go, I will go. Where you lodge, I will lodge.": "clear, formal, learned by heart and meant",
+      "I will follow you wherever you go.": "quick, shining, out before he thought",
+      "You have come down to see the battle.": "blurted, awed, trying to sound grown up"
+    }
+  },
+  {
+    "id": "follower/torchbearer",
+    "name": "The Torchbearer",
+    "kind": "living",
+    "look": "A small, dark-haired boy of ten to twelve, barefoot, holding up a torch.",
+    "voice": "A small country boy of ten, soft unbroken high voice, a little husky from smoke, shy and careful, speaks slowly and mostly to the floor, northern English",
+    "sample": "I hold the light, and I look where we put our feet. I do not look at the walls any more. It is better that way.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "small, brave, close to the flame"
+    },
+    "lines": {
+      "How goes the night, boy?": "whispered, important, on watch for the first time",
+      "It is so bitter cold. Do let me in.": "pleading softly, stamping bare feet"
+    }
+  },
+  {
+    "id": "follower/camp-follower",
+    "name": "The Camp Follower",
+    "kind": "living",
+    "look": "A broad, strong woman in her late forties with a headcloth and a grey apron, a roll of linen in her arm.",
+    "voice": "A broad, strong woman in her late forties from Newcastle, warm husky low voice, plain and practical, steady, tired but kind, the voice of somebody who has nursed many soldiers",
+    "sample": "Boil the water first, then the linen, then sit down yourself. I have followed two armies, and neither of them could mend a shirt.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "low, practical, kind without fuss",
+      "joins": "plain vow, shouldering her bundle"
+    },
+    "lines": {
+      "Arise and eat, because the journey is too great for you.": "soft, steady, shaking a shoulder before first light",
+      "Where you go, I will go. Where you lodge, I will lodge.": "simple, unhurried, already walking alongside"
+    }
+  },
+  {
+    "id": "follower/levy-spearman",
+    "name": "The Levy Spearman",
+    "kind": "living",
+    "look": "A big, broad man of about forty-five with a long dark red beard, a tall iron helmet, and a spear.",
+    "voice": "A big, slow farmer of forty-five from Somerset, broad open country voice, thick and warm, a little hoarse, stolid and good-natured, grumbling under his breath",
+    "sample": "Forty days, they told me, and home before the hay. I have counted two hundred. The hay will have been cut by somebody else.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "broad, plain, decided on the spot",
+      "low": "hoarse, bitter, holding the line regardless",
+      "back": "worn, relieved, short of breath",
+      "camp": "muttered, half asleep on his feet"
+    },
+    "lines": {
+      "I will go with you, brother.": "deep, simple warmth, falling into step",
+      "The labourer is worthy of his hire.": "blunt, fair, not greedy about it",
+      "Though I should die with you, I will not deny you.": "thick with feeling, embarrassed to have said it",
+      "Were there no graves, that you have taken us away to die?": "bitter, low, a countryman’s hard joke",
+      "In your service I am wounded.": "grunted, more surprised than complaining",
+      "Up, and let us be going.": "rough whisper, hauling somebody up by the arm",
+      "I have seen your face. You are still alive.": "slow wonder, voice cracking on the end",
+      "And I only am escaped alone to tell you.": "hollow, staring past them, the names unsaid",
+      "How goes the night, boy?": "low, kind, blowing into his fists"
+    }
+  },
+  {
+    "id": "follower/herb-wife",
+    "name": "The Herb-Wife",
+    "kind": "living",
+    "look": "An old woman with two long white braids under a green hood and a grey shawl, a bunch of herbs in her arm (after her card and the event pictures: the follower picture shows an old man by mistake and is to be painted again).",
+    "voice": "An old woman of seventy, dry low voice, a little hoarse, warm but blunt, rural Herefordshire, slow and sure, someone who has sat at many sickbeds",
+    "sample": "This one is for sleep, and this one is for the cough. They grow side by side, and they look the same. I taste them, to be sure.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "soft, slow, fussing gently over the tired"
+    },
+    "lines": {
+      "Arise and eat, because the journey is too great for you.": "gentle, coaxing, steam rising from the cup",
+      "Pray to God, and lie down to sleep.": "low, drowsy, drawing a blanket up over them"
+    }
+  },
+  {
+    "id": "follower/hedge-priest",
+    "name": "The Hedge-Priest",
+    "kind": "living",
+    "look": "A stooped, dark-bearded, ragged man of about forty-five, one hand raised, beside a rough wooden cross.",
+    "voice": "A ragged field preacher of forty-five from Lancashire, rough warm baritone gone hoarse from speaking outdoors, fervent but gentle, plain words, slow, deeply convinced",
+    "sample": "I have no church, so I use the hedge. The rain comes in, but so does everybody else. Nobody has ever been turned away from it.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "low, rough comfort, awake with the others",
+      "joins": "warm, solemn, a hand laid on the arm"
+    },
+    "lines": {
+      "The night is long that never finds the day.": "slow, gruff, holding on to it himself",
+      "When you pass through the waters, I will be with you.": "deep, quiet promise, looking at the way ahead"
+    }
+  },
+  {
+    "id": "follower/hound-keeper",
+    "name": "The Hound-Keeper",
+    "kind": "living",
+    "look": "A broad, bald man of about sixty with a white beard and leather arm guards, holding two dogs.",
+    "voice": "A broad kennel man of sixty from the Yorkshire dales, gruff barking voice, loud by habit and brought down with effort, short sentences, blunt, rough in the throat",
+    "sample": "The grey one bites, and the brown one thinks about it. Stand still and let them smell you. They will tell me what you are.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "gruff, low, one hand on a collar",
+      "joins": "rough, frank, dogs pulling at the lead",
+      "low": "low, sharp, dogs already growling"
+    },
+    "lines": {
+      "Could you not watch one hour?": "growled reproach, more tired than angry",
+      "Do run out and see what our dog is barking at.": "low, sharp, already listening past the fire",
+      "You have come down to see the battle.": "blunt, unimpressed, looking at their clean boots",
+      "Love me, love my dog.": "plain condition, not open to argument"
+    }
+  },
+  {
+    "id": "follower/pack-mule",
+    "name": "The Pack Mule",
+    "kind": "beast",
+    "look": "A loaded pack mule.",
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/gutter-boy",
+    "name": "The Gutter Boy",
+    "kind": "living",
+    "look": "A thin, brown-haired boy of about thirteen with an apple in his hand.",
+    "voice": "A thin street boy of thirteen from Liverpool, sharp scratchy voice on the point of breaking, fast and guarded, streetwise, a cold in the nose, older than his years",
+    "sample": "I know three ways out of this town, and two of them are open. I found the apple. Nobody was holding it at the time.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "small, sharp, teeth chattering, too proud to beg",
+      "back": "breathless, flat with shock"
+    },
+    "lines": {
+      "It is so cold, a poor wretch may easily freeze to death.": "matter-of-fact, shivering, he has seen it happen",
+      "Can I get leave to have a bed and shelter here tonight?": "quick, wary politeness, ready to be sent off",
+      "And I only am escaped alone to tell you.": "whispered fast, eyes wide, still hearing it"
+    }
+  },
+  {
+    "id": "follower/sexton",
+    "name": "The Sexton",
+    "kind": "living",
+    "look": "An old man of about seventy with a long white beard and a black cap, leaning on a spade.",
+    "voice": "A bony gravedigger of seventy from the Norfolk coast, creaking dry voice like an old hinge, nasal and slow, flat vowels, unhurried, contented with his work",
+    "sample": "The ground is soft on the south side, so I start there. They all want the south side. I tell them that it makes no difference.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "creaking, dry, leaning on his spade",
+      "camp": "slow, companionable, used to night work"
+    },
+    "lines": {
+      "My trade is to flatter the dead, not the living.": "croaked, modest, stating his trade and its limits",
+      "When I die, mind you come and read prayers over my grave.": "dry request, perfectly in earnest",
+      "Could you not watch one hour?": "wheezed, grumbling, he has watched thousands"
+    }
+  },
+  {
+    "id": "follower/alewife",
+    "name": "The Alewife",
+    "kind": "living",
+    "look": "A stout, red-faced woman with white hair and a tankard in her hand.",
+    "voice": "A stout alewife of about sixty from Leeds, big throaty voice used to a full room, brisk and bossy, warm underneath, broad vowels, a rough edge from smoke",
+    "sample": "You can sit there, or you can stand there, but you pay first. I have thrown out bigger men than you, and I kept their hats.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "low": "brisk, tight, hiding fright behind work",
+      "camp": "comfortable grumbling over the pot"
+    },
+    "lines": {
+      "Give strong drink to him that is ready to perish.": "quick, low order, kneeling beside the hurt one",
+      "Arise and eat, because the journey is too great for you.": "warm, bossy, will not hear a refusal",
+      "We drink our water for money. Our wood is sold to us.": "indignant, slow, reckoning up the insult",
+      "God sends meat, and the devil sends cooks.": "flat verdict, tasting it, spoon in hand"
+    }
+  },
+  {
+    "id": "follower/runaway-novice",
+    "name": "The Runaway Novice",
+    "kind": "living",
+    "look": "A fair girl of about eighteen in a white veil, a psalter held to her chest.",
+    "voice": "A girl of eighteen brought up in a convent, light clear soprano, breathy and quick, well-spoken, shy and wide awake, joy breaking through the good manners",
+    "sample": "I went over the wall before the first bell, and I took the psalter with me. I had never heard so many birds at once.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "breathless, shy, wildly glad to be out"
+    },
+    "lines": {
+      "Where you go, I will go. Where you lodge, I will lodge.": "hushed, earnest, promising it for the first time",
+      "I will follow you wherever you go.": "rushed, bright, looking back to see who follows"
+    }
+  },
+  {
+    "id": "follower/raven",
+    "name": "The Raven",
+    "kind": "beast",
+    "look": "A large black raven.",
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/poachers-daughter",
+    "name": "The Poacher’s Daughter",
+    "kind": "living",
+    "look": "A woman of about twenty in a green hood with a brown plait, a bow in her hand and a hare at her belt.",
+    "voice": "A country woman of twenty from Dorset, low quick murmuring voice, soft burr, quiet from habit, alert and dry, used to speaking so that no keeper hears it",
+    "sample": "He taught me to walk on the outside of the foot, and never to sell on market day. They caught him because he stopped to talk.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "low, quick, every sense outward"
+    },
+    "lines": {
+      "Do run out and see what our dog is barking at.": "hushed, sharp, reaching for the bow already"
+    }
+  },
+  {
+    "id": "follower/pedlar",
+    "name": "The Pedlar",
+    "kind": "living",
+    "look": "A tall man of about sixty with a red hood, a long grey beard, and a tray of small goods.",
+    "voice": "A tall, stooping pedlar of sixty from Cheshire, nasal sing-song tenor, coaxing and quick, sliding upward at the end of every phrase, complaining and wheedling in one breath",
+    "sample": "Needles, ribbon, a bit of blue glass. It is all honest goods. If the needle breaks, that will be the cloth, not the needle.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "nasal complaint, rubbing cold hands",
+      "joins": "quick whine with a bargain in it",
+      "leaves": "smooth farewell, pack already on",
+      "low": "spiteful, scared, muttered"
+    },
+    "lines": {
+      "We drink our water for money. Our wood is sold to us.": "peevish, exact, he would have charged less",
+      "Give me bread to eat, and clothes to put on.": "plaintive, practised, watching for the nod",
+      "You have done me right trusty service.": "oily thanks, backing off with the ledger straight",
+      "The next time you dance, know whom you take by the hand.": "sour, low, thrown over the shoulder"
+    }
+  },
+  {
+    "id": "follower/journeyman-smith",
+    "name": "The Journeyman Smith",
+    "kind": "living",
+    "look": "A big, broad, bearded man in his late twenties in a leather apron, a hammer on his shoulder.",
+    "voice": "A big, open-hearted young smith of twenty-eight from Sheffield, full easy bass-baritone, loud chest, slightly deafened by hammering, friendly, direct and a little shy",
+    "sample": "Three years on the road, that is the rule, and this is the third. I can make a hinge that will outlast the house.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "open, hearty, a little shy of it",
+      "camp": "quiet, rueful, poking at the embers",
+      "low": "heavy, low, strength running out"
+    },
+    "lines": {
+      "The labourer is worthy of his hire.": "good-natured, firm, wiping his palms on leather",
+      "You have come down to see the battle.": "slow, puzzled, resting the hammer on his shoulder",
+      "It is a cold coal to blow at.": "rueful, tired, blowing once and giving up"
+    }
+  },
+  {
+    "id": "follower/straggler",
+    "name": "The Straggler",
+    "kind": "living",
+    "look": "A gaunt, stubbled man in his late thirties in a wide black hat and a dark red coat, with a bedroll.",
+    "voice": "A gaunt, footsore soldier of thirty-eight from Staffordshire, cracked parched voice with a cough in it, mid-pitched and dull, slow to answer, wary, worn down, sardonic",
+    "sample": "I sat down to see to my boot, and when I looked up they had gone. I could have run after them. I looked at the boot instead.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "hoarse, wary, trying not to sound grateful",
+      "back": "ragged, low, the last one again",
+      "camp": "sleepless, dull, staring upwards",
+      "leaves": "flat, uneasy, edging off"
+    },
+    "lines": {
+      "I will go with you, brother.": "cracked, quiet, testing the word brother",
+      "My master left me, because three days ago I fell sick.": "plain, bitter, coughing a little after it",
+      "I will follow you wherever you go.": "tired, dogged, asking nothing about where",
+      "And I only am escaped alone to tell you.": "rasped, slow, guilty to be standing there",
+      "When shall I arise, and the night be gone?": "low murmur, sleepless, wishing it over",
+      "You have done me right trusty service.": "awkward, sincere, not meeting their eyes",
+      "The next time you dance, know whom you take by the hand.": "dry, warning, sorry he ever learned it"
+    }
+  },
+  {
+    "id": "follower/plague-doctor",
+    "name": "The Plague Doctor",
+    "kind": "living",
+    "look": "A tall figure in a long beaked mask, a black hat, and a black gown.",
+    "voice": "A learned Edinburgh physician in his fifties speaking from behind a leather mask, muffled and close, nasal, cold and exact, rapid, dispassionate, breathing through herbs",
+    "sample": "Open the window, burn the bedding, and count the swellings. If there are more than three, you need not send for me again.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "low": "muffled, flat, working fast behind the mask"
+    },
+    "lines": {
+      "There is a remedy for all things but stark dead.": "dispassionate, brisk, tying off a bandage hard",
+      "Physician, heal yourself.": "bleak, private, looking at his own stained gloves"
+    }
+  },
+  {
+    "id": "follower/gleeman",
+    "name": "The Gleeman",
+    "kind": "living",
+    "look": "A hooded, grinning man with black curls and a long, beaked nose, a harp in his arm.",
+    "voice": "A slender travelling singer of about thirty-five from Cornwall, supple melodious light baritone, playful and sly, sliding easily between speech and song, intimate, always testing his listener",
+    "sample": "I have the first two verses, and they are kind to you. The third depends on tomorrow. Do try to stand somewhere with good light.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "light, supple, watching for a way in",
+      "camp": "soft, the performance put down for the night"
+    },
+    "lines": {
+      "And where do you come from?": "bright curiosity, weighing the answer for its use",
+      "Can I get leave to have a bed and shelter here tonight?": "courteous, coaxing, cold and hungry beneath the charm",
+      "When I die, mind you come and read prayers over my grave.": "easy, half sung, suddenly meaning it"
+    }
+  },
+  {
+    "id": "follower/moneylenders-bruiser",
+    "name": "The Moneylender’s Bruiser",
+    "kind": "living",
+    "look": "An enormous, bald man of fat and muscle with a short beard, a cudgel in his hand and a pair of scales at his belt.",
+    "voice": "A gigantic, thick-necked debt collector of forty from south London, dull heavy bass, thick-tongued and nasal, slow and patient, friendly in a way that threatens",
+    "sample": "I am not here to hurt you. I am here to walk beside you until the first of the month. Then we will see about the other thing.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "thick, slow, business settled",
+      "low": "heavy, soft threat, short of breath"
+    },
+    "lines": {
+      "The labourer is worthy of his hire.": "slow, literal, counting it with a thumb",
+      "The next time you dance, know whom you take by the hand.": "quiet, thick, pleasant in the worst way"
+    }
+  },
+  {
+    "id": "follower/poor-knight",
+    "name": "The Poor Knight",
+    "kind": "living",
+    "look": "A broad, bald man of about fifty-five with a big grey moustache and beard, in good old plate, his helmet under his arm.",
+    "voice": "An impoverished gentleman of fifty-five, rich rounded baritone, old-fashioned educated English, warm and ceremonious, a slight tremor of age, gallant, proud and kind",
+    "sample": "The house is gone, and the land went before it. The name they could not sell. You may use the whole of it, if you please.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "courtly, warm, proud despite worn gloves",
+      "low": "steady, resonant, cheerful about bad odds",
+      "camp": "low, courteous, stiff in every joint",
+      "back": "grave relief, hand out to steady them"
+    },
+    "lines": {
+      "I will go with you, brother.": "rich, sincere, clasping the hand he is given",
+      "Though I should die with you, I will not deny you.": "solemn, quiet, an oath and no ornament",
+      "A friend is not known but in need.": "breathless, moved, glad to be there",
+      "At least we’ll die with harness on our back.": "dry good humour, standing up straight for it",
+      "In your service I am wounded.": "stiffly said, ashamed of the fuss",
+      "The night is long that never finds the day.": "slow, gentle, encouraging the younger ones",
+      "Could you not watch one hour?": "mild reproach, saddened more than cross",
+      "Is it well with you?": "soft, earnest, searching their face"
+    }
+  },
+  {
+    "id": "follower/destrier",
+    "name": "The Destrier",
+    "kind": "beast",
+    "look": "A heavy war horse in harness.",
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/cunning-woman",
+    "name": "The Cunning Woman",
+    "kind": "living",
+    "look": "A woman in her sixties with long grey hair and a deeply lined face, a necklace of bones, and a bottle in her hand.",
+    "voice": "A fenland woman in her sixties, smoky mezzo voice, smooth and low, unhurried, secretive, a smile kept behind the words, stronger and younger in sound than her face",
+    "sample": "I knew that you were coming, because the geese got up. Sit there. Not that one. That one belongs to somebody who comes later.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "sly, dry, looking them up and down",
+      "camp": "low, soothing, with something held back",
+      "low": "hushed, steady, a hand on the hurt one’s brow"
+    },
+    "lines": {
+      "Like draws to like, a scabbed horse to an old wall.": "dry, pleased, a small breath of a laugh",
+      "Pray to God, and lie down to sleep.": "hushed, kind, she does not expect it to help"
+    }
+  },
+  {
+    "id": "follower/catchpole",
+    "name": "The Catchpole",
+    "kind": "living",
+    "look": "A stout, bald man of about sixty with a long grey beard, a coil of rope, and iron shackles.",
+    "voice": "A stout parish officer of sixty from Birmingham, thick phlegmy baritone, slow and self-important, flat drone, wheezing between phrases, quite without pity or malice",
+    "sample": "I have it here in writing, and it says that you come with me. What happens after that is another man’s paper.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "heavy, official, a hand open for the money",
+      "camp": "dull, tired, talking into the ashes"
+    },
+    "lines": {
+      "The labourer is worthy of his hire.": "slow, pompous, quite certain of his fee",
+      "Where are you bound to go?": "the old question, asked from habit, eyes narrow",
+      "It is a cold coal to blow at.": "long sigh, low, leaning over grey embers"
+    }
+  },
+  {
+    "id": "follower/quiet-woman",
+    "name": "The Quiet Woman",
+    "kind": "living",
+    "look": "A smooth-faced woman of about thirty with lowered eyes and a dark cloak, a knife half hidden at her belt.",
+    "voice": "A woman of thirty with a very soft, even, colourless voice, no accent that one could name, barely above a whisper, calm, slow, perfectly controlled, hard to remember",
+    "sample": "I was in the room the whole time. Nobody asked me to leave. People seldom do. I closed the door when I had finished.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "almost a whisper, entirely decided",
+      "camp": "barely spoken, eyes down"
+    },
+    "lines": {
+      "Where you go, I will go. Where you lodge, I will lodge.": "even, very soft, more threat than comfort in it",
+      "I am so troubled that I cannot speak.": "toneless, slow, something old behind it"
+    }
+  },
+  {
+    "id": "follower/hostage",
+    "name": "The Hostage",
+    "kind": "living",
+    "look": "A pale, dark-haired boy of about fourteen in a green doublet with a fur collar.",
+    "voice": "A pale nobleman’s son of fourteen, newly broken voice, unsteady light tenor, cultivated and stiff, careful with every word, lonely, swallowing between sentences, holding on to his manners",
+    "sample": "My father will pay when the roads are dry. He said so in the letter. I have read it several times, and he does say so.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "thin, well-bred, keeping tears out of it",
+      "joins": "careful, polite, afraid of the answer"
+    },
+    "lines": {
+      "When shall I arise, and the night be gone?": "whispered to himself, counting the hours to daylight",
+      "I am so troubled that I cannot speak.": "stiff, barely audible, throat closing on it",
+      "Where are you bound to go?": "courteous, small, hoping that it is home"
+    }
+  },
+  {
+    "id": "follower/abbess-of-saint-hilds",
+    "name": "The Abbess of Saint Hild’s",
+    "kind": "living",
+    "look": "A tall, pale woman of forty-five to fifty in a white wimple and a black veil.",
+    "voice": "A tall abbess of about fifty, cool clear contralto, noble and exact, trained by years of plainsong, sparing, slow, commanding without effort, deep grief held far back",
+    "sample": "There were thirty-one of us at matins, and I was on the road. I still say the office at the hour. I leave room for the answers.",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "camp": "quiet order, given kindly, bending over the sleeper"
+    },
+    "lines": {
+      "Arise and eat, because the journey is too great for you.": "low, firm, tender, a bowl held out in her hand"
+    }
+  },
+  {
+    "id": "follower/hungry-child",
+    "name": "The Hungry Child",
+    "kind": "uncanny",
+    "look": "A tiny white child with cropped hair, in a long smock, its eyes closed, standing in a gateway.",
+    "voice": "A very small child of about six, neither clearly boy nor girl, thin high toneless voice, hardly any breath, slow and polite, strangely patient, close and quiet",
+    "sample": "I had some bread yesterday, and before that I had some bread. It was very good. Is there anybody else in the house?",
+    "room": "",
+    "lower": 0,
+    "moods": {
+      "joins": "tiny, hardly voiced, not expecting a yes",
+      "camp": "faint, cold, close to the fire"
+    },
+    "lines": {
+      "Give me bread to eat, and clothes to put on.": "very small, plain, holding out both hands",
+      "It is so bitter cold. Do let me in.": "thin, shivering whisper through the crack of a door"
+    }
+  },
+  {
+    "id": "follower/pale-horse",
+    "name": "The Pale Horse",
+    "kind": "beast",
+    "look": "A gaunt, pale horse without a rider.",
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/bear-leader",
+    "name": "The Bear-Leader",
+    "kind": "living",
+    "look": "By the prompt: a stout old man with a red-veined face and a short white beard, a broken chain in his hand.",
+    "unseen": true,
+    "voice": "A stout old showman in his late sixties from County Cork, wheezing beery bass, soft and sorrowful, rolling and slurred, a sigh at the end of each sentence",
+    "sample": "She danced for nine summers, and she never once stepped on my foot. Then the chain broke. I still put out the water for her.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/skinner",
+    "name": "The Skinner",
+    "kind": "living",
+    "look": "By the prompt: a strong, middle-aged woman with a hard, lined face and a grey braid.",
+    "unseen": true,
+    "voice": "A strong, weather-hardened woman in her fifties from Aberdeen, hard-edged low voice, curt and loud enough for a yard, unsentimental, quick to name a price",
+    "sample": "That one has a hole in it, so you get half. Bring them to me with the head on. I like to know what I am buying.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/sled-driver",
+    "name": "The Sled Driver",
+    "kind": "living",
+    "look": "By the prompt: a tall young woman with a wind-burned face, in furs, with a sled and dogs.",
+    "unseen": true,
+    "voice": "A tall young woman of twenty-five from the Shetland Islands, strong ringing voice made to carry over wind, slightly chapped and hoarse, sing-song, cheerful and fearless",
+    "sample": "If the lead dog stops, then we stop, and nobody asks why. She found the last crack in the ice before I did.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/stone-counter",
+    "name": "The Stone-Counter",
+    "kind": "living",
+    "look": "By the prompt: a very tall, thin woman of fifty with cropped grey hair.",
+    "unseen": true,
+    "voice": "A very tall, thin scholar-like woman of fifty, reedy precise voice, monotone and rapid, slightly anxious, repeating her endings, clipped southern English, always half counting under her breath",
+    "sample": "Nineteen, nineteen, and nineteen. Good. Yesterday it was twenty, and then nineteen, and I did not sleep. We may go on now.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/man-without-a-name",
+    "name": "The Man Who Sold His Name",
+    "kind": "living",
+    "look": "By the prompt: a plain man of no certain age with a tired face that one forgets.",
+    "unseen": true,
+    "voice": "A man somewhere between thirty and sixty, medium pitch, blank mild voice worn smooth, no region in it, trailing off before the end, polite, puzzled, faintly apologetic",
+    "sample": "We have met before, I think. You will not remember, and I do not mind. I got a fair price for it, or so I was told.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/cattle-dog",
+    "name": "The Cattle Dog",
+    "kind": "beast",
+    "look": "By the prompt: a rough-coated cattle dog.",
+    "unseen": true,
+    "mute": true,
+    "voice": "",
+    "sample": "",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/courteous-dead",
+    "name": "The Courteous Dead Man",
+    "kind": "dead",
+    "look": "By the prompt: a dead gentleman with white hair and a pointed beard, in an old velvet doublet.",
+    "unseen": true,
+    "voice": "A dead gentleman of advanced age, dry hollow elegant voice with almost no breath behind it, refined old court English, slow, perfectly polite, gentle, dust in the throat",
+    "sample": "After you, I insist. I have been through a great many doors, and only the last one gave me any trouble. Mind the step.",
+    "room": "stone",
+    "lower": 2,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/washer-of-the-dead",
+    "name": "The Washer of the Dead",
+    "kind": "living",
+    "look": "By the prompt: a stout, calm woman of fifty with bare forearms.",
+    "unseen": true,
+    "voice": "A stout, calm woman of fifty from Carmarthen, soft round soothing voice, melodic Welsh lilt, slow and motherly, hushed as at a bedside, never surprised by anything",
+    "sample": "Warm water first, always, even if they cannot feel it. Lift the arm for me, love. There. I do the living just the same.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/bone-cart-boy",
+    "name": "The Bone-Cart Boy",
+    "kind": "living",
+    "look": "By the prompt: a skinny, freckled boy of twelve with a gap in his teeth.",
+    "unseen": true,
+    "voice": "A skinny, freckled boy of twelve from Glasgow, piping voice with a whistle through a gap in his teeth, chatty and bright, matter-of-fact about horrors, quick",
+    "sample": "The long ones go at the bottom, and the round ones go on top, or else they roll. I have only ever lost four.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/widow-of-fallow-furlongs",
+    "name": "The Widow of Fallow Furlongs",
+    "kind": "living",
+    "look": "By the prompt: a widow of fifty with a square, tired face.",
+    "unseen": true,
+    "voice": "A square-built farm widow of fifty from Lincolnshire, heavy plain mezzo, dulled by weeping long since finished, flat and stubborn, slow, each sentence begun with effort",
+    "sample": "He went out to turn the horses, and the supper was on the table. I kept it for two days. Then I took his other coat and went.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  },
+  {
+    "id": "follower/annik",
+    "name": "Annik",
+    "kind": "living",
+    "look": "By the prompt: a watchful girl of twelve in her coat, a packed bag at her feet.",
+    "unseen": true,
+    "voice": "A watchful girl of twelve, clear cool alto child’s voice, unusually serious, straight and level, small pauses while she thinks, light Scottish Borders accent, not shy at all",
+    "sample": "I packed the bag on Sunday, in case somebody came. There is bread in it, and the good knife. I can walk as far as you can.",
+    "room": "",
+    "lower": 0,
+    "moods": {},
+    "lines": {}
+  }
+]

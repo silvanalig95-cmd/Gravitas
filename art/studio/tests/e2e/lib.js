@@ -57,6 +57,9 @@ function makeRepo(name, options = {}) {
   fs.mkdirSync(path.join(repo, 'sound', 'picked'), { recursive: true });
   fs.copyFileSync(path.join(repoRoot, 'sound', 'sounds.json'), path.join(repo, 'sound', 'sounds.json'));
   fs.writeFileSync(path.join(repo, 'sound', 'picked', 'manifest.js'), 'window.GRAVITAS_SOUNDS = {"v":2,"sounds":{}};\n');
+  // the (empty) list of the recorded voices, which is synced like the list of the sounds, so that the game never asks for a file that is not there
+  fs.mkdirSync(path.join(repo, 'sound', 'voices'), { recursive: true });
+  fs.writeFileSync(path.join(repo, 'sound', 'voices', 'manifest.js'), 'window.GRAVITAS_VOICES = {"v":1,"speakers":{\n}};\n');
   return repo;
 }
 
