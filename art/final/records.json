@@ -31510,6 +31510,58 @@
       ],
       "saved": "png"
     },
+    "card/o_silt": {
+      "seed": 618346874,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of thick grey mud pouring in a broad sheet over the stone ring of a well, and in front of it a farm man in a blue smock and a straw hat stuck to the shins and pulling at one leg, in a village yard, under a flat overcast sky. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. It moves slowly, and so will he. Flat silver daylight on wet mud. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "thick grey mud pouring in a broad sheet over the stone ring of a well, and in front of it a farm man in a blue smock and a straw hat stuck to the shins and pulling at one leg",
+      "setting": "in a village yard, under a flat overcast sky",
+      "mood": "It moves slowly, and so will he. Flat silver daylight on wet mud.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "deed",
+      "for": "card/o_silt",
+      "painted": "2026-12-31T11:23:07Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 29,
+        "right": 29,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        29,
+        36,
+        838,
+        1048
+      ],
+      "saved": "png"
+    },
     "card/o_staffhowl": {
       "seed": 553222610,
       "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a gaunt old man with a long white beard, in a tattered robe of brown sacking and skins, standing on a boulder with his head thrown back and his mouth wide open in a howl, a long crooked staff lifted over his head in both hands, on a stony hillside in a gale, his beard and his rags streaming sideways, under a racing black and yellow storm sky. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. Raving, and close to weeping: the staff or the scream, whichever comes first. Livid yellow storm light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -55476,6 +55528,58 @@
       ],
       "saved": "png"
     },
+    "card/tr_bareback": {
+      "seed": 2716830776,
+      "prompt": "dark_fantasy_illustration A view of two figures with open ground between them: a lone man in a torn dark cloak swinging a short sword around behind himself at full stretch, and a hooded man in a brown leather jerkin struck in the side at his back, his arms thrown wide, on an open snowy heath with nothing behind either of them. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple. Nobody else was going to turn around for him. Hard grey winter light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a lone man in a torn dark cloak swinging a short sword around behind himself at full stretch, and a hooded man in a brown leather jerkin struck in the side at his back, his arms thrown wide",
+      "setting": "on an open snowy heath with nothing behind either of them",
+      "mood": "Nobody else was going to turn around for him. Hard grey winter light.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "pair",
+      "for": "card/tr_bareback",
+      "painted": "2026-12-31T11:26:50Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/tr_drill": {
       "seed": 728716056,
       "prompt": "dark_fantasy_illustration A close view of six spearmen in dark red quilted coats and wide-brimmed iron hats down on one knee in one straight rank, seen from behind at a slant, every ash spear slanted forward at the same angle, and far before them a dark line of men coming on, on a field of pale stubble, in low gold morning sun that throws the same long shadow from every man. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Six men who do what they are told: rarer than it sounds. Low gold light on six iron hats. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -55627,6 +55731,58 @@
         0,
         1152,
         864
+      ],
+      "saved": "png"
+    },
+    "card/tr_fromtheroof": {
+      "seed": 300523916,
+      "prompt": "dark_fantasy_illustration A view of two figures with open ground between them: a man in a scorched red wool tunic with burning sleeves leaping down from a roof beam with a sword held in both hands, and a bearded man in a grey cloak below him looking up too late, beside a burning timber hall at night, with sparks and thick smoke in the air. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple. Out of the smoke and straight down. Hot orange firelight from behind. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a man in a scorched red wool tunic with burning sleeves leaping down from a roof beam with a sword held in both hands, and a bearded man in a grey cloak below him looking up too late",
+      "setting": "beside a burning timber hall at night, with sparks and thick smoke in the air",
+      "mood": "Out of the smoke and straight down. Hot orange firelight from behind.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "pair",
+      "for": "card/tr_fromtheroof",
+      "painted": "2026-12-31T11:21:31Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 59,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        37,
+        837,
+        1046
       ],
       "saved": "png"
     },
@@ -56073,6 +56229,58 @@
       "shot": "place",
       "for": "card/tr_sohighawall",
       "painted": "2026-12-31T10:31:45Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/tr_whatheweighed": {
+      "seed": 1931562543,
+      "prompt": "dark_fantasy_illustration A view of two figures with open ground between them: a broad drover in a sheepskin coat throwing a long body wrapped in dark cloth and rope from the shoulder down onto a man in a brown leather jerkin, who goes down on one knee under it, on a muddy track on the brow of a hill, an empty wooden sledge behind them. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple. It is far heavier than it looks. Heavy grey cloud, wet ground, a thin red line of evening light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a broad drover in a sheepskin coat throwing a long body wrapped in dark cloth and rope from the shoulder down onto a man in a brown leather jerkin, who goes down on one knee under it",
+      "setting": "on a muddy track on the brow of a hill, an empty wooden sledge behind them",
+      "mood": "It is far heavier than it looks. Heavy grey cloud, wet ground, a thin red line of evening light.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "pair",
+      "for": "card/tr_whatheweighed",
+      "painted": "2026-12-31T11:22:11Z",
       "keep": [
         768,
         960
@@ -57513,6 +57721,58 @@
       "shot": "close",
       "for": "card/w_harness",
       "painted": "2026-12-31T10:23:29Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/w_rubsitsneck": {
+      "seed": 3329062537,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: an enormous brown bear rubbing its neck against the trunk of a pine, its eyes half shut, the fur under the iron collar worn away to raw red skin, in a bright snowy wood, under a clear pale blue sky. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. It has been trying to get this off for a year. Clear light, one raw ring. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an enormous brown bear rubbing its neck against the trunk of a pine, its eyes half shut, the fur under the iron collar worn away to raw red skin",
+      "setting": "in a bright snowy wood, under a clear pale blue sky",
+      "mood": "It has been trying to get this off for a year. Clear light, one raw ring.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "person",
+      "for": "card/w_rubsitsneck",
+      "painted": "2026-12-31T11:24:40Z",
       "keep": [
         768,
         960
@@ -70415,6 +70675,57 @@
       ],
       "saved": "png"
     },
+    "enemy/tithebeast": {
+      "seed": 4245733097,
+      "prompt": "dark_fantasy_illustration A full-length view of an enormous pale swine as tall as a cart standing square across a road, bristled hide hanging in heavy grey folds, long yellow tusks, small dark eyes, and round its neck an old wreath of straw that has grown into the skin, before the shut gate of a village palisade, with trodden snow and turnip tops at its feet, under a low iron-grey sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. It has been fed at this gate for a hundred years, and it knows the day. Grey winter light on pale hide. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an enormous pale swine as tall as a cart standing square across a road, bristled hide hanging in heavy grey folds, long yellow tusks, small dark eyes, and round its neck an old wreath of straw that has grown into the skin",
+      "setting": "before the shut gate of a village palisade, with trodden snow and turnip tops at its feet, under a low iron-grey sky",
+      "mood": "It has been fed at this gate for a hundred years, and it knows the day. Grey winter light on pale hide.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "enemy/tithebeast",
+      "painted": "2026-12-31T11:25:16Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "enemy/tollmen": {
       "seed": 2676024011,
       "prompt": "dark_fantasy_illustration A full-length view of three toll-men standing shoulder to shoulder behind a heavy iron chain stretched across a road, rough men in wool caps and patched leather jerkins, each with a long quarterstaff, the big bearded one in front holding out an open palm for the toll, at a toll bar between two posts on a muddy road, with a plank bridge and a toll hut dim behind them under a cold grey morning sky with low cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Stubborn and bored: they would rather be paid than fight. Flat cold morning light from a sun hidden in cloud. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -81284,6 +81595,58 @@
       "shot": "through",
       "for": "event/the-sleeper-in-the-chalk",
       "painted": "2026-12-31T00:14:41Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "event/the-stray-herd": {
+      "seed": 2618161931,
+      "prompt": "dark_fantasy_illustration A wide view, from a few steps away, of forty big red long-haired cattle with wide curved horns filling a narrow country road from hedge to hedge and looking at us, and in front of them a rough black and white dog sitting in the mud with its ears up, between bare hedges in thin mist, under a pale yellow morning sky. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler. They are waiting to be told where to go. Pale yellow light on red hide. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "forty big red long-haired cattle with wide curved horns filling a narrow country road from hedge to hedge and looking at us, and in front of them a rough black and white dog sitting in the mud with its ears up",
+      "setting": "between bare hedges in thin mist, under a pale yellow morning sky",
+      "mood": "They are waiting to be told where to go. Pale yellow light on red hide.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "wide",
+      "for": "event/the-stray-herd",
+      "painted": "2026-12-31T11:26:11Z",
       "keep": [
         1216,
         832
@@ -99347,6 +99710,57 @@
         0,
         832,
         1152
+      ],
+      "saved": "png"
+    },
+    "figure/stranger-young-heir": {
+      "seed": 1162776784,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a young heir, a handsome slack-faced youth of nineteen with wine-stained lips, heavy eyelids and tangled chestnut curls, in an open black velvet mourning coat over a costly white shirt, tossing a gold coin above his palm at chest height, in the hall of an old house, with covered furniture and a tall dead hearth dim behind his shoulders, in grey dawn light through one opened shutter. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Reckless, tired, and suddenly rich. Grey dawn on black velvet and one gold coin. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a young heir, a handsome slack-faced youth of nineteen with wine-stained lips, heavy eyelids and tangled chestnut curls, in an open black velvet mourning coat over a costly white shirt, tossing a gold coin above his palm at chest height",
+      "setting": "in the hall of an old house, with covered furniture and a tall dead hearth dim behind his shoulders, in grey dawn light through one opened shutter",
+      "mood": "Reckless, tired, and suddenly rich. Grey dawn on black velvet and one gold coin.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/stranger-young-heir",
+      "painted": "2026-12-31T11:23:44Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 27,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        18,
+        805,
+        1115
       ],
       "saved": "png"
     },
