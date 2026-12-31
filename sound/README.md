@@ -9,7 +9,7 @@ ComfyUI makes it, and you choose the takes in the Studio (start `Start Gravitas 
 - They lie in `picked` as `<sound>__101` and up; the numbers below 100 are takes made with ComfyUI. The game does not tell them apart and plays all takes of a sound by turns.
 - 169 effects for 60 sounds and 37 loops for 18 kinds of ambience, all chosen by ear.
 - No fitting recording yet: blood, bleeding, Guard gained, growing stronger, the start of a fight, a card drawn, a card removed, water. Guard gained borrows from armour,
-  growing stronger from the rally, blood from a blow that strikes you, a removed card from the quill; the others are silent. An enemy's death still has its four made takes.
+  growing stronger from the rally, blood from a blow that strikes you, a removed card from the quill; the others are silent. An enemy's death borrows from the breaking of an enemy.
 - Every effect is as short as its moment on the screen: a blow under half a second, a spell up to about one second, the end of a fight two to three.
 
 ## Once: get ComfyUI ready

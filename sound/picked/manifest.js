@@ -40,7 +40,6 @@ window.GRAVITAS_SOUNDS = {"v":2,"sounds":{
 "weaken":{"group":"fight","files":[{"file":"weaken__111.flac","size":54532,"take":111},{"file":"weaken__112.flac","size":43324,"take":112}]},
 "struck":{"group":"fight","files":[{"file":"struck__101.flac","size":26038,"take":101},{"file":"struck__103.flac","size":23372,"take":103},{"file":"struck__105.flac","size":26830,"take":105}]},
 "foe-breaks":{"group":"fight","files":[{"file":"foe-breaks__101.flac","size":61893,"take":101},{"file":"foe-breaks__104.flac","size":73673,"take":104}]},
-"foe-dies":{"group":"fight","files":[{"file":"foe-dies__8.flac","size":141800,"take":8},{"file":"foe-dies__9.flac","size":145242,"take":9},{"file":"foe-dies__10.flac","size":139214,"take":10},{"file":"foe-dies__11.flac","size":173827,"take":11}]},
 "you-die":{"group":"fight","files":[{"file":"you-die__101.flac","size":114638,"take":101},{"file":"you-die__105.flac","size":131493,"take":105},{"file":"you-die__106.flac","size":83524,"take":106}]},
 "low-health":{"group":"fight","files":[{"file":"low-health__101.flac","size":40045,"take":101},{"file":"low-health__105.flac","size":34623,"take":105}]},
 "won":{"group":"fight","files":[{"file":"won__111.flac","size":83232,"take":111},{"file":"won__112.flac","size":82154,"take":112},{"file":"won__113.flac","size":85412,"take":113},{"file":"won__115.flac","size":82769,"take":115},{"file":"won__116.flac","size":124004,"take":116}]},

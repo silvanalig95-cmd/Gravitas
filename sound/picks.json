@@ -1181,56 +1181,6 @@
       "take": 104
     }
   ],
-  "foe-dies": [
-    {
-      "way": "a",
-      "name": "Falls",
-      "prompt": "TrackType: SFX, a big man in heavy armour crashing to the ground, deep thud, long last breath, iron settling, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
-      "seconds": 3,
-      "seed": 69208,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:28:49Z",
-      "take": 8
-    },
-    {
-      "way": "a",
-      "name": "Falls",
-      "prompt": "TrackType: SFX, a big man in heavy armour crashing to the ground, deep thud, long last breath, iron settling, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
-      "seconds": 3,
-      "seed": 69209,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:28:51Z",
-      "take": 9
-    },
-    {
-      "way": "b",
-      "name": "Last blow",
-      "prompt": "TrackType: SFX, a final crushing blow, a choked cry, a heavy body dropping into mud, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
-      "seconds": 3,
-      "seed": 69210,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:28:53Z",
-      "take": 10
-    },
-    {
-      "way": "b",
-      "name": "Last blow",
-      "prompt": "TrackType: SFX, a final crushing blow, a choked cry, a heavy body dropping into mud, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
-      "seconds": 3,
-      "seed": 69211,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:28:54Z",
-      "take": 11
-    }
-  ],
   "you-die": [
     {
       "way": "recorded",
@@ -2263,42 +2213,6 @@
       "seconds": 50.0,
       "made": "2026-12-31T00:00:00Z",
       "take": 102
-    }
-  ],
-  "mus-town": [
-    {
-      "way": "d",
-      "name": "Slow evening",
-      "prompt": "TrackType: Music, quiet medieval town at evening, solo lute playing a slow pavane, soft viola joining in the second verse, a recorder in the third, intimate and a little sad, live acoustic players in a stone hall, natural and unpolished. BPM: 66",
-      "seconds": 180,
-      "seed": 77805,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:30:59Z",
-      "take": 5
-    }
-  ],
-  "mus-fight": [
-    {
-      "way": "d",
-      "name": "Sung: war chant",
-      "prompt": "Dark ancient war chant, one harsh male leader answered by a large group of low male voices shouting in unison. Heavy frame drums, stamping feet, low war horn, grinding low strings. Grim and menacing, growing louder to the end. Live acoustic recording, no modern drums, no synthesizer.",
-      "seconds": 120,
-      "seed": 78008,
-      "model": "ace_music_v1_flash_int8_convrot.safetensors",
-      "steps": 15,
-      "cfg": 1,
-      "made": "2026-12-30T10:35:10Z",
-      "lyrics": "[Intro - Frame Drums, Low War Horn]\n\n[Verse 1 - Male Leader, Group Answers, Frame Drums]\nFerrum surgit! (Surgit!)\nTerra tremit! (Tremit!)\nSta in linea! (Sta!)\nNemo cedit! (Nemo!)\n\n[Chorus - Low Male Group, Unison, Heavy Drums]\nOssa, cinis, ferrum, nox!\nOssa, cinis, una vox!\n\n[Interlude - Frame Drums Alone, Quiet]\n(Hoo)\n(Hoo)\n\n[Verse 2 - Male Leader, Group Answers, Louder]\nPorta cadit! (Cadit!)\nMurus ardet! (Ardet!)\nSta in sanguine! (Sta!)\nNemo cedit! (Nemo!)\n\n[Chorus - Full Male Group, Loudest, War Horn]\nOssa, cinis, ferrum, nox!\nOssa, cinis, una vox!",
-      "plan": {
-        "bpm": 92,
-        "key": "E minor",
-        "time": "4",
-        "language": "la",
-        "score": true
-      },
-      "take": 8
     }
   ]
 }

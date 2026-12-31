@@ -27,7 +27,7 @@
   // Next of kin: while a sound has no take yet, the nearest that has one is heard. Only true relatives are named; the rest is silence.
   const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'], 'guard-up': ['armour'], stronger: ['rally'], blood: ['struck'], remove: ['quill'],
     parry: ['guard-up'], swarm: ['bite'], sharpen: ['armour'], drink: ['heal'], horn: ['rally'], quill: ['sheet'], snatch: ['coin-in'],
-    'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
+    'coin-out': ['coin-in'], 'foe-breaks': [], 'foe-dies': ['foe-breaks'], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
     'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'], 'amb-sea': ['amb-heath'], 'amb-rain': ['amb-heath'], 'amb-shrine': ['amb-hall'], 'amb-plague': ['amb-village'],
     'mus-lord': ['mus-fight'], 'mus-gauntlet': ['mus-map'], 'mus-camp': ['mus-town'] };
   const takes = id => { const e = LIST()[id]; return !e ? [] : e.files || [e]; }, has = id => takes(id).length > 0, find = id => has(id) ? id : (KIN[id] || []).find(has) || null;
