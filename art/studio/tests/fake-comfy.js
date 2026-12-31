@@ -149,7 +149,8 @@ function answer(req, res, url, body) {
 
     if (p === '/system_stats') return send(res, 200, { system: { comfyui_version: '0.50.0-fake' }, devices: [{ name: 'cuda:0 FAKE CARD', vram_total: 16 * 1024 ** 3, vram_free: 14 * 1024 ** 3 }] });
     if (p.startsWith('/object_info/')) { const c = decodeURIComponent(p.slice(13)), all = { ...soundInfo(), ...info(), ...(set.voices.includes('addon') ? voice.boxes : {}), LoadAudio: { required: { audio: ['COMBO', { audio_upload: true, options: [...uploads.keys()].filter(k => !k.includes('/')) }] } } }; return send(res, 200, all[c] ? { [c]: { input: all[c], name: c } } : {}); }
-    if (p === '/upload/image') { const o = JSON.parse(body); return send(res, 200, { name: o.name, subfolder: o.subfolder, type: o.type }); }
+    if (p === '/upload/image') { const o = JSON.parse(body); if (!o.name || /[<>:"/\\|?*]/.test(o.name)) { res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); return res.end('500 Internal Server Error\n\nServer got itself in trouble'); }   // as on Windows, which allows none of these in the name of a file
+    return send(res, 200, { name: o.name, subfolder: o.subfolder, type: o.type }); }
     if (p === '/models/tts') return set.voices.includes('addon') ? send(res, 200, set.voices.includes('model') ? ['VoxCPM\\VoxCPM2\\audiovae.pth', 'VoxCPM\\VoxCPM2\\model.safetensors'] : []) : send(res, 404, {});
     if (p === '/prompt' && req.method === 'POST') {
       const j = JSON.parse(body); received.push(j);

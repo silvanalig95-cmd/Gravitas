@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
 
@@ -139,7 +140,11 @@ public sealed class Comfy(HttpClient http)
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
             using var content = new MultipartFormDataContent();
             using var file = new ByteArrayContent(bytes);
-            content.Add(file, "\"image\"", $"\"{name}\"");
+            // The header is written here and not by Add(file, name, fileName): that one adds the name a second time as filename*, with the quotation marks as
+            // part of it. ComfyUI's server takes that second name, and Windows allows no quotation mark in the name of a file.
+            file.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+            file.Headers.ContentDisposition = new ContentDispositionHeaderValue("form-data") { Name = "\"image\"", FileName = $"\"{name}\"" };
+            content.Add(file);
             content.Add(new StringContent("input"), "\"type\"");
             content.Add(new StringContent(subfolder), "\"subfolder\"");
             content.Add(new StringContent("true"), "\"overwrite\"");

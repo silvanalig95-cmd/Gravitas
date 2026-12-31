@@ -32,6 +32,17 @@ const OCC = {
   back: ['A follower is back', 'relieved, plain'], gear: ['Rare gear is found', 'low, impressed'], card: ['A rare card is learned', 'thoughtful'], coin: ['The last coin is gone', 'dry'], kept: ['A promise was kept', 'plain, relieved'], unkept: ['A promise was broken', 'ashamed, low'],
   well: ['Met on the road', 'plain, sizing somebody up'], warm: ['Met on the road, a friend', 'glad, and hiding it'], cold: ['Met on the road, an enemy', 'cold, quiet'], met: ['Met on the road', 'plain, to a stranger'],
 };
+// The state of the body on an occasion. It stands before the mood of every line that is said then, unless the direction speaks of it already: whoever dies says it in a dying voice, however calm or proud
+// the mood is, and whoever was just struck is heard to be in pain. The dead and the uncanny have no breath to lose: their voice goes out. (`low` is the state of your own side only: an enemy
+// says those lines when it is you who is close to falling.)
+const OF_BREATH = /\bdying|last breath|breath (?:\w+ )*(?:gone|going|short|out|leaving|failing|cut|nearly)|(?:no|little|out of|short of|without) breath|breathless|chok|gasp|fading/i;
+const BODY = {
+  dies: { living: ['dying, almost no breath left, weak and broken', OF_BREATH], dead: ['the voice failing and going out, very weak', /fading|failing|going out|falling apart|very weak|dying|breath leaving/i] },
+  hurt: { living: ['just struck, through pain', /pain|teeth|gasp|grunt|breath|wind(?:ed|less)|struck|wince|hiss|groan/i] },
+  low: { living: ['badly wounded, short of breath', /pain|breath|gasp|wound|weak|teeth|pant|hoarse|exhaust|spent|falter/i] },
+};
+BODY.dies.uncanny = BODY.dies.dead; for (const o of Object.values(BODY)) { o.group = o.living; o.beast = o.living; }
+const inBody = (s, kind, occ, text) => { const [first, last] = [occ.split('/')[0], occ.split('/').pop()], b = (BODY[last] || {})[kind]; return !b || (last === 'low' ? !/^(hero|follower)\//.test(s.id) : first !== 'fight' && first !== last) || b[1].test(text) ? text : `${b[0]}; ${text}`; };
 const GROUPS = { hero: 'characters', foe: 'enemies', follower: 'followers' };   // everybody else: people
 
 const spoken = t => typeof t === 'string' && !!t.trim() && !/^\s*\*/.test(t) && !t.includes('{name}');
@@ -102,7 +113,7 @@ function manner(cast, s, l) {
   const own = cast[s.id] || {}, pool = cast['pool/' + s.nature] || {}, last = l.occ.split('/').pop(), first = l.occ.split('/')[0], keys = [l.occ, last, l.occ.replace(/^(fight|road|meet)\//, ''), first === 'road' && l.occ.includes('lands/') ? 'lands' : first, first === 'to' ? 'start' : last];
   const line = c => (c.lines || {})[l.raw] || (c.lines || {})[l.text], mood = c => { for (const k of keys) if (typeof (c.moods || {})[k] === 'string' && c.moods[k].trim()) return c.moods[k]; return null; };
   const alone = line(own) || line(pool), given = alone || mood(own) || mood(pool), text = given || (OCC[last] || OCC[first === 'to' ? 'start' : first === 'road' ? 'village' : 'start'])[1];
-  return { text: text.replace(/[()]/g, ',').replace(/\s+/g, ' ').trim(), given: !!given, alone: !!alone };
+  return { text: inBody(s, own.kind || s.nature || 'living', l.occ, text).replace(/[()]/g, ',').replace(/\s+/g, ' ').trim(), given: !!given, alone: !!alone };
 }
 const title = (occ, NAMES) => { const p = occ.split('/'), last = p[p.length - 1]; if (p[0] === 'to') return `To ${NAMES[last] || last}`; if (p.includes('lands')) return 'A new land: ' + last.replace(/-/g, ' '); if (p[0] === 'road' && last === 'known') return 'A keeper who knows you'; if (p[0] === 'road' && last === 'low') return 'Badly hurt, on the road'; if (p[0] === 'meet' && last === 'hurt') return 'Met on the road, hurt'; return (OCC[last] || [last])[0]; };
 

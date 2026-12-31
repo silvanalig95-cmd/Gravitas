@@ -24,11 +24,11 @@ Each file is a list of speakers:
 
 **Occasions** are named as in the Studio. In a fight the name stands alone (`start`, `hurt`, `low`), outside of fights it is `road/village` or `road/low`, `lands` covers all new lands, and `to` all lines to one certain enemy. The followers have `joins`, `camp`, `low`, `back`, and `leaves`, the people on the road `meet/met`, and the rivals `meet/well`, `meet/hurt`, `meet/warm`, and `meet/cold`.
 
-**The text of a line** is the key exactly as it stands in the game, with a leading condition such as `{he} ` or `{hound} `. The condition is cut off before the line is spoken. A line that is only a gesture between asterisks, and a line with `{name}`, are never spoken and get no direction.
+**The text of a line** is the key exactly as it stands in the game, with a leading condition such as `{he} ` or `{hound} `. The condition is cut off before the line is spoken. A line that is only a gesture between asterisks, and a line with `{name}`, are never spoken and get no direction. **What has no mouth has no voice:** a tree, a stone, a storm, and an animal only have such gestures. A being that is no human and does speak must not sound like a man in a costume: give it a voice of its own kind, and use `lower` (up to 12) and `room`.
 
 ## How to write
 - **The painting decides the voice.** Two speakers of the same age and sex differ in at least three of these: build, pitch, texture, pace, region, bearing. Never name a real person, a film, or a game.
-- **A direction says how, not only what:** "short, through clenched teeth, holding it back", not "angry". Mood, then loudness or pace, then what lies beneath it. Dying is quiet, dry humour is spoken entirely straight, and a shout is only a shout if the moment is one. A line out of an old book is never recited.
+- **A direction says how, not only what:** "short, through clenched teeth, holding it back", not "angry". Mood, then loudness or pace, then what lies beneath it. The state of the body on an occasion (dying, just struck, badly wounded) is put before the mood by `lines.js` where the direction does not speak of it. Dying is quiet, dry humour is spoken entirely straight, and a shout is only a shout if the moment is one. A line out of an old book is never recited.
 - No brackets, colons, or asterisks: the model reads them as signs.
 
 ## To add something

@@ -67,13 +67,13 @@ function flac(graph, spoil) {
 }
 function crc(bytes, poly, bits) { let c = 0; const top = 1 << bits - 1, all = (1 << bits) - 1; for (const b of bytes) { c ^= b << bits - 8; for (let k = 0; k < 8; k++) c = (c & top ? c << 1 ^ poly : c << 1) & all; } return c; }
 
-// a form of several parts, as a browser sends a file
+// a form of several parts, read as ComfyUI's server (aiohttp) reads it: a name given as filename* goes before the one given as filename
 function form(whole, type) {
   const edge = Buffer.from('--' + (/boundary="?([^";]+)/.exec(type) || [])[1]), out = {};
   for (let at = whole.indexOf(edge); at >= 0;) {
     const next = whole.indexOf(edge, at + edge.length); if (next < 0) break;
     const part = whole.subarray(at + edge.length + 2, next - 2), split = part.indexOf('\r\n\r\n'), head = part.subarray(0, split).toString('utf8'), bytes = part.subarray(split + 4), name = (/ name="?([^";\r\n]+)/.exec(head) || [])[1];
-    out[name] = { name: (/filename="?([^";\r\n]+)/.exec(head) || [])[1], bytes, text: bytes.length < 300 ? bytes.toString('utf8') : '' }; at = next;
+    const star = /filename\*=utf-8''([^;\r\n]+)/i.exec(head); out[name] = { name: star ? decodeURIComponent(star[1]) : (/filename="?([^";\r\n]+)/.exec(head) || [])[1], bytes, text: bytes.length < 300 ? bytes.toString('utf8') : '' }; at = next;
   }
   return out;
 }
