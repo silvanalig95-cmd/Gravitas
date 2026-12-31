@@ -15,18 +15,20 @@
 // - Every file is made as loud as its kind should be (LEVEL), and the silence before it is cut off, so a take needs no work by hand.
 // - Ambience is always there and quiet. Music is rare on the road: a piece, then a long rest. In a fight it goes on. Both change to another take
 //   of theirs when one has ended, if there is one.
-// - Ambience and music are set aside since 30 December: the list of sounds says so (sound/sounds.json, "aside"), so the Studio names none of them to
-//   the game, none is heard, and the panel has one level only. What stands here for them wakes when the list has them again.
+// - Several effects at once are never a blast (the designer's rule, 31 December): the desk below lets at most three sound together, lets the later ones of
+//   a burst come softer or not at all, and lets a new sound push the end of the older ones down. What matters most is heard first (RANK).
+// - An effect is as short as its moment on the screen: the recordings are cut to it, and the player ends whatever is longer (MOST).
+// - The effects and the ambience are recordings by people (sound/CREDITS.md). Music is set aside until there are composed scores (sound/sounds.json, "aside").
 (function (root) {
   'use strict';
   const doc = root.document, LIST = () => (root.GRAVITAS_SOUNDS && root.GRAVITAS_SOUNDS.sounds) || {}, BASE = root.GRAVITAS_SOUND_BASE || '../../sound/picked/', any = () => Object.keys(LIST()).length > 0;
 
   // ---- which sound stands for what -------------------------------------------------------------------------------------------------------
   // Next of kin: while a sound has no take yet, the nearest that has one is heard. Only true relatives are named; the rest is silence.
-  const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'],
+  const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'], 'guard-up': ['armour'], stronger: ['rally'], blood: ['struck'], remove: ['quill'],
     parry: ['guard-up'], swarm: ['bite'], sharpen: ['armour'], drink: ['heal'], horn: ['rally'], quill: ['sheet'], snatch: ['coin-in'],
     'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
-    'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'],
+    'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'], 'amb-sea': ['amb-heath'], 'amb-rain': ['amb-heath'], 'amb-shrine': ['amb-hall'], 'amb-plague': ['amb-village'],
     'mus-lord': ['mus-fight'], 'mus-gauntlet': ['mus-map'], 'mus-camp': ['mus-town'] };
   const takes = id => { const e = LIST()[id]; return !e ? [] : e.files || [e]; }, has = id => takes(id).length > 0, find = id => has(id) ? id : (KIN[id] || []).find(has) || null;
   // Whose turn it is among the takes of a sound: all of them once in a mixed order, then again, and never the same twice in a row.
@@ -41,11 +43,12 @@
   // the lands of the map and the places of the Gauntlet, by their kind; then by the ground
   const LAND = { 'market-town': 'amb-heath', 'pilgrim-road': 'amb-forest', 'old-road': 'amb-forest', 'standing-stones': 'amb-heath', heath: 'amb-heath', ferry: 'amb-marsh', garrison: 'amb-battlefield', 'fallen-hall': 'amb-hall', battlefield: 'amb-battlefield', mine: 'amb-mine', 'ice-road': 'amb-ice', catacomb: 'amb-catacomb' };
   const GROUND = { forest: 'amb-forest', marsh: 'amb-marsh', snow: 'amb-ice', ice: 'amb-ice', highland: 'amb-mountain' };
+  const WET = new Set(['amb-heath', 'amb-forest', 'amb-marsh', 'amb-battlefield', 'amb-sea']);   // where a day of rain is heard
   const INSIDE = { city: 'amb-town', town: 'amb-town', village: 'amb-village', rest: 'amb-tavern', shrine: 'amb-shrine', ferry: 'amb-marsh', pass: 'amb-mountain' };
 
   // ---- loudness, in decibels below the loudest a computer can play: the loudest moment of an effect, the mean of ambience and of music
-  const LEVEL = { sfx: -15, amb: -31, mus: -25 }, GAP = 90, SOFT = new Set(['card-draw', 'button', 'guard-up', 'weaken', 'stronger', 'hex', 'bleed', 'rally', 'coin-in', 'coin-out', 'heal', 'dread', 'sheet']);
-  const PLAIN = { button: .35, 'card-draw': .4, sheet: .5, steps: .6, shuffle: .55, 'coin-out': .7, door: .7 }, STEADY = new Set(['bell', 'heal', 'horn', 'you-die', 'foe-dies', 'won', 'fight-begins', 'upgrade', 'low-health']);
+  const LEVEL = { sfx: -15, amb: -33, mus: -25 }, GAP = 90, SOFT = new Set(['card-draw', 'button', 'guard-up', 'weaken', 'stronger', 'hex', 'bleed', 'rally', 'coin-in', 'coin-out', 'heal', 'dread', 'sheet']);
+  const PLAIN = { button: .35, 'card-draw': .4, sheet: .5, steps: .6, shuffle: .55, 'coin-out': .7, door: .7, gear: .7, quill: .7, campfire: .6, 'guard-up': .7, bell: .75, horn: .75, ferry: .6, raven: .75 }, STEADY = new Set(['bell', 'heal', 'horn', 'you-die', 'foe-dies', 'won', 'fight-begins', 'upgrade', 'low-health']);
   const kindOf = id => id.startsWith('amb-') ? 'amb' : id.startsWith('mus-') ? 'mus' : 'sfx', db = v => Math.pow(10, v / 20);
 
   // ---- the player's own levels ------------------------------------------------------------------------------------------------------------
@@ -79,14 +82,34 @@
     const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), loud = kind === 'sfx' ? most : Math.sqrt(sum / W);
     return { buf, from, len: Math.max(.03, to - from), gain: Math.min(db(LEVEL[kind]) / loud, .95 / peak * (kind === 'sfx' ? 1.3 : 1)) }; }
 
-  function play(id, q) { q = q || {}; id = find(id); if (!id || !ctx || set.off || !set.sfx || ctx.state !== 'running') return false; const now = root.performance.now() + (q.after || 0), gap = SOFT.has(id) ? 320 : GAP;
-    if (lastAt[id] != null && Math.abs(now - lastAt[id]) < gap) return false; lastAt[id] = now; const due = ctx.currentTime + (q.after || 0) / 1000;
-    load(turn(id), 'sfx').then(f => { if (!f || ctx.currentTime > due + .25) return;   // a sound that comes too late is worse than none
-      const s = ctx.createBufferSource(), g = ctx.createGain(), at = Math.max(ctx.currentTime, due); s.buffer = f.buf; s.playbackRate.value = (STEADY.has(id) ? 1 : 1 + (Math.random() - .5) * .09) * (q.rate || 1); const v = f.gain * (PLAIN[id] || 1) * (q.gain || 1), end = at + f.len / s.playbackRate.value;
-      g.gain.setValueAtTime(v, at); g.gain.setValueAtTime(v, Math.max(at, end - .04)); g.gain.linearRampToValueAtTime(0, end); s.connect(g); g.connect(bus.sfx); s.start(at, f.from, f.len + .1); }); return true; }
+  // ---- the desk: what is heard when several things happen at once ----------------------------------------------------------------------------
+  // How much a sound matters: an end 3, a blow or a spell 2, what comes of it 1, the table 0. Of what is due together the one that matters more is heard.
+  const RANK = { 'you-die': 3, 'foe-dies': 3, won: 3, 'foe-breaks': 3, 'low-health': 3, 'guard-holds': 1, 'guard-breaks': 1, struck: 1, blood: 1, bleed: 1, weaken: 1, stronger: 1, 'guard-up': 1, armour: 1, bark: 1, ward: 1, dodge: 1, rally: 1, heal: 1, sharpen: 1, drink: 1,
+    button: 0, sheet: 0, 'card-draw': 0, shuffle: 0, 'coin-in': 0, 'coin-out': 0, gear: 0, quill: 0, remove: 0, upgrade: 1, steps: 0, door: 0, bell: 0 }, rank = id => RANK[id] == null ? 2 : RANK[id];
+  // The longest a sound may last, in seconds. The recordings are cut shorter than this; it is for takes that are not.
+  const MOST = { 'you-die': 3.2, won: 2, bell: 2.6, campfire: 2.2, horn: 2.2, ferry: 2, gate: 1.7, steps: 1.6, 'low-health': 1.6, 'foe-dies': 2, 'foe-breaks': 1.4, dread: 1.3, spirits: 1.3, light: 1.2, cold: 1.1 }, most = id => MOST[id] || 1;
+  const TOGETHER = 3, NEAR = 130, BURST = 900, FALL = [1, .85, .7, .6, .5];   // so many at once; so close they count as one moment (ms); a burst (ms), and how loud its first, second, third ... sound is
+  // Asked for each sound before it is heard, with the sounds already let through ({ at, end, rank } in ms). Returns how loud it may be (0: not at all), and which of the others it ends.
+  function desk(log, at, id) { const r = rank(id), near = log.filter(x => Math.abs(x.at - at) < NEAR), burst = log.filter(x => x.at > at - BURST && x.at <= at + NEAR), out = { gain: 1, end: [] };
+    if (near.length >= 2 && !near.some(x => x.rank < r)) return { gain: 0, end: [] };                       // three things in one moment: the two that matter are enough
+    if (burst.length >= 4 && r < 2) return { gain: 0, end: [] };                                            // a long burst: only blows, spells, and ends go on
+    if (r < 3) out.gain = FALL[Math.min(FALL.length - 1, burst.length)]; if (r <= 1 && near.some(x => x.rank > r)) out.gain = Math.min(out.gain, .7);
+    const on = log.filter(x => x.at <= at + NEAR && x.end > at).sort((a, b) => a.rank - b.rank || a.at - b.at); if (on.length >= TOGETHER) { if (on[0].rank > r) return { gain: 0, end: [] }; out.end = on.slice(0, on.length - TOGETHER + 1); }
+    return out; }
+  let heardNow = [];
+  function play(id, q) { q = q || {}; const asked = id; id = find(id); if (!id || !ctx || set.off || !set.sfx || ctx.state !== 'running') return false; const t = root.performance.now(), now = t + (q.after || 0), gap = SOFT.has(id) || SOFT.has(asked) ? 320 : GAP;
+    if (lastAt[id] != null && Math.abs(now - lastAt[id]) < gap) return false; heardNow = heardNow.filter(x => x.end > t - BURST); const d = desk(heardNow, now, id); if (!d.gain) return false; lastAt[id] = now;
+    const due = ctx.currentTime + (q.after || 0) / 1000, me = { id, at: now, end: now + most(id) * 1000, rank: rank(id), amp: null, ended: false }; for (const x of d.end) { x.ended = true; x.end = now; if (x.amp) fade(x.amp, 0, due, .05); } heardNow.push(me);
+    load(turn(id), 'sfx').then(f => { if (!f || me.ended || ctx.currentTime > due + .25) { me.end = Math.min(me.end, now); return; }   // a sound that comes too late is worse than none
+      const s = ctx.createBufferSource(), g = ctx.createGain(), duck = ctx.createGain(), at = Math.max(ctx.currentTime, due), v = f.gain * (PLAIN[id] || 1) * (id === asked ? 1 : .75) * (q.gain || 1) * d.gain; s.buffer = f.buf; s.playbackRate.value = (STEADY.has(id) ? 1 : 1 + (Math.random() - .5) * .09) * (q.rate || 1); const long = Math.min(f.len / s.playbackRate.value, most(id)), end = at + long, soft = f.len / s.playbackRate.value > most(id) ? .25 : .04;
+      g.gain.setValueAtTime(v, at); g.gain.setValueAtTime(v, Math.max(at, end - soft)); g.gain.linearRampToValueAtTime(0, end); s.connect(g); g.connect(duck); duck.connect(bus.sfx); s.start(at, f.from, f.len + .1); try { s.stop(end + .02); } catch (e) { /* an old browser ends it by itself */ }
+      me.amp = duck; me.end = now + long * 1000;
+      for (const x of heardNow) if (x !== me && x.amp && !x.ended && x.rank < 3 && x.end > now && x.at < now - NEAR) fade(x.amp, .4, at, .06); });   // the end of an older sound makes room for the new one
+    return true; }
+  function fade(p, to, at, secs) { try { p.gain.cancelScheduledValues(at); p.gain.setTargetAtTime(to, at, secs / 2); } catch (e) { /* it has ended */ } }
 
   // ---- what goes on: ambience and music. Two of a kind never play at once, but for the few seconds in which one gives way to the other
-  const line = { amb: { id: null, voice: null }, mus: { id: null, voice: null } }, want = { amb: null, mus: null, hold: false, soft: 1 }, FADE = { amb: 2.6, mus: 3.2 }, REST = [70, 130], CALM = { 'mus-map': 20, 'mus-gauntlet': 20 };   // CALM: so long you walk before the music of the road begins, or it would begin anew after every fight
+  const line = { amb: { id: null, voice: null }, mus: { id: null, voice: null } }, want = { amb: null, mus: null, hold: false, soft: 1 }, FADE = { amb: 4, mus: 3.2 }, REST = [70, 130], CALM = { 'mus-map': 20, 'mus-gauntlet': 20 };   // CALM: so long you walk before the music of the road begins, or it would begin anew after every fight
   function hush(L, secs) { const v = L.voice; L.voice = null; L.id = null; clearTimeout(L.next); if (!v || !ctx) return; v.dead = true; const t = ctx.currentTime; for (const p of v.parts) { p.g.gain.cancelScheduledValues(t); p.g.gain.setTargetAtTime(0, t, secs / 3); try { p.s.stop(t + secs * 1.6); } catch (e) { /* it has ended */ } } }
   function run(kind, id) { const L = line[kind]; if (L.id === id) return; hush(L, FADE[kind]); if (!id) return; L.id = id; const v = L.voice = { parts: [], dead: false };
     const once = kind === 'mus' && !want.hold; let n = 0;
@@ -135,8 +158,8 @@
   function look(S, v) { if (!any()) return; v = v || {}; const b = S ? snap(S, v) : null; if (was && b && was.run === b.run) changes(was, b, v); was = b;
     if (!S) { want.amb = null; want.mus = 'mus-title'; want.hold = true; }
     else if (S.over) { want.amb = null; want.mus = 'mus-death'; want.hold = false; }
-    else { const inside = INSIDE[v.sub] || null, home = LAND[v.land] || 'amb-heath', out = (LAND[v.land] && !['market-town', 'pilgrim-road', 'old-road', 'heath'].includes(v.land) ? home : GROUND[v.ground] || home), town = v.kind === 'town';
-      want.amb = v.trouble === 'siege' ? 'amb-siege' : v.trouble === 'fever' ? 'amb-plague' : v.fight ? out : v.camp ? 'amb-camp' : S.modal && inside || (town ? inside : null) || out;
+    else { const inside = INSIDE[v.sub] || null, home = LAND[v.land] || 'amb-heath', out = (LAND[v.land] && !['market-town', 'pilgrim-road', 'old-road', 'heath'].includes(v.land) ? home : GROUND[v.ground] || (v.coast ? 'amb-sea' : home)), wet = v.rain && WET.has(out) && has('amb-rain') ? 'amb-rain' : out, town = v.kind === 'town';
+      want.amb = v.trouble === 'siege' ? 'amb-siege' : v.trouble === 'fever' ? 'amb-plague' : v.fight ? wet : v.camp ? 'amb-camp' : S.modal && inside || (town ? inside : null) || wet;
       want.mus = v.fight ? (v.lord ? 'mus-lord' : 'mus-fight') : v.camp ? 'mus-camp' : town ? 'mus-town' : S.g ? 'mus-gauntlet' : 'mus-map'; want.hold = !!v.fight; }
     want.amb = want.amb && find(want.amb); want.mus = want.mus && find(want.mus); stage(); }
 
@@ -161,5 +184,5 @@
     doc.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('button, [role="button"]'); if (b && !b.disabled) play('button'); }, true);
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', panel); else panel(); }
 
-  root.GameSound = { play, fight, fall, look, road, measure, wake, set, find, blow, turn, KIN, STROKE, get state() { return { on: !!ctx && ctx.state, amb: line.amb.id, mus: line.mus.id, files: { amb: line.amb.voice && line.amb.voice.file, mus: line.mus.voice && line.mus.voice.file }, want: Object.assign({}, want), played: Object.assign({}, lastAt) }; } };
+  root.GameSound = { desk, rank, most, play, fight, fall, look, road, measure, wake, set, find, blow, turn, KIN, STROKE, get state() { return { on: !!ctx && ctx.state, amb: line.amb.id, mus: line.mus.id, files: { amb: line.amb.voice && line.amb.voice.file, mus: line.mus.voice && line.mus.voice.file }, want: Object.assign({}, want), played: Object.assign({}, lastAt) }; } };
 })(typeof window !== 'undefined' ? window : globalThis);

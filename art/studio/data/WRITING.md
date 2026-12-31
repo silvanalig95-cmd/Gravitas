@@ -169,6 +169,7 @@ place of the frame of the class. `close` is the frame of the class itself, word 
 | `detail` | One thing, or one hand with one small thing, fills the picture | nobody, a hand | hands with one object worked with `close` |
 | `above`, `through` | Straight down; out of the dark through an opening | anybody | no |
 | `sign`, `thing`, `trace`, `place` | A creature or the weather; an object; what was left behind; a building or country: for burdens, things, and states | nobody | no |
+| `ally` | An Ally: near and large, its head close below the upper edge, plain ground along the foot. The card must show who fights for you, and the words of an Ally are long: a beast that stands small in the middle of the picture is covered by them. Every Ally is painted like this, or as `person`, `close`, `deed`, or `below` | anybody | no |
 
 Read the frame of your shot before you write: your subject and setting are set into it, and the whole must read as one sentence.
 `node art/studio/data/check-prompts.js --show card/guard` prints it as it is sent. The frame's opening and your subject are the first sixty

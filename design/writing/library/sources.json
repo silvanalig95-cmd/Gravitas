@@ -1583,5 +1583,320 @@
 "url": "https://www.gutenberg.org/ebooks/2048",
 "text": "https://gutenberg.pglaf.org/cache/epub/2048/pg2048.txt",
 "rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "674",
+"short": "Plutarch’s Lives",
+"title": "Plutarch: Lives of the noble Grecians and Romans",
+"by": "Plutarch, translated by John Dryden and others, revised by Arthur Hugh Clough",
+"url": "https://www.gutenberg.org/ebooks/674",
+"text": "https://gutenberg.pglaf.org/cache/epub/674/pg674.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "2707",
+"short": "Herodotus 1",
+"title": "The History of Herodotus — Volume 1",
+"by": "Herodotus, translated by G. C. Macaulay",
+"url": "https://www.gutenberg.org/ebooks/2707",
+"text": "https://gutenberg.pglaf.org/cache/epub/2707/pg2707.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "4028",
+"short": "Cellini",
+"title": "The Autobiography of Benvenuto Cellini",
+"by": "Benvenuto Cellini, translated by John Addington Symonds",
+"url": "https://www.gutenberg.org/ebooks/4028",
+"text": "https://gutenberg.pglaf.org/cache/epub/4028/pg4028.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "4254",
+"short": "Aubrey, Miscellanies",
+"title": "Miscellanies Upon Various Subjects",
+"by": "John Aubrey",
+"url": "https://www.gutenberg.org/ebooks/4254",
+"text": "https://gutenberg.pglaf.org/cache/epub/4254/pg4254.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "5324",
+"short": "Were-Wolves",
+"title": "The Book of Were-Wolves",
+"by": "Sabine Baring-Gould",
+"url": "https://www.gutenberg.org/ebooks/5324",
+"text": "https://gutenberg.pglaf.org/cache/epub/5324/pg5324.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "5694",
+"short": "Paré, Journeys",
+"title": "The Harvard Classics Volume 38",
+"by": "Harvard Classics 38; the lines are from Ambroise Paré, Journeys in Diverse Places, translated by Stephen Paget",
+"url": "https://www.gutenberg.org/ebooks/5694",
+"text": "https://gutenberg.pglaf.org/cache/epub/5694/pg5694.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "10636",
+"short": "Marco Polo 1",
+"title": "The Travels of Marco Polo — Volume 1",
+"by": "Marco Polo and Rustichello of Pisa, translated by Henry Yule, edited by Henri Cordier",
+"url": "https://www.gutenberg.org/ebooks/10636",
+"text": "https://gutenberg.pglaf.org/cache/epub/10636/pg10636.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "12410",
+"short": "Marco Polo 2",
+"title": "The Travels of Marco Polo — Volume 2",
+"by": "Marco Polo and Rustichello of Pisa, translated by Henry Yule, edited by Henri Cordier",
+"url": "https://www.gutenberg.org/ebooks/12410",
+"text": "https://gutenberg.pglaf.org/cache/epub/12410/pg12410.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "15772",
+"short": "Machiavelli 1",
+"title": "Machiavelli, Volume I",
+"by": "Niccolò Machiavelli, translated by Peter Whitehorne and Edward Dacres",
+"url": "https://www.gutenberg.org/ebooks/15772",
+"text": "https://gutenberg.pglaf.org/cache/epub/15772/pg15772.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "28587",
+"short": "Ammianus",
+"title": "The Roman History of Ammianus Marcellinus",
+"by": "Ammianus Marcellinus, translated by C. D. Yonge",
+"url": "https://www.gutenberg.org/ebooks/28587",
+"text": "https://gutenberg.pglaf.org/cache/epub/28587/pg28587.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "32474",
+"short": "Bernal Díaz",
+"title": "The Memoirs of the Conquistador Bernal Diaz del Castillo, Vol 1 (of 2)",
+"by": "Bernal Díaz del Castillo, translated by John Ingram Lockhart, 1844",
+"url": "https://www.gutenberg.org/ebooks/32474",
+"text": "https://gutenberg.pglaf.org/cache/epub/32474/pg32474.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "33810",
+"short": "Gilbert, On the Magnet",
+"title": "On the magnet, magnetick bodies also, and on the great magnet the earth",
+"by": "William Gilbert, translated by Silvanus P. Thompson and others",
+"url": "https://www.gutenberg.org/ebooks/33810",
+"text": "https://gutenberg.pglaf.org/cache/epub/33810/pg33810.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "34110",
+"short": "Deadfalls and Snares",
+"title": "Deadfalls and Snares",
+"by": "A. R. Harding",
+"url": "https://www.gutenberg.org/ebooks/34110",
+"text": "https://gutenberg.pglaf.org/cache/epub/34110/pg34110.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "35474",
+"short": "The Shepherd’s Calendar",
+"title": "The Shepherd's Calendar. Volume I (of II)",
+"by": "James Hogg",
+"url": "https://www.gutenberg.org/ebooks/35474",
+"text": "https://gutenberg.pglaf.org/cache/epub/35474/pg35474.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "38404",
+"short": "Hearne’s Journey",
+"title": "A Journey from Prince of Wales's Fort in Hudson's Bay to the Northern Ocean in the Years 1769, 1770, 1771, 1772",
+"by": "Samuel Hearne (only Hearne’s own text used; the editor J. B. Tyrrell died in 1957)",
+"url": "https://www.gutenberg.org/ebooks/38404",
+"text": "https://gutenberg.pglaf.org/cache/epub/38404/pg38404.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "42959",
+"short": "Stow, Survey of London",
+"title": "The Survey of London",
+"by": "John Stow",
+"url": "https://www.gutenberg.org/ebooks/42959",
+"text": "https://gutenberg.pglaf.org/cache/epub/42959/pg42959.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "44125",
+"short": "Polybius 1",
+"title": "The Histories of Polybius, Vol. 1 (of 2)",
+"by": "Polybius, translated by Evelyn S. Shuckburgh",
+"url": "https://www.gutenberg.org/ebooks/44125",
+"text": "https://gutenberg.pglaf.org/cache/epub/44125/pg44125.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "44608",
+"short": "Bābur-nāma",
+"title": "The Bābur-nāma in English (Memoirs of Bābur)",
+"by": "Babur, Emperor of Hindustan, translated by Annette Susannah Beveridge",
+"url": "https://www.gutenberg.org/ebooks/44608",
+"text": "https://gutenberg.pglaf.org/cache/epub/44608/pg44608.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "48983",
+"short": "Sports and Pastimes",
+"title": "The Sports and Pastimes of the People of England",
+"by": "Joseph Strutt, edited by William Hone",
+"url": "https://www.gutenberg.org/ebooks/48983",
+"text": "https://gutenberg.pglaf.org/cache/epub/48983/pg48983.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "58530",
+"short": "English Wayfaring Life",
+"title": "English Wayfaring Life in the Middle Ages (XIVth Century)",
+"by": "J. J. Jusserand, translated by Lucy Toulmin Smith",
+"url": "https://www.gutenberg.org/ebooks/58530",
+"text": "https://gutenberg.pglaf.org/cache/epub/58530/pg58530.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "59489",
+"short": "Sergeant Bourgogne",
+"title": "Memoirs of Sergeant Bourgogne, 1812-1813",
+"by": "Adrien Bourgogne, edited by Paul Cottin",
+"url": "https://www.gutenberg.org/ebooks/59489",
+"text": "https://gutenberg.pglaf.org/cache/epub/59489/pg59489.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "60767",
+"short": "The Armourer and his Craft",
+"title": "The armourer and his craft from the XIth to the XVIth century",
+"by": "Charles John ffoulkes",
+"url": "https://www.gutenberg.org/ebooks/60767",
+"text": "https://gutenberg.pglaf.org/cache/epub/60767/pg60767.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "61751",
+"short": "The Book of the Sword",
+"title": "The Book of the Sword",
+"by": "Richard Francis Burton",
+"url": "https://www.gutenberg.org/ebooks/61751",
+"text": "https://gutenberg.pglaf.org/cache/epub/61751/pg61751.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "64257",
+"short": "Barents’s Voyages",
+"title": "The Three Voyages of William Barents to the Arctic Regions (1594, 1595, and 1596)",
+"by": "Gerrit de Veer, translated by William Phillip, edited by Charles T. Beke",
+"url": "https://www.gutenberg.org/ebooks/64257",
+"text": "https://gutenberg.pglaf.org/cache/epub/64257/pg64257.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "73559",
+"short": "Military and Religious Life in the Middle Ages",
+"title": "Military and religious life in the Middle Ages and at the period of the Renaissance",
+"by": "P. L. Jacob (Paul Lacroix)",
+"url": "https://www.gutenberg.org/ebooks/73559",
+"text": "https://gutenberg.pglaf.org/cache/epub/73559/pg73559.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "saga-viglund",
+"short": "The Story of Viglund the Fair",
+"title": "The Story of Viglund the Fair",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1875",
+"url": "https://sagadb.org/viglundar_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931"
+},
+{
+"id": "13363",
+"short": "The Parish Clerk",
+"title": "The Parish Clerk",
+"by": "P. H. Ditchfield",
+"url": "https://www.gutenberg.org/ebooks/13363",
+"text": "https://gutenberg.pglaf.org/cache/epub/13363/pg13363.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "47386",
+"short": "Yorkshire Oddities",
+"title": "Yorkshire Oddities, Incidents, and Strange Events",
+"by": "S. Baring-Gould",
+"url": "https://www.gutenberg.org/ebooks/47386",
+"text": "https://gutenberg.pglaf.org/cache/epub/47386/pg47386.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "32614",
+"short": "Diary of a Resurrectionist",
+"title": "The Diary of a Resurrectionist, 1811-1812",
+"by": "James Blake Bailey",
+"url": "https://www.gutenberg.org/ebooks/32614",
+"text": "https://gutenberg.pglaf.org/cache/epub/32614/pg32614.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "1150",
+"short": "Saxo Grammaticus",
+"title": "The Danish History, Books I-IX",
+"by": "Saxo Grammaticus, translated by Oliver Elton",
+"url": "https://www.gutenberg.org/ebooks/1150",
+"text": "https://www.gutenberg.org/cache/epub/1150/pg1150.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "29117",
+"short": "Bygone Punishments",
+"title": "Bygone Punishments",
+"by": "William Andrews",
+"url": "https://www.gutenberg.org/ebooks/29117",
+"text": "https://gutenberg.pglaf.org/cache/epub/29117/pg29117.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "18985",
+"short": "Franklin, Polar Sea 2",
+"title": "Narrative of a Journey to the Shores of the Polar Sea, in the years 1819-20-21-22, Volume 2",
+"by": "John Franklin",
+"url": "https://www.gutenberg.org/ebooks/18985",
+"text": "https://gutenberg.pglaf.org/cache/epub/18985/pg18985.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "32475",
+"short": "Bernal Díaz 2",
+"title": "The Memoirs of the Conquistador Bernal Diaz del Castillo, Vol 2 (of 2)",
+"by": "Bernal Díaz del Castillo, translated by John Ingram Lockhart",
+"url": "https://www.gutenberg.org/ebooks/32475",
+"text": "https://gutenberg.pglaf.org/cache/epub/32475/pg32475.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "4200",
+"short": "Pepys",
+"title": "The Diary of Samuel Pepys — Complete",
+"by": "Samuel Pepys, transcribed by Mynors Bright, edited by Henry B. Wheatley",
+"url": "https://www.gutenberg.org/ebooks/4200",
+"text": "https://gutenberg.pglaf.org/cache/epub/4200/pg4200.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "12135",
+"short": "Labat, The Art of Fencing",
+"title": "The Art of Fencing; Or, The Use of the Small Sword",
+"by": "Labat, translated by Andrew Mahon",
+"url": "https://www.gutenberg.org/ebooks/12135",
+"text": "https://gutenberg.pglaf.org/cache/epub/12135/pg12135.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
 }
 ]

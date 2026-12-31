@@ -84,6 +84,10 @@ its icon, a kind, one or more paragraphs, glossary words to list, a refusal in r
 The rule of the house: give `data-tip` only to card names, bold keywords, values with a symbol and underlined terms. Never to a panel, a
 picture or any large area, or something is always opening somewhere.
 
+**The box of a card** has two parts. Below the card (`.whole`) stand its kind, its rarity, and its flavour; beside it (`.side`) the explanations of its words, in as many columns as the screen has room for
+(`columns`), first the word that is the card's own kind. A long explanation has a short form for this box: the fields `brief` and `foeBrief` in `data/glossary.js`. A new keyword whose text is longer than
+two sentences needs a `brief`.
+
 `Kit.tip.hide()` closes it; `Kit.tip.off = true` silences all of them (while something plays); `Kit.tip.wait` is the delay in ms;
 `Kit.tip.use((spec, element) => html or null)` lets a page answer for specs of its own.
 
@@ -112,24 +116,34 @@ by hand.
 A town, a village, a gate, and a lone service open as one sheet with a list on the left and the open thing beside it (`PlaceView.make(env)`; block THE PLACE in
 `run-view.js`). Each row of the list has a large sign, one for each kind of place, and one short line; "In this town" stands apart from "Only today". The first
 thing one would come for is open at once, and a click, the arrow keys, or a number opens another.
+- **Where you can have nothing the row is dimmed and says why** (`lacking`, `.pl-row.none`): *You cannot pay*, *Nothing for you*, or *Taken*. It can still be opened. An offer you cannot pay is dimmed as well.
 - What is a trade shows its offers at once, cards for sale first. **What is a unique meeting shows only its line**: its choices come with the click.
-- **A painting is flavour here and never takes room from what is offered** (the designer's rule). Whoever it is stands whole in the top right corner of the open
-  thing (`soft()`, `.pl-soft.at`), 134 by 186, a place 222 by 152, in a gold frame on all four sides, its right edge in line with the offers below; the scroll bar runs in the margin beside
-  both. Nothing lies over it or under it, and no part of it is blown up. What is offered begins
-  below at full width. The town's own painting stands behind its name, at the head of the left column, and runs out into the sheet (`.pl-soft.town`). Every person
+- **A painting is flavour here and never takes room from what is offered** (the designer's rule). Whoever it is stands in the top right corner of the open
+  thing, as in every other window (`face()`, `Kit.scene`, below), its right edge in line with the offers; the scroll bar runs in the margin beside both. What is offered begins below at full width. The town's own painting stands behind its name, at the head of the left column, and runs out into the sheet (`.pl-soft.town`). Every person
   and every service, in a town or on the road, is drawn this one way.
 - Everything lies in one of the two columns: at the end of the left one stand the facts about the town (new offers, the weekday, Favour), or what you just got, and the way out.
 - **`signs.js`** draws the signs: gilt figures on dark enamel, for sizes from 40 pixels up. `Signs.html(kind, size)`. In a line of text the plain symbols of the kit stay (`Kit.icon`).
 - Tidings are the first thing shown and lie behind the button at the foot. The drafts and the choices: `design/place/`.
 
-#### What happens on the road: the panel at the right (run-view.js, `beside`)
+#### The picture of a window (`Kit.scene`, `sceneFit` in run-view.js, section THE PICTURE OF A WINDOW in run-view.css)
 
-An event on the map, and what comes of a choice, stand in the panel at the right, exactly over the map's own (`.rv.onmap.beside`). The map and the strip stay in sight. No sheet lies over the map.
+One look for every window that shows somebody or somewhere (the designer's choice, 31 December). The picture is always at the top right, whatever the window is: an event, what came of it, a meeting,
+a lead, a pursuer, the empty seat, a keeper, a stranger.
+- **Somebody** (`enemy`, `hero`, `figure`, `follower`) stands whole in the golden frame (`.k-scene.who`): nothing is cut off, and nothing lies over it.
+- **A place or an event** (`.k-scene.wide`) fills the corner, up to 700px wide, and runs out into the window at the left and at the foot. It may be cut there.
+- `Kit.scene(of, key)` gives the markup, or nothing where nothing is painted. The window reads the height from `--sh` (a frame) and `--wh` (a place); the words and the offers keep clear of it by themselves.
+- `sceneFit` lowers the picture by exactly what the window is too tall for the screen. Somebody stays in view down to 100px (84px over cards and gear). A place that would become a band lower than 200px lies beside the words only (`.flat`),
+  and is left out only where even that is too much (`.none`).
+- `windows.test.js` opens every event with its result and measures all of this at three sizes.
 
-- From the top: the picture as wide as the panel, with the title over its foot; two or three sentences; the choices under one another. Then, in the same panel, what came of the choice, with **Go on** at the foot.
-- What a choice asks and gives is written in lines there: the symbol, how much, of what. A chance (`65 in 100`), a test, and `If you win` stand before what they bring. Only a card you are handed, a piece, or a person keeps its picture. Cards you will choose from are named, not shown as backs. A requirement stands once, as its badge: the line `Needs …` of the hint is left out.
-- Cards or gear to choose from (`.rv-veil.spread`) lie on the map beside the panel, and the panel does not move.
-- `artFit` makes room where the window is low: first a lower picture (`low`), then tighter lines (`slim`), then no picture (`none`). All 109 events fit without scrolling down to 1366 x 768.
+#### What happens on the road: a window in the middle (run-view.js, `modal`)
+
+An event on the map, and what comes of a choice, open in the middle of the screen over a darkened map, so that it is plain that something waits for an answer. Only the page of the Ordeal stands beside
+the map (`.rv.onmap.beside`), because it asks for nothing.
+
+- From the top: where it happens, the title, two or three sentences; the picture at the right; the choices side by side. What came of the choice opens where the event stood: the same upper edge, the same width,
+  the same picture (`.after`, `ui.evat`).
+- A requirement stands once, as its badge: the line `Needs …` of the hint is left out.
 - A won fight with its spoils, the end of a lord, doors, and everything in the Gauntlet keep their sheet.
 - The menu names the works our borrowed lines are from: **Whose words these are** (`worksSheet`, from `DATA.works`, which `data/build.js` fills from the lines in use).
 
@@ -145,6 +159,10 @@ no room kept.
   its picture where there are several. The list of these pictures is written by `art/studio/data/make-assets.js`.
 - A person, on the sheet of an event (`who`), of a service, on a door and in the row of a service in a town: `figure/<id>` in the Plate
   frame (`Kit.plate('figure', id)`), the placeholder figure otherwise.
+- Where a painting of a person or a beast is cut to a smaller field, its figure stays in view (`aim` and `hold` in `kit.js`): `GRAVITAS_FOCUS`
+  (`data/focus.js`, made by `art/studio/figures/make.js`) says for each painting where its figure stands. A figure that fits stands in the middle of the
+  field, of one that does not the head and the upper part are shown. A picture without a mark is cut as before, a little above the middle.
+- An Ally's card shows who fights for you: its painting is moved up until the figure stands above the words (`.fig` in `kit.css`, in every edition).
 - A full screen lies before its picture, toned and darkened as the ground of a fight: `screen/title` (the title, and the wait for the
   map), `screen/heroes` (the choice of a character), `screen/death` (the end of a run), `screen/victory` (behind the sheets that follow a
   lord's fall). Where `screen/title` is painted the game opens with the title alone (the name, “Take the road”), and the choice of a
@@ -201,8 +219,12 @@ Things that give way when there is no room, so that nothing lies across anything
   `law`, which is the kit's framed block). A long law stands a little left of the middle rather than losing a word.
 - Under "Answered in kind" each attack card in your hand carries the Health it costs you (a red plate with a heart on its upper edge):
   the top bar gets the class `pen1` to `pen3` from `terms.penance`, and fight-view.css draws the plate on `.card.t-attack`.
-- The block beside your figure (`.gv-terms`) now holds only what the law does not say: a condition of the site ("The chosen ground"), or
-  terms that no land has set. The terms the law has set (`lawNow().keys`) are left out of it.
+- **The terms of this fight** stand in the head bar too, beside the law (`termsHtml`): a condition of the site ("The chosen ground"), or terms that no land has set. The terms the law has set
+  (`lawNow().keys`) are left out. `fitTop` sets a full bar closer in four steps (`f1` to `f4`) before a word would be cut. No block stands beside your figure any more.
+- **What the round brings besides damage** (`effects`, `.fxs`) stands on small plates beside the enemy's Guard: sign, number, one word (`+3 Rage`). What concerns you stands left of it, what concerns the
+  enemy right, and the pointer on a plate says the whole sentence (`fxTip`). What the numbers in the middle already show (your Guard blocks it, the Health you lose) is not said again. `fitFx` keeps the
+  plates off the Effort row and the piles.
+- **One upper line** (`rowTop` in `layout`): both paintings, the plates of your Rite and Ally, and the enemy's cards begin at the same height. `plates.test.js` measures it, and that nothing covers anything.
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
@@ -211,7 +233,7 @@ Things that give way when there is no room, so that nothing lies across anything
   this one, and their columns narrower. Room beside the enemy's picture is kept free for what it says, as long as that costs the cards next to nothing.
 - A voice line always stands in a box beside the speaker's picture (`voiceBox`): in the first free spot from the picture's head down, never above the
   picture or across it. In a round without a free spot it lies on the enemy's pile or on the small cards of next round. It goes by itself after 4 to 8.5
-  seconds, longer for longer lines (`SAY`), and does not come back.
+  seconds, longer for longer lines (`SAY`), and does not come back. While the pointer is on it, it stays (`held`), so that its source can be read.
 
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
@@ -257,8 +279,7 @@ card's text keeps a mechanic apart from its explanation, change the order of the
 
 **A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
 the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
-round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: whose it
-is, its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what
+round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what
 it will do when Ripe, one line that says what this round does to it (stands and counts, is Ripe when the round ends, or **breaks**: that line
 is red and comes from the forecast, `Fight.preview(S).field`), and the Release control. The control is a button, not a card: a click or the
 key `R`; it is gold when the Rite is Ripe, plain when it can be released early, and dimmed with the reason under it when the Rite is not Ripe
@@ -393,7 +414,7 @@ The rules are in `../ledger.js`; the design is `design/world/living/LEDGER.md`. 
 
 The rules are in `../wanderers.js`; the design is `design/world/living/WANDERERS.md`. `run-view.js` calls into it from one marked block (THE ROAD).
 
-- **A meeting** (`.wv-meet`): the picture at the left, running softly into the head; the kind with its sign, the name (its tip says what their round is), one line, what
+- **A meeting** (`.wv-meet`): the picture at the right (`Kit.scene`); the kind with its sign, the name (its tip says what their round is), one line, what
   they say, and what can be seen of them (Health, how they stand to you, how long they stay, where they go). Below, at most four rectangles in the form of the deeds.
   "Walk on" is always there and always free, and Escape does the same.
 - **A town** has a rectangle for each of at most two people who are here (`.wv-here`), with the signs of what can be done, and one small button to wait for somebody
@@ -413,7 +434,7 @@ The rules are in `../ways.js`; the design is `design/world/living/WAYS.md`. `run
 - **Off the road:** a site that no way leads to, but that can be reached over the open country, has the row with this one sign, and a button of its own (Enter).
 - **Who is after you** (`.wy-hunt`) has the frame of a meeting on the road: picture, what they are, your deed with its day, how they follow, and at most four rectangles. On the map a line in
   their colour runs along your own trail to where they are, with the days beside it; below the strip a small sign opens the sheet again.
-- **A lead** (`.wy-lead`): whoever knows more stands at the left like a meeting; the place itself lies wide across the head of the sheet and passes softly into it. What was told stands on the sheet
+- **A lead** (`.wy-lead`): whoever knows more stands in the frame at the right; the place itself runs into the window from the same corner (`Kit.scene`). What was told stands on the sheet
   where you heard it (`.wy-told`), with nothing to answer. On the map the sign of a lead stands beside whoever knows more, and later at the place itself, tied to its site by a dotted line.
 - **Pictures:** `enemy/h-<id>`, `figure/lead-<id>`, `place/lead-<id>`; until one is painted, the picture that stands in (`look`, `stand`, `art`), and then the drawn figure.
 - **Signs:** `m-march`, `m-forced`, `m-night`, `m-cart`, `m-off`; `g-narrow`, `g-holy`, `g-hold`, `g-cover`, `g-height`, `g-open` for the ground; `lead` and `hunter`.
@@ -423,7 +444,7 @@ The rules are in `../ways.js`; the design is `design/world/living/WAYS.md`. `run
 The rules are in `../realms.js`; the design is `design/world/living/REALMS.md`. `run-view.js` calls into it from one marked block (THE REALMS), `map-view.js` for the sign of a land (`view.landMark`),
 `ledger-view.js` for the page of a realm (`RealmsView.leaf`).
 
-- **The empty seat** (`.rl-seat`) has the frame of the end of a lead: the seat lies wide across the head and passes softly into it. Three or four rectangles, each in the same three parts: *At once*,
+- **The empty seat** (`.rl-seat`) has the form of the end of a lead: the seat runs into the window from the top right corner. Three or four rectangles, each in the same three parts: *At once*,
   *From now on* (the whole rule on the pointer), *Ahead*, and below them how the strength of the realms moves. It cannot be closed. On a low screen (860 pixels) the head gives way.
 - **Wardens** (`.rl-post`) stand at the left like a meeting on the road, with four rectangles, and *Turn back* (Escape).
 - **A band** (`.rl-band`) on the sheet of a fight or of an answer says what it did for the land: so many of five, or the rule that holds from now on. There is no sheet of its own for it.

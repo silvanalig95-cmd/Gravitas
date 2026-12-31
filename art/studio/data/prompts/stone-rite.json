@@ -56,7 +56,7 @@
   "mood": "Planted before anyone counted years, and never pruned. Flat grey daylight on white blossom and black thorn."
  },
  "card/nr_boar": {
-  "shot": "sign",
+  "shot": "ally",
   "who": "nobody",
   "light": "dawn",
   "subject": "a huge wild boar with a ridge of black bristles along its back and curved yellow tusks, bursting head-on out of tall brown bracken at a run, its head low and clods of earth flying behind it",
@@ -64,11 +64,11 @@
   "mood": "Nobody called it. It came, and it is not stopping. Cold yellow first light on wet bristles."
  },
  "card/nr_brock": {
-  "shot": "close",
+  "shot": "ally",
   "who": "one",
   "light": "dusk",
-  "subject": "an old badger with a broad black-and-white striped head and a heavy grey body, standing square in the mouth of its sett and showing its teeth, and five paces behind it a small woman in a long undyed grey wool cloak with its hood up sitting calmly on the bank",
-  "setting": "under the roots of an old hedge bank, with a dull red dusk sky between bare branches",
+  "subject": "an old badger with a broad black-and-white striped head and a heavy grey body, seen from the front, standing square in the mouth of its sett and showing its teeth",
+  "setting": "under the thick roots of an old hedge bank, with a dull red dusk sky between bare branches",
   "mood": "It gives no ground and asks for none. Dull red dusk light on a striped head."
  },
  "card/nr_hide": {
@@ -160,7 +160,7 @@
   "mood": "It took the road, the wall, and the man reading the boundary. Dull grey light on falling earth."
  },
  "card/nr_hind": {
-  "shot": "sign",
+  "shot": "ally",
   "who": "nobody",
   "light": "night",
   "subject": "a white hind, slender and pale as milk, standing quite still between dark tree trunks with her head turned to look straight at us, her breath a faint cloud",

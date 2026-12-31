@@ -1450,5 +1450,894 @@
 "text": "When she is taken with nets, unless men get to her at once, she tears them with her teeth, and delivers herself out of them.",
 "original": "when she is taken with nets unless men get to her at once she rendeth them with her teeth and delivereth herself out of them",
 "source": "43452"
+},
+{
+"at": "foes/champion/line",
+"text": "The big man let himself fall upon the little one, and put his elbow in the pit of his stomach, and killed him.",
+"original": "the big man let himself fall upon the little, and in falling put his elbow upon the pit of his stomach, and burst his heart, and killed him stark dead",
+"source": "5694"
+},
+{
+"at": "foes/champion/line",
+"text": "The sport was not ended until one or other had a leg or arm broken, or the shoulder or hip put out.",
+"original": "the sport was not ended but that one or other had a leg or arm broken, or the shoulder or hip dislocated",
+"source": "5694"
+},
+{
+"at": "cards/s_count3/flavour",
+"text": "He gave one of his fellows a blow on the head with a halberd, down into the brain, yet the man did not fall.",
+"original": "gave one of his fellows a blow on the head with a halbard, penetrating to the left ventricle of the brain; yet the man did not fall to the ground",
+"source": "5694"
+},
+{
+"at": "cards/s_secondpass/flavour",
+"text": "We passed over the dead bodies, and some not yet dead, hearing them cry under our horses’ feet.",
+"original": "passed over the dead bodies, and some not yet dead, hearing them cry under our horses' feet",
+"source": "5694"
+},
+{
+"at": "foes/h-bastane/line",
+"text": "He made him pull off his stockings, and seeing his clean legs and feet, knew he was one to pay a good ransom.",
+"original": "he made him pull off his stockings, and seeing his clean legs and feet, and his fine white stockings, knew he was one to pay a good ransom",
+"source": "5694"
+},
+{
+"at": "cards/s_worthalive/flavour",
+"text": "They took a few men, hoping to have ransom for them. If they saw they could not get it, they put them to death.",
+"original": "they took a few men, hoping to have ransom for them. ... If they saw they could not get it, they cruelly put them to death in cold blood",
+"source": "5694"
+},
+{
+"at": "cards/s_calledup/flavour",
+"text": "They answered him that these were all poor soldiers. Then, he said, it was no great loss if they died.",
+"original": "answer was made to him \"They were all poor soldiers.\" Then said he, \"It was no great loss if they died,\"",
+"source": "5694"
+},
+{
+"at": "foes/wallcaptain/line",
+"text": "The enemy had no sooner broken down the wall than they found behind it a yet stronger rampart.",
+"original": "the enemy had no sooner broken down the wall than they found behind it a yet stronger rampart",
+"source": "5694"
+},
+{
+"at": "foes/wallcaptain/turnLine",
+"text": "They answered that he should never take them, unless it were piecemeal.",
+"original": "they made answer that he should never take them, unless it were piecemeal",
+"source": "5694"
+},
+{
+"at": "foes/r-lamidor/line",
+"text": "“I swear to God, within eight days I will set you on horseback, lance in hand, provided nobody touches you but I alone.”",
+"original": "I swear to God, before eight days I will set you on horseback, lance in hand, provided none touch you but I alone",
+"source": "5694"
+},
+{
+"at": "cards/s_bleedyou/flavour",
+"text": "I drew five basins of blood from his right arm, considering his youth.",
+"original": "I drew five basons of blood from his right arm, considering his youth",
+"source": "5694"
+},
+{
+"at": "foes/knifeman/turnLine",
+"text": "And then he went up to them and cut their throats, gently, and without ill will toward them.",
+"original": "And then he went up to them and cut their throats, gently, and without ill will toward them.",
+"source": "5694"
+},
+{
+"at": "cards/s_everyman/flavour",
+"text": "The women were to throw billets, tables, benches, and stools from their windows, to dash out the enemy’s brains.",
+"original": "the women to pull up the streets, and throw from their windows billets, tables, trestles, benches, and stools, to dash out the enemy's brains",
+"source": "5694"
+},
+{
+"at": "cards/s_eventrade/flavour",
+"text": "The more dead, the fewer enemies.",
+"original": "The more dead, the fewer enemies",
+"source": "5694"
+},
+{
+"at": "cards/e_goinpeace/flavour",
+"text": "The priest stayed with him till death, and seized his purse, for fear another man should take it.",
+"original": "The priest stayed with him till death, and seized his purse, for fear another man should take it",
+"source": "5694"
+},
+{
+"at": "foes/chainbear/line",
+"text": "One day the bear escaped and ran on to the moor. Everybody scattered, and several dogs were killed before it was caught.",
+"original": "One day the bear escaped and ran on to the moor; everybody scattered in all directions, and several dogs were killed before the bear was caught.",
+"source": "13363"
+},
+{
+"at": "foes/chainbear/line",
+"text": "After it had been baited, and had destroyed four dogs, he took it something to eat, but it would not touch the meat.",
+"original": "after it had been baited and had destroyed four dogs, he took it something to eat, but it would not touch the meat",
+"source": "47386"
+},
+{
+"at": "foes/shewolf/line",
+"text": "At midnight there came an old she-wolf out of the forest to them, as they sat in the stocks. She was huge and grim.",
+"original": "at midnight there came an old she-wolf out of the forest to them, as they sat in the stocks, and she was both huge and grimly",
+"source": "5324"
+},
+{
+"at": "foes/shroudweaver/line",
+"text": "Men’s heads were the weights, and men’s entrails were the warp and weft. A sword was the shuttle, and the reels were arrows.",
+"original": "Men's heads were the weights, but men's entrails were the warp and weft, a sword was the shuttle, and the reels were arrows.",
+"source": "597"
+},
+{
+"at": "foes/crossbowmen/line",
+"text": "Their bows were bent and their arrows fitted, so that if there was need, they should not spare their enemies.",
+"original": "with bows bent and arrows fitted, so that if there was necessity, they should not spare their enemies",
+"source": "wendover-2"
+},
+{
+"at": "foes/tourney/turnLine",
+"text": "Having broken both their lances, they drew their swords, and fought blade to blade.",
+"original": "Having broken both their lances, they drew their swords, and fought blade to blade.",
+"source": "5160"
+},
+{
+"at": "foes/mdogs/line",
+"text": "If there was a cottage, dogs, like wolves for hunger and fierceness, were baying round it.",
+"original": "if there was a cottage, dogs, like wolves for hunger and fierceness, were baying round it",
+"source": "1631"
+},
+{
+"at": "foes/resurrection/line",
+"text": "They had a peculiar way of using their spades, so that the gravel was thrown out of the grave quite noiselessly.",
+"original": "the resurrection-men had a peculiar way of using their spades, so that the gravel was thrown out of the grave quite noiselessly",
+"source": "32614"
+},
+{
+"at": "foes/resurrection/line",
+"text": "For this body they asked twelve guineas, but ultimately agreed to bring it in for nine.",
+"original": "For this body they asked 12 guineas, but ultimately agreed to bring it in for 9 guineas.",
+"source": "32614"
+},
+{
+"at": "foes/wulfrun/turnLine",
+"text": "He had no sooner entered than he heard the door locked behind him.",
+"original": "he opened a door, and Sainte-Croix had no sooner entered than he heard it locked behind him",
+"source": "2760"
+},
+{
+"at": "foes/reeves-champion/turnLine",
+"text": "He had grasped his sword with both hands, heedless of his shield.",
+"original": "heedless of his shield, had grasped his sword with both hands",
+"source": "1150"
+},
+{
+"at": "foes/reavers/turnLine",
+"text": "He cast his shield on his back, and, grasping his halberd with both hands, bounded forward, dealing cut and thrust on either side.",
+"original": "he cast his shield on his back, and, grasping his halberd with both hands, bounded forward dealing cut and thrust on either side",
+"source": "egil"
+},
+{
+"at": "foes/deacon/turnLine",
+"text": "Before he had spoken, all the people cried out together.",
+"original": "before he had spoken all the people cried out together",
+"source": "robinson-readings-1"
+},
+{
+"at": "foes/headsman/turnLine",
+"text": "The headsman had to follow her about the scaffold, and fetch off her grey head slovenly, as he could.",
+"original": "the headsman had to follow her about the scaffold, and to 'fetch-off' her grey head 'slovenly' as he could",
+"source": "29117"
+},
+{
+"at": "cards/s_heft/flavour",
+"text": "He raised the axe high in the air, but then, checking himself, suddenly lowered it.",
+"original": "raised the axe high in the air, but then checking himself suddenly lowered it",
+"source": "29117"
+},
+{
+"at": "foes/unabsolved/line",
+"text": "The charter of absolution was laid upon its breast, and the tomb closed once more, and he was never more seen to wander.",
+"original": "the charter of absolution having been deposited upon its breast, and the tomb once more closed, he was thenceforth never more seen to wander",
+"source": "newburgh"
+},
+{
+"at": "foes/twiceburied/line",
+"text": "He compelled him to seek his own tomb again, which opened of its own accord, and received its guest, and closed again.",
+"original": "compelled him to seek his own tomb again ; which opening of its own accord, and receiving its guest from the advance of the pursuer, immediately appeared to close again",
+"source": "newburgh"
+},
+{
+"at": "foes/secondshadow/line",
+"text": "There appeared a second, its equal in size, nor was it easy to discern which of them was the true one.",
+"original": "a second, its equal in size and brilliancy. Nor was it easy to discern which of them was the true one",
+"source": "newburgh"
+},
+{
+"at": "foes/secondshadow/line",
+"text": "He saw the shadow of a man cast on the water, and sprang up at once.",
+"original": "Grim saw the shadow of a man cast on the water, and springs up at once.",
+"source": "17803"
+},
+{
+"at": "foes/arnfrost/line",
+"text": "The cracking of the ice was so loud during the night as to resemble thunder, and the wolves howled around us.",
+"original": "The cracking of the ice was so loud during the night as to resemble thunder, and the wolves howled around us.",
+"source": "18985"
+},
+{
+"at": "foes/arnfrost/line",
+"text": "It was then so cold, that two of the party were frozen almost immediately about the face and ears.",
+"original": "It was then so cold, that two of the party were frozen almost immediately about the face and ears.",
+"source": "18985"
+},
+{
+"at": "foes/h-cynewulf/line",
+"text": "He would often walk barefoot of a night in snow and frost.",
+"original": "He would often walk bare-foot of a night in snow and frost.",
+"source": "origines-islandicae"
+},
+{
+"at": "foes/changeling/line",
+"text": "A girl child, one year and a half old or thereabouts, was found in her swaddling clothes, laid at the lady’s gate.",
+"original": "A woman child, of the age of one year and a half or thereabouts, being found in her swadlinge clothes, layed at the Ladye Coopers gate",
+"source": "parish-registers"
+},
+{
+"at": "foes/spademan/line",
+"text": "This man carried, or helped to carry, all the dead to their graves who were buried in that large parish.",
+"original": "This man carried, or assisted to carry, all the dead to their graves which were buried in that large parish",
+"source": "376"
+},
+{
+"at": "foes/ninthnight/line",
+"text": "They were shut up in their houses, the prisoners of darkness, and fettered with the bonds of a long night.",
+"original": "they being shut up in their houses, the prisoners of darkness, and fettered with the bonds of a long night",
+"source": "124"
+},
+{
+"at": "foes/ninthnight/line",
+"text": "They did not see one another, and nobody rose from his place for three days.",
+"original": "They saw not one another, neither rose any from his place for three days",
+"source": "10"
+},
+{
+"at": "foes/ninthnight/line",
+"text": "There never comes a day so bright but that the stars in the sky are visible at midday as at midnight.",
+"original": "there never comes a day so bright up north in Vaag or at Andenes in Halogaland but that the stars in the sky are visible at midday as at midnight",
+"source": "61264"
+},
+{
+"at": "foes/tallowmaker/line",
+"text": "For want of oil, we dressed the wounds of our men with the fat of a corpulent man who had been killed.",
+"original": "for want of oil we dressed the wounds of our men with the fat of a corpulent Indian who had been killed",
+"source": "32474"
+},
+{
+"at": "foes/crossbowmen/line",
+"text": "The crossbowmen swore they would in future not shoot another arrow unless its point was made of pure gold.",
+"original": "the crossbow-men swore they would for the future not shoot another arrow unless its point was made of pure gold",
+"source": "32475"
+},
+{
+"at": "foes/captain/turnLine",
+"text": "He commanded the large horn to be sounded, which was always a signal that he allowed his men no choice but death or victory.",
+"original": "commanded the large horn to be sounded, which was always a signal to his troops that he allowed them no choice but death or victory",
+"source": "32475"
+},
+{
+"at": "foes/duellist/line",
+"text": "She had fought more than twenty serious duels, and had always come off with honour.",
+"original": "he had fought more than twenty serious duels and had always come off with honour",
+"source": "4028"
+},
+{
+"at": "cards/s_knifecloak/flavour",
+"text": "With great address I stole up to him, holding a large dagger, and dealt him a back-handed stroke.",
+"original": "With great address I stole up to him, holding a large Pistojan dagger, and dealt him a back-handed stroke",
+"source": "4028"
+},
+{
+"at": "cards/e_wildswing/flavour",
+"text": "Raging like a mad bull, I flung four or five to the earth, and fell down with them myself.",
+"original": "raging like a mad bull, I flung four or five to the earth, and fell down with them myself",
+"source": "4028"
+},
+{
+"at": "foes/crows/line",
+"text": "Him that dies in the city shall the dogs eat, and him that dies in the fields shall the fowls of the air eat.",
+"original": "Him that dieth of Baasha in the city shall the dogs eat; and him that dieth of his in the fields shall the fowls of the air eat.",
+"source": "10"
+},
+{
+"at": "cards/s_tribute/flavour",
+"text": "He went about exacting tribute of the cities, and demanding their money to such a degree as they were not able to bear.",
+"original": "went about exacting tribute of the cities, and demanding their money to such a degree as they were not able to bear",
+"source": "2850"
+},
+{
+"at": "foes/weepingsaint/turnLine",
+"text": "The statue had, on a fine, still day, turned round from the west and faced the east.",
+"original": "a statue of the sainted Julius on the island in the Tiber had, on a fine, still day, turned round from the west and faced the east",
+"source": "16927"
+},
+{
+"at": "foes/palesaint/turnLine",
+"text": "The image endured this for a long time, but at length struck the king with its foot, so that he fell backwards.",
+"original": "the image endured this for a long time, but at length struck the king with its foot in such a manner that he fell backwards",
+"source": "50778"
+},
+{
+"at": "cards/s_stonehand/flavour",
+"text": "He saw the finger of the statue clenched fast in the palm, and was unable to force it off or to break it.",
+"original": "he saw the finger of the statue clenched fast in the palm. Finding, after many attempts, that he was unable either to force it off, or to break the finger",
+"source": "50778",
+"instead": true
+},
+{
+"at": "foes/r-pravel/line",
+"text": "Their army, everything, was destroyed, and few out of many returned home.",
+"original": "their fleet, their army, everything was destroyed, and few out of many returned home",
+"source": "7142"
+},
+{
+"at": "foes/r-faucane/line",
+"text": "He is one of the noblest that I ever saw hold sword in hand, and the most courteous knight in his fighting.",
+"original": "he is one of the noblest knights that ever I saw hold spear or sword in hand, and the most courteoust knight in his fighting",
+"source": "1251"
+},
+{
+"at": "cards/s_afteryou/flavour",
+"text": "Of his courtesy he passed on, and held back his hand until his enemy had recovered his seat.",
+"original": "Of his courtesy the prince passed on, and refrained his hand until his enemy had recovered his seat.",
+"source": "11417"
+},
+{
+"at": "foes/choirbelow/turnLine",
+"text": "I actually felt the earth vibrate under my ear as the hollow bell threw its sullen sound over the land.",
+"original": "I actually felt the earth vibrate under my ear as the hollow bell threw over the land its sullen sound",
+"source": "47386"
+},
+{
+"at": "foes/flintthree/turnLine",
+"text": "When his men knew that he had fallen, they threw away their shields, slashed with both hands, and cared nothing for life.",
+"original": "When his men knew he had fallen they rowed with all their might against the enemy, threw away their shields, slashed with both hands, and cared not for life.",
+"source": "598"
+},
+{
+"at": "cards/e_visor/flavour",
+"text": "He used always to go into battle with his visor raised. That is why the lance passed right out on the other side.",
+"original": "He was used to go into battle always with his vizard raised: that is why the lance passed right out on the other side.",
+"source": "5694"
+},
+{
+"at": "cards/s_crownfall/flavour",
+"text": "The crown is fallen from our head. Woe to us, that we have sinned.",
+"original": "The crown is fallen from our head: woe unto us, that we have sinned!",
+"source": "10"
+},
+{
+"at": "cards/s_takeiton/flavour",
+"text": "He shall bear upon him all their iniquities, to a land not inhabited.",
+"original": "shall bear upon him all their iniquities unto a land not inhabited",
+"source": "10"
+},
+{
+"at": "cards/e_corpsebread/flavour",
+"text": "It shall be to them as the bread of mourners. All that eat of it shall be polluted.",
+"original": "shall be unto them as the bread of mourners; all that eat thereof shall be polluted",
+"source": "10"
+},
+{
+"at": "cards/s_entered/flavour",
+"text": "You write bitter things against me, and make me answer for the sins of my youth.",
+"original": "thou writest bitter things against me, and makest me to possess the iniquities of my youth",
+"source": "10"
+},
+{
+"at": "foes/fallen-paladin/turnLine",
+"text": "The light shall be dark in his house, and his candle shall be put out with him.",
+"original": "The light shall be dark in his tabernacle, and his candle shall be put out with him",
+"source": "10"
+},
+{
+"at": "cards/s_light/flavour",
+"text": "When his candle shone upon my head, and when by his light I walked through darkness.",
+"original": "When his candle shined upon my head, and when by his light I walked through darkness",
+"source": "10"
+},
+{
+"at": "cards/sn_reap/flavour",
+"text": "They are taken out of the way as all others, and cut off as the tops of the ears of corn.",
+"original": "are taken out of the way as all other, and cut off as the tops of the ears of corn",
+"source": "10"
+},
+{
+"at": "foes/lastlord/line",
+"text": "Your country is desolate, your cities are burned with fire.",
+"original": "Your country is desolate, your cities are burned with fire",
+"source": "10"
+},
+{
+"at": "cards/s_nameknown/flavour",
+"text": "I know where you live, and your going out, and your coming in.",
+"original": "I know thy abode, and thy going out, and thy coming in",
+"source": "10"
+},
+{
+"at": "cards/s_bothcheeks/flavour",
+"text": "He gives his cheek to him that strikes him. He is filled full with reproach.",
+"original": "He giveth his cheek to him that smiteth him: he is filled full with reproach",
+"source": "10"
+},
+{
+"at": "foes/palerider/turnLine",
+"text": "There is but a step between me and death.",
+"original": "there is but a step between me and death",
+"source": "10"
+},
+{
+"at": "foes/trialchampion/line",
+"text": "I defy you all this day. Give me a man, that we may fight together.",
+"original": "I defy the armies of Israel this day; give me a man, that we may fight together",
+"source": "10"
+},
+{
+"at": "cards/s_delighted/flavour",
+"text": "Eat and drink, he says to you, but his heart is not with you.",
+"original": "Eat and drink, saith he to thee; but his heart is not with thee",
+"source": "10"
+},
+{
+"at": "cards/x_shakeoff/flavour",
+"text": "He broke the cords, as a thread of tow is broken when it touches the fire.",
+"original": "he brake the withs, as a thread of tow is broken when it toucheth the fire",
+"source": "10",
+"instead": true
+},
+{
+"at": "foes/drunkknight/turnLine",
+"text": "He awoke as one out of sleep, and like a mighty man that shouts by reason of wine.",
+"original": "awaked as one out of sleep, and like a mighty man that shouteth by reason of wine",
+"source": "10"
+},
+{
+"at": "foes/grave-bride/turnLine",
+"text": "Can a maid forget her ornaments, or a bride her dress?",
+"original": "Can a maid forget her ornaments, or a bride her attire?",
+"source": "10"
+},
+{
+"at": "foes/ferryman/turnLine",
+"text": "Between us and you there is a great gulf fixed, so that they who would pass from here to you cannot.",
+"original": "between us and you there is a great gulf fixed: so that they which would pass from hence to you cannot",
+"source": "10"
+},
+{
+"at": "cards/x_kickstones/flavour",
+"text": "He has cast down the altar, and he has cut down the grove that was by it.",
+"original": "he hath cast down the altar of Baal, and because he hath cut down the grove that was by it",
+"source": "10"
+},
+{
+"at": "foes/tithebeast/line",
+"text": "There were spent upon him every day twelve great measures of fine flour, and forty sheep, and six vessels of wine.",
+"original": "upon him every day twelve great measures of fine flour, and forty sheep, and six vessels of wine",
+"source": "124"
+},
+{
+"at": "foes/tithebeast/line",
+"text": "Do you not see how much he eats and drinks every day?",
+"original": "seest thou not how much he eateth and drinketh every day?",
+"source": "124"
+},
+{
+"at": "foes/sergeant/line",
+"text": "In the shield of the sergeant, which was brought to him, were found two hundred and thirty holes.",
+"original": "in the shield of the centurion Scaeva, which was brought to him, were found two hundred and thirty holes",
+"source": "10657"
+},
+{
+"at": "cards/s_foreclose/flavour",
+"text": "It became a debate among the advocates, whether a dead body could be arrested and stopped from burial on account of debt.",
+"original": "it became a debate among the advocates in the Court of Session, whether a dead body could be arrested and stopped from interment on account of debt",
+"source": "73695"
+},
+{
+"at": "cards/s_holdunder/flavour",
+"text": "He sprang into the water, and swam to the man, seized him, and pressed him under the water, and held him there.",
+"original": "sprang into the water, and swam to the Icelander, seized him, and pressed him under the water, and held him there",
+"source": "598"
+},
+{
+"at": "cards/s_holdunder/flavour",
+"text": "He seizes hold of his foot, and dives with him under water.",
+"original": "seizes hold of his foot, and dives with him under water",
+"source": "598"
+},
+{
+"at": "cards/s_weep/flavour",
+"text": "She kissed him, and blessed him, turned her back and wept, and went her way, leaving the child weeping as fast.",
+"original": "she kissed him, and blessed him, turned her back and wept, and went her way, leauing the child weeping as fast",
+"source": "sanctuaries"
+},
+{
+"at": "cards/s_greenwood/flavour",
+"text": "About two in the morning they felt themselves almost choked with smoke.",
+"original": "about two in the morning they felt themselves almost choked with smoke",
+"source": "4200"
+},
+{
+"at": "cards/x_points/flavour",
+"text": "They righted their shields, and took new spears and set them on their thighs, and stood still like a clump of wood.",
+"original": "righted their shields, and took new spears and set them on their thighs, and stood still as it had been a plump of wood",
+"source": "1251",
+"instead": true
+},
+{
+"at": "cards/e_wallpikes/flavour",
+"text": "The pikes are so very sharp and hard that they will pierce the strongest shield, and cut like a razor.",
+"original": "The pikes are so very sharp and hard that they will pierce the strongest shield, and cut like a razor",
+"source": "32474"
+},
+{
+"at": "cards/s_everyknot/flavour",
+"text": "The cord, with several names wrapped round it, will of itself be tied into several strange knots.",
+"original": "By the Turning of the Cord with several names wrapped round the same, which with certain repetitions will of it self be tyed into several strange knots",
+"source": "60766",
+"instead": true
+},
+{
+"at": "cards/s_gauntlet/flavour",
+"text": "He cast his glove to any that would fight in her name.",
+"original": "cast his glove to her or to any that would fight in her name",
+"source": "1252"
+},
+{
+"at": "cards/s_headcount/flavour",
+"text": "He would give them thirty crowns down for their prisoner. They agreed gladly, nor did they know his value.",
+"original": "he would give them thirty crowns down for their prisoner: they agreed gladly, for they had no place to keep him, nor food for him, nor did they know his value",
+"source": "5694"
+},
+{
+"at": "cards/s_march/flavour",
+"text": "The roads were all paved with dead bodies.",
+"original": "the roads were all paved with dead bodies",
+"source": "5694"
+},
+{
+"at": "foes/r-basilene/line",
+"text": "The abbey of nuns was also burned by a man who feared neither God nor man.",
+"original": "The abbey of nuns at Warewell was also burned by one William de Ipres, an abandoned character who feared neither God nor man",
+"source": "50778"
+},
+{
+"at": "foes/tenant/line",
+"text": "In that very street a general watch was kept in every house, each being fearful of his approach unawares.",
+"original": "in that very street a general watch was kept in every house, each being fearful of his approach unawares",
+"source": "newburgh"
+},
+{
+"at": "foes/lastlord/turnLine",
+"text": "He cried: Cause every man to go out from me. And there stood no man with him.",
+"original": "he cried, Cause every man to go out from me. And there stood no man with him",
+"source": "10"
+},
+{
+"at": "foes/creditor/turnLine",
+"text": "The judgement was set, and the books were opened.",
+"original": "the judgment was set, and the books were opened",
+"source": "10"
+},
+{
+"at": "foes/finder/turnLine",
+"text": "He closed the book, and gave it back to the servant, and the eyes of all were fastened on him.",
+"original": "he closed the book, and he gave it again to the minister, and sat down. And the eyes of all them that were in the synagogue were fastened on him",
+"source": "10"
+},
+{
+"at": "foes/oathbreaker/turnLine",
+"text": "He has put forth his hands against those who were at peace with him. He has broken his covenant.",
+"original": "He hath put forth his hands against such as be at peace with him: he hath broken his covenant",
+"source": "10"
+},
+{
+"at": "foes/chaincaptain/turnLine",
+"text": "They had no power to flee this way or that way.",
+"original": "they had no power to flee this way or that way",
+"source": "10"
+},
+{
+"at": "foes/cult-hierophant/line",
+"text": "He observed times, and used enchantments, and dealt with familiar spirits and wizards.",
+"original": "observed times, and used enchantments, and dealt with familiar spirits and wizards",
+"source": "10"
+},
+{
+"at": "foes/deacon/line",
+"text": "And they lived, and stood up upon their feet, an exceeding great army.",
+"original": "and they lived, and stood up upon their feet, an exceeding great army",
+"source": "10"
+},
+{
+"at": "foes/crossbride/line",
+"text": "She covered herself with a veil, and wrapped herself, and sat in an open place, which is by the way.",
+"original": "covered her with a vail, and wrapped herself, and sat in an open place, which is by the way",
+"source": "10"
+},
+{
+"at": "foes/namelender/line",
+"text": "Sell me this day your birthright.",
+"original": "Sell me this day thy birthright",
+"source": "10"
+},
+{
+"at": "foes/emptychoir/line",
+"text": "They roar and cry before their gods, as men do at the feast when one is dead.",
+"original": "They roar and cry before their gods, as men do at the feast when one is dead",
+"source": "124"
+},
+{
+"at": "foes/yearking/line",
+"text": "The first year they sacrifice oxen, but things do not mend. The next year, men. The third year they agree to sacrifice their king.",
+"original": "the first year they sacrifice oxen, but things do not mend; the next year they hold human sacrifices, but to no better purpose; the third year they agree to sacrifice their king",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "foes/yearking/turnLine",
+"text": "He took off his crown and laid it at the feet of the king’s son.",
+"original": "took off his crown and laid it at Sigurdr’s feet",
+"source": "icelandic-legends"
+},
+{
+"at": "foes/nightmill/line",
+"text": "Whichever way he turned it, and however much he tried, it was no good. The mill kept grinding on.",
+"original": "whichever way he turned it, and however much he tried, it was no good; the quern kept grinding on",
+"source": "8933"
+},
+{
+"at": "foes/mirror/turnLine",
+"text": "When you think yourself skilful, it is then that you are not so.",
+"original": "When you think yourself skilful and dexterous, 'tis then you are not so",
+"source": "12135"
+},
+{
+"at": "foes/sled/line",
+"text": "Away went the sledge at a rattling pace, as if urged on by someone.",
+"original": "Away went the sledge at a rattling pace, as if urged on by some one",
+"source": "22373"
+},
+{
+"at": "foes/thawed/line",
+"text": "She said that she had seen him pass her window some time after he must have been drowned in the lake.",
+"original": "said that she had seen Gascarth pass her window some time after he must have been drowned in the lake",
+"source": "york-depositions"
+},
+{
+"at": "foes/r-yrsa/line",
+"text": "The flesh of eels, even when skinned and gutted, and cut into pieces, is still seen to move.",
+"original": "the flesh of eels, which even when skinned and embowelled, and cut into pieces, are still seen to move",
+"source": "5694"
+},
+{
+"at": "cards/e_latch/flavour",
+"text": "When once they seized their prey they would not loose their hold.",
+"original": "when once they seized their prey they would not loose their hold",
+"source": "43452"
+},
+{
+"at": "foes/h-household/line",
+"text": "No kinsman could be dearer to them than their lord, and they would never follow his murderer.",
+"original": "no relative could be dearer to them than their lord, and that they would never follow his murderer",
+"source": "657"
+},
+{
+"at": "cards/s_greatswing2/flavour",
+"text": "The second blow hit him in the shoulder and cut the arm from his side.",
+"original": "The second blow he dealt Hafthórr, which hit him in the shoulder and cut the arm from his side",
+"source": "saga-thord"
+},
+{
+"at": "cards/s_drink/flavour",
+"text": "The horse-leech has two daughters, crying: Give, give.",
+"original": "The horseleach hath two daughters, crying, Give, give.",
+"source": "10"
+},
+{
+"at": "cards/s_shieldrush/flavour",
+"text": "He thrust his shield so hard against him that he tottered with the shock.",
+"original": "thrust his shield so hard against Eyvind that he tottered with the shock",
+"source": "598"
+},
+{
+"at": "cards/s_shieldstorm/flavour",
+"text": "So thick they stood that shield overlapped shield, and a spear-point stood out at the lower end of every shield.",
+"original": "so thick they stood, that shield overlapped shield all round the ship, and a spear-point stood out at the lower end of every shield",
+"source": "17803"
+},
+{
+"at": "cards/x_secondrank/flavour",
+"text": "Covering themselves with their shields, as if it were with a wall, they drew their squadron close together.",
+"original": "by covering themselves with their shields before, as if it were with a wall, they drew their squadron close together",
+"source": "2850"
+},
+{
+"at": "cards/s_touch/flavour",
+"text": "To touch or meddle with anything that belonged to them was to contract the fatal malady.",
+"original": "to touch or meddle with anything that belonged to them was to contract the fatal malady",
+"source": "45815"
+},
+{
+"at": "cards/s_lash/flavour",
+"text": "They go through the towns and villages, scourging themselves till they draw blood, and wounding themselves with knives.",
+"original": "make their processions through the towns and villages with great noise and tumult, scourging themselves till they draw blood, and wounding themselves with knives",
+"source": "1739"
+},
+{
+"at": "cards/o_riverrises/flavour",
+"text": "The water kept on rising, and they were already up to their knees.",
+"original": "the water kept on rising, and the king and his companions were already up to their knees",
+"source": "2760"
+},
+{
+"at": "cards/e_secondman/flavour",
+"text": "It so terribly affrighted them that they threw away their arms and ran away.",
+"original": "so terribly affrighted those that had before threatened him, that they threw away their arms and ran away",
+"source": "2850"
+},
+{
+"at": "cards/e_thirdman/flavour",
+"text": "He stood like the statue of a man-at-arms, and the arrows rained around him, who always watched, and was still.",
+"original": "he stood like the statue of a man-at- arms, and from the bastille of the Burgundians the arrows rained around him, who always watched, and was still",
+"source": "1631"
+},
+{
+"at": "cards/e_mattock/flavour",
+"text": "His armoury was well furnished with ploughs, mattocks, axes, hoes and shovels, with which weapons he daily exercised himself.",
+"original": "His armoury was well furnished with ploughs, mattocks, axes, hoes, shovels, pitchforks, and hayforks, with which weapons he daily exercised himself",
+"source": "33858"
+},
+{
+"at": "cards/s_bigone2/flavour",
+"text": "Strange to see what a deal of money is flung to them both upon the stage between every bout.",
+"original": "Strange to see what a deal of money is flung to them both upon the stage between every bout.",
+"source": "4200"
+},
+{
+"at": "cards/n_hart/flavour",
+"text": "A proclamation was made to warn everyone that no person should chase or kill the said hart.",
+"original": "a proclamation was made to warn every one that no person should chase or kill the said hart",
+"source": "43452"
+},
+{
+"at": "cards/e_hooves/flavour",
+"text": "Being surrounded and unable to escape, he defended himself a great while with his teeth and his hoofs.",
+"original": "being surrounded and unable to escape, he defended himself a great while with his teeth and his hoofs",
+"source": "23700"
+},
+{
+"at": "foes/mute/turnLine",
+"text": "The other answered no word, but struck mightily upon his helm, so that the fire sprang out of his eyes.",
+"original": "The other answered no word, but struck mightily upon Sir Launcelot’s helm, that the fire sprang out of his eyes",
+"source": "1251",
+"instead": true
+},
+{
+"at": "foes/thieftaker/turnLine",
+"text": "Send with me a few picked men, and I will bring him to you dead or alive.",
+"original": "send with me a few picked men, and I will bring him to you dead or alive",
+"source": "lanercost"
+},
+{
+"at": "foes/trialchampion/turnLine",
+"text": "Then the knight grew angry and doubled his strokes, so that the blood ran down to the ground.",
+"original": "Then the Red Knight waxed wroth and doubled his strokes, and hurt Beaumains wonderly sore, that the blood ran down to the ground",
+"source": "1251"
+},
+{
+"at": "cards/s_firstman/flavour",
+"text": "He came on so fast that he laid low all who were in the front rank, and broke the array right up to the banner.",
+"original": "came on so fast that he laid low all who were in the front rank, and he broke the array of Earl Sigurd right up to his banner",
+"source": "597"
+},
+{
+"at": "cards/s_standard/flavour",
+"text": "He stuck the banner-pole so fast in the earth that it remained standing.",
+"original": "stuck the banner-pole so fast in the earth that it remained standing",
+"source": "598"
+},
+{
+"at": "cards/s_shiptoll/flavour",
+"text": "He would not allow those ships to leave the harbour until the masters had paid a sum of money to free them.",
+"original": "would not allow those ships which had been any length of time in the harbour to leave it, until the masters had paid a sum of money to free them",
+"source": "12916"
+},
+{
+"at": "cards/e_hundredteeth/flavour",
+"text": "The rats had eaten a great part of their hands and arms.",
+"original": "the mice or rats having eaten a great part of their hands and arms",
+"source": "72262",
+"instead": true
+},
+{
+"at": "cards/e_pilgrimstaff/flavour",
+"text": "Raising his staff, he dealt him another blow upon the ribs.",
+"original": "raising his staff, stout Arthur dealt him another blow upon the ribs",
+"source": "964"
+},
+{
+"at": "cards/sn_owed/flavour",
+"text": "There are three things that are never satisfied, yes, four things say not: It is enough.",
+"original": "There are three things that are never satisfied, yea, four things say not, It is enough",
+"source": "10"
+},
+{
+"at": "cards/x_cutpurse/flavour",
+"text": "They snatched the dagger from his hand with great violence.",
+"original": "snatched the dagger of Constantinus from his hand with great violence",
+"source": "20298"
+},
+{
+"at": "foes/h-tervesse/line",
+"text": "The king had heard of the talk before the tables were cleared away, for he had his spies in every chamber.",
+"original": "The king had heard of the talk between Kjartan and his people before the tables were cleared away, for he had his spies in every chamber of the heathens",
+"source": "17803"
+},
+{
+"at": "cards/s_greatswing2/flavour",
+"text": "Though he missed by an inch, yet so terrible was the blow that he reeled against the wall.",
+"original": "Though he missed by an inch, yet so terrible was the blow that D'Aulon reeled against the wall",
+"source": "1631"
+},
+{
+"at": "cards/s_drill/flavour",
+"text": "Having been trained by former engagements, they could suggest to themselves what ought to be done.",
+"original": "having been trained by former engagements, they could suggest to themselves what ought to be done",
+"source": "10657"
+},
+{
+"at": "cards/e_peck/flavour",
+"text": "The raven smells out a midday feast, and he comes croaking up the wind.",
+"original": "The raven a mid-day feast smells out, And he comes croaking up the wind.",
+"source": "598"
+},
+{
+"at": "cards/x_longmemory/flavour",
+"text": "I do not remember any combat wherein blow was dealt out for blow more speedily.",
+"original": "I do not remember any combat wherein swords were crossed in turn and blow dealt out for blow more speedily",
+"source": "1150"
+},
+{
+"at": "foes/h-madoss/line",
+"text": "He did both eat and lie with his dogs.",
+"original": "he did both eat and lie with his dogs",
+"source": "73694"
+},
+{
+"at": "foes/countedstone/line",
+"text": "All were changed into stones, together with everything they had with them.",
+"original": "All … were changed into stones, together with everything they had with them",
+"source": "icelandic-legends"
+},
+{
+"at": "foes/bone-saint/line",
+"text": "The cloth in which the face had been wrapped appeared nearly torn to pieces.",
+"original": "its countenance beyond measure turgid and suffused with blood ; while the napkin in which it had been wrapped appeared nearly torn to pieces",
+"source": "newburgh"
+},
+{
+"at": "cards/s_eyes/flavour",
+"text": "There came flying birds from every part of the world, and all but pecked our eyes out.",
+"original": "There came flying birds from every part of the world, and all but pecked our eyes out.",
+"source": "22373",
+"instead": true
+},
+{
+"at": "cards/e_rise/flavour",
+"text": "A cloud of ill-omened birds flew over his head, so dense that it obscured the daylight.",
+"original": "A cloud of … ill-omened birds flew over his head and its density obscured the daylight",
+"source": "16927"
+},
+{
+"at": "foes/bier/line",
+"text": "When the coffin was being carried through the streets, it became so heavy that people could not lift it from the spot.",
+"original": "when King Olaf's coffin was being carried about through the streets, that it became so heavy that people could not lift it from the spot",
+"source": "598"
 }
 ]

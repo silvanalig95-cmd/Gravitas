@@ -25,24 +25,32 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
   const signOf = (k, size) => G.html(G.has(k) ? k : 'place', size);
 
   // ---- the things of a town, read from its rectangles ----
-  function things(T, town) { return all(town, '.tshops > .tshop').map(e => { const go = e.tagName === 'BUTTON' ? e.dataset.do : '', inside = e.querySelector('[data-do]'), doing = go || (inside && inside.dataset.do) || '', [k, a] = doing.split(':');
+  function things(T, town) { const no = lacking(T); return all(town, '.tshops > .tshop').map(e => { const go = e.tagName === 'BUTTON' ? e.dataset.do : '', inside = e.querySelector('[data-do]'), doing = go || (inside && inside.dataset.do) || '', [k, a] = doing.split(':');
       const label = words(e.querySelector('.tbody .t-label')), name = words(e.querySelector('.tbody > b')), icons = all(e, '.thas > span:not(.twant):not(.wv-stay):not(.off) > .ic').map(out), isNew = !!e.querySelector('.tnew'), x = { e, go, key: go || 'see:' + doing, label, name, icons, isNew };
-      if (k === 'shop') { const s = T.shops[+a] || {}; return Object.assign(x, { sort: s.sort, sign: s.sort, title: TITLE[s.sort] || name, who: s.keeper || TITLE[s.sort] ? name : '', at: ORDER.indexOf(s.sort) < 0 ? 6 : ORDER.indexOf(s.sort), dim: idle(s) }); }
-      if (k === 'market') return Object.assign(x, { sign: 'market', title: 'Market', who: 'Goods to carry', at: 7 });
+      if (k === 'shop') { const s = T.shops[+a] || {}; return Object.assign(x, { sort: s.sort, sign: s.sort, title: TITLE[s.sort] || name, who: s.keeper || TITLE[s.sort] ? name : '', at: ORDER.indexOf(s.sort) < 0 ? 6 : ORDER.indexOf(s.sort), dim: idle(s), no: no[+a] }); }
+      if (k === 'market') return Object.assign(x, { sign: 'market', title: 'Market', who: 'Goods to carry', at: 7, no: no.market });
       if (k === 'board') return Object.assign(x, { sign: 'board', title: 'Errands', who: name, at: 8 });
       const sign = k === 'lead' ? 'lead' : k === 'meet' ? /like you/.test(label) ? 'wanderer' : 'stranger' : k === 'await' ? 'wanderer' : a === 'day' ? 'today' : a === 'stranger' ? 'stranger' : k === 'fine' ? 'board' : k === 'pardon' ? 'shrine' : 'deed';
-      return Object.assign(x, { sign, title: name, who: label, small: true, icons: [], at: 20 }); }).sort((p, q) => p.at - q.at); }
+      return Object.assign(x, { sign, title: name, who: label, small: true, icons: [], at: 20, no: shut(e) }); }).sort((p, q) => p.at - q.at); }
   // what a service has that is of no use to you now stands dimmed in the list: Health and Nerve that are full, Wounds and Burdens you do not have
   function idle(s) { const m = S().me, deck = m.deck.map(c => root.Fight.def(c)), burden = deck.some(d => d && d.type === 'burden'); return (s.has || []).map(k => k === 'heal' ? m.body >= m.max : k === 'nerve' ? m.nerve >= m.nerveMax : k === 'wound' ? !m.deck.some(c => c.id === 'wound') : k === 'burden' ? !burden : false); }
+  // Where nothing behind a row can be had, the row says so, and why, before it is opened: { shop index or 'market': the reason, in three words }. A keeper is asked
+  // in a copy of the run, so that asking deals nothing, meets nobody, and rolls no dice. Kept until something it hangs on changes.
+  const POOR = 'You cannot pay', NONE = 'Nothing for you', free = o => !o.off || !!(o.way && !o.way.off); let lacks = { key: '', no: {} };
+  function lacking(T) { const s = S(), here = Object.keys(s.map.shops || {}).filter(k => k.startsWith(T.site + ':')).map(k => s.map.shops[k]), key = JSON.stringify([s.me, s.map.day, s.map.run, T.site, here]); if (lacks.key === key) return lacks.no; const no = {};
+    T.shops.forEach((x, i) => { try { const C = structuredClone(s), m = C.modal; C.modal = m.kind === 'town' ? m : m.town; if (!R.shop(C, i)) return; const l = R.offersOf(C); if (!l.length || l.some(free)) return; C.me.coin = 9999; no[i] = R.offersOf(C).some(free) ? POOR : NONE; } catch (e) { /* what cannot be asked is not marked */ } });
+    const V = R.market && R.market(s, T.site); if (V && !V.rows.some(r => (r.buy != null && !r.offBuy) || (r.held && !r.offSell))) no.market = V.rows.some(r => r.buy != null && r.buy > s.me.coin) ? POOR : NONE; lacks = { key, no }; return no; }
+  // the same for what stands in a rectangle of its own (the day's offer, a stranger, a deed): every button of it is shut
+  function shut(e) { const b = all(e, 'button[data-do]'); if (e.tagName === 'BUTTON' || !b.length || b.some(x => !x.disabled)) return ''; if (e.classList.contains('taken')) return 'Taken'; const w = all(e, '.tbuy em').map(words).join(' '); return /\d+ coin/.test(w) ? POOR : NONE; }
   function row(x, on, native) { const go = native && x.go ? x.go : 'place:' + x.key;
-    return `<button type="button" class="pl-row${x.small ? ' sm' : ''}${x.small && x.title.length > 24 ? ' long' : ''}${on ? ' on' : ''}" data-do="${esc(go)}">${signOf(x.sign, x.small ? 43 : 57)}<span class="t"><b>${esc(x.title)}</b>${x.who ? `<i>${esc(x.who)}</i>` : ''}</span>${x.isNew ? '<em class="tnew">New</em>' : ''}${x.icons.length ? `<span class="cs">${x.icons.slice(0, 4).map((h, i) => x.dim && x.dim[i] ? `<span class="no">${h}</span>` : h).join('')}</span>` : ''}</button>`; }
+    return `<button type="button" class="pl-row${x.no ? ' none' : ''}${x.small ? ' sm' : ''}${x.small && x.title.length > 24 ? ' long' : ''}${on ? ' on' : ''}" data-do="${esc(go)}">${signOf(x.sign, x.small ? 43 : 57)}<span class="t"><b>${esc(x.title)}</b>${x.who ? `<i>${esc(x.who)}</i>` : ''}</span>${x.isNew ? '<em class="tnew">New</em>' : ''}${x.no ? `<span class="nope">${x.no}</span>` : x.icons.length ? `<span class="cs">${x.icons.slice(0, 4).map((h, i) => x.dim && x.dim[i] ? `<span class="no">${h}</span>` : h).join('')}</span>` : ''}</button>`; }
 
   // ---- the right side ----
   const MORE = '<i class="pl-more"></i>', scrolls = '.pl-list, .pl-main, .pl-open.self';
   // A picture is flavour here: it never takes a column of its own. A person's stands whole in the corner at the top right, above the first offer, and
   // nothing lies over it or under it; the place's runs out behind its name. `of`: the painting's name, `W` its width on the screen; what is seen of it is cut by the box around it.
   const soft = (cls, of, key, W, H) => of ? `<div class="pl-soft ${cls}" aria-hidden="true"><div style="width:${W}px;height:${H}px">${K.pix('', W, H, 1, '', '', of, key)}</div></div>` : '';
-  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 222, 152) : soft('at', of, c.dataset.look, 134, 186); };   // the whole painting, never a part of it blown up
+  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : K.scene(of, c.dataset.look); };
   const head = (sign, title, who, lines) => `<div class="pl-hd">${signOf(sign, 104)}<div><h3>${title}</h3>${who ? `<div class="pl-who">${who}</div>` : ''}${lines || ''}</div></div>`;
   const panel = (cls, top, body, pic) => { const f = face(pic); return `<div class="pl-open ${cls}${f ? ' pic' : ''}"><div class="pl-main">${f}${top}<div class="pl-of">${body}</div>${MORE}</div></div>`; };
   // the town itself: what is told in it (its picture stands behind its name, at the head of the list)
@@ -56,7 +64,7 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
     const between = [...sheet.children].filter(e => !e.matches('.ehead, .shopbody, .foot')).map(out).join(''), pic = env.portrait(M.keeper || { stand: M.who }, 216, 300) || (T ? '' : env.placePlate(env.placePic(env.site(), true), 216, 300));
     return panel('svc', head(sort, own, own === esc(M.title) ? '' : esc(M.title), (line ? `<p class="fl">${esc(line)}</p>` : '') + out(k) + (T ? '' : out(ret))), between + inner(sheet.querySelector('.shopbody')), pic); }
   function market(sheet) { const rest = [...sheet.children].filter(e => !e.matches('.ehead, .tshops, .foot')).map(out).join(''); return panel('goods', head('market', 'Market', '', `<p class="fl">${esc(words(sheet.querySelector('.ehead .text')))}</p>${rest}`), out(sheet.querySelector('.tshops')), ''); }
-  function meeting(sheet, M) { const h = sheet.querySelector('.wv-head'), pic = sheet.querySelector('.wv-pic'), t = h.querySelector('h3'), lab = h.querySelector('.t-label'); const rest = [...h.children].filter(e => !e.matches('.purse, h3, .t-label')).map(out).join(''), one = sheet.querySelector('.foot .wv-one');
+  function meeting(sheet, M) { const h = sheet.querySelector('.wv-head'), pic = sheet.querySelector('.k-scene'), t = h.querySelector('h3'), lab = h.querySelector('.t-label'); const rest = [...h.children].filter(e => !e.matches('.purse, h3, .t-label')).map(out).join(''), one = sheet.querySelector('.foot .wv-one');
     const hue = (sheet.className.match(/\bh-[a-z]+/) || [''])[0], sign = M.kind === 'lead' ? 'lead' : /like you/.test(words(lab)) ? 'wanderer' : 'stranger';
     return panel('meet ' + hue, head(sign, `<span class="${t.className}"${t.dataset.tip ? ` data-tip="${esc(t.dataset.tip)}"` : ''}>${t.innerHTML}</span>`, out(lab), rest), out(sheet.querySelector('.tshops')) + (one && words(one) ? `<p class="pl-one">${one.innerHTML}</p>` : ''), out(pic)); }
 

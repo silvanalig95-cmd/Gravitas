@@ -2002,5 +2002,1583 @@
 "text": "A wolf is a common beast enough. There are few men that have not seen some of them.",
 "original": "A wolf is a common beast enough and therefore I need not tell of his make, for there are few men beyond the sea, that have not seen some of them.",
 "source": "43452"
+},
+{
+"at": "cards/hold/flavour",
+"text": "He was in great fear to die, but always he held up his shield and lost no ground.",
+"original": "he was in great fear to die, but always he held up his shield and lost no ground",
+"source": "1251"
+},
+{
+"at": "cards/nostepback/flavour",
+"text": "He remained at his post, receiving numerous wounds, and checked the progress of the enemy.",
+"original": "he remained at his post receiving numerous wounds, and checked the progress of the enemy",
+"source": "44125"
+},
+{
+"at": "cards/turnoutpack/flavour",
+"text": "I put my hand into the little canvas bag I carried, and found something hard, like a bit of cord.",
+"original": "I put my hand mechanically into the little canvas bag I carried, and found something hard like a bit of cord",
+"source": "59489"
+},
+{
+"at": "cards/whetedge/flavour",
+"text": "Just listen how he is sharpening the knife for it!",
+"original": "Just listen how he is sharpening the knife for it!",
+"source": "2591"
+},
+{
+"at": "cards/furandgrease/flavour",
+"text": "He had almost forgotten how to take off his fur cap, he had slept in it for so long.",
+"original": "He had almost forgotten how to take off that and his fur cap, he had slept in them for so long.",
+"source": "59489"
+},
+{
+"at": "cards/lastofthewood/flavour",
+"text": "The cold was so intense that the men set fire to the houses to warm themselves.",
+"original": "the cold was so intense that the men set fire to the houses to warm themselves",
+"source": "59489"
+},
+{
+"at": "cards/shallowgrave/flavour",
+"text": "I then became aware that more than two hundred dead bodies lay on the ground, barely covered with snow.",
+"original": "I then became aware of the fact that more than 200 dead bodies lay on the ground, barely covered with snow.",
+"source": "59489"
+},
+{
+"at": "cards/miserere/flavour",
+"text": "When I was alone, I began to sing a Miserere.",
+"original": "When I was alone, I began to sing a … Miserere",
+"source": "4028"
+},
+{
+"at": "cards/nr_sky/flavour",
+"text": "At daybreak some heavy black clouds suddenly obscured the sky, which just before was quite fair.",
+"original": "at daybreak, some heavy black clouds suddenly obscured the sky, which just before was quite fair.",
+"source": "28587"
+},
+{
+"at": "cards/nr_horn/flavour",
+"text": "The bull drove his horns through and through his body.",
+"original": "The Bull … drove his horns through and through his body",
+"source": "8933"
+},
+{
+"at": "cards/flick/flavour",
+"text": "Bees that have honey in their mouths have stings in their tails.",
+"original": "Bees that hae honey in their mouths hae stings in their tails.",
+"source": "26150"
+},
+{
+"at": "cards/intohisface/flavour",
+"text": "He gave him a box on the ear so that he fell senseless, and some thought he was dead.",
+"original": "gave him a box on the ear so that he fell senseless, and some thought he was dead.",
+"source": "347"
+},
+{
+"at": "cards/singlestroke/flavour",
+"text": "That one stroke was more than enough for him.",
+"original": "that one stroke was more than enough for Kolbein",
+"source": "saga-gisli"
+},
+{
+"at": "cards/raisedaxe/flavour",
+"text": "“Here I’ve stood and hewed and hacked a long, long time, waiting for you,” said the axe.",
+"original": "here I’ve stood and hewed and hacked a long long time, waiting for you”, said the Axe",
+"source": "8933"
+},
+{
+"at": "cards/recruit/flavour",
+"text": "“Well,” said he, “I will gladly go with you.”",
+"original": "Well, said he, I will gladly go with you.",
+"source": "1252"
+},
+{
+"at": "cards/callback/flavour",
+"text": "“Go before, fair friend, for I will follow you at once.”",
+"original": "Go before, fair friend … for I will follow you at once.",
+"source": "11417"
+},
+{
+"at": "cards/onyourfeet/flavour",
+"text": "To see if he would yet live, he had him carried with him in the hollow of his shield.",
+"original": "to see if he yet would live, he had him carried with him in the hollow of his shield",
+"source": "5160"
+},
+{
+"at": "cards/givehimtime/flavour",
+"text": "“I must just hammer the head of this nail first.”",
+"original": "I must just hammer the head of this tenpenny nail first",
+"source": "8933"
+},
+{
+"at": "cards/f-off-the-cart/flavour",
+"text": "“There’s somebody in the cart not quite dead!”",
+"original": "There’s somebody in the cart not quite dead!",
+"source": "376"
+},
+{
+"at": "cards/footsore/flavour",
+"text": "That day we walked forty-two miles.",
+"original": "That day we walked forty-two miles",
+"source": "38404"
+},
+{
+"at": "cards/sunder/flavour",
+"text": "They thrust so shrewdly with the lance that their shields were split and broken.",
+"original": "They thrust so shrewdly with the lance, that their shields were split and broken.",
+"source": "11417"
+},
+{
+"at": "cards/unshaken/flavour",
+"text": "“All this shall not frighten me.”",
+"original": "All this shall not frighten me",
+"source": "2591"
+},
+{
+"at": "cards/sidebet/flavour",
+"text": "He set a hundred pounds upon a cast at dice against it, and so won the bells of the king.",
+"original": "he did set a hundred pounds upon a cast at dice against it, and so won the said clochiard and bells of the king",
+"source": "42959"
+},
+{
+"at": "cards/shoulderit/flavour",
+"text": "He was walking very much bent, overwhelmed by the weight of a burden he was carrying upon his shoulders.",
+"original": "He was walking very much bent, apparently overwhelmed by the weight of a burden he was carrying upon his knapsack and shoulders.",
+"source": "59489"
+},
+{
+"at": "cards/giveground/flavour",
+"text": "With admirable skill and caution, he slowly retreated until he had put the river between himself and the enemy.",
+"original": "with admirable skill and caution, slowly retreated until he had put the Tagus between himself and the enemy",
+"source": "44125"
+},
+{
+"at": "cards/downtolast/flavour",
+"text": "He looked in the cupboard, and there was nothing there but a single crust.",
+"original": "looked in the cupboard, there was nothing there but a single crust",
+"source": "22373"
+},
+{
+"at": "cards/givenword/flavour",
+"text": "He swore, his hand on the book.",
+"original": "the culprit swore, his hand on the Book",
+"source": "58530"
+},
+{
+"at": "cards/vowsword/flavour",
+"text": "To kiss the sword was the highest form of oath.",
+"original": "To kiss the Sword was … the highest form of oath",
+"source": "61751"
+},
+{
+"at": "cards/x3_gift/flavour",
+"text": "Seven days had they continued revelling in one tavern, when the host demanded to be paid his bill.",
+"original": "Seven days had they continued revelling in one tavern, when the host demanded to be paid his bill.",
+"source": "58655"
+},
+{
+"at": "cards/strengthnumbers/flavour",
+"text": "They stood round him the whole night, pressed tightly one against the other, protecting him from the wind and cold.",
+"original": "They stood round him the whole night wrapped in their great white cloaks, pressed tightly one against the other, protecting him from the wind and cold.",
+"source": "59489"
+},
+{
+"at": "cards/notyet/flavour",
+"text": "“Now, gentle Death, spare me till tomorrow.”",
+"original": "Now, gentle Death, spare me till to-morrow",
+"source": "19481"
+},
+{
+"at": "cards/patience/flavour",
+"text": "He had made his preparations long in advance, and was only waiting for the right moment to act.",
+"original": "had made his preparations long in advance … and was only waiting for the right moment to act",
+"source": "44125"
+},
+{
+"at": "cards/shoulderthrough/flavour",
+"text": "The guards pushed and struggled still more, but were quite unable to get the gate back to the threshold.",
+"original": "the guards pushed and struggled still more, but were quite unable to get the gate back to the threshold",
+"source": "16764"
+},
+{
+"at": "cards/wind/flavour",
+"text": "I ate it and was wonderfully refreshed.",
+"original": "I ate it and was wonderfully refreshed.",
+"source": "44608"
+},
+{
+"at": "cards/waitbell/flavour",
+"text": "The monks awoke as usual, and complained that it was past the time of the bell-ringing.",
+"original": "The monks awoke as usual at the hour of service, and complained that it was past the time of the bell-ringing.",
+"source": "walter-map"
+},
+{
+"at": "cards/bareteeth/flavour",
+"text": "Then the white bear rose up and growled, and hunted the whole pack of them out of doors.",
+"original": "Then the white bear rose up and growled, and hunted the whole pack of them out of doors",
+"source": "8933"
+},
+{
+"at": "cards/waitthrough/flavour",
+"text": "He remained sitting on the stump one day, two days, three days, without anything to eat or drink.",
+"original": "Katoma remained sitting on the stump one day, two days, three days, without anything to eat or drink.",
+"source": "22373"
+},
+{
+"at": "cards/anklewire/flavour",
+"text": "They were like a man tripped in mid-stride by a rope across the way.",
+"original": "were like a man tripped in mid-stride by a rope across the way",
+"source": "67090"
+},
+{
+"at": "cards/oldwounds/flavour",
+"text": "He was wounded in the leg, and walked lame ever after.",
+"original": "was wounded in the leg, and walked lame ever after",
+"source": "landnamabok"
+},
+{
+"at": "cards/holdthemoff/flavour",
+"text": "The spear-points stood with their butts fixed in the ground, so that the line bristled as if enclosed by a rampart.",
+"original": "the spear-points erect with butts firmly fixed in the ground, so that the line bristled as if inclosed by a rampart.",
+"source": "61751"
+},
+{
+"at": "cards/bait/flavour",
+"text": "He swallowed the bait, and first sent out his light troops.",
+"original": "swallowed the bait, and first sends out his light troops",
+"source": "674"
+},
+{
+"at": "cards/drawhimon/flavour",
+"text": "When they had sufficiently feigned alarm, they closed their ranks, turned, and hemmed in the charging enemy on all sides.",
+"original": "they had sufficiently feigned alarm, they closed their ranks, turned their standards, and hemmed in the now-charging enemy on all sides",
+"source": "50778"
+},
+{
+"at": "cards/drawback/flavour",
+"text": "The King swung back his arm and, balancing himself a moment, delivered a buffet that fell like a thunderbolt.",
+"original": "the King swung back his arm, and, balancing himself a moment, he delivered a buffet at Robin that fell like a thunderbolt",
+"source": "964"
+},
+{
+"at": "cards/coldeye/flavour",
+"text": "When they looked him in the face they were frightened, and let their hands drop.",
+"original": "when the bondes looked him in the face they were frightened, and let their hands drop",
+"source": "598"
+},
+{
+"at": "cards/mortify/flavour",
+"text": "The stroke of the whip makes marks in the flesh.",
+"original": "The stroke of the whip maketh marks in the flesh",
+"source": "124"
+},
+{
+"at": "cards/officedead/flavour",
+"text": "When we had read certain chapters and sung some psalms, we all went out and buried the man.",
+"original": "when we had read certaine chapters and sung some psalmes, we all went out and buried the man",
+"source": "64257"
+},
+{
+"at": "cards/holdlight/flavour",
+"text": "They lighted a candle and placed it in the doorway, that it might throw a light upon the two chambers at once.",
+"original": "they lighted a candle and placed it in the doorway that it might throw a light upon the two chambers at once",
+"source": "46585"
+},
+{
+"at": "cards/inagain/flavour",
+"text": "He very quickly returned to the attack.",
+"original": "he very quickly returned to the attack",
+"source": "72262"
+},
+{
+"at": "cards/campfollower/flavour",
+"text": "A large number of camp-followers had collected there, and remained to give what assistance they could.",
+"original": "a large number of camp-followers had collected there … and remained to give what assistance they could",
+"source": "16927"
+},
+{
+"at": "cards/breath/flavour",
+"text": "After hours of climbing we reached a spring, where I sat down, faint and footsore and out of breath.",
+"original": "After hours of climbing we reached a spring, where I sat down, faint and footsore and out of breath.",
+"source": "38602"
+},
+{
+"at": "cards/standsquare/flavour",
+"text": "This, however, only helps us if we stand our ground.",
+"original": "This, however, only helps us if we stand our ground.",
+"source": "7142"
+},
+{
+"at": "cards/putback/flavour",
+"text": "He took three steps forward and, bending his back, heaved the stone up from where it stood deeply rooted.",
+"original": "took three steps forward, and, bending his back, heaved the stone mortar up from where it stood deeply rooted",
+"source": "964"
+},
+{
+"at": "cards/toolstrade/flavour",
+"text": "John took the horse, and the sack which the carpenter carried his tools in.",
+"original": "John took the horse to bring it home, and the sack which the carpenter carried his tools in",
+"source": "376"
+},
+{
+"at": "cards/stillstanding/flavour",
+"text": "There was indeed a man wrapped in a mantle, standing motionless some steps away.",
+"original": "There was indeed a man wrapped in a mantle standing motionless some steps away.",
+"source": "2760"
+},
+{
+"at": "cards/keepback/flavour",
+"text": "He kept it in his hand by itself.",
+"original": "he kept it in his hand by itself",
+"source": "674"
+},
+{
+"at": "cards/withinreach/flavour",
+"text": "He kept the sword in his own custody, near his bed.",
+"original": "kept the sword in his own custody near his bed",
+"source": "347"
+},
+{
+"at": "cards/lastofit/flavour",
+"text": "He kept them all off until he fell, worn out with toil.",
+"original": "keeps them all off until he fell worn out with toil",
+"source": "597"
+},
+{
+"at": "cards/tetheredgoat/flavour",
+"text": "The goat’s horns and beard caught his eye. It was the Devil himself, no doubt of it.",
+"original": "the goat's horns and beard caught his eye--it was the Devil himself, no doubt of it",
+"source": "22373"
+},
+{
+"at": "cards/pavisebearer/flavour",
+"text": "Those who were below held up shields to cover those who were picking and hewing underneath.",
+"original": "those who were below held up targes and shields to cover those who were picking and hewing underneath",
+"source": "6032"
+},
+{
+"at": "cards/swornstand/flavour",
+"text": "He swore he would not leave the place till the castle was taken.",
+"original": "swore he would not leave the place till the castle was taken",
+"source": "wendover-2"
+},
+{
+"at": "cards/turncoat/flavour",
+"text": "Is it not a grief unto death, when a companion and friend is turned to an enemy?",
+"original": "Is it not a grief unto death, when a companion and friend is turned to an enemy?",
+"source": "124"
+},
+{
+"at": "cards/takeyourtime/flavour",
+"text": "When I hold my tongue, they shall bide my leisure.",
+"original": "When I hold my tongue, they shall bide my leisure",
+"source": "124"
+},
+{
+"at": "cards/feint/flavour",
+"text": "The enemy feigned a general attack, to draw our soldiers into the breach, that they might see what we were like.",
+"original": "the enemy feigned a general attack, to draw our soldiers into the breach, that they might see what we were like",
+"source": "5694"
+},
+{
+"at": "cards/shieldarm/flavour",
+"text": "He cast his shield over him, and his arm broke, but he was not wounded.",
+"original": "he cast his shield over him, and his arm broke, but he was not wounded.",
+"source": "origines-islandicae"
+},
+{
+"at": "cards/twofronts/flavour",
+"text": "On the point of being attacked before and behind, they recognised the disadvantage of their position.",
+"original": "on the point of being attacked before and behind, recognised the disadvantage of their position",
+"source": "2760"
+},
+{
+"at": "cards/putby/flavour",
+"text": "Thinking it would suit my purpose, I took it and hid it in my straw mattress.",
+"original": "I then, thinking it would suit my purpose, took it and hid it in my straw mattress.",
+"source": "4028"
+},
+{
+"at": "cards/baggagetrain/flavour",
+"text": "We could see the long train of the column in front of us.",
+"original": "we could see the long train of the column in front of us.",
+"source": "59489"
+},
+{
+"at": "cards/thinice/flavour",
+"text": "I saw a soldier who, in trying to cross the ice of the little mill-stream, had fallen through it.",
+"original": "I saw a soldier who, in trying to cross the ice of the little mill-stream, had fallen through it.",
+"source": "59489"
+},
+{
+"at": "cards/dryround/flavour",
+"text": "They rested themselves between whiles, and on both sides they were exhausted.",
+"original": "rested themselves between whiles, and on both sides they were exhausted.",
+"source": "598"
+},
+{
+"at": "cards/springback/flavour",
+"text": "Quickly the good knight sprang back again and snatched the spear that she had driven through his shield.",
+"original": "Quickly the good knight sprang back again and snatched the spear that she had driven through his shield.",
+"source": "1151"
+},
+{
+"at": "cards/bonebreaker/flavour",
+"text": "Such was that fall that the lad’s backbone was broken.",
+"original": "Such was that fall that the lad's back-bone was broken.",
+"source": "saga-laxdaela"
+},
+{
+"at": "cards/flintedge/flavour",
+"text": "They had broad swords, the edges of which are made of hard flint, and are sharper than our steel swords.",
+"original": "They had broad swords … the edges of which are made of hard flint, and are sharper than our steel swords.",
+"source": "32474"
+},
+{
+"at": "cards/passiton/flavour",
+"text": "She was accused of laying diseases and frenzies upon her neighbours.",
+"original": "She was accused of laying diseases and frenzies upon her neighbours.",
+"source": "73695"
+},
+{
+"at": "cards/seencoming/flavour",
+"text": "These with their angry looks bewitch and hurt not only young lambs, but young children.",
+"original": "with their angrie lookes doo bewitch and hurt not onelie yoong lambs, but yoong children.",
+"source": "60766"
+},
+{
+"at": "cards/toomanyplans/flavour",
+"text": "After he had meditated on many different plans, he decided on trying one.",
+"original": "after he had meditated on many different plans, he decided on trying one",
+"source": "28587"
+},
+{
+"at": "cards/nohalfmeasures/flavour",
+"text": "Each drove with all his might at the other’s shield.",
+"original": "Each drave with all his might at the other’s shield.",
+"source": "3636"
+},
+{
+"at": "cards/bind/flavour",
+"text": "He had his shield before him, and the blow fell on it, and the spear stuck fast in the shield.",
+"original": "had his shield before him, and the blow fell on it, and the spear stuck fast in the shield.",
+"source": "597"
+},
+{
+"at": "cards/oldacquaintance/flavour",
+"text": "We have in this castle the same knight that slew our lord, for I know him well.",
+"original": "we have in this castle the same knight that slew our lord … for I know him well",
+"source": "1252"
+},
+{
+"at": "cards/quick/flavour",
+"text": "He laughed aloud and quickly took the warrant from out the pouch with his deft fingers.",
+"original": "laughed aloud and quickly took the warrant from out the Tinker's pouch with his deft fingers",
+"source": "964"
+},
+{
+"at": "cards/drawbreath/flavour",
+"text": "He cried aloud, “Hold!” whereupon each rested upon his sword, panting.",
+"original": "cried aloud, \"Hold, … whereupon each rested upon his sword, panting.",
+"source": "964"
+},
+{
+"at": "cards/oldscars/flavour",
+"text": "While yet but a youth, he had his breast covered with scars he had received from the enemy.",
+"original": "while yet but a youth, had his breast covered with scars he had received from the enemy",
+"source": "674"
+},
+{
+"at": "cards/stopthrust/flavour",
+"text": "The footman was so furious that he ran himself upon the point of the sword, and so was killed.",
+"original": "the footman was so furious, that he run himself upon the point of the sword, and so was killed",
+"source": "73695"
+},
+{
+"at": "cards/secondeffort/flavour",
+"text": "In his rage he gave him no time to cry again, and struck him a violent blow on the head.",
+"original": "in his rage, gave him no time to cry again, and struck him a violent blow on the head",
+"source": "59489"
+},
+{
+"at": "cards/laugh/flavour",
+"text": "I had not laughed for long, but I burst out into a roar at this, until the blood poured down my lips.",
+"original": "I had not laughed for long enough, but I burst out into a roar at this, until the blood poured down my lips.",
+"source": "59489"
+},
+{
+"at": "cards/writeinred/flavour",
+"text": "On the ensuing morning he found in his close a letter written and sealed with blood.",
+"original": "On the ensuing morning … found in his close a letter written and sealed with blood",
+"source": "72262"
+},
+{
+"at": "cards/amen/flavour",
+"text": "And all the people shall say, Amen.",
+"original": "And all the people shall say, Amen.",
+"source": "10"
+},
+{
+"at": "cards/bell/flavour",
+"text": "The curious do say that the ringing of bells exceedingly disturbs spirits.",
+"original": "The curious do say, that the ringing of bells exceedingly disturbs spirits.",
+"source": "4254"
+},
+{
+"at": "cards/blessblade/flavour",
+"text": "Then he lifted up his hand and blessed him, and so took his arms and made him ready.",
+"original": "then he lift up his hand and blessed him, and so took his arms and made him ready",
+"source": "13674"
+},
+{
+"at": "cards/secondlook/flavour",
+"text": "When he looked again, the man had mysteriously vanished.",
+"original": "when he looked again, the man had mysteriously vanished",
+"source": "73695"
+},
+{
+"at": "cards/shieldwall/flavour",
+"text": "Red shields and white, close set around me.",
+"original": "Red shields and white Close set around me",
+"source": "1152"
+},
+{
+"at": "cards/standsworn/flavour",
+"text": "It is certain that they did not shrink from their duty, but remained at their posts.",
+"original": "it is certain that they did not shrink from their duty, but … remained at their posts",
+"source": "45815"
+},
+{
+"at": "cards/bloodfloor/flavour",
+"text": "Men fall upon the slippery deck. Men roll off from the blood-drenched wreck.",
+"original": "Men fall upon the slippery deck-- Men roll off from the blood-drenched wreck",
+"source": "598"
+},
+{
+"at": "cards/pushofpike/flavour",
+"text": "The pike is a most profitable weapon, not only to withstand horses, but to overcome them.",
+"original": "the Pike, a moste profitable weapon, not only to withstande horses, but to overcome them",
+"source": "15772"
+},
+{
+"at": "cards/somebodypays/flavour",
+"text": "The unlucky creature was hanged and paid for all.",
+"original": "The unlucky creature was hanged and paid for all",
+"source": "walter-map"
+},
+{
+"at": "cards/bloodineyes/flavour",
+"text": "They continued fighting until the blood and sweat obscured the light from their eyes.",
+"original": "they continued fighting until the blood and sweat obscured the light from their eyes",
+"source": "5160"
+},
+{
+"at": "cards/foretold/flavour",
+"text": "She had predicted of a man who beat her that he would be hanged, which came to pass.",
+"original": "who had predicted of a man who beat her, that he would be hanged--which came to pass",
+"source": "73695"
+},
+{
+"at": "cards/nr_ravens/flavour",
+"text": "It is a good omen for a warrior to be followed by the dark raven.",
+"original": "It is a good omen for a warrior to be followed by the dark raven.",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "cards/nr_thunder/flavour",
+"text": "If it thunders on a Sunday, that betokens a great bloodshed in some nation.",
+"original": "if it thunders on a Sunday, then that betokeneth a great bloodshed in some nation",
+"source": "leechdoms"
+},
+{
+"at": "cards/fellit/flavour",
+"text": "When she came near the place where her father worked, she heard his strokes felling timber, and smelt smoke.",
+"original": "When she came near the place where her father worked, she heard his strokes felling timber, and smelt smoke.",
+"source": "5324"
+},
+{
+"at": "cards/lo_allout/flavour",
+"text": "He tried too far with strength of stroke all swords he wielded, though sturdy their steel.",
+"original": "he tried too far with strength of stroke all swords he wielded, though sturdy their steel",
+"source": "981"
+},
+{
+"at": "cards/shieldweak/flavour",
+"text": "He is above all the defender of the widows, the other poor, and all who are in distress.",
+"original": "is above all the defender of … the widows, the other poor, and all who are in distress",
+"source": "73559"
+},
+{
+"at": "cards/steeled/flavour",
+"text": "I had indeed made up my mind to die among them.",
+"original": "had indeed made up my mind to die among them",
+"source": "4028"
+},
+{
+"at": "cards/theiceholds/flavour",
+"text": "The ice was already strong enough to bear them.",
+"original": "the ice, which was already strong enough to bear them",
+"source": "64257"
+},
+{
+"at": "cards/stepinthesnow/flavour",
+"text": "The night before, a little snow had fallen, so that footprints could be traced.",
+"original": "The night before a little snow had fallen so that footprints could be traced.",
+"source": "17803"
+},
+{
+"at": "cards/walksbehind/flavour",
+"text": "All at once I heard another noise just behind me.",
+"original": "all at once I heard another noise just behind me",
+"source": "59489"
+},
+{
+"at": "cards/earthonlid/flavour",
+"text": "He lowered the coffin into the grave, shovelled the earth on top of it, and returned to the house.",
+"original": "he lowered the coffin into the grave, shovelled the earth on top of it, and returned to the merchant's house",
+"source": "22373"
+},
+{
+"at": "cards/swornonbone/flavour",
+"text": "These swore on holy relics that they would perform their embassy loyally and in good faith.",
+"original": "These swore on holy relics that they would perform their embassy loyally and in good faith",
+"source": "6032"
+},
+{
+"at": "cards/lookdown/flavour",
+"text": "Then he looked down, and saw that the blood streamed so much from the shoe that her white stockings were quite red.",
+"original": "Then he looked down, and saw that the blood streamed so much from the shoe, that her white stockings were quite red.",
+"source": "2591"
+},
+{
+"at": "cards/pinsinhem/flavour",
+"text": "There were several pins in it, particularly a big pin the priest used for his gown.",
+"original": "there were several pins in it, particularly a big pin the minister used for his gown",
+"source": "72262"
+},
+{
+"at": "cards/tie_writ/flavour",
+"text": "He unfolded a parchment sealed with the royal seal, and read in a solemn voice, amid a profound silence.",
+"original": "unfolded a parchment sealed with the royal seal, and read in a solemn voice, amid a profound silence",
+"source": "2760"
+},
+{
+"at": "cards/tr_owednothing/flavour",
+"text": "For me it will be sufficient, even if it so fall out that I gain no reward.",
+"original": "for me it will be sufficient, even if it so fall out that I gain no reward",
+"source": "16764"
+},
+{
+"at": "cards/tr_countittwice/flavour",
+"text": "They counted me out eight crowns as earnest-money.",
+"original": "counted me out eight crowns as earnest-money",
+"source": "33891"
+},
+{
+"at": "cards/g-tree-at-ostrel/flavour",
+"text": "After he had wandered through three kingdoms, he came one evening to a wood, and lay down under a tree to sleep.",
+"original": "After he had wandered through three kingdoms, he came one evening to a wood, and lay down under a tree to sleep.",
+"source": "2591"
+},
+{
+"at": "cards/lighterbyone/flavour",
+"text": "She gave them a couple of bottles and the key of the house to carry, in order to lighten her burden.",
+"original": "she gave them a couple of bottles and the key of the house to carry, in order to lighten her burden",
+"source": "72262"
+},
+{
+"at": "cards/onethatcounts/flavour",
+"text": "And he was to shoot one arrow only, no more.",
+"original": "And he was to shoot one arrow only, no more.",
+"source": "8933"
+},
+{
+"at": "cards/savestrength/flavour",
+"text": "“If I save my horse, he will save me afterwards.”",
+"original": "If I save my horse, he will save me afterwards.",
+"source": "59489"
+},
+{
+"at": "cards/makeitquick/flavour",
+"text": "They deemed a quick death had been better than long anguish.",
+"original": "They deemed a quick death had been better than long anguish.",
+"source": "3636"
+},
+{
+"at": "cards/deadatnoon/flavour",
+"text": "They gave him some wounds with spear-thrusts, but he still fought on with great stoutness and bravery.",
+"original": "they gave him some wounds with spear-thrusts, but he still fought on with great stoutness and bravery",
+"source": "saga-gisli"
+},
+{
+"at": "cards/ironwill/flavour",
+"text": "But I, who knew not what the colour of fear was, paid them little or no heed.",
+"original": "but I, who knew not what the colour of fear was, paid them little or no heed.",
+"source": "4028"
+},
+{
+"at": "cards/runhot/flavour",
+"text": "I faced round in great fury, for the man had stirred my blood.",
+"original": "I faced round in great fury, for the man had stirred my blood",
+"source": "4028"
+},
+{
+"at": "cards/threemoves/flavour",
+"text": "Indeed, I am more afraid of our own blunders than of the enemy’s devices.",
+"original": "indeed, I am more afraid of our own blunders than of the enemy’s devices.",
+"source": "7142"
+},
+{
+"at": "cards/steady/flavour",
+"text": "The queen then laid her hand on her heart and counted up to twenty-two.",
+"original": "the queen then laid her hand on her heart and counted up to twenty-two",
+"source": "2760"
+},
+{
+"at": "cards/t_shieldrush/flavour",
+"text": "The whole mass struck me in the chest and took my breath away.",
+"original": "The whole mass struck me in the chest and took my breath away.",
+"source": "4028"
+},
+{
+"at": "cards/knowwork/flavour",
+"text": "Our soldiers by great practice were the more skilful.",
+"original": "our soldiers by great practice were the more skilful",
+"source": "28587"
+},
+{
+"at": "cards/t_sackrope/flavour",
+"text": "“To hang you with, my lord,” replied the queen, with a smile.",
+"original": "\"To hang you with, my lord,\" replied the queen, with a smile.",
+"source": "2760"
+},
+{
+"at": "cards/t_closetrap/flavour",
+"text": "He surrounded this tent, waited till they were inside it, and then set fire to the four corners.",
+"original": "He surrounded this tent, waited till they were inside it, and then set fire to the four corners.",
+"source": "2760"
+},
+{
+"at": "cards/t_delighted/flavour",
+"text": "“Come in and sit down by the fire.”",
+"original": "Come in and sit down by the fire.",
+"source": "59489"
+},
+{
+"at": "cards/midwinterfire/flavour",
+"text": "There was, fortunately, a great deal of wood about, so we made a large fire.",
+"original": "There was, fortunately, a great deal of wood about, so we made a large fire.",
+"source": "59489"
+},
+{
+"at": "cards/outlast/flavour",
+"text": "“For all that, I can tell you, you will be slain before I am slain.”",
+"original": "for all that I can tell thee thou wilt be slain before I am slain.",
+"source": "saga-gisli"
+},
+{
+"at": "cards/borrowedtime/flavour",
+"text": "“My death day was not marked out for me today or yesterday.”",
+"original": "My death day was not marked out for me to-day or yesterday.",
+"source": "origines-islandicae"
+},
+{
+"at": "cards/tothebone/flavour",
+"text": "It entered above his right knee and pierced to the bone, making a severe wound.",
+"original": "It entered above his right knee and pierced to the bone, making a severe wound.",
+"source": "347"
+},
+{
+"at": "cards/t_nosleep/flavour",
+"text": "He slept but little all night, and chanted his prayers.",
+"original": "He slept but little all night, and chanted his prayers.",
+"source": "598"
+},
+{
+"at": "cards/t_knock/flavour",
+"text": "And when they were at meat there came a loud, sharp blow at the door.",
+"original": "And when they were at meat there came a loud sharp blow at the door.",
+"source": "origines-islandicae"
+},
+{
+"at": "cards/standingatdawn/flavour",
+"text": "It was late in the day when the battle began, and it continued the whole night.",
+"original": "It was late in the day when the battle began, and it continued the whole night.",
+"source": "598"
+},
+{
+"at": "cards/keptatlast/flavour",
+"text": "“The king kept his oath.”",
+"original": "The king kept his oath.",
+"source": "2760"
+},
+{
+"at": "cards/t_judgement/flavour",
+"text": "“You have pronounced your own death-sentence.”",
+"original": "you have pronounced your own death-sentence",
+"source": "2760"
+},
+{
+"at": "cards/brokenalready/flavour",
+"text": "“It only wanted this last blow.”",
+"original": "it only wanted this last blow.",
+"source": "2760"
+},
+{
+"at": "cards/halfabeat/flavour",
+"text": "They fenced for a long time, and neither man’s sword would bite.",
+"original": "They fenced for a long time, and neither man's sword would bite.",
+"source": "origines-islandicae"
+},
+{
+"at": "cards/scartissue/flavour",
+"text": "He couldn’t stir a foot, and his body was all one wound.",
+"original": "He couldn’t stir a foot, and his body was all one wound.",
+"source": "8933"
+},
+{
+"at": "cards/badtiming/flavour",
+"text": "Also I said a word that pleased him not.",
+"original": "Also I said a word that pleased him not.",
+"source": "1252"
+},
+{
+"at": "cards/paidbackinfull/flavour",
+"text": "“There’s your money, take it in full.”",
+"original": "There's your money, take it in full.",
+"source": "22373"
+},
+{
+"at": "cards/saynothing/flavour",
+"text": "“Say not one word unto me, unless I speak first unto you.”",
+"original": "say not one word unto me, unless I speak first unto thee",
+"source": "5160"
+},
+{
+"at": "cards/ninetylances/flavour",
+"text": "They struck into the assembly like lions unchained, and cast down three knights at their first onset.",
+"original": "They struck into the assembly like lions unchained, and cast down three knights at their first onset.",
+"source": "750"
+},
+{
+"at": "cards/sititout/flavour",
+"text": "“It is hard to wait,” said the sorrowful woman.",
+"original": "It is hard to wait,” said the sorrowful woman.",
+"source": "3636"
+},
+{
+"at": "cards/letthemlook/flavour",
+"text": "So I put a bold brow on it, for better might not be.",
+"original": "So I put a bold brow on it, for better might not be.",
+"source": "1631"
+},
+{
+"at": "cards/t_oldtrade/flavour",
+"text": "“Do but wait till I get my bag and hammer, and my cudgel.”",
+"original": "Do but wait till I get my bag and hammer, and my cudgel.",
+"source": "964"
+},
+{
+"at": "cards/finishearly/flavour",
+"text": "“Belike I had better not wait until tomorrow to hang the fellow.”",
+"original": "Belike I had better not wait until tomorrow to hang the fellow.",
+"source": "964"
+},
+{
+"at": "cards/letitrun/flavour",
+"text": "On every side the dead men’s blood poured through the openings down to the drain-pipes.",
+"original": "On every side the dead men's blood poured through the openings down to the drain-pipes.",
+"source": "1151"
+},
+{
+"at": "cards/g-six-foot-down/flavour",
+"text": "When he got there he began to prepare a grave.",
+"original": "When he got there he began to prepare a grave.",
+"source": "22373"
+},
+{
+"at": "cards/wellwornkit/flavour",
+"text": "My horse I know the best, and my sword the keenest.",
+"original": "My horse I know the best, and my sword the keenest",
+"source": "14726"
+},
+{
+"at": "cards/t_eventrade/flavour",
+"text": "“But let us be brave, and kill each his man before we die.”",
+"original": "But let us be brave, and kill each his man before we die.",
+"source": "57723"
+},
+{
+"at": "cards/unblinking/flavour",
+"text": "“I sit without fear in despite of your threats.”",
+"original": "I sit without fear in despite of thy threats.",
+"source": "saga-eyrbyggja"
+},
+{
+"at": "cards/lo_two/flavour",
+"text": "The duel needs craft and cunning, but sword-play, man to man, is an easy game.",
+"original": "the holmgang needs craft and cunning, but sword-play, man to man, is an easy game",
+"source": "saga-kormak"
+},
+{
+"at": "cards/coldfury/flavour",
+"text": "“All the more afraid will you be to fight with me if I get angry.”",
+"original": "All the more afraid will you be to fight with me if I get angry.",
+"source": "347"
+},
+{
+"at": "cards/stillhand/flavour",
+"text": "He took his supper with great appetite, and betrayed no fear whatever.",
+"original": "He took his supper with great appetite, and betrayed no fear whatever.",
+"source": "icelandic-legends"
+},
+{
+"at": "cards/onmyword/flavour",
+"text": "He was not a man to break his word of honour.",
+"original": "he was not a man to break his word of honour",
+"source": "icelandic-legends"
+},
+{
+"at": "cards/reckoning/flavour",
+"text": "“Now shall I pay you back for the stroke of ball and felling on the ice.”",
+"original": "now shall I pay thee back for the stroke of ball and felling on the ice",
+"source": "saga-viglund"
+},
+{
+"at": "cards/grit/flavour",
+"text": "“A very troll I deem you, that you fight with one foot off.”",
+"original": "A very troll I deem thee, whereas thou … with one foot off.",
+"source": "saga-heath-slayings"
+},
+{
+"at": "cards/nameit/flavour",
+"text": "“He must appear before me and tell his name.”",
+"original": "he must appear before me and tell his name",
+"source": "2591"
+},
+{
+"at": "cards/nogoodchoice/flavour",
+"text": "As he stood straight in the door, there was no means of escape.",
+"original": "as he stood straight in the door, there was no means of escape",
+"source": "35474"
+},
+{
+"at": "cards/overlook/flavour",
+"text": "The eye of the malicious person does really infect and make sick the spirit of the other.",
+"original": "the eye of the malicious person, does really infect and make sick the spirit of the other",
+"source": "4254"
+},
+{
+"at": "cards/resolve/flavour",
+"text": "On the nearer approach of death he appeared still less concerned.",
+"original": "On the nearer approach of death he appeared still less concerned",
+"source": "46585"
+},
+{
+"at": "cards/ateverycut/flavour",
+"text": "Then the captain, drawing his sword with a horrible oath, came forward.",
+"original": "Then the major, drawing his sword, and using a horrible imprecation, came forward",
+"source": "72262"
+},
+{
+"at": "cards/t_hour/flavour",
+"text": "By these angels the priest was forewarned of his death.",
+"original": "by these angels the minister was forewarned of his death",
+"source": "4254"
+},
+{
+"at": "cards/takestock/flavour",
+"text": "He gave the situation a comprehensive glance. His foes were five to one.",
+"original": "he gave the situation a comprehensive glance—his foes, were five to one.",
+"source": "2760"
+},
+{
+"at": "cards/asgood/flavour",
+"text": "“No man, I see, may trust his might.”",
+"original": "No man, I see, may trust his might.",
+"source": "347"
+},
+{
+"at": "cards/crookedguard/flavour",
+"text": "“If it be not the custom, I will make it the custom.”",
+"original": "If it be not the custom I will make it the custom.",
+"source": "598"
+},
+{
+"at": "cards/smokehole/flavour",
+"text": "“I am unwilling to let myself be stifled indoors like a fox in his earth.”",
+"original": "I am unwilling to let myself be stifled indoors like a fox in his earth.",
+"source": "597"
+},
+{
+"at": "cards/axeonblock/flavour",
+"text": "Never had this head been so beautiful as now, when it was to fall.",
+"original": "Never had this head been so beautiful as now, when it was to fall.",
+"source": "2760"
+},
+{
+"at": "cards/bothsides/flavour",
+"text": "He had the royal troops both before and behind him.",
+"original": "He had the royal troops both before and behind him.",
+"source": "2760"
+},
+{
+"at": "cards/walkitdown/flavour",
+"text": "Then I quickened pace, while they still followed slowly at my heels.",
+"original": "Then I quickened pace, while they still followed slowly at my heels",
+"source": "4028"
+},
+{
+"at": "cards/showofforce/flavour",
+"text": "A man who is feared always seems illustrious enough to those who fear him.",
+"original": "A man who is feared always seems illustrious enough to those who fear him.",
+"source": "16927"
+},
+{
+"at": "cards/oldestoath/flavour",
+"text": "“Let us all swear to die fighting rather than not see our country again!”",
+"original": "Let us all swear to die fighting rather than not see our country again!",
+"source": "59489"
+},
+{
+"at": "cards/rally/flavour",
+"text": "The king flew to every part of the field where the danger was hottest.",
+"original": "The emperor flew to every part of the field where the danger was hottest",
+"source": "28587"
+},
+{
+"at": "cards/f-nobody-saw-him/flavour",
+"text": "His enemies, breaking in upon him in the night, stifled him.",
+"original": "his enemies, breaking in upon him in the night, stifled him",
+"source": "674"
+},
+{
+"at": "cards/standingorders/flavour",
+"text": "At the first sound of the horn to turn in, get kit and baggage together.",
+"original": "At the first sound of the bugle to turn in, get kit and baggage together",
+"source": "1170"
+},
+{
+"at": "cards/digin/flavour",
+"text": "We are always under arms, nor do we ever take our clothes off.",
+"original": "we, on the contrary, are always under arms, nor do we ever take our clothes off.",
+"source": "32474"
+},
+{
+"at": "cards/standbehind/flavour",
+"text": "I turned my back to guard her, and felt a bolt strike my back-piece.",
+"original": "I turned my back to guard her, and felt a bolt strike my back-piece",
+"source": "1631"
+},
+{
+"at": "cards/herestand/flavour",
+"text": "“Alas, I cannot give it over, but must fight you, for I have vowed it.”",
+"original": "Alas, I cannot give it over, but must fight you, for I have vowed it.",
+"source": "1151"
+},
+{
+"at": "cards/fold/flavour",
+"text": "“Should I, then, shut my eyes and run blindly upon my sword?”",
+"original": "should I, then, shut mine eyes and run blindly upon my sword?",
+"source": "964"
+},
+{
+"at": "cards/t_paidblow/flavour",
+"text": "“We’ll wait until it’s night, and then we’ll do the job properly.”",
+"original": "we'll wait until it's night, and then we'll do the job properly",
+"source": "22373"
+},
+{
+"at": "cards/t_secondpass/flavour",
+"text": "“If you will not turn, I shall strike you on the back with my spear.”",
+"original": "if ye will not turn, I shall strike you on the back with my spear",
+"source": "13674"
+},
+{
+"at": "cards/bulwark/flavour",
+"text": "“Is there any of you here that will take upon him to wield this shield?”",
+"original": "is there any of you here that will take upon him to wield this shield?",
+"source": "1251"
+},
+{
+"at": "cards/t_purseorskin/flavour",
+"text": "“What I win not for the friendly asking, I will take by the prowess of my hand.”",
+"original": "What I win not for the friendly asking, I will take by the prowess of my hand.",
+"source": "3636"
+},
+{
+"at": "cards/everything/flavour",
+"text": "“If ever you were brave, now is the time to make it plain.”",
+"original": "If ever you were brave, now is the time to make it plain.",
+"source": "11417"
+},
+{
+"at": "cards/t_sneer/flavour",
+"text": "“It matters not, for I have heard your windy talk, and this is the answer.”",
+"original": "it matters not, for I have heard thy windy talk, and this is the answer",
+"source": "169"
+},
+{
+"at": "cards/t_shieldstorm/flavour",
+"text": "He lifted his shield and sprang at him like a wild lion.",
+"original": "He lifted his shield and sprang at him like a wild lion.",
+"source": "3636"
+},
+{
+"at": "cards/t_reliquary/flavour",
+"text": "They thought he was slain, but he came forth alive.",
+"original": "They thought he was slain, but he came forth alive.",
+"source": "3636"
+},
+{
+"at": "cards/fifer/flavour",
+"text": "An instant after, I heard the drum and pipe, and we all marched forward.",
+"original": "An instant after I heard the drum and pipe, and we all marched forward.",
+"source": "32474"
+},
+{
+"at": "cards/fasterthanfear/flavour",
+"text": "“Do as you are wont, and fear not!”",
+"original": "do as thou art wont, and fear not!",
+"source": "4028"
+},
+{
+"at": "cards/onemoretrick/flavour",
+"text": "“I remained on the ground, wounded, and pretending to be dead.”",
+"original": "I remained on the ground, wounded, and pretending to be dead",
+"source": "59489"
+},
+{
+"at": "cards/fieldkept/flavour",
+"text": "“Either I shall escape your hands alive, or be taken a dead corpse!”",
+"original": "Either I shall escape your hands alive, or be taken a dead corpse!",
+"source": "4028"
+},
+{
+"at": "cards/sergeant/flavour",
+"text": "“Then I will take my big two-handed sword, and go with you whithersoever you like.”",
+"original": "then I will take my big two-handed sword, and go with you whithersoever you like.",
+"source": "4028"
+},
+{
+"at": "cards/t_crowd/flavour",
+"text": "Applause resounded on all sides, so rapid and clever had been the blow.",
+"original": "Applause resounded an all sides, so rapid and clever had been the blow.",
+"source": "2760"
+},
+{
+"at": "cards/stepinside/flavour",
+"text": "Turning rapidly, he gripped hold of him and flung him flat on his face in the snow.",
+"original": "turning rapidly, gripped hold of him and flung him flat on his face in the snow.",
+"source": "59489"
+},
+{
+"at": "cards/wordforword/flavour",
+"text": "“I have said more than I ought, but nevertheless I will keep to my word.”",
+"original": "I have said more than I ought, but nevertheless I will keep to my word.",
+"source": "origines-islandicae"
+},
+{
+"at": "cards/t_mfall/flavour",
+"text": "Hardly had these words passed his lips than the death-blow was given and his chest crushed.",
+"original": "Hardly had these words passed his lips, than the death-blow was given and his chest crushed",
+"source": "2760"
+},
+{
+"at": "cards/t_firstman/flavour",
+"text": "He was strong in the fist. Not a man but fell to his blow.",
+"original": "he was strong in the fist,—not a man but fell to his blow.",
+"source": "44608"
+},
+{
+"at": "cards/usepain/flavour",
+"text": "How madly he sprang up from the blood!",
+"original": "How madly he sprang up from the blood!",
+"source": "1151"
+},
+{
+"at": "cards/sametracks/flavour",
+"text": "By the time ten, fifteen, twenty men on foot had stamped the snow down, a horse might be led over it.",
+"original": "men on foot had stamped the snow down, it became so that a horse might be led over it.",
+"source": "44608"
+},
+{
+"at": "cards/waitopening/flavour",
+"text": "Like a subtle beast he lay couchant, ready to spring, waiting a chance.",
+"original": "like a subtle beast Lay couchant with his eyes upon the throne, Ready to spring, waiting a chance",
+"source": "610"
+},
+{
+"at": "cards/duckunder/flavour",
+"text": "He ducked, and the blow missed him.",
+"original": "Grettir ducked and the blow missed him.",
+"source": "347"
+},
+{
+"at": "cards/momentum/flavour",
+"text": "He pressed as quickly after him, dealing blows with all his vigour.",
+"original": "Egil pressed as quickly after him, dealing blows with all his vigour.",
+"source": "saga-egil"
+},
+{
+"at": "cards/f-she-says-his-name/flavour",
+"text": "It stood motionless, with folded arms, silently gazing at her.",
+"original": "it stood motionless, with folded arms, silently gazing at her!",
+"source": "2760"
+},
+{
+"at": "cards/withothers/flavour",
+"text": "We pushed forward shoulder to shoulder, and made considerable havoc with our swords.",
+"original": "We pushed forward shoulder to shoulder, and made considerable havoc with our swords.",
+"source": "32474"
+},
+{
+"at": "cards/tr_drill/flavour",
+"text": "They keep very close rank, so that you would not guess them for half their real strength.",
+"original": "They keep very close rank, so that you would not guess them for half their real strength.",
+"source": "10636"
+},
+{
+"at": "cards/vowatrail/flavour",
+"text": "He made a vow, such as is common with barbarians, to let his hair grow wild.",
+"original": "he made a vow, such … as is common with barbarians, to let his ruddled hair grow wild",
+"source": "16927"
+},
+{
+"at": "cards/cuthispurse/flavour",
+"text": "“There is a lewd fellow within who has cut my purse, with a good hundred gold florins.”",
+"original": "There is a lewd fellow within who hath cut my purse, with a good hundred gold florins.",
+"source": "23700"
+},
+{
+"at": "cards/t_lash/flavour",
+"text": "“For you have scourged, and have taken pity on me.”",
+"original": "For thou hast scourged, and hast taken pity on me",
+"source": "124"
+},
+{
+"at": "cards/cauterise/flavour",
+"text": "“If I used the cautery to his leg, it would serve him right.”",
+"original": "if I used the cautery to his leg, it would serve him right.",
+"source": "5694"
+},
+{
+"at": "cards/nobodycrosses/flavour",
+"text": "He drew a double circle with his own blood, which he must have ready beforehand.",
+"original": "drawing a double Circle with his own blood, which he must have ready before hand",
+"source": "60766"
+},
+{
+"at": "cards/howlsatthedoor/flavour",
+"text": "Round the shore the wolves howled out their wild delight, at corpses swinging in their sight.",
+"original": "round the shore The wolves howled out their wild delight, At corpses swinging in their sight.",
+"source": "598"
+},
+{
+"at": "cards/shortestday/flavour",
+"text": "When night came they knew not, for the storm brought darkness on them hours before sundown.",
+"original": "When night came they knew not, for the storm brought darkness on them hours before sun-down.",
+"source": "67090"
+},
+{
+"at": "cards/redsnow/flavour",
+"text": "He went on, sitting in the snow all stained with his blood.",
+"original": "He went on, … sitting in the snow all stained with his blood",
+"source": "59489"
+},
+{
+"at": "cards/winterquarters/flavour",
+"text": "The common soldiers lay outmost, all in huts of timber, covered with turf or straw.",
+"original": "the common soldiers lay outmost, all in huts of timber, covered with divot, or straw",
+"source": "12882"
+},
+{
+"at": "cards/scab/flavour",
+"text": "The man was subject to a species of dry scab, which he was always in the habit of scratching.",
+"original": "the man was subject to a species of dry scab, which he was always in the habit of scratching with his hands",
+"source": "4028"
+},
+{
+"at": "cards/tr_hotiron/flavour",
+"text": "If any of them be accused, he shall clear himself by the full ordeal.",
+"original": "if any of them … be accused, … he shall clear himself by the full ordeal",
+"source": "borough-customs"
+},
+{
+"at": "cards/tn_roots/flavour",
+"text": "The coffin had been made ready wherein to bury him after his death.",
+"original": "the coffin had been made ready wherein to bury him after his death",
+"source": "38326"
+},
+{
+"at": "cards/t_ateathistable/flavour",
+"text": "You shall eat your bread to the full, and dwell in your land safely.",
+"original": "ye shall eat your bread to the full, and dwell in your land safely",
+"source": "10"
+},
+{
+"at": "cards/to_render/flavour",
+"text": "Our horses we dressed with melted fat, which we cut from the dead bodies.",
+"original": "our horses we dressed with melted fat, which we cut from the dead bodies",
+"source": "32474"
+},
+{
+"at": "cards/to_ring/flavour",
+"text": "“I can’t get it off, and if you must have the ring, you must take my finger too.”",
+"original": "I can’t get it off, and if you must have the ring, you must take my finger too.",
+"source": "8933"
+},
+{
+"at": "cards/rebuke/flavour",
+"text": "“Never was there a gentlewoman reviled a man in so foul a manner as I have rebuked him.”",
+"original": "there was never gentlewoman reviled man in so foul a manner as I have rebuked him",
+"source": "1251"
+},
+{
+"at": "cards/burialparty/flavour",
+"text": "Just then we heard footsteps, and a corporal came up with eight men, to carry away the two who were dying.",
+"original": "Just then we heard footsteps, and a corporal came up with eight men, to carry away the two who were dying",
+"source": "59489"
+},
+{
+"at": "cards/bide/flavour",
+"text": "“As for me, I don’t mind biding here till next time.”",
+"original": "As for me, I don’t mind biding here till next time",
+"source": "8933"
+},
+{
+"at": "cards/elbowknee/flavour",
+"text": "In my anger I struck him in the face a blow which dislocated my fist.",
+"original": "in my anger I struck him in the face a blow which dislocated my fist",
+"source": "44608"
+},
+{
+"at": "cards/stalk/flavour",
+"text": "We noticed two riders patrolling the outskirts of the wood, following our footprints in the snow.",
+"original": "We noticed two Cossacks patrolling the outskirts of the wood, following our footprints in the snow.",
+"source": "59489"
+},
+{
+"at": "cards/acrosstheice/flavour",
+"text": "He ordered the banner to be advanced, and immediately went out on the ice with the men.",
+"original": "he ordered the banner to be advanced, and immediately went out on the ice with the men",
+"source": "598"
+},
+{
+"at": "cards/weightofsnow/flavour",
+"text": "We went on for nearly a week, trampling down the snow and not getting forward more than two or three miles a day.",
+"original": "We went on for nearly a week, trampling down the snow and not getting forward more than two or three miles a day.",
+"source": "44608"
+},
+{
+"at": "cards/swungfirst/flavour",
+"text": "He bade him strike the first blow.",
+"original": "Then Gisli bade Bjorn strike the first blow.",
+"source": "gisli"
+},
+{
+"at": "cards/neverfirst/flavour",
+"text": "“I come from the battle,” said the bishop, “but I struck never a stroke there.”",
+"original": "'I come fro the battell,' quod the bysshoppe, 'but I strucke never a stroke there.",
+"source": "12742"
+},
+{
+"at": "cards/twoofakind/flavour",
+"text": "“I’ll get you just as good a one again.”",
+"original": "I’ll get you just as good a one again.",
+"source": "8933"
+},
+{
+"at": "cards/goodasfirst/flavour",
+"text": "He had sold them to divers persons for no small sum, affirming that the letters and seals were genuine.",
+"original": "had sold the same to divers persons, lieges of our Lord the King, for no small sum, affirming that the said letters and seals were genuine.",
+"source": "memorials-london"
+},
+{
+"at": "cards/samedoor/flavour",
+"text": "“And yet here I am again, safe and sound.”",
+"original": "and yet here I am again, safe and sound.",
+"source": "2591"
+},
+{
+"at": "cards/intothegap/flavour",
+"text": "If he escaped now, he was never likely to give him such another advantage.",
+"original": "if he escaped now, he was never likely to give him such another advantage.",
+"source": "674"
+},
+{
+"at": "cards/stepahead/flavour",
+"text": "I was awake and sitting on my knapsack before the reveille sounded in the morning.",
+"original": "I was awake and sitting on my knapsack before the reveille sounded in the morning.",
+"source": "59489"
+},
+{
+"at": "cards/heldblow/flavour",
+"text": "I thought it best to keep my temper for three days.",
+"original": "I thought it best to keep my temper for three days.",
+"source": "4028"
+},
+{
+"at": "cards/notuntil/flavour",
+"text": "“Hide yourself in the opposite ditch, and be ready when I give the word.”",
+"original": "hide yourself in the opposite ditch, and be ready when I give the word",
+"source": "1631"
+},
+{
+"at": "cards/recruitdrum/flavour",
+"text": "Its sound could be heard at a distance of more than eight miles.",
+"original": "its sound could be heard at a distance of more than eight miles.",
+"source": "32474"
+},
+{
+"at": "cards/headlessdrummer/flavour",
+"text": "A drum of enormous size, the tone of which, when struck, was so deep and melancholy that it was called the drum of hell.",
+"original": "a drum of enormous dimensions, the tone of which, when struck, was so deep and melancholy that it has very justly been denominated the drum of hell.",
+"source": "32474"
+},
+{
+"at": "cards/t_warrant/flavour",
+"text": "“The officers are waiting for you,” said the sheriffs.",
+"original": "\"The officers are waiting for you,\" said the sheriffs",
+"source": "46585"
+},
+{
+"at": "cards/t_lance3/flavour",
+"text": "“But the third time you did fail, and therefore had you that blow.”",
+"original": "But the third time thou didst fail, and therefore hadst thou that blow.",
+"source": "66084"
+},
+{
+"at": "cards/t_atease/flavour",
+"text": "He stood on the threshold with a drawn dagger under his cloak.",
+"original": "Svein stood on the threshold with a drawn dagger under his cloak.",
+"source": "598"
+},
+{
+"at": "cards/t_rkfall/flavour",
+"text": "“I’ll just give you one blow, and dash your brains out!”",
+"original": "I’ll just give you one blow, and dash your brains out!",
+"source": "8933"
+},
+{
+"at": "cards/t_rksalute/flavour",
+"text": "He saluted with his sword, and spurred onward.",
+"original": "He saluted with his sword, and spurred onward",
+"source": "67090"
+},
+{
+"at": "cards/wendnessdam/flavour",
+"text": "In the night of that day the dyke was broken down, and the cattle and beasts of burden were drowned.",
+"original": "In the night of that day the dyke between Wilsen and Kampen was broken down, and the cattle and beasts of burden at Mastebroic were drowned.",
+"source": "16759"
+},
+{
+"at": "cards/dorvelbell/flavour",
+"text": "The great guild-bell, which was called the pride of the town, tolled to call them together.",
+"original": "The great guild-bell in Throndhjem, which was called the pride of the town, tolled to call together to these guilds.",
+"source": "598"
+},
+{
+"at": "cards/thirteenth/flavour",
+"text": "At twelve, each night, she lighted her candle, and returned to her vault.",
+"original": "At twelve, each night, she lighted her candle, and returned to her vault",
+"source": "45778"
+},
+{
+"at": "cards/t_tears/flavour",
+"text": "It may be possible enough that statues may seem to sweat, and to run with tears.",
+"original": "It may be possible enough, that statues may seem to sweat, and to run with tears",
+"source": "674"
+},
+{
+"at": "cards/t_heft/flavour",
+"text": "Up he jumped swiftly and suddenly, gripped his axe with both hands and raised it aloft.",
+"original": "Up he jumped swiftly and suddenly, gripped his axe with both hands and raised it aloft",
+"source": "saga-egil"
+},
+{
+"at": "cards/tn_charge/flavour",
+"text": "He rushed upon him, his eyes all bloodshot, his horns tearing up the ground.",
+"original": "he rushed upon Alfonso, his eyes all bloodshot, his horns tearing up the ground.",
+"source": "2760"
+},
+{
+"at": "cards/t_hymn/flavour",
+"text": "They chanted the psalms too fast, without making the pauses.",
+"original": "chanted the psalms too fast without making the pauses.",
+"source": "robinson-readings-1"
+},
+{
+"at": "cards/wholeoffice/flavour",
+"text": "When the bell rang for Vespers they came together to the choir, and sang the Vespers with cheerful voices.",
+"original": "When the bell rang for Vespers they came together to the choir, and sang the Vespers of St. Mary Magdalene with cheerful voices.",
+"source": "16759"
+},
+{
+"at": "cards/colours/flavour",
+"text": "There the man who carried his banner was slain, just as he was going to step on shore.",
+"original": "There the man who carried his banner was slain, just as he was going to step on shore.",
+"source": "598"
+},
+{
+"at": "cards/t_gauntlet/flavour",
+"text": "He took the glove, as pledge of battle, promising to defend himself by fighting against the man who fixed such a charge upon him.",
+"original": "The earl took the glove, as pledge of battle, promising to defend himself by fighting against the man who fixed such a charge upon him.",
+"source": "matthew-paris-1"
+},
+{
+"at": "cards/thrandpurse/flavour",
+"text": "He threw a large quantity of gold into the sea.",
+"original": "who threw a large quantity of gold into the sea",
+"source": "586"
+},
+{
+"at": "cards/callup/flavour",
+"text": "The people of that country received him well, and men joined him in crowds.",
+"original": "the people of that country received him well, … and men joined him in crowds.",
+"source": "598"
+},
+{
+"at": "cards/spitblood/flavour",
+"text": "One blow that I received between the shoulders filled my mouth with blood.",
+"original": "One blow that I received between the shoulders filled my mouth with blood.",
+"source": "2760"
+},
+{
+"at": "cards/leadhand/flavour",
+"text": "He put forth his left hand, and took the dagger from his right thigh, and thrust it into his belly.",
+"original": "put forth his left hand, and took the dagger from his right thigh, and thrust it into his belly",
+"source": "10"
+},
+{
+"at": "cards/gatheryourself/flavour",
+"text": "The impression was a passing one, and he recovered himself in a moment.",
+"original": "the impression was a passing one, and he recovered himself in a moment.",
+"source": "2760"
+},
+{
+"at": "cards/f-wash-and-wind/flavour",
+"text": "A woman who was by him closed his eyes and laid out his limbs, as is the custom with the dead.",
+"original": "a woman who was by him closed his eyes and laid out his limbs, as is the custom with the dead.",
+"source": "wendover-2"
+},
+{
+"at": "cards/reopenedhands/flavour",
+"text": "I saw the blood flowing from the side of the image on the cross, as it does from a living man’s veins.",
+"original": "I saw the blood flowing from the side of the image on the cross, as it does from a living man's veins",
+"source": "wendover-2"
+},
+{
+"at": "cards/knockaside/flavour",
+"text": "He put aside the stroke, and gave him such a buffet upon the helmet that he fell.",
+"original": "he put aside the stroke, and gave him such a buffet upon the helmet, that he fell",
+"source": "1252"
+},
+{
+"at": "cards/lowernothing/flavour",
+"text": "“But none the more for that will we let ourselves be cowed.”",
+"original": "but none the more for that will we let ourselves be cowed.",
+"source": "saga-hen-thorir"
 }
 ]

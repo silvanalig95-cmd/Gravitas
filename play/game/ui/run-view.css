@@ -157,7 +157,7 @@
 .rv-sheet.joined .rv-ret.mid { margin: 16px 0 0; padding: 0; border: 0; } .rv-sheet.joined .jsub { text-align: center; } .rv-sheet.joined .pick { margin-top: 8px; } .rv-sheet.joined > .foot { margin-top: 2px; } .rv-sheet.joined.two > .foot { margin-top: 0; padding: 12px 30px 14px; }
 .rv-sheet.joined .of-gear .gears { width: 820px; max-width: 100%; margin: 14px auto 0; } .rv-sheet.joined .jpart > .text { text-align: center; } .rv-sheet.joined .jpart > .gives.outs { justify-content: center; }
 /* cards and gear on one sheet: the cards in one row, the pieces side by side under them */
-.rv-sheet.joined.two { width: 1196px; } .rv-sheet.two > .ehead .kit-plate { zoom: .8; } .rv-sheet.two .jhead { margin: 14px 0 6px; }
+.rv-sheet.joined.two { width: 1196px; } .rv-sheet.two .jhead { margin: 14px 0 6px; }
 .rv-sheet.two > .ehead > div:first-of-type { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; } .rv-sheet.two > .ehead > div:first-of-type > * { grid-column: 1; } .rv-sheet.two > .ehead .gives.outs { grid-column: 2; grid-row: 1 / span 9; margin: 0; align-self: start; justify-content: flex-end; max-width: 520px; }
 .rv-sheet.two .cardpick .t-label { max-width: none; } .rv-sheet.two .cardpick { gap: 9px; align-content: start; }
  .rv-sheet.two .pick { flex-wrap: nowrap; gap: 14px; padding-top: 10px; }
@@ -426,15 +426,22 @@
 .rv-plan .espots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; } .rv-plan .espots > span { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); background: #15181e; font-size: 15px; color: var(--text); cursor: default; } .rv-plan .espots b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--acc2); color: #17130a; font: 600 12px/1 'Cinzel', serif; } .rv-plan .espots > span:hover { border-color: var(--acc); } .rv-plan .espots.held b { background: #a9c8e8; color: #10202f; } .rv-plan .espots.held > span:hover { border-color: #a9c8e8; }
 
 /* ==== THE PAINTING OF AN EVENT ====
-   Over a door it fills the upper part and runs out softly behind the name. On the sheet of an event, and of what came of it, it stands at the
-   right of the head and fades into the panel towards the text and downwards; it takes no room from the choices. */
+   Over a door it fills the upper part and runs out softly behind the name. In a window it is the picture of the window (below). */
 .evart { position: absolute; pointer-events: none; overflow: hidden; } .evart .kit-pix { display: block; }
 .door.painted { position: relative; min-height: 548px; padding-top: 196px; } .door.painted .evart { left: 1px; right: 1px; top: 1px; height: 250px; -webkit-mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); }
 .door.painted > :not(.evart) { position: relative; } .door.painted .top { min-height: 104px; } .door.painted h4 { font-size: 21px; margin-top: 0; text-shadow: 0 1px 2px #0c0e12, 0 0 12px #14171c, 0 0 22px #14171c; } .door.painted .fl { text-shadow: 0 0 8px #14171c, 0 0 14px #14171c; } .door.painted .hold { margin-top: 8px; } .door.painted.shut .evart { opacity: .45; filter: saturate(.35); }
-.rv-sheet.painted { position: relative; } .rv-sheet.painted > .evart { right: 0; top: 0; width: 500px; height: 342px; -webkit-mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 98%), linear-gradient(#000 46%, rgba(0, 0, 0, .45) 66%, transparent 88%); mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 98%), linear-gradient(#000 46%, rgba(0, 0, 0, .45) 66%, transparent 88%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.rv-sheet.painted > :not(.evart) { position: relative; } .rv-sheet.painted > .foot { position: sticky; } .rv-sheet.painted > .ehead { min-height: 236px; padding-right: 410px; }
-.rv-sheet.painted.low > .ehead { min-height: 150px; } .rv-sheet.painted.low > .evart { width: 330px; height: 226px; } .rv-sheet.painted.low > .evart .kit-pix { width: 330px !important; height: 226px !important; } .rv-sheet.painted.low > .ehead { padding-right: 290px; }
-.rv-sheet.painted.none > .evart { display: none; } .rv-sheet.painted.none > .ehead { min-height: 0; padding-right: 0; }
+/* ==== THE PICTURE OF A WINDOW ====
+   One look for every window (Kit.scene): it stands at the top right. Somebody stands there whole, in the golden frame (.who). A place or an event lies larger, reaches into the
+   corner, and runs out towards the words and downwards (.wide). The words keep to the left of it, and what can be chosen begins below it. --sh: the height of a figure,
+   --wh: of a place; sceneFit() (run-view.js) lowers them where the window would not fit the screen. */
+.rv-sheet:has(> .k-scene) { --sh: 285px; --wh: 330px; } .rv-sheet.none > .k-scene.wide { display: none; }
+.k-scene { position: absolute; pointer-events: none; overflow: hidden; } .k-scene > .kit-pix { width: 100% !important; height: 100% !important; margin: 0 !important; }
+.k-scene.who { right: 30px; top: 26px; box-sizing: border-box; height: var(--sh); width: calc((var(--sh) - 2px) * var(--r) + 2px); border: 1px solid var(--acc); outline: 1px solid rgba(201, 162, 79, .3); outline-offset: 3px; }
+.k-scene.wide { right: 0; top: 0; width: min(700px, 58%); height: var(--wh); -webkit-mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.rv-sheet:has(> .k-scene) { position: relative; } .rv-sheet:has(> .k-scene) > :not(.k-scene, .foot) { position: relative; }
+.rv-sheet:has(> .k-scene.who) > :is(.ehead, .wv-head) { min-height: calc(var(--sh) + 8px); padding-right: calc(var(--sh) * .723 + 30px); } .rv-sheet:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: calc(var(--wh) - 62px); padding-right: min(640px, 53%); }
+.rv-sheet.flat:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: 0; } .rv-sheet.none:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: 0; padding-right: 0; }
+.rv-sheet.painted.none > .evart { display: none; }
 .rv-sheet.doors.low .door.painted { min-height: 0; padding-top: 104px; } .rv-sheet.doors.low .door.painted .evart { height: 158px; } .rv-sheet.doors.low .door.painted .evart .kit-pix { width: 100% !important; height: 158px !important; margin: 0 !important; transform: none !important; object-position: 50% 32%; }
 .rv-sheet.doors.none .door.painted { min-height: 0; padding-top: 20px; } .rv-sheet.doors.none .door.painted .evart { display: none; }
 .rv-sheet.doors.slim .dhead .text { display: none; } .rv-sheet.doors.slim .dhead { padding-top: 7px; padding-bottom: 3px; } .rv-sheet.doors.slim > .doors { margin-top: 12px; } .rv-sheet.doors.slim .door, .rv-sheet.doors.slim .door.painted { padding-top: 14px; padding-bottom: 14px; } .rv-sheet.doors.slim .door .top { min-height: 0; } .rv-sheet.doors.slim .door .hold { margin: 8px 0 10px; padding-top: 8px; gap: 6px; } .rv-sheet.doors.slim .door > .btn { padding: 10px 18px; } .rv-sheet.doors.slim > .foot { margin-top: 12px; }
@@ -445,11 +452,11 @@
 .rv-sheet.joined .cardpick.took .cw { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 9px 1px rgba(243, 213, 149, .65); } .rv-sheet.joined .cardpick.took .t-label, .rv-sheet.joined .jtook { color: var(--acc2); } .rv-sheet.joined .gear.took { box-shadow: inset 0 0 0 1px var(--acc); }
 .rv-sheet.joined .btn.jtook { background: none; border-color: transparent; box-shadow: none; opacity: 1; cursor: default; } .rv-sheet.joined .gone .btn.jtook { visibility: hidden; }
 /* its head is low, so that cards and gear stand on one screen without scrolling */
-.rv-sheet.two > .ehead .kit-plate { zoom: .62; } .rv-sheet.joined.two { padding-top: 18px; } .rv-sheet.two .jhead { margin: 10px 0 5px; }
+.rv-sheet.joined.two:has(> .k-scene) { --sh: 128px; } .rv-sheet.joined.two.tight:has(> .k-scene) { --sh: 104px; } .rv-sheet.joined.two { padding-top: 18px; } .rv-sheet.two .jhead { margin: 10px 0 5px; }
 .rv-sheet.two.tight .cardpick .cw { zoom: .9; } .rv-sheet.two.tight .jhead { margin: 6px 0 3px; } .rv-sheet.two.tight .pick { padding-top: 6px; margin-top: 4px; } .rv-sheet.two.tight .cardpick { gap: 6px; } .rv-sheet.two.tight .of-gear .gears { margin-top: 6px; } .rv-sheet.two.tight > .foot { padding: 8px 30px 10px; }
 .rv-sheet.two.tighter .cardpick .cw { zoom: .76; } .rv-sheet.two.tighter .gear { padding-block: 7px; }
 
-/* What happens on the road, in the panel at the right (run-view.js, `beside`). The panel covers the map's own exactly: as wide as that one (--bw), and in its size of type,
+/* The Ordeal's page beside the map (ordeal-view.js). The panel covers the map's own exactly: as wide as that one (--bw), and in its size of type,
    whatever size the rest of these screens is drawn in (--bz takes their scale back). */
 .rv.onmap.beside > .rv-strip { z-index: 21; } .rv.onmap.beside > .rv-said { display: none; }
 .rv.onmap.beside > .rv-main { position: absolute; inset: 0; width: auto; height: auto; }
@@ -471,9 +478,6 @@
 .rv.beside .opts.side > .opt .gives { margin-top: 0; justify-content: flex-start; }
 .rv.beside .rv-sheet:first-child > .foot { margin: auto -26px 0; padding: 18px 26px 22px; } .rv.beside .rv-sheet:first-child > .foot .btn { width: 100%; }
 .rv.beside .rv-sheet:first-child > :last-child:not(.foot) { margin-bottom: 22px; }
-/* the cards or the gear that follow lie on the map beside the panel */
-.rv.onmap.beside .rv-veil.spread { background: rgba(8, 9, 12, .78); }
-.rv.beside .rv-veil.spread > .rv-sheet.joined { position: absolute; left: calc((100% - var(--bs)) / 2); top: calc(50% + 60px); translate: -50% -50%; max-height: calc(100% - 170px); max-width: calc(100% - var(--bs) - 40px); min-width: 0; animation: rv-in .2s ease-out; } .rv.beside .rv-veil.spread > .rv-sheet.joined .jhead { margin-top: 0; }
 .rv.beside .rv-sheet:first-child > * { flex: none; }
 .rv.beside .rv-sheet:first-child > .ehead .t-label { color: var(--acc); } .rv.beside .rv-sheet.painted:first-child > .ehead .t-label { color: #f1e3c4; }
 /* what a choice asks and gives, written out in lines: the symbol, how much, and of what. A chance stands before what it brings. Only a thing with a face of its own (a card, a piece, somebody) keeps its picture. */

@@ -41,7 +41,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   const sign = (o, tip) => `<span class="t-label dv-k h-${o.hue}"${tip && isR(o.id) ? K.tip({ h: 'A wanderer like you', words: ['wanderer'] }) : ''}>${ic(o.icon, 'lv-sym')} ${esc(kindOf(o.id))}</span>`;
   // the picture: their own once it is painted, and until then the one that stands in
   const looks = o => { const q = R.D.wanderers, x = q.PEOPLE.concat(q.RIVALS).find(y => y.id === o.id) || {}; return ['figure/road-' + o.id, x.foe ? 'enemy/' + x.foe : null, x.look, 'figure/' + x.stand, 'follower/' + x.stand, 'hero/' + x.stand, 'enemy/' + x.stand].filter(Boolean).find(n => K.final(n)) || null; };
-  const face = o => { const n = looks(o); return n ? `<div class="wv-pic">${K.pix('', 336, 465, 1, '', '', n)}</div>` : `<div class="wv-pic px">${K.figure(o.stand, 2, { of: false })}</div>`; };
+  const face = o => K.scene(looks(o)) || K.scene('figure/' + o.stand);
   const small = (o, w, h) => { const n = looks(o), i = n ? n.indexOf('/') : -1; return n ? K.plate(n.slice(0, i) === 'enemy' ? 'foe' : n.slice(0, i), n.slice(i + 1), w, h) : K.plate('figure', o.stand, w, h); };
   // what can be done, as a rectangle. A card, a follower or a piece of gear it names shows itself on the pointer
   function tile(o) { let h = DV.tile(Object.assign({ act: 'road' }, o, { text: o.text.map(x => x.replace(/^> /, '')) })); const named = (name, tip) => { if (!/data-tip="(card|gear|follower):/.test(h)) h = h.replace(esc(name), all => `<span class="term"${K.tip(tip)}>${all}</span>`); }; const X = F(), at = h.indexOf('<span class="thas">'), head = h.slice(0, at); h = h.slice(at);
@@ -51,7 +51,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   function meeting(M) { const s = S(), V = R.roadMeeting(s, M.who), m = s.me; if (!V) return ''; const n = V.opts.length, F1 = V.foe && F().FOES[V.foe], out = M.out && M.out.length ? env.outTiles(M.out) : '';
     const facts = V.facts.map(f => `<span class="wv-f${f.bad ? ' bad' : f.good ? ' good' : ''}">${ic(f.icon)}<span>${esc(f.text)}</span></span>`).join('');
     return env.sheet(`town kt wv-meet h-${V.hue}${n === 4 ? ' four' : n === 2 ? ' two' : n === 1 ? ' one' : ''}${V.dead ? ' dead' : ''}`, `${face(V)}
-      <div class="wv-head"><div class="purse">${K.val('coin', m.coin, { label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { label: 'Health' })}</div>${sign(V, true)}<h3${F1 ? ` class="term"${K.tip({ rvFoe: V.foe })}` : V.way ? ` class="term"${K.tip({ h: V.name, k: kindOf(V.id), t: [V.way], words: ['on the road'] })}` : ''}>${esc(V.name)}</h3><p class="text">${esc(V.line)}</p>${V.voice ? `<p class="wv-voice">“${esc(V.voice)}”</p>` : ''}<div class="wv-facts">${facts}</div>${out}</div>
+      <div class="wv-head">${sign(V, true)}<h3${F1 ? ` class="term"${K.tip({ rvFoe: V.foe })}` : V.way ? ` class="term"${K.tip({ h: V.name, k: kindOf(V.id), t: [V.way], words: ['on the road'] })}` : ''}>${esc(V.name)}</h3><p class="text">${esc(V.line)}</p>${V.voice ? `<p class="wv-voice">“${esc(V.voice)}”</p>` : ''}<div class="wv-facts">${facts}</div>${out}</div>
       <div class="tshops">${V.opts.map(tile).join('') || '<p class="nil">There is nothing between you today.</p>'}</div>
       <div class="foot"><span class="wv-one">${n > 1 ? 'You can do one of these. Then you part.' : ''}</span>${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Walk on', { attrs: 'data-do="next"' })}</div>`); }
   // ---- a town: who is here, and who is expected ----

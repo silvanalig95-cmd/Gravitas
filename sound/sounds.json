@@ -1,7 +1,7 @@
 {
  "about": "Every sound the game needs. Each has one or more directions (ways) with their own words; takes: how many takes of each direction. model: which program file makes it (a direction may name another). trial: part of the first trial. aside: groups that are set aside for now; the Studio neither shows nor makes them, and the game does not hear of them. Read by the Studio (page Sounds).",
  "version": 2,
- "aside": ["ambience", "music"],
+ "aside": ["music"],
  "text_encoder": {
   "for": "All effects",
   "file": "t5gemma_b_b_ul2.safetensors",
