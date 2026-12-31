@@ -28,6 +28,10 @@ The sea takes the land back, one village at a time. 10 enemies of the coast, the
 
 12 tempers, 10 keepers, 10 strangers, and 5 followers who want something. A keeper remembers what you did in their town: paid too little, helped, killed the lord, let somebody die. Each of them says so in one short line and in one exact rule.
 
+## Part 4E: The Gauntlet, less predictable
+
+Every content update adds to the Gauntlet as well (the designer, 31 December). This time: the decisions that wait in `gauntlet/NEXT.md` part 9, rules that hold for one stretch, stretches in an order of their own, things that happen without being announced, and other rewards. At most one of these in a stretch, so that it stays quick to read, and nothing that adds to what a stretch pays on average.
+
 ## Repairs at the root
 
 - Enemies are dealt so that a run of 30 fights shows at least 26 different ones, still fitting to the land and to the strength of the run.
