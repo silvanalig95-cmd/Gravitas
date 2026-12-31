@@ -367,7 +367,7 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way. There is no fight here.', out: [] }); return true; }
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
   S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : n.pays ? { pays: n.pays } : null, n.errand != null ? { errand: n.errand } : null);   // of a site: what land.js says the fight pays
-  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; const ed = Editions.foe(S, foe, n.type === 'boss'); if (ed) S.fight.foe.ed = ed; } return true; }
+  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { sawFace(S, foe); if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; const ed = Editions.foe(S, foe, n.type === 'boss'); if (ed) S.fight.foe.ed = ed; } return true; }
 // How full the purses are: every fight pays this part of what the tables say (land.js, gauntlet.js), and an errand that of its own.
 const PURSE = { fight: .8, errand: .85 };
 // ---- what an enemy you let go gives you (fight.js, A BROKEN ENEMY) ----
@@ -521,16 +521,23 @@ const siteLevel = S => (siteAt(S).level || 0) + growth(S) + liveUp(S);          
 // EXPANSION 3R begin: which enemy a site holds goes by how far all enemies had grown when you learnt what it holds (land.js, the enemies of stage 1 fade out). S.map.fix, { site: levels grown }, keeps that, so a
 // site you know never changes its enemy. A run saved before this keeps the enemies of the sites it knew.
 function grownAt(S, site) { const M = S.map, f = M.fix && M.fix[site.id]; return f != null ? f : know(S, site.id) >= 3 ? undefined : growth(S); }
-const fixAt = (S, id) => { const M = S.map; (M.fix = M.fix || {})[id] = growth(S); };
+const fixAt = (S, id) => { const M = S.map; (M.fix = M.fix || {})[id] = growth(S); (M.fixF = M.fixF || {})[id] = (M.faces || []).length; };
 // EXPANSION 3R end
-const dealt = (S, site) => liveDeal(S, site, D.land.deal(worldOf(S), site, landData(), grownAt(S, site)));              // what a site holds (land.js)
+// ==== EXPANSION 4R begin: new faces (land.js) ==== S.map.faces lists the enemies in the order you met them or learnt where they stand; S.map.fixF keeps, for each site, how long that list was when you learnt what the site
+// holds, so that a site you know never changes its enemy. A run saved before this keeps the enemies of the sites it knew, and begins its list with the next one.
+const FACES = { back: 30 };
+const facesNow = S => S.map && S.map.faces ? S.map.faces.slice(-FACES.back) : [], facesAt = (S, site) => { const M = S.map, l = M.faces || [], n = M.fixF && M.fixF[site.id]; return n != null ? l.slice(Math.max(0, n - FACES.back), n) : know(S, site.id) >= 3 ? undefined : l.slice(-FACES.back); };
+function sawFace(S, foe) { if (S.map && foe && Fight.FOES[foe] && Fight.FOES[foe].role !== 'boss') (S.map.faces = S.map.faces || []).push(foe); }
+const freshOf = (S, ids) => D.land && D.land.fresh ? D.land.fresh(ids, facesNow(S)) : ids;
+// ==== EXPANSION 4R end ====
+const dealt = (S, site) => liveDeal(S, site, D.land.deal(worldOf(S), site, landData(), grownAt(S, site), facesAt(S, site)));              // what a site holds (land.js)
 const foesOf = kind => { const K = D.land && D.land.kind(landData(), kind); return K ? K.fight.concat(K.elite).filter((f, i, l) => Fight.FOES[f] && l.indexOf(f) === i) : []; };   // the enemies of a kind of land, without its lords
-const localFoe = S => { const l = landAt(S), F = l ? D.land.thin(worldOf(S), siteAt(S), landData(), foesOf(lawKey(S, l)), growth(S)) : []; return F.length ? pick(S, F) : null; };
+const localFoe = S => { const l = landAt(S), F = l ? D.land.thin(worldOf(S), siteAt(S), landData(), foesOf(lawKey(S, l)), growth(S)) : []; return F.length ? pick(S, freshOf(S, F)) : null; };
 const idleNow = S => !!S && !S.over && !S.modal && !S.fight && !S.pending && !(S.map && S.map.busy);
 
 // ---- knowledge ----
 const know = (S, id) => S.map.done[id] ? 4 : S.map.seen[id] || 0;
-function learn(S, id, lvl) { const M = S.map; if ((M.seen[id] || 0) >= lvl) return false; if (lvl >= 3 && !((M.seen[id] || 0) >= 3)) fixAt(S, id); M.seen[id] = lvl; return true; }
+function learn(S, id, lvl) { const M = S.map; if ((M.seen[id] || 0) >= lvl) return false; const first = lvl >= 3 && !((M.seen[id] || 0) >= 3); if (first) fixAt(S, id); M.seen[id] = lvl; if (first && !M.done[id] && M.run != null && D.land) { const s = worldOf(S).sites[id]; if (s && (s.kind === 'fight' || s.kind === 'elite')) sawFace(S, dealt(S, s).foe); } return true; }
 // ---- coming back ----
 //   S.map.stock = { [site]: period }   the period (so many won fights: ERRANDS.anew) in which you last entered a town or a service: its offers are of that period
 //   S.map.fled  = { [site]: won }      the won fights of the run when the enemy of a site broke and ran. Slain, it is not in here
@@ -662,7 +669,7 @@ function campPlan(S) { const off = campOff(S); if (off) return { off, nights: []
     why: !raiders(S).length ? 'Nobody is left here to attack you.' : `Each night takes 1 day and heals ${a} Health and ${CAMP.nerve} Nerve.\nAn attack ends the camp. You keep what you have healed until then. The fight pays only a little coin.\nThe risk is ${CAMP.risk[1]}% a night in a Quiet land, ${CAMP.risk[2]}% in a Dangerous land, and ${CAMP.risk[3]}% in a Deadly land. It rises by ${CAMP.more}% with every night at the same site.` }; }
 // You camp for so many nights, or until you are healed. All of it is told on one sheet. If you are attacked, the fight begins when the sheet is closed.
 function camp(S, nights) { if (campOff(S)) return false; const M = S.map, m = S.me, N = campNights(S), n = Math.max(1, Math.min(N, nights == null ? N : nights | 0)), was = { body: m.body, nerve: m.nerve }, told = [], lost = []; let k = 0, foe = null; if (!M.slept) M.slept = {};
-  while (k < n && !foe) { const risk = nightRisk(S), by = raiders(S); k++; M.slept[M.at] = sleptAt(S) + 1; pass(S, CAMP.days, lost); if (risk > 0 && rand(S) * 100 < risk) { foe = pick(S, by); break; } heal(S, nightly(S), []); m.nerve = Math.min(m.nerveMax, m.nerve + CAMP.nerve); coNight(S, lost); }
+  while (k < n && !foe) { const risk = nightRisk(S), by = raiders(S); k++; M.slept[M.at] = sleptAt(S) + 1; pass(S, CAMP.days, lost); if (risk > 0 && rand(S) * 100 < risk) { foe = pick(S, freshOf(S, by)); break; } heal(S, nightly(S), []); m.nerve = Math.min(m.nerveMax, m.nerve + CAMP.nerve); coNight(S, lost); }
   M.camps++; if (m.body > was.body) told.push({ k: 'body', n: m.body - was.body }); if (m.nerve > was.nerve) told.push({ k: 'nerve', n: m.nerve - was.nerve }); const E = foe ? Fight.FOES[foe] : null, slept = foe ? k - 1 : k;
   if (foe) S.pending = { n: { type: 'camp', foe, lvl: levelNow(S), pays: D.land.pays('camp', 0, D.land.gradeOf(landAt(S))), asked: true } };
   push(S, { kind: 'result', camp: true, how: foe ? 'attacked' : 'rested', title: foe ? 'Your camp is attacked' : 'You break camp', who: foe ? E.fig || null : null, foe, nights: k,
@@ -1050,7 +1057,7 @@ function dealOffer(S, town, kind, r, X, offers, far) { const W = worldOf(S), M =
   if (T.named) { const [lo, hi] = T.moves, l = []; for (const [id, mv] of within(W, town, hi)) { const s = W.sites[id], land = landOf(W, s.land); if (mv < lo || !s.name || taken.has(id) || X.d[id] < dLo || X.d[id] > dHi) continue; if (T.named.includes(s.kind) || (T.lands && land && T.lands.includes(land.kind))) l.push(id); }
     if (!l.length) return null; o.to = one(l); if (K.thing) o.thing = Math.floor(r() * K.thing.length); if (K.news) o.news = Math.floor(r() * K.news.length); }
   else if (T.fight) { const [lo, hi] = T.moves, l = []; for (const [id, mv] of within(W, town, hi)) { const s = W.sites[id], land = landOf(W, s.land); if (mv < lo || s.kind !== 'fight' || M.done[id] || taken.has(id) || X.d[id] < dLo || X.d[id] > dHi || !nearL.includes(s.land) || !land || ruleOf(S, land).foe || !foesOf(lawKey(S, land)).length) continue; l.push(id); }
-    if (!l.length) return null; o.to = one(l); const land = landOf(W, W.sites[o.to].land); o.foe = one(D.land.thin(W, W.sites[o.to], landData(), foesOf(lawKey(S, land)), growth(S))); o.band = huntName(K, o.foe, realmAt(W, o.to), one); }
+    if (!l.length) return null; o.to = one(l); const land = landOf(W, W.sites[o.to].land); o.foe = one(freshOf(S, D.land.thin(W, W.sites[o.to], landData(), foesOf(lawKey(S, land)), growth(S)))); o.band = huntName(K, o.foe, realmAt(W, o.to), one); }
   else if (T.hidden) { const used = id => know(S, id) >= 3 || id === M.at || taken.has(id), l = nearL.filter(id => !all.some(q => q.kind === kind && q.land === id)).flatMap(id => { const land = landOf(W, id), L = land ? land.sites.filter(x => T.hidden.includes(W.sites[x].kind) && !used(x) && X.d[x] < 1e9) : []; return L.length >= T.among ? L.map(x => ({ x, L, id })) : []; });
     for (let n = 0; n < 12 && l.length; n++) { const c = l.splice(Math.floor(r() * l.length), 1)[0], a = W.sites[c.x], far2 = x => (W.sites[x].x - a.x) ** 2 + (W.sites[x].y - a.y) ** 2, among = c.L.slice().sort((x, y) => far2(x) - far2(y) || x - y).slice(0, T.among).sort((x, y) => x - y), d = errandDays(S, { among }, town); if (d < dLo || d > dHi) continue;
       o.among = among; o.at = one(among); o.land = c.id; o.lost = one(Object.keys(K.lost)); break; }   // sites that lie close together, and it is at any one of them
@@ -1301,7 +1308,7 @@ const LIVING = !TROUBLES ? null : TROUBLES.living({ Fight, D, landData, base: S 
   lawFoe: S => !!law(S).foe, lawKey, oneFoe: kind => { const K = kind && D.land ? D.land.kind(landData(), kind) : null; return !!((LAND[kind] || {}).foe || (K && K.one)); },
   hunts: S => new Set(openErrands(S).map(e => e.to).filter(x => x != null)),
   later: (S, land, day) => !!api.realmsLater && api.realmsLater(S, land, day), rule: (S, id) => api.realmsRule ? api.realmsRule(S, id) : null, due: (S, id, s) => api.realmsDue ? api.realmsDue(S, id, s) : s.d + s.w, quiet: (S, id) => api.realmsQuiet ? api.realmsQuiet(S, id) : null,   // THE REALMS (added line): what holds in a whole land (realms.js)
-  plain: (S, site) => { const W = worldDealt(S); return D.land.deal(W, W.sites[site.id] || site, landData(), grownAt(S, site)); }, thin: (S, site, ids, only) => D.land.thin(worldDealt(S), site, landData(), ids, only && !S.map.done[site.id] ? grownAt(S, site) : growth(S), only) });
+  plain: (S, site) => { const W = worldDealt(S); return D.land.deal(W, W.sites[site.id] || site, landData(), grownAt(S, site), facesAt(S, site)); }, thin: (S, site, ids, only) => D.land.fresh(D.land.thin(worldDealt(S), site, landData(), ids, only && !S.map.done[site.id] ? grownAt(S, site) : growth(S), only), only && !S.map.done[site.id] ? facesAt(S, site) : facesNow(S)) });   // EXPANSION 4R: new faces
 function liveDeal(S, site, d) { return LIVING && S && S.map && D.world ? LIVING.deal(S, site, d) : d; }
 function liveUp(S) { return LIVING && D.world ? LIVING.up(S) : 0; }
 function liveGone(S) { return !!LIVING && !!D.world && LIVING.gone(S); }
@@ -1335,7 +1342,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // Without keepers.js, or without the data, the game plays as it did.
 // =====================================================================================================================================================
 { const KP = typeof module !== 'undefined' && module.exports ? require('./keepers.js') : root.Keepers;
-  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, dealtBase: (S, site) => D.land.deal(worldOf(S), site, landData(), grownAt(S, site)), period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
+  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, dealtBase: (S, site) => D.land.deal(worldOf(S), site, landData(), grownAt(S, site), facesAt(S, site)), period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
       loseGear: (S, id, out) => loseGear(S, id, out),   // EXPANSION 3K (added line)
       push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, advance: S => advance(S), sight: api.sight });
     push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;

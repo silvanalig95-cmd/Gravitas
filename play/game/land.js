@@ -231,7 +231,7 @@ function settle(c, fx, r, foe) { const out = [];
 // the first enemy that settled effects lead to, or null
 const foeIn = fx => (fx || []).reduce((f, e) => f || (e[0] === 'fight' ? e[1] : e[0] === 'chance' ? foeIn(e[2]) || foeIn(e[3]) : e[0] === 'test' ? foeIn(e[3]) || foeIn(e[4]) : e[0] === 'pick' ? e[1].reduce((g, o) => g || foeIn(o.fx), null) : null), null);
 // Who comes, where an event says who can (`of`: a press sergeant brings soldiers). One and the same for all options of the event that name the same, of those that stand in a land of this grade
-const comes = (c, of, foe) => { const l = c.K.one ? [] : (of || []).filter(id => c.DATA.foes[id]); return l.length ? pick(draw(c.seed, 'of ' + l.join()), here(c, l)) : foe; };
+const comes = (c, of, foe) => { const l = c.K.one ? [] : (of || []).filter(id => c.DATA.foes[id]); return l.length ? pick(draw(c.seed, 'of ' + l.join()), fresh(here(c, l), c.avoid)) : foe; };
 const fights = fx => (fx || []).some(e => e[0] === 'fight' || (e[0] === 'chance' && (fights(e[2]) || fights(e[3]))) || (e[0] === 'test' && (fights(e[3]) || fights(e[4]))) || (e[0] === 'pick' && e[1].some(o => fights(o.fx))));
 
 // ---- fights ----
@@ -273,10 +273,19 @@ function lateFoe(c, role, foe, lvl) { const F = c.DATA.foes; if (c.grown == null
 // `only`: a list of those who join instead (or true: nobody does)
 function thin(W, site, DATA, ids, grown, only) { if (grown == null) return ids; const c = context(W, site, DATA), F = DATA.foes, lvl = c.level + grown, f = fadeAt(lvl); if (!f || c.K.one) return ids; const left = ids.filter(id => stageOf(F, id) > 1 || hash(c.seed, 'thin ' + id) / 4294967296 >= f), l = only ? (left.length < ids.length && only.length ? uniq(left.concat(only.filter(id => F[id]))) : left) : uniq(left.concat(strongAt(c, 'fight', lvl))); return l.length ? l : ids; }
 // ---- EXPANSION 3R end ----
+// ==== EXPANSION 4R begin: new faces ====
+// `avoid`, the last argument of deal(), is whom the player met or saw standing somewhere lately (run.js, facesAt). An enemy among them gives its place to another of the same land and of the same rank whom the
+// player has not seen lately; where there is none, to one of those longest not seen. The condition, the ground, and the pay of the fight stay what they were. Without `avoid` a site is dealt as the data alone says.
+const fresh = (ids, avoid) => { if (!avoid || !avoid.length || ids.length < 2) return ids; const q = ids.filter(id => !avoid.includes(id)); return q.length ? q : ids.slice().sort((a, b) => avoid.lastIndexOf(a) - avoid.lastIndexOf(b)).slice(0, Math.ceil(ids.length / 4)); };
+function newFace(c, role, foe, lvl) { const F = c.DATA.foes, A = c.avoid; if (!A || !A.includes(foe) || c.K.one || !F[foe] || F[foe].role === 'boss') return foe; const K = c.K, late = lvl >= FADE.from, rank = F[foe].role || 'ordinary', only = stageOf(F, foe) > 1 && hash(c.seed, 'late ' + role) / 4294967296 < fadeAt(lvl);
+  const own = c.land ? people(c.W, c.site.realm == null ? c.land.realm : c.site.realm, c.DATA, role).filter(id => stands(c, id)) : [], fit = ids => uniq(ids).filter(id => F[id] && (F[id].role || 'ordinary') === rank && !(only && stageOf(F, id) < 2));
+  let l = fit(here(c, role === 'elite' ? K.elite : K.fight).concat(own, late ? strongAt(c, role, lvl) : [])); if (late && role === 'fight' && !l.some(id => !A.includes(id))) l = fit(l.concat((LATE.fight[K.kind] || []).filter(id => F[id] && !F[id].lateOnly))); return l.length ? pick(draw(c.seed, 'face'), fresh(l, A)) : foe; }
+// ==== EXPANSION 4R end ====
 function fight(c, role) { const K = c.K, F = c.DATA.foes, r = draw(c.seed, role), P = c.P; let pool = role === 'lord' ? K.lord : role === 'elite' ? K.elite : K.fight, up = role !== 'fight' && !K.one ? 1 : 0;
   if (!pool.length) { pool = role === 'elite' ? K.fight : K.elite.length ? K.elite : K.lord; if (role === 'elite') up = 2; }   // a kind with no enemy of the role: one of its others, and for an elite 2 levels stronger
   let foe = role === 'lord' ? lordOf(c) : pick(r, here(c, pool)); const his = role === 'lord' ? null : peopleAt(c, role, here(c, pool)); if (his) { foe = his; if (up) up = 1; }
   if (role !== 'lord') foe = lateFoe(c, role, foe, c.level + up + c.grown);   // EXPANSION 3R (added line)
+  if (role !== 'lord') foe = newFace(c, role, foe, c.level + up + (c.grown || 0));   // EXPANSION 4R (added line)
   const E = F[foe], odds = (TERM_ODDS[role] || [])[c.danger] || 0, terms = K.one ? [] : c.T.terms[K.family] || [];
   const term = terms.length && r() < odds ? pick(r, terms) : null, grounds = role === 'lord' ? [P.wayoutAt] : role === 'elite' ? [P.gateAt] : (P.fightsAt || []).length ? P.fightsAt : [P.gateAt];
   const holds = role === 'lord' ? `A fight against ${E.name}, the lord of this land.${up ? ` The lord is ${plural(up, 'level')} above the others.` : ''}` : role === 'elite' && up ? `A fight against ${E.name}, a stronger enemy of this land. The enemy is ${plural(up, 'level')} above the others. A win pays more coin and offers better cards.` : `A fight against ${E.name}.`;
@@ -316,7 +325,7 @@ function eventOf(c) { const X = world(c.W), mine = X.lands.get(c.site.land) || [
   if (!dealt) { dealt = new Map(); const used = new Set(); for (const s of mine) if (s.kind === 'event' || s.kind === 'town') dealt.set(s.id, eventAt(context(c.W, s, c.DATA), used)); byData.set(c.site.land, dealt); }
   return dealt.get(c.site.id) || null; }
 // what an event adds to a result: the event, the enemy its fights mean, and for a door its one option, settled
-function eventParts(c, got) { const e = c.DATA.events.find(x => x.id === got.id), r = draw(c.seed, 'settle'), foe = lateFoe(c, 'fight', pick(draw(c.seed, 'local'), here(c, c.K.fight.length ? c.K.fight : c.K.elite.length ? c.K.elite : c.K.lord)), c.level + c.grown);
+function eventParts(c, got) { const e = c.DATA.events.find(x => x.id === got.id), r = draw(c.seed, 'settle'), foe = newFace(c, 'fight', lateFoe(c, 'fight', pick(draw(c.seed, 'local'), here(c, c.K.fight.length ? c.K.fight : c.K.elite.length ? c.K.elite : c.K.lord)), c.level + c.grown), c.level + (c.grown || 0));
   const any = e.options.some(o => fights(o.fx)), base = { event: e.id, eventName: e.name, line: e.line || null, who: e.who || null, foe: any ? foe : null };
   if (got.opt == null) { const options = e.options.map(o => Object.assign({}, o, { fx: settle(c, o.fx, r, foe) })); return Object.assign(base, { foe: options.reduce((f, o) => f || foeIn(o.fx), null), option: null, options }); }
   const o = e.options[got.opt], fx = settle(c, o.fx, r, foe); return Object.assign(base, { foe: foeIn(fx), option: got.opt, label: o.label || null, hint: o.hint || null, need: o.need || null, door: Object.assign({ id: e.id, opt: got.opt, fx }, o.foul ? { foul: true } : null) }); }
@@ -361,7 +370,7 @@ function crossing(c) { const sub = CROSSING_NAME[c.site.sub] ? c.site.sub : 'bri
 //   town                services, sorts, shops as above, and an event's parts if one is met there (event is null if none)
 //   cache               cache { what: 'coin' | 'gear' | 'card', fx, and coin, or tier and ids, or tier and n }
 //   crossing            toll { coin } or null, foe, level, role 'guard', pays, trophy
-function deal(W, site, DATA, grown) { const c = Object.assign(context(W, site, DATA), { grown }), out = { site: site.id == null ? null : site.id, kind: site.kind, sub: site.sub == null ? null : site.sub, title: site.name || null, holds: '', law: c.law, level: c.level }, k = site.kind;
+function deal(W, site, DATA, grown, avoid) { const c = Object.assign(context(W, site, DATA), { grown, avoid }), out = { site: site.id == null ? null : site.id, kind: site.kind, sub: site.sub == null ? null : site.sub, title: site.name || null, holds: '', law: c.law, level: c.level }, k = site.kind;
   const add = o => { for (const x in o) if (x !== 'title' || !out.title) out[x] = o[x]; return out; };
   if (k === 'fight' || k === 'elite' || k === 'lord') return add(fight(c, k));
   if (k === 'event') { const got = eventOf(c); if (!got) return add({ title: 'Nobody is here', holds: 'Nobody is here, and nothing happens.', event: null, option: null, foe: null }); const p = eventParts(c, got), e = c.DATA.events.find(x => x.id === got.id);
@@ -407,6 +416,6 @@ function kind(DATA, id) { const T0 = read(DATA), K = T0.kinds[id] || T0.kinds[St
 // The events that may be dealt to a site, with how likely each is: [{ id, w }]. group: 'door', 'unknown', or nothing for both.
 function events(W, site, DATA, group) { return eventPool(context(W, site, DATA), group || null, 0).map(x => ({ id: x.e.id, w: x.w })); }
 
-const api = { deal, law, summary, raiders, thin, FADE, LATE, gradeOf, sorts, SORTS, COMMON, sortOf: (DATA, id) => read(DATA).sortOf[id] || null, offersOf, kind, people, events, pays, biomes: BIOMES, RARITY, GRADES, GRADE_TEXT, PRIZE, CACHE_ODDS, TERM_ODDS, PEOPLE, TOLL, GUARDS, OWN, IN_TOWN, TOWN_EVENT, GROUND, OUTBACK, NAMES, ALSO_SERVICES, ALSO_FIGHTS, ALSO_ELITES, ALSO_LORDS };
+const api = { deal, law, summary, raiders, thin, fresh, FADE, LATE, gradeOf, sorts, SORTS, COMMON, sortOf: (DATA, id) => read(DATA).sortOf[id] || null, offersOf, kind, people, events, pays, biomes: BIOMES, RARITY, GRADES, GRADE_TEXT, PRIZE, CACHE_ODDS, TERM_ODDS, PEOPLE, TOLL, GUARDS, OWN, IN_TOWN, TOWN_EVENT, GROUND, OUTBACK, NAMES, ALSO_SERVICES, ALSO_FIGHTS, ALSO_ELITES, ALSO_LORDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Land = api;
 })(typeof self !== 'undefined' ? self : this);
