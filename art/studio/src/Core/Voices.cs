@@ -61,7 +61,7 @@ public sealed partial class Voices : IAsyncDisposable
         public List<string> Old { get; } = [];
     }
 
-    /// <summary>The clip a speaker's lines are made from. Mark: made of its content, so that another clip has another. ByYou: the designer chose it, or kept a line made with it.</summary>
+    /// <summary>The clip a speaker's lines are made from. Mark: made of its content, so that another clip has another. ByYou: the designer chose it, or kept a line made with it; else the program picked it.</summary>
     private sealed record Reference(string File, string Mark, bool ByYou, int N, string Description, string Sample);
 
     private readonly Lock gate = new();
@@ -96,6 +96,9 @@ public sealed partial class Voices : IAsyncDisposable
             // A sync that ended in a conflict can leave a list the game cannot read. The files say what is right.
             if (speakers.Count > 0) WriteManifest();
             Recall();
+            // Up to 0.7.3 a recording waited until somebody had listened to it. What waited is in the game now.
+            int waited = speakers.Sum(Adopt);
+            if (waited > 0) own.Log($"{waited} recordings that waited to be heard are in the game now.");
         }
     }
 
@@ -257,14 +260,14 @@ public sealed partial class Voices : IAsyncDisposable
 
     private string DirectionOf(Speaker s, Line l) => changes.At("lines").At(s.Id).Str(l.Mark) ?? l.Direction;
 
-    /// <summary>The clip the lines are made from: the one the designer chose, else the one of this computer's clips that the measures speak for. Null when there is none.</summary>
+    /// <summary>The clip the lines are made from: the one the designer chose, else the one the program did. Null when there is none.</summary>
     private Reference? ReferenceOf(Speaker s)
     {
         if (references.TryGetValue(s.Id, out Reference? known)) return known;
         Reference? found = null;
         JsonNode? of = chosen.At(s.Id);
         string file = ChosenFile(s.Id);
-        if (There(file)) found = new Reference(file, MarkOf(File.ReadAllBytes(file)), true, (int)of.Num("take", 0), of.Str("voice") ?? "", of.Str("sample") ?? "");
+        if (There(file)) found = new Reference(file, MarkOf(File.ReadAllBytes(file)), of.Str("by") != "program", (int)of.Num("take", 0), of.Str("voice") ?? "", of.Str("sample") ?? "");
         else if (J.AsWhole(HaveOf(s.Id).Records.At("chosen")) is { } n && HaveOf(s.Id).Clips.TryGetValue((int)n, out Take? clip) && Path.Combine(TakesOf(s.Id), $"voice-{n}.flac") is var mine && There(mine))
             found = new Reference(mine, MarkOf(File.ReadAllBytes(mine)), false, clip.N, clip.Record.Str("voice") ?? "", clip.Record.Str("sample") ?? "");
         return references[s.Id] = found;
@@ -280,16 +283,40 @@ public sealed partial class Voices : IAsyncDisposable
         return Flac.Read(File.ReadAllBytes(r.File)) is { } pcm ? heardIn[r.Mark] = VoiceSound.Measure(pcm, r.Sample.Length > 0 ? r.Sample : PlainSample, null) : null;
     }
 
-    /// <summary>The clip becomes the voice for good: it is copied to where it is synced.</summary>
-    private void Settle(Speaker s, int n)
+    /// <summary>The clip becomes the voice: it is copied to where it is synced, so that every computer makes the lines in the same voice.</summary>
+    private void Settle(Speaker s, int n, bool byYou = true)
     {
         byte[] clip = File.ReadAllBytes(Path.Combine(TakesOf(s.Id), $"voice-{n}.flac"));
         J.WriteFile(ChosenFile(s.Id), clip);
         JsonNode? made = HaveOf(s.Id).Clips.GetValueOrDefault(n)?.Record;
-        chosen[s.Id] = new JsonObject { ["clip"] = MarkOf(clip), ["by"] = "you", ["take"] = n, ["voice"] = made.Str("voice") ?? "", ["sample"] = made.Str("sample") ?? "", ["day"] = Today };
+        chosen[s.Id] = new JsonObject { ["clip"] = MarkOf(clip), ["by"] = byYou ? "you" : "program", ["take"] = n, ["voice"] = made.Str("voice") ?? "", ["sample"] = made.Str("sample") ?? "", ["day"] = Today };
         J.WriteFile(ChosenList, OneALine(chosen));
         Changed(ChosenList, ref chosenRead);
         references.Remove(s.Id);
+    }
+
+    /// <summary>There is no voice any more: the one the program picked was refused or deleted.</summary>
+    private void Unsettle(Speaker s)
+    {
+        HaveOf(s.Id).Records.Remove("chosen");
+        File.Delete(ChosenFile(s.Id));
+        if (chosen.Remove(s.Id)) J.WriteFile(ChosenList, OneALine(chosen));
+        Changed(ChosenList, ref chosenRead);
+        references.Remove(s.Id);
+    }
+
+    /// <summary>
+    /// What was made with the voice as it is now and is not in the game yet goes into it, the best of each line. What the designer turned down stays out,
+    /// and so does everything made with a voice that is about to be replaced. Returns how many lines it were.
+    /// </summary>
+    private int Adopt(Speaker s)
+    {
+        if (ReferenceOf(s) is not { } r || Outdated(s, r)) return 0;
+        Have h = HaveOf(s.Id);
+        if (!r.ByYou && !There(ChosenFile(s.Id)) && h.Clips.ContainsKey(r.N)) { Settle(s, r.N, byYou: false); r = ReferenceOf(s)!; }
+        int n = s.Lines.Count(l => !InGame(h, l, r) && ToHear(h, l, r) is { } take && KeepOne(s, l, take.N));
+        if (n > 0) { SaveTakes(s.Id); SaveKept(s); }
+        return n;
     }
 
     /// <summary>
@@ -298,30 +325,39 @@ public sealed partial class Voices : IAsyncDisposable
     /// </summary>
     private void ChooseByMeasure(Speaker s)
     {
+        if (ReferenceOf(s) is { } r && !Outdated(s, r) && There(ChosenFile(s.Id))) return;
         Have h = HaveOf(s.Id);
         (string description, string sample) = WordsOf(s);
         List<Take> of = h.Clips.Values.Where(c => !c.No && c.Record.Str("voice") == description && c.Record.Str("sample") == sample).ToList();
-        if (J.AsWhole(h.Records.At("chosen")) is { } now && of.Any(c => c.N == now)) return;
         if (of.Count == 0) return;
         List<VoiceSound.Heard> all = of.Select(HeardOf).ToList();
-        h.Records["chosen"] = of.Zip(all).MinBy(p => VoiceSound.Penalty(p.Second, all)).First.N;
-        references.Remove(s.Id);
+        int n = J.AsWhole(h.Records.At("chosen")) is { } now && of.Any(c => c.N == now) ? (int)now : of.Zip(all).MinBy(p => VoiceSound.Penalty(p.Second, all)).First.N;
+        h.Records["chosen"] = n;
         SaveTakes(s.Id);
+        Settle(s, n, byYou: false);
+        Adopt(s);
     }
 
     private static VoiceSound.Heard HeardOf(Take t) => new(t.Seconds, t.Record.Num("pitch", 0), t.Record.Num("letters", 0), t.Record.Num("hiss", 0), t.Doubts);
 
     // ------------------------------------------------------------------ where a line stands
 
-    /// <summary>The take that waits to be heard: made with the voice as it is now, not turned down, and not the one the game has. Of several the one with the fewest doubts, then the newest.</summary>
+    /// <summary>The take that could go into the game when it has none of this line: made with the voice as it is now and not turned down. Of several the one with the fewest doubts, then the newest.</summary>
     private static Take? ToHear(Have h, Line l, Reference? r)
     {
-        if (r == null || !h.Takes.TryGetValue(l.Mark, out SortedDictionary<int, Take>? of)) return null;
-        int kept = h.Kept.TryGetValue(l.Mark, out Kept? k) && k.Clip == r.Mark ? k.N : 0;
-        return of.Values.Where(t => !t.No && t.Clip == r.Mark && t.N > kept).OrderBy(t => t.Doubts.Count).ThenByDescending(t => t.N).FirstOrDefault();
+        if (r == null || !h.Takes.TryGetValue(l.Mark, out SortedDictionary<int, Take>? of) || (h.Kept.TryGetValue(l.Mark, out Kept? k) && k.Clip == r.Mark)) return null;
+        return of.Values.Where(t => !t.No && t.Clip == r.Mark).OrderBy(t => t.Doubts.Count).ThenByDescending(t => t.N).FirstOrDefault();
     }
 
-    private static bool InGame(Have h, Line l, Reference? r) => h.Kept.TryGetValue(l.Mark, out Kept? k) && (r == null || k.Clip == r.Mark || k.Clip.Length == 0);
+    /// <summary>The voice as it is meant to be now: null as long as there is none, or the one there is waits to be replaced because its words were changed.</summary>
+    private Reference? NowOf(Speaker s) => ReferenceOf(s) is { } r && !Outdated(s, r) ? r : null;
+
+    /// <summary>The game has this line in the voice as it is now. A line in an earlier voice stays in the game until there is another, but it counts as missing.</summary>
+    private static bool InGame(Have h, Line l, Reference? r) => h.Kept.TryGetValue(l.Mark, out Kept? k) && (k.Clip == r?.Mark || k.Clip.Length == 0);
+
+    /// <summary>What the measures found in the recording the game has. Known only on the computer that made it.</summary>
+    private static IReadOnlyList<string> DoubtsOfKept(Have h, Line l) =>
+        h.Kept.TryGetValue(l.Mark, out Kept? k) && h.Takes.GetValueOrDefault(l.Mark)?.GetValueOrDefault(k.N) is { } t && t.Clip == k.Clip ? t.Doubts : [];
 
     private static bool Lacks(Have h, Line l, Reference? r) => !InGame(h, l, r) && ToHear(h, l, r) == null;
 
@@ -344,12 +380,13 @@ public sealed partial class Voices : IAsyncDisposable
                 Reference? r = ReferenceOf(s);
                 int kept = 0, hear = 0, doubt = 0, lacks = 0, seldom = 0;
                 double secs = 0;
+                Reference? meant = NowOf(s);
                 old += h.Old.Count;
                 foreach (Line l in s.Lines)
                 {
-                    if (InGame(h, l, r)) kept++;
-                    if (ToHear(h, l, r) is { } t) { hear++; if (t.Doubts.Count > 0) doubt++; }
-                    else if (!InGame(h, l, r)) { if (l.Seldom) seldom++; else { lacks++; secs += l.Seconds; } }
+                    if (InGame(h, l, meant)) { kept++; if (DoubtsOfKept(h, l).Count > 0) doubt++; }
+                    if (ToHear(h, l, meant) is { } t) { hear++; if (t.Doubts.Count > 0) doubt++; }
+                    else if (!InGame(h, l, meant)) { if (l.Seldom) seldom++; else { lacks++; secs += l.Seconds; } }
                 }
                 var one = new JsonObject
                 {
@@ -390,8 +427,8 @@ public sealed partial class Voices : IAsyncDisposable
         foreach ((string id, string mark) in trial)
         {
             Speaker s = byId[id];
-            if (InGame(HaveOf(id), s.ByMark[mark], ReferenceOf(s))) kept++;
-            if (ToHear(HaveOf(id), s.ByMark[mark], ReferenceOf(s)) is { } t) { hear++; if (t.Doubts.Count > 0) doubt++; }
+            if (InGame(HaveOf(id), s.ByMark[mark], NowOf(s))) { kept++; if (DoubtsOfKept(HaveOf(id), s.ByMark[mark]).Count > 0) doubt++; }
+            if (ToHear(HaveOf(id), s.ByMark[mark], NowOf(s)) is { } t) { hear++; if (t.Doubts.Count > 0) doubt++; }
         }
         var ids = trial.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
         return new JsonObject { ["lines"] = trial.Count, ["speakers"] = ids.Count, ["kept"] = kept, ["hear"] = hear, ["doubt"] = doubt, ["voiceless"] = ids.Count(id => ReferenceOf(byId[id]) == null), ["waits"] = line.Count(j => j.Mark == null ? ids.Contains(j.Id) : trial.Contains((j.Id, j.Mark))) };
@@ -426,6 +463,7 @@ public sealed partial class Voices : IAsyncDisposable
             (one["n"], one["t"], one["seconds"]) = (0, kept.T.ToString(CultureInfo.InvariantCulture), kept.Seconds);
             if (kept.Direction.Length > 0 && kept.Direction != direction) one["before"] = kept.Direction;
             if (!inGame) one["why"] = "voice";
+            if (DoubtsOfKept(h, l) is { Count: > 0 } found) { var doubts = new JsonArray(); foreach (string d in found) doubts.Put(d); one["doubts"] = doubts; }
         }
         if (job != null) one["waits"] = job.RunningSince != null ? "now" : "line";
         if (errors.TryGetValue(s.Id + "/" + l.Mark, out string? error)) one["error"] = error;
@@ -439,7 +477,7 @@ public sealed partial class Voices : IAsyncDisposable
         foreach ((string id, string mark) in trial)
         {
             Speaker s = byId[id];
-            JsonObject one = LineOf(s, HaveOf(id), ReferenceOf(s), s.ByMark[mark]);
+            JsonObject one = LineOf(s, HaveOf(id), NowOf(s), s.ByMark[mark]);
             (one["name"], one["pic"]) = (s.Name, PictureOf(s));
             lines.Put(one);
         }
@@ -470,7 +508,7 @@ public sealed partial class Voices : IAsyncDisposable
                 });
             }
             var lines = new JsonArray();
-            foreach (Line l in s.Lines) lines.Put(LineOf(s, h, r, l));
+            foreach (Line l in s.Lines) lines.Put(LineOf(s, h, NowOf(s), l));
             return J.Text(new JsonObject
             {
                 ["id"] = id, ["name"] = s.Name, ["group"] = s.Group, ["kind"] = s.Kind, ["pic"] = PictureOf(s), ["look"] = s.Look, ["room"] = s.Room, ["lower"] = s.Lower,
@@ -517,6 +555,7 @@ public sealed partial class Voices : IAsyncDisposable
             Refresh();
             if (!byId.TryGetValue(id, out Speaker? s) || !s.ByMark.TryGetValue(mark, out Line? l)) return new Said(false, "This line is no longer in the list.");
             if (!KeepOne(s, l, n)) return new Said(false, "That recording is no longer there.");
+            if (ReferenceOf(s) is { ByYou: false } r && HaveOf(id).Clips.ContainsKey(r.N) && r.Mark == HaveOf(id).Kept[mark].Clip) Settle(s, r.N);
             SaveTakes(id);
             SaveKept(s);
             return new Said(true, "Kept. The game uses it.");
@@ -531,7 +570,6 @@ public sealed partial class Voices : IAsyncDisposable
         J.WriteFile(Path.Combine(KeptOf(s.Id), l.Mark + ".opus"), File.ReadAllBytes(file));
         take.Record.Remove("no");
         h.Kept[l.Mark] = new Kept(n, take.Clip, take.Record.Str("direction") ?? "", take.Seconds, take.T);
-        if (ReferenceOf(s) is { ByYou: false } r && r.Mark == take.Clip) Settle(s, r.N);
         return true;
     }
 
@@ -549,10 +587,11 @@ public sealed partial class Voices : IAsyncDisposable
                 h.Kept.Remove(mark);
                 File.Delete(Path.Combine(KeptOf(id), mark + ".opus"));
                 SaveKept(s);
-                n = kept!.N;
             }
-            if (h.Takes.GetValueOrDefault(l.Mark)?.GetValueOrDefault(n) is { } take) take.Record["no"] = true;
-            else if (!was) return new Said(false, "That recording is no longer there.");
+            // Taken out of the game, a line is missing, whatever other attempts lie here.
+            if (was) foreach (Take t in h.Takes.GetValueOrDefault(l.Mark)?.Values.ToList() ?? []) t.Record["no"] = true;
+            else if (h.Takes.GetValueOrDefault(l.Mark)?.GetValueOrDefault(n) is { } take) take.Record["no"] = true;
+            else return new Said(false, "That recording is no longer there.");
             SaveTakes(id);
             return new Said(true, was ? "Taken out of the game. The line is missing again." : "Not this one. The line is missing again.");
         }
@@ -611,8 +650,9 @@ public sealed partial class Voices : IAsyncDisposable
             HaveOf(id).Clips[n].Record.Remove("no");
             HaveOf(id).Records["chosen"] = n;
             SaveTakes(id);
+            Adopt(s);
             Have h = HaveOf(id);
-            int with = before == null || before == ReferenceOf(s)!.Mark ? 0 : s.Lines.Count(l => h.Kept.ContainsKey(l.Mark) || h.Takes.GetValueOrDefault(l.Mark)?.Values.Any(t => t.Clip == before) == true);
+            int with = before == null || before == ReferenceOf(s)!.Mark ? 0 : s.Lines.Count(l => !InGame(h, l, ReferenceOf(s)) && (h.Kept.ContainsKey(l.Mark) || h.Takes.GetValueOrDefault(l.Mark)?.Values.Any(t => t.Clip == before) == true));
             return new Said(true, $"Clip {n} is the default voice of “{s.Name}” now." + (with > 0 ? $" {Lines(with)} made with the earlier voice {(with == 1 ? "counts" : "count")} as missing." : ""));
         }
     }
@@ -649,7 +689,7 @@ public sealed partial class Voices : IAsyncDisposable
                 gone++;
             }
             bool picked = r is { ByYou: false } && !h.Clips.Values.Any(Default);
-            if (picked) h.Records.Remove("chosen");
+            if (picked) Unsettle(s);
             references.Remove(id);
             SaveTakes(id);
             if (picked) ChooseByMeasure(s);

@@ -301,33 +301,34 @@ works. The model needs a graphics card with 8 GB of memory.
 **First the trial.** Press **Make the trial**: 20 lines by eleven speakers, loud and quiet. Nobody has heard yet whether the
 voices do what the directions say, so listen to these before you make anything else.
 
-**Then the voices.** **Make the missing voices** makes one voice for everybody who has none, and it is used from then on:
-you need not listen to them first. A clip that came out cut off, distorted, or in a voice of the wrong sex is made once more
-by itself. If a voice does not suit somebody, press **Make another** on the page of that speaker, or **Set as default** at
-one of the clips below it. To choose from several, press **Make four new clips**, or change the description and press **Save
-and make four clips**. **Hear the new voices** in a group plays them one after another: K confirms a voice, N has another
-made, D deletes the clip. When a voice changes, the lines of that speaker count as missing, and the game keeps the old ones
-until the new ones are made and kept. If the description of a voice you have not confirmed is changed by an update, that
-voice is made again with what is missing.
+**Then everything.** **Make everything in random order** makes the missing voices first and then all lines, mixed, so that
+every speaker fills up bit by bit. **You need not listen to anything or confirm anything:** the one voice made for a speaker is
+their default voice, and every line is in the game as soon as it is made. It can run over a night: whatever is made stays
+made, and if the program or the computer stops, a line at the top says how many still wait, with **Go on**. After the first
+five recordings the page says how long the rest will take, measured on your own graphics card. Lines that are heard only
+after many fights with the same enemy are left for last, with a button of their own.
 
-**Then the lines.** **Make the missing ones** makes them for one speaker or one group, and **Make the missing lines** for all.
-**Make everything in random order** makes
-the missing voices first and then all lines, mixed, so that every speaker fills up bit by bit. It can run over a night: whatever is made stays made, and if the program or the computer stops, a line at the top says how
-many still wait, with **Go on**. After the first five recordings the page says how long the rest will take, measured on your
-own graphics card. Lines that are heard only after many fights with the same enemy are left for last, with a button of
-their own.
+**What comes out wrong is made again by itself.** The program measures every recording. A voice that is cut off, distorted, or of
+the wrong sex is made once more. A line that ends too early, is distorted, is much too long or too short for its words, or
+says something twice is made again up to twice, and the best of them is used. If none is good, the line is in the game all
+the same and is marked **doubtful**. The program does not understand words: a wrong word is only found by listening.
 
-**Listen through** plays one recording after another. K keeps it, N turns it down, Space halts, and the arrow keys go back
-and forth. A recording that is kept is in the game at once. One that is turned down counts as missing and is made anew the
-next time. The program measures every recording. If one ends too early, is distorted, is much too long or too short for its
-words, or says something twice, it is made a second time by itself, and if that is no better, it is marked **doubtful** and
-comes first. **Keep all** keeps everything of a speaker that is not doubtful, and **None** turns down everything that waits.
-The program does not understand words: a wrong word is only found by listening.
+**If a voice does not suit somebody,** press **Make another** on the page of that speaker, or **Set as default** at one of the
+clips below it. To choose from several, press **Make four new clips**, or change the description and press **Save and make
+four clips**. **Hear the new voices** in a group plays them one after another: K confirms a voice, N has another made, D
+deletes the clip. When a voice changes, the lines of that speaker count as missing, and the game keeps the old ones until
+the new ones are made. A voice you set or confirmed is never replaced by itself. If an update changes the description of one
+you have not, that voice and its lines are made again with what is missing.
+
+**If a line does not suit you,** press **Make again** beside it: the new recording takes the place of the old one. **Take out**
+removes it from the game, and it counts as missing. **Hear the doubtful lines** in a group and **Listen through** on the page of
+a speaker play one line after another: K leaves it as it is, N has another made, Space halts, and the arrow keys go back
+and forth.
 
 **Change the direction** below a line says how it is spoken: "whispered, bending down". It holds for this line alone.
 
 While voices are made, pictures wait, and voices wait while sounds are made: ComfyUI would otherwise load the models by
-turns. Only what you kept is sent with the sync. All other recordings stay on the computer that made them, in
+turns. Only what the game uses is sent with the sync. All other recordings stay on the computer that made them, in
 `sound/takes/voices`. ComfyUI keeps a copy of each in its own folder `output\gravitas-voices`, which you can delete at any
 time.
 
@@ -406,9 +407,9 @@ game**.
 | `art\studio\data\prompts-edited.json` | The prompts you changed on the page | yes |
 | `art\studio\data\settings.json` | The style strength you chose | yes |
 | `sound\voices` | The recorded lines the game plays, and `manifest.js`, the list of them | yes |
-| `design\voices\chosen` | The chosen clip of each voice, from which its lines are made | yes |
+| `design\voices\chosen` | The default voice of each speaker, from which the lines are made | yes |
 | `design\voices\changes.json` | The descriptions and directions you changed on the page | yes |
-| `sound\takes\voices` | All clips and recordings that were made, whether you kept them or not | no |
+| `sound\takes\voices` | All clips and recordings as they were made, those the game does not use as well | no |
 | `%LOCALAPPDATA%\GravitasArtStudio` | The program's own notes: the waiting line, the address of ComfyUI, a log | no |
 
 The program's own notes can be deleted at any time. The program then reads everything again from the folders above.

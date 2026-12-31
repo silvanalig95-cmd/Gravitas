@@ -10,7 +10,7 @@ namespace Gravitas.ArtStudio;
 public sealed partial class Voices
 {
     /// <summary>A line takes ComfyUI a second or two, so it is always given a few at once and never waits for the program.</summary>
-    private const int AtOnce = 4, FailuresToRest = 4;
+    private const int AtOnce = 4, FailuresToRest = 4, Attempts = 3;
     private const string ModelFolder = "VoxCPM2";
     private static readonly string[] Boxes = ["VoxCPM2_TTS", "VoxCPM2_Clone", "LoadAudio", "SaveAudio"];
 
@@ -22,8 +22,8 @@ public sealed partial class Voices
         public required int Take { get; init; }
         /// <summary>How long it will about last when it is spoken.</summary>
         public required double Seconds { get; init; }
-        /// <summary>The program asked for it because the take before was doubtful.</summary>
-        public bool Second { get; init; }
+        /// <summary>The program asked for it because the take before was doubtful: the second attempt, or for a line the third.</summary>
+        public int Attempt { get; init; } = 1;
         /// <summary>One of several clips the designer asked for, to choose from.</summary>
         public bool Asked { get; init; }
         public string? PromptId { get; set; }
@@ -139,8 +139,7 @@ public sealed partial class Voices
             if (WordsOf(s).Description.Length == 0) return new Said(false, "There is no description of this voice yet. Write one first.");
             if (line.Any(j => j.Id == id && j.Mark == null)) return new Said(false, "A new voice of this speaker waits to be made already.");
             foreach (Take c in HaveOf(id).Clips.Values) c.Record["no"] = true;
-            HaveOf(id).Records.Remove("chosen");
-            references.Remove(id);
+            Unsettle(s);
             SaveTakes(id);
             Begin(AddClips(s, first: true, 1));
             return new Said(true, $"Another voice of “{s.Name}” comes next.");
@@ -171,22 +170,22 @@ public sealed partial class Voices
         return wait.Count;
     }
 
-    private int AddClips(Speaker s, bool first, int count, bool second = false)
+    private int AddClips(Speaker s, bool first, int count, int attempt = 1)
     {
         int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), (int)HaveOf(s.Id).Records.Num("last", 0)), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(count, MostTakes - top));
         double seconds = WordsIn(WordsOf(s).Sample) * .4 + .5;
-        line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds, Asked = count > 1, Second = second }));
+        line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds, Asked = count > 1, Attempt = attempt }));
         errors.Remove(s.Id);
         return n;
     }
 
     /// <summary>Numbers are never used twice: with the same number the same recording would come again.</summary>
-    private Job NewJob(Speaker s, Line l, bool second = false)
+    private Job NewJob(Speaker s, Line l, int attempt = 1)
     {
         int top = Math.Max(HaveOf(s.Id).Takes.TryGetValue(l.Mark, out SortedDictionary<int, Take>? of) ? of.Keys.Last() : 0, HaveOf(s.Id).Kept.GetValueOrDefault(l.Mark)?.N ?? 0);
         foreach (Job j in line) if (j.Mark == l.Mark && j.Id == s.Id) top = Math.Max(top, j.Take);
         errors.Remove(s.Id + "/" + l.Mark);
-        return new Job { Id = s.Id, Mark = l.Mark, Take = Math.Min(MostTakes, top + 1), Seconds = l.Seconds, Second = second };
+        return new Job { Id = s.Id, Mark = l.Mark, Take = Math.Min(MostTakes, top + 1), Seconds = l.Seconds, Attempt = attempt };
     }
 
     private void Begin(int added)
@@ -421,15 +420,34 @@ public sealed partial class Voices
             h.Records[name] = record;
             Put(h, mark, new Take(job.Take, File.GetLastWriteTimeUtc(file).Ticks, record));
             SaveTakes(job.Id);
-            if (job.Mark == null && found.Count > 0 && !job.Asked && !job.Second && ReferenceOf(s) is not { ByYou: true }) { AddClips(s, first: true, 1, second: true); madeAgain++; }   // a voice that came out wrong is made once more by itself
+            if (job.Mark == null && found.Count > 0 && !job.Asked && job.Attempt == 1 && ReferenceOf(s) is not { ByYou: true }) { AddClips(s, first: true, 1, attempt: 2); madeAgain++; }   // a voice that came out wrong is made once more by itself
             else if (job.Mark == null) { if (!line.Any(j => j.Id == job.Id && j.Mark == null) && ReferenceOf(s) is not { ByYou: true }) ChooseByMeasure(s); }
-            else if (heard.Doubts.Count > 0 && !job.Second)
+            else
             {
-                // About one in ten comes out wrong. A doubtful one is made once more by itself; the better of the two is offered.
-                line.Insert(line.FindLastIndex(j => j.PromptId != null) + 1, NewJob(s, l!, second: true));
-                madeAgain++;
+                Use(s, l!, job);
+                // About one in ten comes out wrong. A doubtful one is made again by itself, twice at most, and the best of them is used.
+                if (heard.Doubts.Count > 0 && job.Attempt < Attempts)
+                {
+                    line.Insert(line.FindLastIndex(j => j.PromptId != null) + 1, NewJob(s, l!, job.Attempt + 1));
+                    madeAgain++;
+                }
             }
         }
+    }
+
+    /// <summary>
+    /// A recording is in the game as soon as it is made: nobody has to listen to it first. One the program made because the one before was doubtful takes
+    /// its place only when it is no worse; one the designer asked for always does.
+    /// </summary>
+    private void Use(Speaker s, Line l, Job job)
+    {
+        Have h = HaveOf(s.Id);
+        // made with a voice that has been replaced meanwhile: the line is missing, and will be made with the new one
+        if (ReferenceOf(s) is not { } r || h.Takes[l.Mark][job.Take] is not { } take || take.Clip != r.Mark) return;
+        if (job.Attempt > 1 && h.Kept.TryGetValue(l.Mark, out Kept? k) && k.Clip == r.Mark && h.Takes[l.Mark].GetValueOrDefault(k.N) is { } before && before.Doubts.Count < take.Doubts.Count) return;
+        if (!KeepOne(s, l, job.Take)) return;
+        SaveTakes(s.Id);
+        SaveKept(s);
     }
 
     /// <summary>

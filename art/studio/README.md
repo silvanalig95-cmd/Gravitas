@@ -420,10 +420,12 @@ writes, and `Core/OpusFile.cs` writes what the game plays. No other program is n
 - A recording as it came is `sound/takes/voices/<speaker>/<mark>-<take>.flac` without what ComfyUI writes beside the sound, and `.opus` is the same
   finished: rumble off, silence cut, pauses of more than 0.6 seconds shortened, `lower` and `room` of the cast, and -18 LUFS with no peak above -1.5 dBFS. The
   numbers are those of the approved samples. `takes.json` beside them holds what was measured and answered.
-- What is kept is copied to `sound/voices/<speaker>/<mark>.opus` (one channel, 32 kbit/s), noted in `made.json` beside it, and listed in `sound/voices/manifest.js`,
-  which has a line for each speaker so that git can join two computers' work. A chosen clip goes to `design/voices/chosen/<speaker>.flac` and `chosen.json`.
+- Every recording is in the game as soon as it is made (`Voices.Use`); what an earlier version had left waiting is taken in at the start (`Voices.Adopt`). The voice the program
+  made is the default voice (`chosen.json`, `"by": "program"`) until the designer sets another (`"by": "you"`). Only the first is made again when its words change.
+- What the game uses is copied to `sound/voices/<speaker>/<mark>.opus` (one channel, 32 kbit/s), noted in `made.json` beside it, and listed in `sound/voices/manifest.js`,
+  which has a line for each speaker so that git can join two computers' work. The default voice goes to `design/voices/chosen/<speaker>.flac` and `chosen.json`.
 - `VoiceSound.Measure` finds a cut end, distortion, silence, a length that does not fit the words, something said twice, and a pitch far from that of the
-  clip. A doubtful line is made once more by itself. There is no speech recogniser: the simple ones for Windows are further programs with models of their own.
+  clip. A doubtful line is made again by itself, twice at most, and the best is used. There is no speech recogniser: the simple ones for Windows are further programs with models of their own.
 - `Voices.HeldBack` waits for the sounds, and the pictures wait for both.
 - `setup/` puts the add-on and the model into ComfyUI (`Set Up Voices.cmd`, `Set-Up-Voices.ps1`, `look.py`); `voices.json` names one version of each, and the
   sum of every file of the model. Only packages that are missing are installed, and no package that is there may change.
