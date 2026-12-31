@@ -265,6 +265,14 @@ a time: a newer line waits up to 2.5 seconds for the older one; if that is not e
 follows the voice: it stands while its line is spoken, also when the fight has gone on. A line that has left the screen may finish. Recordings are played by the browser's own
 player and not by `sound.js`, because a page opened from a folder may play a file and may not read it.
 
+**Music** (`music.js`, `window.GameMusic`). `sound.js` tells it where the player is (`look`: title, road, fight, great, gauntlet, death) and how loud it may be. A piece is
+played to its end, then there is a rest. On the road neither a town nor an event nor an ordinary fight changes it; a great fight (a lord, a pursuer) and the end of a run do,
+with a slow change from one to the other. The files are played by an audio element, so that a page opened from a folder can play them too.
+
+**Playing now** (`playing.js`, `window.GamePlaying`), below the levels: the piece of music and the ambience that are heard, with composer and time, and three buttons: skip,
+mark for review, flag for removal. What is flagged is not heard again in this sitting. The marks are sent to the Studio (`POST /api/sound/mark`, from version 0.8.0 on);
+without it the two buttons are grey and say why.
+
 **Sound levels** (`sound.js`, `panel`): All, Effects, Ambience, Music, Voices, always in this order; a kind without a recording is greyed and says "none yet". The panel opens with S, with
 the button in the corner, and from the menu, also in a fight, where the fight hears no keys meanwhile. While a voice is heard, ambience and music go down to 40 percent.
 
