@@ -130,6 +130,7 @@ if (X) {
   const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice', 'firstOff', 'reflect'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved', 'stance2', 'habit', 'habitDraw'];
   TURN.push('heavy', 'ordered', 'boundCheap', 'thorns', 'noEscape'); POWER.push('chase', 'hobble', 'noEscape', 'ransom', 'ransomFear', 'ransomCap', 'parole', 'wager', 'allLitany', 'bloodShare', 'oath2');   // expansion 1 (play/game/EFFECTS.md)
   TURN.push('riteFast', 'freeRite', 'releaseGuard'); POWER.push('releaseDraw', 'releaseGuard', 'brokenGives');   // The Stone Rite
+  POWER.push('quarters', 'rations');   // EXPANSION 3A
   const bad = [];
   const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }

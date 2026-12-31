@@ -4008,7 +4008,13 @@ const DOUBTS = [
 { const HN = typeof require === 'function' ? require('./hunters.js') : root.Hunters; if (HN) HN.foes({ cards, foes }); }
 // ---- the second expansion's cards for enemies (design/cards/expansion-2.js) ----
 { const X2 = typeof require === 'function' ? require('./expansion-2.js') : root.Expansion2; if (X2) X2.foes({ cards }); }
+{ const X3 = typeof require === 'function' ? require('./expansion-3a.js') : root.Expansion3a; if (X3) X3.foes({ cards, foes }); }   // EXPANSION 3A: The Long Winter
+// ---- the third expansion, part 2: The Unburied (design/cards/expansion-3b.js): eight enemies, their cards and trophies ----
+{ const X3 = typeof require === 'function' ? require('./expansion-3b.js') : root.Expansion3b; if (X3) X3.foes({ cards, foes }); }
 
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./expansion-3c.js') : root.Expansion3c; if (X3) X3.foes({ cards, foes }); }   // The Old Things (design/cards/expansion-3c.js): eight enemies, their cards and their trophies
+// ==== EXPANSION 3C end ====
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;
 })(typeof self !== 'undefined' ? self : this);

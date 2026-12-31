@@ -246,6 +246,21 @@ law is one enemy). Where the catalogue gives fewer, `ALSO_FIGHTS` and `ALSO_ELIT
 inn, the smith of any town) has several names in `NAMES`, dealt by the seed of the site, and no name belongs to two services. `Land.law(W, site, DATA)` gives the law that holds there. `Land.summary(W, land, DATA)` says in plain words what
 is typical of a land (its law, who fights there, what can be had), for the panel.
 
+### Stronger enemies take the place of simple ones (expansion 3)
+
+An enemy's data says its stage: 1 for a beginner's enemy, 2 and 3 for harder ones. From level `FADE.from` (3) on, an ordinary or stronger enemy of stage 1
+gives its place to one of stage 2 or 3, more often with each level, up to level `FADE.full` (9), where 1 in 10 keeps it. The level is that of the site
+with everything the enemies have grown. Each site draws one number for this, so a site never goes back, and the replacements of a land are taken along
+one row, so that the same one does not come twice before the others have come.
+
+Who comes: the enemies of the land's own row (`K.fight`, `K.elite`) of stage 2 or 3. **A new enemy needs nothing more than its stage and its place in
+`ALSO_FIGHTS` or `ALSO_ELITES`.** Where a land has fewer than `LATE.fill` of its own, `LATE.fight` lends it others, and they drop out by themselves as new
+ones are added. From level `LATE.gate` on, a stronger enemy of stage 2 may also hold an ordinary fight. `LATE.guard` names who holds a crossing then, and
+`LATE.folk` who joins the people of a trouble. Hunts, the people of a realm, and those who come to an emptied site go by the same rule (`thin`).
+
+What a site holds is fixed when you learn it: run.js keeps in `S.map.fix[siteId]` by how many levels the enemies had grown on that day (`fixAt`), so the
+enemy you were told of is the one you meet, only stronger.
+
 ### The people of a realm
 
 Inside a realm about 1 ordinary fight in 3, and about 1 stronger enemy in 3, is one of the realm's own people. The lists are `HAND.people` in
@@ -273,7 +288,19 @@ at a site of its own role.
 
 ## Errands and favour (run.js: ERRANDS, FAVOUR)
 
-A town has a **board** with 2, 3, or 4 errands (village, town, city), dealt anew after every 3 won fights (`ERRANDS.anew`), wherever they were won. The board says how many
+**Towns have no board** (since 30 December). What drives a run is its Ordeal (`ordeal.js`); a town is for healing, buying, and what people tell. Two switches in `ERRANDS` say so:
+`boards: false` (no board in any town, and nothing a town says speaks of one) and `days: false` (a promise has no last day: it is never late, and only you can break it). What stays:
+
+- **A promise as a price.** A few keepers, strangers, and people on the road ask one of you. It is an errand of the four kinds below, lies in the deck as A Promise, is kept at its place, and is
+  broken when you give it up, lose or yield the hunt, or keep what you found. `errandView().last` and `.left` are null, and the map's flag reads "A promise".
+- **Favour from fights.** Every `FAVOUR.wins` (4) fights won in the lands of a realm raise your Favour there by 1. Fights against its own people do not count, and neither do fights in camp or
+  ones you did not win. `S.map.cleared` holds the count per realm; the count still missing stands in the hover of Favour. It rises by a kept promise as before.
+- **`named`** (kit of followers and gear): coin when your Favour with a realm rises, by whatever cause (Courier's Satchel, The Gleeman). It took the place of `errand` and `slack`.
+- The League's new ruler (THE DEATHS) pays 4 coin more for each fight won on its land (`deathsPays`), where he paid more for errands.
+
+All that follows on boards and last days describes the machinery behind the two switches. The tests that hold it (`run`, `ledger`, `deeds`, `wanderers`, `work`, `deaths`) turn them on for themselves.
+
+A town had a **board** with 2, 3, or 4 errands (village, town, city), dealt anew after every 3 won fights (`ERRANDS.anew`), wherever they were won. The board says how many
 are still to win. It has dice of its own, so the same run, town, and period give the same board. An errand taken is a **promise**: the card A Promise (a Burden) lies in the deck until it is kept or broken. You
 hold at most 3.
 
@@ -317,7 +344,7 @@ inn after every fight gains nothing. One thing alone goes by days: who takes a s
 
 | Kind of site | What a return finds |
 | --- | --- |
-| Town, city, village | Open for good. What was taken or bought stays so. A new board and new offers in every service after 3 won fights (`ERRANDS.anew`, the board's own period). What the town knows is told once. |
+| Town, city, village | Open for good. What was taken or bought stays so. New offers in every service after 3 won fights (`ERRANDS.anew`). What the town knows is told once. |
 | Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
 | Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
 | A service standing alone | The same as a service in a town. |
@@ -335,7 +362,7 @@ period deals them anew). `busy.news` names what is new on this visit. What becom
 `Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
 there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (emptied: someone else may take it,
 or has and the player has not heard of it), `back` (held again, and the player knows by whom). `text` is the one line a screen shows
-("New errands and offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
+("New offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
 "Held again: The Starved Deserter.", "Nobody has taken this site. It stays empty."); `rule` explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
 won at a site says in one line what becomes of the site, and where the enemy ran if it got away (`ret`).
 
@@ -364,7 +391,7 @@ town, a land, or a pair of realms is left alone for 40 days after its trouble en
 - **One grade harder** is the step of the land's grade (Quiet to Dangerous: 2 levels; Dangerous to Deadly: 2 levels; a Deadly land stays
   as it is), and a fight there pays as the harder grade. A land is never more than one grade harder: where the worst stages of two
   troubles would meet in one land, the earlier trouble has it. `Run.levelOf` names the step among the parts of an enemy's level.
-- **A shut town** is met at its gate: no services, no board, no tidings, and the town is not dealt with, so the player may come back.
+- **A shut town** is met at its gate: no services, no tidings, and the town is not dealt with, so the player may come back.
   **A town in ruins or a village left empty** is dealt with for good, and a camp may be made there. Cities never fall, and an inn or a
   healer that stands alone is never touched.
 - **Rolled, not laid down whole.** The order of the stages is fixed and shown. How long a stage lasts is a span, and how the last stage
@@ -468,7 +495,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”; `work` under “Followers with work”; `deaths` under “Rulers and lords who die without you”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `laws` is said under “The second law of each kind of land”, `fix` under “Stronger enemies take the place of simple ones”. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”; `work` under “Followers with work”; `deaths` under “Rulers and lords who die without you”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -530,6 +557,12 @@ without the kit.
 
 Followers and gear of the second round change the map rules at fixed places, each through one small function: the days of a way (`daysOf`: The Destrier on a long way, The Poacher’s Daughter and the Fen Pattens on a path, a ford or a pass, The Pale Horse and The Restless Boots on every way), what is known of the sites ahead (`KNOW.carried`: The Raven, the Road-Book), tolls (`coToll`: the Leper’s Clapper, the Pilgrim’s Weeds), camp (`coNoCamp`: The Restless Boots; `coNight`: The Sexton; `kit.camp`: The Alewife, the Traveller’s Cloak; `kit.lure`: the Strongbox), the first visit to a village, a town or a city (`coTown`: The Gutter Boy, The Red Ledger), doors (`kit.doors`: The Runaway Novice), errands (`coKept`, `coSlack`: The Gleeman, the Courier’s Satchel), and the prices of services (`coPrice`, `coShut`). The fields they read are listed in WORLD.md under “The second company”.
 
+<!-- EXPANSION 3B begin -->
+### Cursed gear (run.js: EXPANSION 3B, data/x3b.js)
+
+A piece with `cursed: true` cannot be taken off, and no other piece goes into its slot: `drawGear` offers none for it, `takeGear` and `buy` refuse one, and a named piece that an event gives is left behind. Its text says so before it is taken. **Every shrine frees you of it for 12 coin** (`company.FREED`), and so does every market of the Gauntlet; the Lych-Gate Key makes it cost nothing. The piece is then gone. The event The Woman Who Takes Rings frees you as well, and pays 15 coin. When you put on a cursed piece, the nearest place with a shrine is shown on your map (level 2), and the piece says its name and how many days away it is (`Run.nearShrine`). Effects and needs for events: `['uncurse']`, `need: { cursed: true }`.
+<!-- EXPANSION 3B end -->
+
 ## The law of the land (run.js: LAND, lawNow)
 
 Each of the twelve kinds of land has one law, and its lord one clause that twists it. `data/places.js` holds the words: `lawName`, `law`
@@ -545,6 +578,36 @@ Two laws were made anew:
 - **Nothing where it was** (standing stones). At the start of every round 1 card in your hand costs 1 Effort less and 1 other costs 1
   more, for that round. Against the lord 2 cards cost more. Term of the fight: `drift` (fight.js; the card carries `shift`). When the lord
   is beaten, the ring offers to move 1 point from the attribute where you have least to the one where you have most.
+
+### The second law of each kind of land (expansion 3)
+
+Every kind of land has two laws. The words of the second stand in `data/x3r.js` (`LAWS2`), and `make-places.js` lays them into `data/places.js` as
+`places[kind].second`, with the same fields as the first. The key of a law is the kind for the first and `<kind>-2` for the second: in `LAND` (run.js),
+among the symbols (`law-<kind>-2`, ui/kit.js), and in the rows of land.js where the enemies differ (only the fallen hall).
+
+When a run begins, `dealLaws` decides by the run's seed which lands are under their second law: half of the lands of each kind. The list of their ids is
+kept in `S.map.laws`, and `worldOf` lays it on the world as `W.second`, so that land.js and the map see it. A run saved before has no such list: all its
+lands keep the first law. `Run.LAWS.second` (`'half'`, `'none'`, `'all'`) is a switch for tests.
+
+Whoever shows or uses a law asks one of these, never `LAND[land.kind]` or `places[land.kind]` by itself: `Run.lawKey(S, land)`, `Run.ruleOf(S, land)`
+(the hooks), `Run.lawPlace(land of a sight)` (the words), `Run.lawNow(S)` (what it says now). A sight and a standing carry `land.second`.
+
+| Land | Second law | Term of the fight (fight.js, “the second laws of the lands”) | Against the lord |
+|---|---|---|---|
+| Market town | Paid by the crowd | `crowd: [3, 5, 5]` coin, Guard, rounds | 10 Guard |
+| Pilgrim road | The hours are rung | `hours: [3, 5]` every n-th round, less damage | 8 |
+| Old road | Lying in wait | by turns `idle: 1` and `slowed: [2, 2]`; `vars.fought` counts | always `slowed: [1, 2]` |
+| Standing stones | The stones answer | `answer: 2` every n-th round | every round |
+| Heath | No cover | `bare: 2` | 3 |
+| Ferry | High water | `water: [3, 2]` Guard, Health | 4 Health |
+| Garrison | Double watch | `watch: 1`, and gear to trade after a win | `watch: 2`, `slowed: [-1, 0]` |
+| Fallen hall | Nobody stays down | `rise: [1/4, 1/4]` your part, the enemy's part | does not hold |
+| Battlefield | Backs to the wall | `wall: [12, 2]` Guard, damage | 3 |
+| Mine | Bad air | `air: [6, 8]` from round, Health; `leaveAfter: 6` | 6 each round, no end |
+| Ice road | The fifth crack | `ice: [5, 12]` cracks, Health | the lord loses 6 |
+| Catacomb | The old hunger | `hunger: [3, 3]` you, the enemy | the lord 5 |
+
+The choice after the lord is that of the first law, except at the ferry and in the mine, where the first speaks of what the first law counted.
 
 A run saved under the earlier laws still loads: what the stations of the pilgrim road had counted stays in the land's `vars` and is not
 read, and 2 attributes left exchanged by the standing stones (`vars.swap`) change back once, when that land is next entered or left.
@@ -681,6 +744,27 @@ next fight (a card that counts as upgraded, damage, Guard, Hex, Fear) is kept un
 
 **What the run keeps:** `S.map.work`, made when first needed (the fields are named at the head of `work.js`), under 1 kB. A save without it loads with none, and the save version stays 5. The Gauntlet has none of it.
 
+## The Ordeal (ordeal.js, data/stories/)
+
+A run may have an Ordeal: one story at a time, from the first day until death. The concept is `design/world/living/DRIVES.md`, the form of a story `data/stories/README.md`. `newRun(seed, hero, { ordeal: true })`, or
+`{ ordeal: { recent: [ids] } }` with the stories of the last three runs, begins one; without that, nothing of this happens. The block EXPANSION 3O at the end of `run.js` lays the rules over `advance`, `travel`, `daysOf`, `camp`, `meet`, `next`, `openFight`, `termsFor`, `fightOver`, and `sight`.
+
+**For the player.** A story asks one thing at a time: a goal at a place, which is on the map from the start. It never runs out. At the goal, and now and then on the way, up to three choices stand open, each with
+everything it costs and does. While the story lasts, its rules hold. It has one question with three possible answers: one is drawn when the story begins, clues on the road rule out the others, and whoever knows it
+before arriving begins the last fight with 2 more cards. One measure shows how it stands, and every change to it has a name. An end leaves a mark for the rest of the run. After it come 2 to 4 quiet moves. Then you
+choose between two stories (always after an opening, and after an end that you decided yourself), or one happens to you, or one grows out of the last. No story comes twice in a run, until everything has been told: then one with `again` may (a famine), with other places and another answer. An opening with `later` may come to anybody later in a run. Two of a kind never come in a row and none of the last
+three runs comes again, as long as the pool has another.
+
+**For the page.** Nothing opens by itself. `ordealNow(S)` says what to show: `{ id, title, goal, where, facts, choices, ask, holds, over, art, line, passage }` (`passage`: `{ text, original, source }`, up to 90 words from a real work, or null), with `rules`, `truth`, `measure`, and `log` for a hover; `ordealDo(S, i)` takes choice `i`;
+`ordealOff(S)` says why nothing can be taken now. Where `holds` is true, `travel` and `camp` answer false until the player has chosen. `ordealMarks(S)` lists the marks for the character's sheet, `ordealIds(S)` the stories of this run, and
+`ordealOn(S, { late: true, recent })` begins the Ordeals of a run that was saved before there were any. What the page gets never differs with an answer that is still hidden (`ordeal.test.js` plays every answer against the others).
+
+**A companion** (`terms.friend` in `fight.js`) has cards of their own beside your deck. `Fight.friendPlay(S, i)` plays one for no Effort, `Fight.friendNo(S, i)` says why not, `fight.friend` holds their cards; events `friend` and `friendlearns`.
+Rules of an enemy that forbid you a kind of card do not hold for them.
+
+**What the run keeps:** `S.map.ordeal` (the fields are named at the head of `ordeal.js`), about 1 kB. A save without it loads with none, and the save version stays 5. A saved run whose story has been
+changed or taken out since lets that story go, and the next one comes. The Gauntlet has none.
+
 ## Keepers, the week, a town's day, strangers (keepers.js)
 
 Added by one marked block at the end of `run.js`, which lays `keepers.js` over `push`, `shopSheet`, `offersOf`, `buy`, `next`, `fits`, `pickCard`, `fightOver` and `sight`. The catalogue and the rules in full: `design/world/living/KEEPERS.md`.
@@ -689,4 +773,23 @@ Added by one marked block at the end of `run.js`, which lays `keepers.js` over `
 - **The safeguard** (`siteKeepers`): where a place sold Health for coin it still does, and a town that sold an upgrade or a removal for coin still does. `Run.staples(S, site)` gives `{ need, have, keepers }`.
 - **The price** of an offer is worked out in one function, `priceOf`: the keeper's temper, the second visit, what is free, the day of the town, and the state of the land (`landShift`: today what your name does to the cost of a follower, `deeds.js`). `offersOf` gives an offer `cost: { k, text }` where it is paid with something that is not coin (`pay` on the offer: trophy, card, news, debt, errand, load), and `usual` where the day moved its price.
 - **The week:** `Run.weekOf(S, site)` gives `{ n, name, holy, market: { n, name, away } }`. The day of a town and a stranger are rolled on arrival from the run, the town and the day, and kept in `S.map.keep.day[site]` and `S.map.keep.str[site]`; a town's sheet carries them as `week`, `day` and `stranger`. `Run.townOffer(S, 'day' | 'stranger')` reads the one choice, `Run.townDo` takes it, `Run.townSet` sets them for a check.
+<!-- EXPANSION 3K begin -->
+- **The tempers** (`x3k.js`, words and numbers in `data/x3k.js`): `keepers.js` calls it wherever it says `TK`. A temper can move a price (`pctOf`, inside `priceOf`), put a thing out of reach (`limit`), give it (`gift`), offer a second way to pay (`offer.way = { name, tip, off }`, taken by `Run.keepWay(S, j)`), mark a thing (`offer.mark`), or do something after a purchase (`bought`). `Run.temperNow(S, keeper)` gives what it does to you at this moment: `{ pct, text }`. `offer.usual` is the price before the temper, `offer.why` says what moved it. Which keeper has which temper is dealt by `settle`, for runs with `S.map.folk` of 3; a temper marked `hard` never falls to the only plain door to Health, or in a town to an upgrade or a removal.
+- **What holds in your next fights** (the Apothecary, the Baker, the Chess-Player, the Mask-Maker): `S.map.keep.prep`, read by `termsFor` and counted down in `fightOver`. New `law` effects of offers: `kprep`, `kper`, `kword`, `kstake`, `kdole`, `klose`, `krenown`, `kbehind`, `kahead`, `kless`, `kmelt`, `kcopy` (x3k.js, `DE`).
+- `S.map.keep` also holds `mood`, `gone`, `prep`, `sold`, `word` (the head of x3k.js says what each is). A save without them loads.
+<!-- EXPANSION 3K end -->
 - **What the run keeps:** `S.map.keep = { paid, menus, later, news, day, str }`, made when first needed. A save without it loads: the places get their keepers at the next visit.
+
+<!-- EXPANSION 3A begin -->
+## The Long Winter: what a run remembers, gear that grows, a lord you outlast (run.js: EXPANSION 3A, data/x3a.js)
+
+- **Memory.** After each fight the enemy is noted in `S.past = { slain, spared, away, outlasted }` (lists of ids, the latest last). An event may carry `recalls: [{ how, who, text, options }]`: `how` is one of these lists, `who` is `living`, `beast`, `lord`, or the id of an enemy. If the run has such an enemy, the event shows this text and these options in place of its own, with the name of the enemy for `{foe}`. Each event uses a memory once (`S.past.told`). It works the same in the Gauntlet. `check-events.js` checks these options as it does all others.
+- **Gear that grows:** `gains: { on, kit | terms, most, what }`. `on`: `won` (every fight won), `strong` (a gatekeeper or a lord), `lord` (a lord slain). Each time adds `kit` to what the gear gives, or `terms` to the start of every fight, up to `most` times. The number stands in `S.me.co[id].gained`: it is kept if the gear is taken off.
+- **A lord you outlast.** `fight.outlasted` counts as a win over the lord: his seat is free, half the coin is paid, 1 piece of gear is offered and no trophy. A Lantern of the Ninth Night comes only from slaying it.
+- **The Bear-Leader** (`tames: { foe, card }`): once The Bear That Slipped Its Chain is slain, before or after he joins, his card becomes the Ally card The Bear (`S.me.co['bear-leader'].tamed`). **The Skinner** (`hides: n`) pays for each beast slain. **The Sled Driver** shortens rough ways as other gear does (`kit.rough`).
+- **Where the enemies stand:** in the marked block of `land.js` (ALSO_FIGHTS, ALSO_ELITES, ALSO_LORDS), and never in a land that is Quiet (`build.js`, NOT_EARLY).
+<!-- EXPANSION 3A end -->
+## Pairs of gear, and the Door in the Field (run.js: “EXPANSION 3C”, data/x3c.js)
+
+- **A pair** is two pieces of gear that belonged to the same dead person. `pair` on each names the other, and `both` on one of them holds what the two do together (`kit`, `terms`, `card`). Each works alone. While you wear both, `both` counts once: `refresh` adds the `kit` and the card, `coTerms` the terms of a fight. While you wear one, the other is 3 times as likely wherever gear is drawn (`PARTNER`, `drawGear`). `R.pairOf(S, id)` gives the other piece and whether you wear it, `R.pairsOf(S)` the pairs you wear whole. `['gears', { pair: true }]` offers only pieces of a pair.
+- **The Door in the Field** is an enemy through which you can leave the fight. The fight then pays nothing. **On the map** `doorLeads` reads the sites near you that are no fight and that you have not finished, the nearest first: the further the door stands open, the farther away it leads. You arrive there at once, no day passes, and the door still stands where it was. The sites seen through it are known afterwards, however the fight ends. **In the Gauntlet**, where there is no map, it leads past the next step of the road, and from the fifth step it stands open past the next two; never past a camp, a rest, a hunt or a lord. The fight page says on the button where it leads.

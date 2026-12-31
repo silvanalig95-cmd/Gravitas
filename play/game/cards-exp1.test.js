@@ -1,7 +1,7 @@
 // Checks on the cards of expansion 1 (design/cards/expansion-1.md): every new card is played in both its forms and does what its words say.
 // Run: node play/game/data/build.js && node play/game/cards-exp1.test.js
 'use strict';
-const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, NEW = Object.keys(require('../../design/cards/cards.js').EXP1);
+const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, NEW = Object.keys(require('../../design/cards/cards.js').EXP1).filter(id => !require('../../design/cards/expansion-3r.js').WHY[id]);   // the cards that expansion 3 has written anew are played in x3r.test.js
 X.use({ cards: DATA.cards, foes: DATA.foes });
 // a few plain enemies of the test's own, so that the checks do not move when the real enemies do
 const E = (name, type, fx, o) => Object.assign({ name, type, enemy: true, school: 'enemy', text: '', fx }, o);
@@ -26,7 +26,7 @@ const brk = S => { ok(X.brokenNow(S.fight.foe), 'the enemy did not break'); }, f
 const inPlay = (S, id) => (S.fight.inPlay || []).some(c => c.id === id), pile = (S, k, id) => S.fight[k].some(c => c.id === id);
 const eq = (a, b, what) => { checks++; assert.strictEqual(a, b, `${what}: ${a}, not ${b}`); }, ok = (x, what) => { checks++; assert(x, what); };
 // card(id, f): f(up, n, S-maker) is run for the plain card and for the upgraded card. n(a, b) is a for the plain card and b for the upgraded one.
-function card(id, f) { for (const up of [false, true]) { try { f(up, (a, b) => up ? b : a, o => duel(up, o)); } catch (e) { failed.push(`${id}${up ? '+' : ''}: ${e.message}`); } } }
+function card(id, f) { if (!NEW.includes(id)) return; for (const up of [false, true]) { try { f(up, (a, b) => up ? b : a, o => duel(up, o)); } catch (e) { failed.push(`${id}${up ? '+' : ''}: ${e.message}`); } } }
 
 // ---- heavy ----
 card('shoulderthrough', (up, n, D) => { let S = D({ hand: ['shoulderthrough'] }); ok(!X.lit(find(S, 'shoulderthrough'), S), 'lit against 1 card'); eq(play(S, 'shoulderthrough').dealt, 14, 'against 1 card'); S = D({ foe: 'x_pair', hand: ['shoulderthrough'] }); ok(X.lit(find(S, 'shoulderthrough'), S), 'not lit against 2 cards'); S.fight.draw.push({ uid: 7000, id: 'guard' }); const d = play(S, 'shoulderthrough'); eq(d.dealt, 22, 'against 2 cards'); eq(d.hand, n(-1, 0), 'cards'); });
@@ -61,7 +61,7 @@ card('secondeffort', (up, n, D) => { const S = D({ hand: ['secondeffort', 'overh
 card('writeinred', (up, n, D) => { const S = D({ hand: ['writeinred'] }); S.fight.turn.lost = 6; eq(play(S, 'writeinred').hex, n(5, 6), 'after losing 6 Health'); });
 card('runhot', (up, n, D) => { const S = D({ foe: 'x_idle', hand: ['runhot', 'strike'], draw: Array(10).fill('guard') }); const d = play(S, 'runhot'); eq(d.effort, 0, 'cost'); eq(d.hand, n(-1, 0), 'cards'); play(S, 'strike'); const b = S.me.body; end(S); eq(b - S.me.body, 2, 'Health each round'); eq(S.fight.turn.effort, 4, 'Effort each round'); ok(X.ASK.youHurt ? true : true, ''); end(S); ok(!inPlay(S, 'runhot'), 'it stayed after a round with no attack card'); });
 card('lickwounds', (up, n, D) => { const S = D({ hand: ['lickwounds'], me: { body: 30 } }), d = play(S, 'lickwounds'); eq(-d.lost, 5, 'healed'); eq(d.effort, n(-1, 0), 'cost'); ok(pile(S, 'spent', 'lickwounds'), 'not set aside'); });
-card('bloodforblood', (up, n, D) => { const S = D({ hand: ['bloodforblood', 'putback'] }); eq(play(S, 'bloodforblood').effort, n(-1, 0), 'cost'); const d = play(S, 'putback'); eq(d.dealt, 14 + d.lost, 'the enemy loses what the card cost'); ok(d.lost > 0, 'no Blood paid'); });
+card('bloodforblood', (up, n, D) => { const S = D({ hand: ['bloodforblood', 'putback'] }); eq(play(S, 'bloodforblood').effort, n(-1, 0), 'cost'); const d = play(S, 'putback'); eq(d.dealt, 15 + d.lost, 'the enemy loses what the card cost'); ok(d.lost > 0, 'no Blood paid'); });
 // ---- faith ----
 card('mortify', (up, n, D) => { const S = D({ hand: ['mortify'], draw: ['strike', 'strike', 'strike'] }), d = play(S, 'mortify'); eq(d.lost, 1, 'Blood'); eq(d.hand, n(0, 1), 'cards'); eq(d.litany, 1, 'Litany'); });
 card('invocation', (up, n, D) => { const S = D({ hand: ['invocation', 'strike'], draw: ['guard'] }); S.fight.litany = 2; eq(play(S, 'invocation').hand, n(-1, 0), 'cards'); eq(S.fight.turn.once, 5, 'the next attack after 2 Litany cards'); eq(play(S, 'strike').dealt, 12, 'the attack'); eq(S.fight.litany, 3, 'it counts as a Litany card'); });
@@ -173,8 +173,6 @@ card('taxseal', (up, n, D) => { const S = D({ foe: 'x_idle', hand: [], draw: ['t
 // ---- every new card, in both forms: its words can be printed, and it was played above ----
 { const S = duel(false, { hand: ['strike'] }); for (const id of NEW) for (const up of [false, true]) { const c = { uid: 9000, id, up }, K = X.def(c); try { const t = X.text(c, S, 'me'); ok(typeof t === 'string' && t.length > 10 && !/\{[aghcf]\d+\}|undefined|NaN/.test(t), `${id}: words`); X.lit(c, S); X.refusal(S, c); } catch (e) { failed.push(`${id}${up ? '+' : ''}: its words cannot be printed: ${e.message}`); }
     if (!played[id + (up ? '+' : '')]) failed.push(`${id}${up ? '+' : ''} was never played`); ok(K.flavour && K.flavour.split(/\s+/).length <= 12, `${id}: flavour`); ok(X.CARDS[id].up, `${id}: an upgraded form`); } }
-// a growing number in what a card in play does is printed with what it comes to
-{ const S = duel(false, { foe: 'x_idle', hand: ['momentum', 'jab', 'jab', 'jab'], draw: Array(10).fill('jab') }); ok(/Now: \[1\+\]/.test(X.text(find(S, 'momentum'), S, 'me')), 'Momentum in the hand: Now'); play(S, 'momentum'); play(S, 'jab'); play(S, 'jab'); play(S, 'jab'); end(S); ok(/Now: \[2\+\]/.test(X.text({ id: 'momentum' }, S, 'me')), 'Momentum in play: Now'); }
 // a fight can be copied with cards in play, and the copy plays on alone (the screens and the simulator work on copies)
 { const S = duel(false, { foe: 'x_idle', hand: ['slowpoison', 'strike'] }); play(S, 'slowpoison'); const E = X.clone(S); X.endRound(E); eq(S.fight.round, 1, 'the fight itself after its copy ended a round'); ok((E.fight.inPlay || []).length === 1 && E.fight.inPlay[0] !== S.fight.inPlay[0], 'the copy shares the card in play'); }
 

@@ -3,6 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const C = require('../../../design/cards/cards.js'), FO = require('../../../design/cards/foes.js'), SH = require('./sheet.js'), PL = require('./places.js').PLACES, EV = require('./events.js');
+require('./x3b.js').add({ SH, EV });   // EXPANSION 3B (added line): the gear, followers and events of The Unburied
 
 // ---- what the first build holds ----
 // personal names a player may give a character (design/world/character-names.json); none if the file is missing
@@ -16,6 +17,11 @@ const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', mak
 HEROES.push('boundswalker'); OWN.boundswalker = { gear: 'marking-staff', make: { name: 'Marking Staff', slot: 'hand', tier: 1, price: 20, line: 'A notch for every parish he has walked.', text: 'Adds **The Marking Staff** to your deck' } };
 // the tenth: The Stone-Keeper, with The Stone Rite (design/cards/stone-rite.js)
 HEROES.push('stonekeeper'); OWN.stonekeeper = { gear: 'flint-knife', make: { name: 'Flint Knife', slot: 'hand', tier: 1, price: 20, line: 'Knapped, not forged. It has been sharpened away to half its length.', text: 'Adds **The Flint Knife** to your deck' } };
+// ==== EXPANSION 3C begin ====
+HEROES.push('drover'); OWN.drover = { trait: 'the-same-road', make: { name: 'The Same Road', kind: 'calling', line: 'He has walked it for longer than he can explain.', text: 'Adds **The Same Herd** to your deck' } };   // The Drover, with The Stone Rite and The Company (design/cards/expansion-3c.js)
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B: the eleventh, The Relic-Carver (design/cards/expansion-3b.js)
+HEROES.push('reliccarver'); OWN.reliccarver = { gear: 'the-bone-box', make: { name: 'The Bone Box', slot: 'pack', tier: 1, price: 20, line: 'Knives, wax, and nine sheep bones.', text: 'Adds **One More Finger** to your deck' } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -64,6 +70,11 @@ const HANDS = { work: require('./work.js') };
 const WAYS = { ways: require('./ways.js'), leads: require('./leads.js') };
 for (const g of WAYS.leads.GEAR) gear[g.id] = g; for (const t of WAYS.leads.TRAITS) traits[t.id] = t;
 for (const l of WAYS.leads.LEADS) for (const o of l.opts) walk(o.fx);
+// ==== EXPANSION 3O begin: the Ordeals (data/stories/, one file for each story), and what their ends leave on a character (data/x3o.js, design/cards/expansion-3o.js) ====
+const ORDEALS = { stories: Object.fromEntries(fs.readdirSync(path.join(__dirname, 'stories')).filter(f => f.endsWith('.js')).sort().map(f => { const X = require('./stories/' + f); if (X.id !== f.slice(0, -3)) broken.push(`data/stories/${f}: its id is "${X.id}".`); return [X.id, X]; })) };
+const X3O = Object.assign({}, require('./x3o.js'), require('../../../design/cards/expansion-3o.js')); for (const t of X3O.TRAITS) traits[t.id] = t; for (const f of X3O.FOLLOWERS) followers[f.id] = f; Object.assign(HANDS.work.WHO, X3O.WORK);
+ORDEALS.held = { as: X3O.AS_FOE, other: X3O.ELSE };
+// ==== EXPANSION 3O end ====
 
 // ---- enemies ----
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
@@ -73,6 +84,12 @@ for (const f of ['boar', 'crows', 'icebound', 'fevered', 'sineater', 'kinsman', 
 for (const f of require('../../../design/cards/rivals.js').IDS) wantFoes.add(f);
 // THE WAYS (added line): the nine pursuers (design/cards/hunters.js), who come only after a deed of yours
 for (const f of require('../../../design/cards/hunters.js').IDS) wantFoes.add(f);
+for (const f of require('../../../design/cards/expansion-3a.js').IDS) wantFoes.add(f);   // EXPANSION 3A: The Long Winter, met through the pools of land.js
+// ==== EXPANSION 3C begin ====
+for (const f of require('../../../design/cards/expansion-3c.js').IDS) wantFoes.add(f);   // The Old Things: also where no place names them
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B (added line): the eight enemies of The Unburied, met through the pools of land.js and the seats of make-world.js
+for (const f of require('../../../design/cards/expansion-3b.js').IDS) wantFoes.add(f);
 const foes = {};
 // placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
 const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight', 'the-host': 'castellan' };
@@ -91,6 +108,12 @@ SEVERAL.push('crows', 'lampreys'); NOT_EARLY.push('ratking', 'hart', 'weirthing'
 // A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
 const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
 for (const f of ['vigilbearer', 'flintthree', 'wallcaptain', 'ploughcaptain', 'chaincaptain']) holdsWayOut.add(f);   // of the third lot: lords with a seat of their own on the map (make-world.js, HAND.lords), who hold that land's way out
+holdsWayOut.add('ninthnight'); NOT_EARLY.push(...require('../../../design/cards/expansion-3a.js').IDS);   // EXPANSION 3A: none of the eight stands in a Quiet land
+// ==== EXPANSION 3C begin ====
+holdsWayOut.add('namelender'); NOT_EARLY.push('nightmill', 'namelender');   // The Old Things: a lord with a seat of his own (make-world.js), and two that are kept out of the Quiet lands
+// ==== EXPANSION 3C end ====
+holdsWayOut.add('barrowsteward');   // EXPANSION 3B (added line): a lord with a seat of its own
+NOT_EARLY.push('unabsolved', 'shroudweaver', 'twiceburied', 'emptychoir');   // EXPANSION 3B (added line): kept out of the Quiet lands
 for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (NOT_EARLY.includes(id)) more.notEarly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
 // the plan of every enemy, written by hand (design/cards/foe-scripts.js), and what its attacks deal more or less, set by design/cards/tune-foes.js
 const SC = require('../../../design/cards/foe-scripts.js'), HITS = require('../../../design/cards/foe-hits.json');
@@ -102,7 +125,7 @@ const TE = require('../../../design/cards/tempers.js');
 for (const [id, x] of Object.entries(TE.tempers)) { const f = foes[id]; if (!f) { broken.push(`tempers.js: no enemy “${id}”.`); continue; } if (!(f.breakAt > 0)) broken.push(`tempers.js: “${id}” never breaks.`); if (!TE.TEMPERS.includes(x.temper) || !TE.SPARES.includes(x.spare)) broken.push(`tempers.js, ${id}: “${x.temper}”, “${x.spare}”.`);
   const own = new Set(JSON.stringify(f.script).match(/[\w-]+/g)), rows = x.rows.map(SC.row), kOf = c => (FO.cards || {})[c] || C.CARDS[c] || {}, gives = c => (kOf(c).fx || []).some(e => e[0] === 'guard' || e[0] === 'foeGuard');
   for (const c of rows.flat()) { if (typeof c !== 'string' || !own.has(c)) broken.push(`tempers.js, ${id}: “${c}” is no card of its plan.`); if (kOf(c).wind) broken.push(`tempers.js, ${id}: “${c}” is a Wind-up.`); if (['bolts', 'stand'].includes(x.temper) && gives(c)) broken.push(`tempers.js, ${id}: “${c}” gives Guard, and this temper has none.`); }
-  foes[id] = Object.assign({}, f, { broken: { temper: x.temper, spare: x.spare, rows } }); }
+  foes[id] = Object.assign({}, f, { breakAt: x.temper === 'stand' ? f.breakAt : Math.round(f.breakAt * TE.BREAKS), broken: { temper: x.temper, spare: x.spare, rows } }); }
 for (const [id, f] of Object.entries(foes)) if (f.breakAt > 0 && !TE.tempers[id]) broken.push(`tempers.js: no temper for “${id}”, who can break.`);
 notes.push(`${Object.values(foes).filter(f => f.role === 'boss').length} bosses hold a way out; ${Object.values(foes).filter(f => f.plural).length} enemies are several.`);
 
@@ -115,6 +138,8 @@ for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || 
 if (waiting) notes.push(`${waiting} cards of these schools wait on rules and are left out.`);
 for (const k of Object.values(HC.CARDS)) put(k);                                             // THE HAND (added line): loads, ties, and the Burden of a broken tie
 for (const k of Object.values(require('../../../design/cards/hunters.js').CARDS)) put(k);      // THE WAYS (added line): the Burden of a forced march
+for (const k of Object.values(X3O.CARDS)) put(k);   // EXPANSION 3O (added line): the cards that an end of a story gives
+for (const k of Object.values(require('../../../design/cards/expansion-3b.js').CARDS)) put(k);  // EXPANSION 3B (added line): the Burden and the gift that only a fight hands out
 for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring
 for (const h of HEROES) { const k = OWN[h].follower ? SH.CARDS[followers[OWN[h].follower].card] : C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of heroes[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
 for (const k of Object.values(FO.cards || {})) if (!k.wants) put(k);                           // enemy cards, signatures and trophies
@@ -213,19 +238,28 @@ Object.assign(data, HANDS);   // THE WORK (added line): handed to the run by the
 Object.assign(data, WAYS);   // THE WAYS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, ROAD);   // THE ROAD (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, HAND);   // THE HAND (added line): handed to the run by the lines added after game.js is written
+Object.assign(data, ORDEALS);   // EXPANSION 3O (added line): handed to the run by the line added after game.js is written
 Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the lines added after game.js is written
 // THE LINES (added block): further lines for one and the same thing, from works that people wrote (design/writing/lines/*.json; play/game/lines.js deals them by run)
-{ const dir = path.join(__dirname, '../../../design/writing/lines'), find = require('../lines.js').find, top = Object.assign({}, data), lines = {}, from = new Set(); let n = 0, inst = 0;
+{ const dir = path.join(__dirname, '../../../design/writing/lines'), find = require('../lines.js').find, top = Object.assign({}, data), lines = {}, from = new Set(), borrowed = []; let n = 0, inst = 0;   // borrowed: [the words as they are shown, the id or the title of the work, the original]
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort() : []) for (const x of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))) {
     if (!x.at || !x.text || !x.original || !x.source) { broken.push(`${f}: “${x.at || x.text}” lacks its place, its text, its original, or its source.`); continue; } if (!find(top, x.at)) { broken.push(`${f}: there is no text at “${x.at}”.`); continue; }
-    from.add(String(x.source)); if (/\*\*|\[[+\-−]?\d|\{/.test(x.text)) { broken.push(`${f}: “${x.at}” looks like a rule, and a line never is one.`); continue; } if (x.instead) { const [o, key] = find(top, x.at); o[key] = x.text; inst++; continue; }   /* a longer text of ours gives way to one from a real work */ (lines[x.at] = lines[x.at] || []).push(x.text); n++; }
+    from.add(String(x.source)); borrowed.push([x.text, String(x.source), x.original]); if (/\*\*|\[[+\-−]?\d|\{/.test(x.text)) { broken.push(`${f}: “${x.at}” looks like a rule, and a line never is one.`); continue; } if (x.instead) { const [o, key] = find(top, x.at); o[key] = x.text; inst++; continue; }   /* a longer text of ours gives way to one from a real work */ (lines[x.at] = lines[x.at] || []).push(x.text); n++; }
   // the works these words are from, for the sheet that names them (the menu, “Whose words these are”)
   const lib = path.join(dir, '../library/sources.json'), works = fs.existsSync(lib) ? JSON.parse(fs.readFileSync(lib, 'utf8')) : []; for (const s of from) if (!works.some(w => w.id === String(s))) broken.push(`The work “${s}” is not in the library's list (design/writing/library/sources.json).`);
-  const said = []; for (const c of (data.voices && data.voices.credits) || []) { const w = works.find(w => w.url === c.link); if (w) from.add(w.id); else said.push({ title: c.work, by: c.by }); }   // the voice lines have a list of works of their own (design/cards/voices-sources.js)
+  { const walk = o => { if (o && typeof o === 'object') { if (o.text && o.original && typeof o.source === 'string') { const id = (o.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.find(w => id ? w.id === id : w.short && o.source.startsWith(w.short + ',')); if (w) from.add(w.id); else broken.push(`A passage of an Ordeal names a work that is not in the library's list: ${o.source}`); } Object.values(o).forEach(walk); } }; walk(ORDEALS.stories);   // the passages of the Ordeals
+    // the line under a card that an Ordeal leaves is a line of the same work, where it stands in quotation marks
+    const theirs = require('../../../design/cards/expansion-3o.js').CARDS, workOf = X => { let id = null; JSON.stringify(X, (k, v) => { if (k === 'source' && typeof v === 'string' && !id) { const n = (v.match(/Project Gutenberg (\d+)/) || [])[1], w = works.find(w => n ? w.id === n : w.short && v.startsWith(w.short + ',')); id = w ? w.id : null; } return v; }); return id; };
+    for (const c of Object.values(theirs)) if (/^“/.test(c.flavour || '')) { const t = require('./x3o.js').TRAITS.find(t => [].concat(t.card || [], t.cards || []).includes(c.id)), id = t && workOf([].concat(...Object.values(ORDEALS.stories)).find(X => X.id === t.ordeal)); if (id) borrowed.push([c.flavour, id, c.said || c.flavour]); else broken.push(`The card ${c.id} quotes a work, and its story names none.`); } }
+  const said = []; for (const c of (data.voices && data.voices.credits) || []) { const w = works.find(w => w.url === c.link); if (w) from.add(w.id); else said.push({ title: c.work, by: c.by, link: c.link }); }   // the voice lines have a list of works of their own (design/cards/voices-sources.js)
   const person = t => { let role = (t.match(/\[([^\]]*)\]/) || [])[1] || ''; t = t.replace(/\[[^\]]*\]/g, '').replace(/\(([^)]*)\)/g, '').trim(); const q = t.split(/,\s*/).filter(x => x && !/^\??-?\d|^-\d|^active|\d{3,4}\??-/.test(x)); if (q.length > 1) t = [q[2], q[1], q[0]].filter(Boolean).join(' '); else t = q[0] || ''; return { t: t.replace(/\s+/g, ' ').trim(), role: /ranslat/.test(role) ? 'translated by' : /ditor/.test(role) ? 'edited by' : role ? '' : 'by' }; };
   const by = w => { if (!w.by || !/\d{3,4}|\[/.test(w.by) || !/^[^,;]+, [^;]*(;|\[|\d|$)/.test(w.by) || /translated by|edited by|ed\. /.test(w.by)) return w.by || ''; const P = w.by.split(/;\s*/).map(person).filter(x => x.t && x.role), of = r => P.filter(x => x.role === r).map(x => x.t); return [of('by').join(' and '), ...['translated by', 'edited by'].map(r => of(r).length ? `${r} ${of(r).join(' and ')}` : '')].filter(Boolean).join(', '); };
   const credits = fs.existsSync(path.join(dir, '../library/credits.json')) ? JSON.parse(fs.readFileSync(path.join(dir, '../library/credits.json'), 'utf8')) : {};   // plainer titles and names for some of them; two volumes of one work stand once
-  const seen = new Set(), order = t => t.replace(/^(The|A|An) /, ''); data.works = works.filter(w => from.has(w.id)).map(w => { const c = credits[w.id] || []; return Object.assign({ title: c[0] || w.title.replace(/^"(.*?),?"/, '$1'), by: c[1] || by(w) }, /^Open Government/.test(w.rights || '') ? { note: 'Contains public sector information licensed under the Open Government Licence v3.0.' } : {}); }).concat(said).filter(w => !seen.has(w.title) && seen.add(w.title)).sort((a, b) => order(a.title).localeCompare(order(b.title)));
+  const seen = new Set(), order = t => t.replace(/^(The|A|An) /, ''); const titleOf = w => (credits[w.id] || [])[0] || w.title.replace(/^"(.*?),?"/, '$1'); data.works = works.filter(w => from.has(w.id)).map(w => { const c = credits[w.id] || []; return Object.assign({ title: titleOf(w), by: c[1] || by(w), link: w.url }, /^Open Government/.test(w.rights || '') ? { note: 'Contains public sector information licensed under the Open Government Licence v3.0.' } : {}); }).concat(said).filter(w => !seen.has(w.title) && seen.add(w.title)).sort((a, b) => order(a.title).localeCompare(order(b.title)));
+  // which words on the screen are borrowed, and from where (ui/sources.js shows it): the words → [number of the work in data.works, the original where it differs]
+  { const books = require('../../../design/cards/voices-heroes.js').LINES, src = require('../../../design/cards/voices-sources.js').SOURCES, flat = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), at = t => data.works.findIndex(w => w.title === t); data.from = {};
+    for (const L of books) { const w = works.find(w => w.url === src[L.source].link); borrowed.push([L.text.replace(/^\{[\w-]+\} /, ''), w ? w.id : src[L.source].work, L.original, L.at]); }
+    for (const [t, id, original, verse] of borrowed) { const w = works.find(w => w.id === id), i = at(w ? titleOf(w) : id); if (i < 0) { broken.push(`“${t}”: its work (${id}) is not among those that are named in the game.`); continue; } const e = data.from[t.replace(/^\*|\*$/g, '')] = [i]; if (flat(t) !== flat(original)) e[1] = original; if (verse) { e[1] = e[1] || 0; e[2] = verse; } } }
   data.lines = lines; if (n + inst) notes.push(`${n} lines from works of others stand beside our own, for ${Object.keys(lines).length} things; ${inst} longer texts of ours have given way to theirs.`); }
 const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes, voices: DATA.voices }); Run.use({ heroes: DATA.heroes, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
 fs.writeFileSync(path.join(__dirname, 'game.js'), js);
@@ -238,6 +272,7 @@ fs.appendFileSync(path.join(__dirname, 'game.js'), `// How you travel, who is af
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// A land at peace, the empty seat, and what realms do (build.js, the block THE REALMS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ realms: DATA.realms }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE REALMS (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// Rulers and lords who die without you (build.js, the block THE DEATHS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ deaths: DATA.deaths }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE DEATHS (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// Followers with work, and work in camp (build.js, the block THE WORK): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ work: DATA.work }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE WORK (added line)
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// The Ordeals (build.js, the block EXPANSION 3O): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ stories: DATA.stories, held: DATA.held }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // EXPANSION 3O (added line)
 fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
 const count = (f) => Object.values(cards).filter(f).length;
 console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);

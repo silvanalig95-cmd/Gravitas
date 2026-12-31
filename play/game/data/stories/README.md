@@ -1,0 +1,174 @@
+# Ordeals: how a story is written
+
+One file for each story, `<id>.js`, with `module.exports = { … }` and nothing but plain data in it. The rules that play it are in `play/game/ordeal.js`; they name no story and hold no
+sentence of one, so every text here can be exchanged without touching them. The page draws a story in one small panel, from `Run.ordealNow(S)`.
+
+**To add a story:** copy `six-sacks.js` (for everybody) or `who-paid.js` (an opening), change it, then
+
+```
+node play/game/data/check-stories.js      what breaks the form, one line each
+node play/game/data/build.js              puts it into data/game.js
+node play/game/ordeal.test.js             plays every story
+```
+
+Nothing else has to be registered. A character with an `opening` of their own begins a run with it. A character without one begins with a story of the pool.
+
+**The words.** One plain sentence for a goal, a fact, or a rule. Say what it means and what it does. No semicolons, no dashes, no exclamation marks. Numbers stand in brackets: `[3]`. Names of
+cards, traits, and enemies stand in `**`. `line` is the place for one sentence of flavour, and it may stay empty.
+
+**A longer text comes from a real work and stays close to it.** A step, a beat, a scene of `after`, and an end may each carry one `passage: { text, original, source }`: up to 90 words, the passage of the work that
+they stay close to, and where it stands (work, translator, chapter, number at Project Gutenberg). The check refuses a passage without an original or a source. `{part}` works in `text`. The goal says what
+to do in any case: nobody has to read a passage to know it.
+
+## The head
+
+| Key | What it is |
+|---|---|
+| `id` | The name of the file |
+| `kind` | `opening` (belongs to a character), `run` (what this run left behind), `decline` (the world), `return` (somebody comes back or needs you), `inner` (a crisis: it is never offered as a choice, it happens). Two of a kind never come in a row |
+| `hero` | Only for an opening: the id of the character, or a list |
+| `later` | Only for an opening: the kind it counts as when it comes to somebody else, or later in a run. Without it, it stays with its characters and only begins a run |
+| `again` | `true`: once every other story has been told, it may come again, with other places and another answer. For what can happen twice: a famine, a siege, a plague |
+| `title` | Up to 28 characters |
+| `asks` | One sentence: what the story asks of you. It is shown where you choose between two stories |
+| `art` | The id of a picture (`event/<id>`), or nothing. A step and a beat may have their own. `a\|b`: `a` if it is painted, else `b`; only `a` is put on the Studio's list, and its prompt goes into `art/studio/data/prompts/` |
+| `needs` | `{ when: conditions, trouble: ['harvest', …] }`: only then it comes; with `trouble` it happens to you where such a trouble is |
+| `leaves`, `grows` | `leaves: 'annik'` says who is left over at the end. A story with `grows: ['annik']` may then grow out of it |
+| `cast` | The places (below) |
+| `truth` | `{ ask, of: { a: '…', b: '…', c: '…' } }`: one question and three answers. One is drawn at the beginning, and the page never gets it before it is known |
+| `measure` | The one thing you watch (below) |
+| `companion` | `{ id, name, of, plays, more }`: somebody who learns your cards with the trait `of` and plays `plays` of them in a fight; one more in the last fight from `more` cards on |
+| `facts` | Up to 3 sentences that are always shown. `{ say, if }` for one that is shown only sometimes |
+| `rules` | What holds while the story lasts (below) |
+| `round` | `{ at: ['a','b','c'], more: ['d'], need: 3 }`: places that each need so much of the store. `more` joins them once the flag `more` is set |
+| `first`, `steps` | The way through the story (below) |
+| `beats` | What comes on the road (below), 3 to 6 |
+| `ends` | Three of them (below) |
+| `after` | Beats that come after the end: `gone` (you come to a village that was abandoned), and every one that the effect `later` names |
+
+**A part of `cast`:** `aunt: { place: 'town', days: [5, 7], from: 'court', apart: 2 }`. `days`: fewest and most days from where the story begins, or from the part `from`. `apart`: at least so many days from every
+other part. Where the land has no such place, the days are stretched. A story of the pool whose parts cannot be filled does not come.
+`place` is one of `town` (any), `village`, `city` (no village), `shrine`, `smith`, `healer`, `crossing`.
+
+**In every sentence:** `{aunt}` the name of the place, `{aunt.days}` "6 days", `{aunt.land}` its land, `{here}` where you stand, `{measure}` the measure as a number, `{answer}` the answer or "Not known yet.",
+`{least}` the place of the round that got the least, `{learned.annik}` the cards a companion has learned.
+
+## The measure
+
+| `form` | What it is | Its keys |
+|---|---|---|
+| `person` | Somebody with Health | `name, unit, from, most, zero` |
+| `store` | Something that shrinks | the same |
+| `collection` | The cards a companion has learned | `name, unit` |
+| `scales` | Two sides that fill | `name, sides: ['For you', 'Against you']` |
+
+`zero` names the end that comes when it is at 0. Every change has a name, and the player can read all of them: that is why `measure`, `sell`, and `weigh` do not pass the check without one.
+
+## Rules while it lasts
+
+| Key | What it does |
+|---|---|
+| `say` | The sentence for the player. Every rule needs one. A rule may be a sentence only |
+| `days: 1` | Each road takes so many days more |
+| `terms: { … }` | Holds in every fight except the last (the terms of a fight: `EFFECTS.md`) |
+| `on: 'camp'`, `fx` | After each camp |
+| `on: 'yield'`, `fx` | Each time you yield |
+| `on: 'win'`, `fx` | Each fight you win |
+| `on: 'town'`, `fx` | Each time you come to a town |
+| `on: 'road'`, `fx` | Each time you come to a place that is no town |
+| `on: 'renown'`, `fx` | Once for each Renown you gain |
+| `if` | Conditions for `fx` and `terms` |
+
+## Steps
+
+A step is a goal at a place. It stands until it is done, and never runs out.
+
+| Key | What it is |
+|---|---|
+| `goal` | One sentence: what to do |
+| `at` | A part, a list of parts (any of them), or `'least'` |
+| `choices` | Up to 3. They are open while you stand at the place. Without choices, arriving is enough |
+| `next` | Where it goes on: a step, `'end'`, `'end:<id>'`, or one for each answer: `{ father: 'debt', aunt: 'guards', wrong: 'merchant' }` |
+| `tells: true` | Here the answer is told. Beats that always come and have not come yet come first |
+| `each: true` | The step of a `round`: it stands until every place was asked, or the store is empty |
+| `facts`, `art`, `line` | As in the head. Facts of the story and of the step together: 3 |
+| `passage` | `{ text, original, source }`: a longer text from a real work (above) |
+
+**A choice:** `{ say, does: ['…'], fx: [[…]], fight: { … }, to: 'step', if, out, need, foul }`.
+`does` says in one to three sentences everything that happens; the check compares it with `fx`, `fight`, and `to`. A choice that cannot be paid is shown closed, with the reason.
+`to` leads on as `next` does; the first end whose condition holds comes with `'end'`. In a beat, a choice without `to` leaves the step as it is.
+`fight: { foe, name, lvl, terms, last, each: { per: 'lost', term: 'extraBody', n: 8 }, win: fx, yield: fx }`: `lvl` is added to the level enemies have now. `last`: the last fight; nobody yields, and later stories are harder.
+`each`: `n` of a term for each one of a condition word. `win` and `yield` are effects. Where you yield, the step stays, unless `yield` is given.
+`terms.deck: '<companion>'`: the enemy fights with what the companion learned from you.
+
+## Beats
+
+A small thing on the road: one sentence and 2 or 3 choices. Those with `always` come (2 at most), and 2 of the others are drawn.
+
+| Key | What it is |
+|---|---|
+| `when` | `start`: at once. `night`: after a night in camp, or after 3 moves. `camp`: after a night in camp. `town`: in a town. `road`: anywhere else. `half`: half of the way to the first goal is done. `near`: the goal is a day away. `fight`: after a fight you won |
+| `always` | It always comes |
+| `must` | You can neither travel nor camp before you have chosen. One choice must then cost nothing. Without `must`, a beat is over once you travel on |
+| `any` | It may also come after the answer was told |
+| `if` | Conditions |
+| `goal`, `choices`, `art`, `line`, `passage` | As in a step |
+
+A choice with the effect `clue` needs `out: { father: 'wrong', aunt: 'wrong', wrong: 'father' }`: which wrong answer is ruled out, for each answer that may be the true one. Whichever is true, the
+clues of a story must be able to rule out both wrong ones. A clue that would only repeat another rules out the other wrong answer, and once the answer is
+known no more clues are offered.
+
+## Effects (`fx`)
+
+| Effect | What it does |
+|---|---|
+| `['clue']` | Rules out the wrong answer that `out` names |
+| `['answer']` | The answer is known |
+| `['measure', n, 'name']` | Changes a person or a store by n; `'all'` empties it |
+| `['weigh', 'a', 'name']` | Puts something on side `a` or `b` of the scales |
+| `['sell', n, coin, 'name']` | n (or `'all'`) of the store go, for so much coin each |
+| `['give', n, enough, part]` | n of the store go to this place of the round. `enough`: it is content with so many. `part`: another place than the one you stand in |
+| `['learn', { from: 'deck', n, how }]` | You choose n cards of your deck that the companion learns. `from: 'school'`: from the school instead. `how`: "in Vindar" |
+| `['forget', n]` | You choose n of the last cards the companion learned |
+| `['rests', n]` | The companion plays no card in your next n fights |
+| `['harder', n]` | The last fight is n levels harder |
+| `['flag', 'name', value]` | Remembers something. `watch`: nothing is stolen at night. `more`: the round has its other places too |
+| `['later', 'id', [8, 12]]` | The scene `id` of `after` comes in 8 to 12 moves |
+| `['hunted', 'foul', { did: 'confessed to a murder' }]` | Somebody comes after you, for a cause of `data/ways.js` |
+| `['joins', 'annik', n]` | The companion becomes a follower and plays n cards in a fight |
+| `['shut', part]` | The villages of that land are shut to you |
+| `['coin', n]` `['body', n]` `['heal', n]` `['nerve', n]` `['max', n]` | Coin, Health (`body` for a loss), Nerve, maximum Health |
+| `['burden', id]` `['mend', id, n]` | A Burden goes into your deck, or out of it |
+| `['card', id]` `['cards', { … }]` `['upgrade', { n }]` `['remove', { n }]` | A card, a choice of cards, an upgrade, a card out of your deck |
+| `['gear', id]` `['gears', { … }]` | Gear, or a choice of it |
+| `['trait', id]` `['untrait', id]` | A trait, with its card, comes or goes |
+| `['follower', id]` | Somebody joins you, if you have room |
+| `['reveal', n]` | n unknown sites are shown |
+
+## Conditions (`if`, `when`)
+
+`word`, `word:of`, `word=3`, `word>=3`, `word<3`; `!` in front turns one around; with a comma, all must hold.
+
+| Word | What it is |
+|---|---|
+| `measure` | The measure as a number (scales: side a less side b) |
+| `side:a` | How much lies on one side of the scales |
+| `truth=aunt` | The answer. Only where it has been told: the check cannot see that for you |
+| `known`, `knew` | The answer is known; it was known before it was told |
+| `flag:name` | What `flag` remembered, also `flag:name>=2` |
+| `served`, `lost` | How many places of the round got enough, or too little |
+| `at=a` | You stand at this part |
+| `coin`, `health` | Your coin; your Health in percent |
+| `followers`, `room` | How many follow you; how many more could |
+| `trait:id`, `hero:id` | You have the trait; you are this character |
+| `watch` | A follower keeps watch in camp, or the flag `watch` is set |
+| `learnable` | How many cards of your deck the companion could still learn |
+| `alive:foe` | This rival of the road is alive |
+
+## Ends
+
+`closed: { when: 'measure<3', title, name, rule, life, changes: ['…'], fx: [[…]] }`. Three of them. The conditions must leave no gap and fit no two ends at once; `when: 'named'` is an end that only a choice
+(`to: 'end:closed'`) or `zero` reaches. `changes`: up to 3 sentences on what is different from now on. `name`, `rule`: the lasting mark on the character. `life`: one line for the story of their life.
+`passage`: as in a step. `none: true`: no place of the round got anything, whatever was given. A follower, a trait, or a card that only an end gives stands in `play/game/data/x3o.js` and `design/cards/expansion-3o.js`.
+A card's `flavour` in quotation marks is a line of the story's work: the game then shows the work when the card is hovered. `said`: the original, where the line was modernised.
+**No deadline**: a story never fails because days have passed. What presses is something that is used up (strength, water, words), and there is always a way to win some of it back.

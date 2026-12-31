@@ -1,0 +1,62 @@
+{
+  "event/the-coffin-maker": {
+    "shot": "person",
+    "subject": "a small old coffin-maker with a wrinkled face and a grey cap, in a leather apron, standing beside one long pale elm board that is taller than he is and keeping it upright with one hand at arm's length",
+    "setting": "in a low workshop with six finished coffins along the wall, grey daylight from a dusty window",
+    "mood": "He wants it out of the house. Dusty grey daylight on pale wood."
+  },
+  "event/the-old-dam": {
+    "shot": "wide",
+    "subject": "an old timber dam bowing outward between two walls of rock, black water standing at its rim, thin white jets between the beams, a heavy wooden sluice wheel on top of it, and below it a small village with every door open and nobody in it",
+    "setting": "in a deep valley of dark firs, under a heavy violet dusk sky",
+    "mood": "Somebody has to decide about it. Last violet light on still water."
+  },
+  "event/chests-under-the-ice": {
+    "shot": "thing",
+    "subject": "five iron-bound chests lying open on a river bed under clear green ice, gold coin spilled all round them, and at the edge of the ice a dark hole cut with an axe",
+    "setting": "on a wide frozen river between snowy banks, in pale winter daylight",
+    "mood": "You could reach it if you did not mind the cold. Green light through thick ice."
+  },
+  "event/the-saints-tree": {
+    "shot": "wide",
+    "subject": "a huge bare old oak on a hilltop with dozens of packs, bundles and crutches laid in a wide ring round its roots, and a few pilgrims in brown and grey cloaks sitting in its thin shade, one of them just setting down a heavy sack",
+    "setting": "above a wide country of low fields, under a gold evening sky",
+    "mood": "They come up slowly and go down fast. Long gold light."
+  },
+  "event/the-old-well": {
+    "shot": "close",
+    "subject": "the round stone ring of an old well seen from near, green with moss, a wet rope running straight down into the black from a wooden winch, a full bucket standing on the rim, and long wet marks of fingers on the stone",
+    "setting": "in a deserted village yard, under a low storm-grey sky",
+    "mood": "The rope is moving a little. Dull grey light on wet stone."
+  },
+  "event/two-open-graves": {
+    "shot": "trace",
+    "subject": "two graves dug open side by side, wet earth thrown up in heaps on both sides, in one a rusted helm, a sword and a rotted red cloak, in the other a long wooden box with its lid pushed aside",
+    "setting": "beside a muddy country road, a forgotten spade stuck in the earth, in flat grey rain light",
+    "mood": "The robbers were in a hurry. Flat grey light on wet earth."
+  },
+  "event/the-stray-herd": {
+    "shot": "wide",
+    "subject": "forty big red long-haired cattle with wide curved horns filling a narrow country road from hedge to hedge and looking at us, and in front of them a rough black and white dog sitting in the mud with its ears up",
+    "setting": "between bare hedges in thin mist, under a pale yellow morning sky",
+    "mood": "They are waiting to be told where to go. Pale yellow light on red hide."
+  },
+  "event/a-buyer-of-names": {
+    "shot": "person",
+    "subject": "a slim well-dressed man with a smooth pale face and neat black hair, in a black velvet coat with a white collar, sitting behind a small folding table with three stacks of gold coin on it and smiling a little, and behind his chair a plain servant in a faded grey coat",
+    "setting": "under an awning in a busy market square, in dull brown afternoon light",
+    "mood": "He makes the same offer to everybody. Dull light, and very clean gloves."
+  },
+  "event/the-candle-cart": {
+    "shot": "close",
+    "subject": "a small two-wheeled cart hung all over with bundles of pale yellow candles, a huge fat man in a greasy leather apron leaning on it with a friendly smile, and beside him a very tall thin woman in a black gown touching one candle after the other with a long finger",
+    "setting": "at the edge of a village green, a dozen of the candles burning, under a dark blue evening sky",
+    "mood": "He pays for what others cannot stand to keep. Warm candlelight in the dusk."
+  },
+  "event/the-dead-bride": {
+    "shot": "below",
+    "subject": "a dead young woman in a heavy white wedding dress grey with mud, a long torn grey veil over her face, standing tall above us and holding out both hands, a thin gold ring on one palm and a two-handled silver cup in the other",
+    "setting": "where four muddy roads meet beside a wooden wayside cross, under a green-black night sky with a low moon",
+    "mood": "You may take one. Pale moonlight on wet linen."
+  }
+}

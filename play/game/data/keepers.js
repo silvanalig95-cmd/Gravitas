@@ -16,7 +16,8 @@
 //   own               the one offer nobody else has
 //   second            true: this person never sells the plain thing of the trade for coin, and so is never the only door. Where a site would be left
 //                     without a plain way to buy Health (or, in a town, without a plain upgrade or removal), another keeper is dealt in their place
-//   since             2: came into the game later. Runs begun before that (no S.map.folk) keep the people they had
+//   since             2: came into the game later. Runs begun before that (no S.map.folk) keep the people they had. 3: later still (data/x3k.js); runs with S.map.folk below 3 keep theirs
+//   moods             the tempers of data/x3k.js that suit this person, two to four. `tempers` holds the three old ones, dealt once in five times
 //   more, never       where this person is met 3 times as often, and where never: a sound of a realm (east, west, north, high, hill, church, sea),
 //                     a kind of land (garrison, mine, …), or a place (lone, village, town, city)
 // An offer is written as in data/sheet.js (label, text, price, need, fx, once, some, ware), with these additions, which keepers.js reads:
@@ -350,6 +351,9 @@ const KEEPERS = [
 // ---- end of THE HAND ----
 const KEPT = { leech: 'healer', hospice: 'healer', rest: 'rest', smith: 'smith', armourer: 'smith', stalls: 'trader', tinker: 'trader', sutler: 'trader', trainer: 'trainer', shrine: 'shrine' };
 
+// ---- EXPANSION 3K begin ---- the tempers that do more than move a price, whom they suit, and 14 more keepers (data/x3k.js)
+{ const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) { for (const id in X3.TEMPERS) TEMPERS[id] = X3.TEMPERS[id]; for (const k of KEEPERS) if (X3.MOODS[k.id]) k.moods = X3.MOODS[k.id]; KEEPERS.push(...X3.KEEPERS); } }
+// ---- EXPANSION 3K end ----
 const api = { TEMPERS, KNOWN, TRADES, KEEPERS, KEPT };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KeeperData = api;
 })(typeof self !== 'undefined' ? self : this);

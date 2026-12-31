@@ -165,4 +165,7 @@
 /* in a low window the list of the laws is set closer, so that all twelve stand in it without scrolling; the scale of a day's journey gives way to it */
 @media (max-height: 1000px) { .mv-lawkey { width: 372px; max-height: calc(100% - 132px); padding: 9px 12px 5px; } .mv-lawkey .t-label { margin-bottom: 6px; } .mv-lawkey > div:not(.t-label) { padding: 2px 0 3px; column-gap: 9px; }
   .mv-lawkey b { font-size: 11px; line-height: 1.2; } .mv-lawkey b i { font-size: 11.5px; } .mv-lawkey span { font-size: 12px; line-height: 1.2; } .mv-lawkey .ic { width: 18px; height: 18px; } .mv-lawkey p { display: none; } .mv-map.laws .mv-scale { visibility: hidden; } }
+/* EXPANSION 3R: a kind of land has two laws, so a player who knows many lands sees up to 24 of them: they stand in two columns */
+.mv-lawkey.many { width: 640px; columns: 2; column-gap: 24px; } .mv-lawkey.many > .t-label, .mv-lawkey.many > p { column-span: all; } .mv-lawkey.many > div:not(.t-label) { break-inside: avoid; }
+@media (max-height: 1000px) { .mv-lawkey.many { width: 700px; } }
 

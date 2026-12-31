@@ -98,6 +98,17 @@ const SAID = {
 const ASK = { title: 'Send a follower', line: 'While away, a follower does not fight for you, and their gifts do not count.', none: 'Nobody here can be sent.' };
 const CALL = { title: '{n} is held', line: ['There is a boy at the fire with a message. He has been told not to eat with you.', 'They send back the hat, and a number.', 'Somebody has drawn a face on a board, and a purse under it.'],
   pay: { icon: 'coin', hue: 'gold', name: 'Pay', verb: 'Pay', line: 'The boy counts it, and bites the last one.' }, free: { icon: 'fight', hue: 'war', name: 'Go there and fight', line: 'They will be waiting. So will your follower.' }, leave: { icon: 'left', hue: 'dearth', name: 'Leave them', verb: 'Leave', line: 'You tell the boy that he may eat after all.' } };
+Object.assign(WHO, (typeof require === 'function' ? require('./x3a.js') : root.X3aData).WORK);   // EXPANSION 3A: The Long Winter
+
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./x3c.js') : root.X3c; if (X3) Object.assign(WHO, X3.WORK); }   // The Old Things: three followers
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B begin: the followers of The Unburied (x3b.js)
+Object.assign(WHO, {
+  'courteous-dead': { good: 'word', can: ['delay', 'ahead'], camp: ['watch+'], home: ['coin', 8] }, 'washer-of-the-dead': { good: 'ahead', can: ['word'], camp: ['mend+', 'forage'], home: ['mend', 'wound'] },
+  'bone-cart-boy': { good: 'carry', can: ['in', 'word'], camp: ['forage+', 'watch'], home: ['coin', 8], child: true }, 'widow-of-fallow-furlongs': { good: 'scout', can: ['word', 'ahead'], camp: ['watch', 'brew'], home: ['next', 'fear'] },
+});
+// EXPANSION 3B end
 
 const api = { TUNE, KINDS, ORDER, CAMP, MENDS, WHO, SAID, ASK, CALL };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WorkData = api;

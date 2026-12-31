@@ -170,7 +170,7 @@ const RIVALS = [
   { id: 'hask', foe: 'r-hask', name: 'Hask the Unburied', by: 'Hask', sex: 'm', stand: 'deserter', what: 'came back out of his own barrow', school: 'blood', style: { camp: 5, board: 0, war: 2, fair: 0, ware: 0 }, tough: 1.35, bold: true,
     line: 'Goes alone into the worst places, and is always a little surprised to come out.', voice: { well: ['Is this where they fight? I was told that they fight.', 'You are warm. I had forgotten that people are.'], hurt: ['Do not bandage it. It is looking for the way out.'], warm: ['You gave me water. I put it on the list.'], cold: ['You. Yes. You might manage it.'] } },
   { id: 'lamidor', foe: 'r-lamidor', name: 'Lamidor the Helpful', by: 'Lamidor', sex: 'm', stand: 'hired-blade', what: 'everybody’s friend', school: 'foul', style: { camp: 1, board: 4, war: 0, fair: 2, ware: 1 }, tough: 1, robs: true,
-    line: 'Takes your errand off the board for you, and the pay as well. He means it kindly.', voice: { well: ['There you are! I have told everybody about you.', 'I took care of that for you. No, no thanks. The coin was enough.'], hurt: ['A misunderstanding, with a staircase.'], warm: ['My best friend. My only friend, in this town.'], cold: ['Oh. You heard about that.'] } },
+    line: 'Does your errand for you, and takes the pay as well. He means it kindly.', voice: { well: ['There you are! I have told everybody about you.', 'I took care of that for you. No, no thanks. The coin was enough.'], hurt: ['A misunderstanding, with a staircase.'], warm: ['My best friend. My only friend, in this town.'], cold: ['Oh. You heard about that.'] } },
 ];
 // what can be done with a rival. A meeting lays out at most 4 of them, in this order
 const DEALS = {

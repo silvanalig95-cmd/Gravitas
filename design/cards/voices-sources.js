@@ -41,6 +41,8 @@ const SOURCES = {
   orkney: { work: 'The Orkneyinga Saga', by: 'translated by J. A. Hjaltalin and G. Goudie, edited by J. Anderson', year: 1873, link: 'https://www.gutenberg.org/ebooks/57723' },
   gudrun: { work: 'Laxdæla Saga', by: 'translated by Muriel Press', year: 1899, link: 'https://www.gutenberg.org/ebooks/17803' },
   gawain: { work: 'Sir Gawain and the Green Knight', by: 'retold by Jessie L. Weston', year: 1898, link: 'https://www.gutenberg.org/ebooks/66084' },
+  canterbury: { work: 'The Canterbury Tales', by: 'Geoffrey Chaucer, edited by D. Laing Purves', year: 1870, link: 'https://www.gutenberg.org/ebooks/2383' },
+  rip: { work: 'The Sketch-Book, Rip Van Winkle', by: 'Washington Irving', year: 1819, link: 'https://www.gutenberg.org/ebooks/2048' },
   bible: { work: 'The King James Bible', by: '', year: 1611, link: 'https://www.gutenberg.org/ebooks/10' },
 };
 // how many words a line has, without the marks {he} and {hound} at its head

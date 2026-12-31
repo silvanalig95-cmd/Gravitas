@@ -172,7 +172,13 @@ const cards = {
 require('./rivals.js').scripts({ s, cards });
 // ---- The pursuers (design/cards/hunters.js): the plans of the nine who come after you, from a file of their own ----
 require('./hunters.js').scripts({ s, cards });
+require('./expansion-3a.js').scripts({ s, cards });   // EXPANSION 3A: The Long Winter
+// ---- The Unburied (design/cards/expansion-3b.js): the plans of its eight enemies, from a file of their own ----
+require('./expansion-3b.js').scripts({ s, cards });
 
+// ==== EXPANSION 3C begin ====
+require('./expansion-3c.js').scripts({ s });   // The Old Things: the plans of the eight
+// ==== EXPANSION 3C end ====
 // a row as the game reads it: a card is its id, 'a|b' a list, 'a?q:b' an object, and what grows the list of what stands there each time round
 const entry = x => { const plus = /^\++/.exec(x), l = (plus ? x.slice(plus[0].length) : x).split('>').map(one); return plus || l.length > 1 ? { grow: Array(plus ? plus[0].length : 0).fill(null).concat(l) } : l[0]; };
 const one = x => { if (x.includes('|')) return x.split('|'); const m = /^(\w[\w-]*)\?(!?\w+)(?::([\w-]+))?$/.exec(x); return m ? Object.assign({ if: m[2], then: m[1] }, m[3] ? { else: m[3] } : {}) : x; };

@@ -9,6 +9,9 @@ let Player = {}; try { Player = require('./cards.js').CARDS || {}; } catch (e) {
 const TIER = ['common', 'uncommon', 'rare', 'legendary', 'mythic'];
 const card = id => D.cards[id] || Player[id] || D.STANDINS[id] || GAME.cards[id];
 const show = t => (t || '').replace(/\{[a-z](\d+)\}/g, '$1').replace(/\[(\d+)\]/g, '$1').replace(/\|/g, '\\|');
+// EXPANSION 3A begin: a rule of the fight with a name (law: { name, text }); a number that grows with the level stands as it is at level 0
+const lawText = f => `${f.law.name}. ` + f.law.text.replace(/\{(\w+)\}/g, (m, k) => { const v = [f.starves, f.thaws, f.eats, f.hungers, { sunrise: f.sunrise }].map(o => (o || {})[k]).find(x => x != null); return Array.isArray(v) ? v[0] : v == null ? m : v; });
+// EXPANSION 3A end
 const name = id => { const k = card(id); if (!k) throw new Error('No card "' + id + '".'); return k.name; };
 const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
 const times = (n, s) => n > 1 ? `${n} × ${s}` : s;
@@ -124,7 +127,7 @@ function planWords(id) { const P = X.planOf(id); if (!P) return; const rows = l 
 const TEMPER = { coward: 'it goes behind its Guard and soon gets away', order: 'it falls back in good order, and gets away more easily with every round', bolts: 'it bolts, without Guard', bargains: 'it would come to terms: weak cards, a low chance to get away', stand: 'a last stand: it never gets away, nothing of it is halved, and its cards give no Guard' }, SPARE = { lead: 'sites near you shown', favour: 'Favour with its realm', gear: 'a piece of gear', tale: 'Renown', rest: 'Health and Nerve' };
 function entry(id, f) { const B = (GAME.foes[id] || {}).broken;
   const facts = [`stage ${f.stage}`, f.role, (([a, b]) => `${a === b ? a : `${a} to ${b}`} cards a round`)(X.cardsAt(id, 0, 0)), `Health ${f.body[0]} and ${f.body[1]} a level`, 
-    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? `breaks at ${f.breakAt} (${Math.round(100 * f.breakAt / f.body[0])}% of its Health, at every level)` : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
+    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? (n => `breaks at ${n} (${Math.round(100 * n / f.body[0])}% of its Health, at every level)`)((GAME.foes[id] || f).breakAt) : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
   out(`### ${f.name}${mark(f)}${f.wants ? ' †' : ''}`, '', `\`${id}\` · ${facts.join(' · ')}`, '', `> ${f.line}`, '');
   if (f.habit) out(`**Habit.** ${show(f.habit)}`, '');
   if (f.twist) out(`**Twist.** ${show(f.twist)}`, '');
@@ -146,7 +149,7 @@ function entry(id, f) { const B = (GAME.foes[id] || {}).broken;
   const sp = f.spoils || {}, ends = [['slain', 'Slain'], ['broken', 'Let go'], ['yielded', 'Yielded to']].filter(([k]) => sp[k]).map(([k, w]) => `*${w}:* ${show(sp[k])}`);
   out(`**Spoils.** ${ends.join(' ')}${f.end ? ' ' + show(typeof f.end === 'string' ? f.end : Object.values(f.end).join(' ')) : ''}`, '');
   const more = [f.yields ? `*Yield:* ${show(f.yields)}` : null, B ? `*Once broken:* ${TEMPER[B.temper]}. Its rounds then: ${B.rows.map(r => r.map(name).join(' + ')).join(' / ')}. *Let go, it gives:* ${SPARE[B.spare]}${B.temper === 'bargains' ? ', and more than others give' : ''}.` : null,
-    f.terms ? `*Terms:* ${show(typeof f.terms === 'string' ? f.terms : JSON.stringify(f.terms))}` : null, f.law ? `*In its place:* ${show(f.law)}` : null].filter(Boolean);
+    f.terms ? `*Terms:* ${show(typeof f.terms === 'string' ? f.terms : JSON.stringify(f.terms))}` : null, f.law ? `*In its place:* ${show(typeof f.law === 'string' ? f.law : lawText(f))}` : null].filter(Boolean);
   if (more.length) out(more.join(' '), '');
   out(`**Schools.** Draws on ${list(f.schools.draws) || 'none'}. Punishes ${list(f.schools.punishes) || 'none in particular'}. **Teaches:** ${show(f.teaches)}`, '');
   if (f.later || f.wants) out(`† **Not yet.** ${show(f.later || '')}${f.wants ? ` *The engine would need:* ${show(f.wants)}` : ''}`, '');

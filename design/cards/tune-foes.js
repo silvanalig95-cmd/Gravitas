@@ -12,7 +12,7 @@ const clone = x => JSON.parse(JSON.stringify(x)), aimOf = id => { const D = X.FO
 const slim = S => ({ seed: 1, hero: S.me.hero, seen: {}, met: {}, slain: clone(S.slain || {}), letgo: S.letgo || 0, stats: clone(S.stats || {}) });   // what a fight reads of a run beside the character
 // the decks of the Journey: played on the map by the plain bot, every fight won at once, up to 40 fights
 function journeys(R) { const list = []; for (const h of Object.keys(R.D.heroes)) for (let s = 1; s <= 2; s++) { let a = s * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(s * 37 + 5, h); let n = 0, guard = 0;
-    while (!S.over && n < 40 && guard++ < 20000) { if (S.fight && !S.fight.done) { n++; list.push({ hero: h, seed: s, n, lvl: S.fight.foe.lvl, journey: true, me: clone(S.me), base: slim(S) }); S.me.body = S.me.max; S.fight.foe.body = 0; X.endRound(S); if (!S.fight.done) S.fight.done = 'slain'; continue; }
+    while (!S.over && n < 40 && guard++ < 2000) { if (S.fight && !S.fight.done) { n++; list.push({ hero: h, seed: s, n, lvl: S.fight.foe.lvl, journey: true, me: clone(S.me), base: slim(S) }); S.me.body = S.me.max; S.fight.foe.body = 0; X.endRound(S); if (!S.fight.done) S.fight.done = 'slain'; continue; }
       S.me.body = Math.max(S.me.body, Math.ceil(S.me.max * .9)); try { Sim.runStep(S, r, 'plain'); } catch (e) { if (S.modal && /No option|Unknown/.test(e.message)) R.next(S); else break; } } }
   return list; }
 function decks(seeds) { const R = require(path.join(G, 'run.js')), Ga = require(path.join(G, 'gauntlet.js')), list = []; Sim.onMap();

@@ -246,6 +246,165 @@ The cards of `design/cards/expansion-2.js` (why each exists: `design/cards/next/
 
 The enemy's cards use `['shakeOff']` (half of the Hex and the Bleed on the enemy goes), `['strip']` (the card of yours that has been in play longest goes to the discard pile), `['setBack', n]` (your Rite counts n rounds less), `['taxNext', n]` (your first card next round costs n more), `['blankNext']` (your first attack next round deals no damage), `['banYou', n]` (each attack card you play next round costs you n Health), `['grab']` (the leftmost card in your hand is set aside when the round ends).
 
+<!-- EXPANSION 3O begin -->
+### Added for the Ordeals
+
+Questions `poor`: you have less than 10 coin; `alone`: nobody follows you (a companion of an Ordeal does not count as a follower). Fight terms: `openDraw` (so many more cards in your hand when the fight begins), `friend` (somebody at your side with cards of their own: `{ id, name, of, l, plays, learns, rest }`; see `MAP.md`, "The Ordeal").
+<!-- EXPANSION 3O end -->
+
 ### What the page is told
 
 Events: `prepared`, `windspoiled`, `forbid`, `forbidden` (the enemy pays: a `lose` follows), `blessed`, `pledge`, `pledgekept`, `pledgebroken`, `trap` (with `by`, the enemy's card), `return`, `lent`, `called`. State the page shows beside the numbers: `fight.prep`, `fight.pledges`, `fight.ban`, `fight.later`, `fight.debt`, `turn.banned`, `turn.blank`.
+
+## Expansion 3: the repairs
+
+The cards of `design/cards/expansion-3r.js` (what each is for now: `WHY` there). The rules live in one block of `fight.js` headed `EXPANSION 3R`.
+
+| Effect, field, question, counter | Does |
+|---|---|
+| `['guardFlat', n]` | Guard to which Finesse adds nothing. An enemy that plays it has the Guard in the next round |
+| `['mist', n, rounds]` | This round and the next ones your attacks deal n more, and your cards give no Guard (`fight.mist`) |
+| `['doomGrows', r, n, step, most]` | Doom in r rounds, and `step` more for each Curse card you play before then, `most` more in all |
+| `['recallLess', type, less]` `['fetchLess', type, n]` | You choose a card of the type from the discard pile, and it costs less the next time; n cards of the type come from the draw pile and cost 1 less |
+| `['shedBurdens']` | The Burdens in your hand leave the fight |
+| `['standTo']` | A Companion card from the draw pile, or a Recruit if there is none |
+| `['stillHeld']` | Cards with an Unplayed effect stay in the hand when the round ends |
+| `['coat', n, hex]` | The next n attacks of yours that take Health also give that much Hex (`pw.coat`, `pw.coatHex`) |
+| `['gather', n]` | A card in play counts something for itself; the counter `gathered` reads it |
+| `pw.butcher: n` | Each attack of yours that takes 7 Health or more (`RULES.butcherAt`) gives n Bleed |
+| `pw.firstEdge: n` | From the next round on, your first attack of each round deals n more |
+| `pw.onBreak: n` | When the enemy breaks, it loses n Health at once. Once |
+| `pw.trail` | While the enemy Bleeds, it cannot get away |
+| `lasts: { attack: [n, fx] }` | On a card in play: `fx` happens with your n-th attack of the round |
+| `backTurned` | Question: the enemy is Open or Weakened |
+| `effortLeft` `force` `stood` | Counters: Effort you have left; Heavy and Companion cards played this round; the rounds your Rite has stood |
+
+The second laws of the lands are terms of the fight (`crowd`, `hours`, `slowed`, `watch`, `answer`, `bare`, `water`, `rise`, `wall`, `air`, `ice`, `hunger`): MAP.md, “The second law of each kind of land”.
+<!-- EXPANSION 3A begin -->
+## Expansion 3, part 1: The Long Winter
+
+The cards and the eight enemies of `design/cards/expansion-3a.js`, the gear, followers and events of `data/x3a.js`. The rules live in one block of `fight.js` headed `EXPANSION 3A`. `x3a.test.js` plays every card in both forms and tries every law, every piece of gear and every event as its sentence tells it.
+
+### Words and fields of a card
+
+| Word, field | Does |
+|---|---|
+| **Frozen** (the only new keyword) | The card costs 1 Effort more until it is played (`c.frost`). A card is Frozen or it is not: it does not stack. `['freezeNext', n]`: the leftmost n cards of the hand become Frozen when next round begins. Burdens and cards that cost no fixed Effort are passed over. Gear with `kit.noFrost` prevents it |
+| `lessPer: [counter, per]` | The card costs 1 Effort less for each `per` of the counter (Across the Ice, While It Is Still Warm) |
+| `spoilBlow: n` | On an enemy's prepared card: it is Spoiled by one single hit that takes n Health or more, and by nothing else (n grows by 1 every `RULES.spoilEvery` levels) |
+## Expansion 3, The Old Things
+
+The cards, the enemies and The Drover are in `design/cards/expansion-3c.js`, the gear, followers and events in `data/x3c.js`. The rules live in one block of `fight.js` headed `EXPANSION 3C`, which adds to the tables and wraps `play`, `hit`, `lose`, `layDown`, `nextRound` and `finish`. `x3c.test.js` plays every card in both forms and tries the rule of every enemy; with `--cards`, `--question` and `--drover` it repeats the playtest.
+
+### The eight enemies: `odd` on the enemy
+
+What an enemy asks of you never stops the round. It has an answer that stands from the start, you may change it until the card that asks takes effect, and `X.preview` is right at every moment for the answer that stands. `X.offer(S)` gives the question and its answers, `X.pickOffer(S, key)` chooses, `X.oddity(S)` gives everything the page shows.
+
+| `odd` | Rule |
+|---|---|
+| `well` | What You Leave (`so_leave`) heals the enemy 4 for each Effort you have not spent (`unspent`), and you have that much more Effort next round (`['saved', most]`) |
+| `fat` | Asks for a Burden of your hand (`turn.give`); given, it leaves your deck for the run (`render`), and the later attacks grow with `rendered`. Not given, the card attacks |
+| `shadow` | What You Did (`so_did`) repeats the last card you played this round (`fight.did`: what it dealt and what Guard it gave) |
+| `counted` | `counts: true`: only every third card you play against it deals damage (`fight.tally`, kept from round to round; `recount` sets it to 0) |
+| `bride` | `offers`: pairs of cards. You choose which of the two is played this round, until you play a card; the other is played next round in its upgraded form |
+| `door` | The door opens one step further each round (`foe.ajar`; `ajar` opens it further). `X.goThrough(S)` ends the fight as `left`; where it leads is written in `MAP.md` |
+| `mill` | `wheel`: four cards in a circle, one of them played each round. The wheel turns one step when a round begins and one step for each card you play; `turns: n` on a card of the enemy turns it n more |
+| `names` | Buys 2 points of an attribute for `14 + 3 × level` coin (`buyName`); they come back when the fight ends |
+
+### Fields of a card
+
+`schools` as in Expansion 2. `thrice: n` with `thriceLess: m` (a power of the deck): the first card you play in each fight takes effect n times more, and you draw m cards fewer in its first round. `stands`: `round` or `fight`, the card is shown beside you while it holds. `needs`: a question that must hold to play it, `needsText` the reason given when it does not. `lights`: when the card lights up in the hand.
+
+### Effects
+
+| Effect | Does |
+|---|---|
+| `['keepHand']` | The hand is kept when the round ends |
+| `['bankFire']` | You choose a card of the hand: it is set aside, comes back when next round begins, and costs nothing in that round (`fight.banked3`) |
+| `['coal', n]` | You choose a card of the hand: it costs n less until the fight ends (`c.coal`) |
+| `['warmHand', n]` | The cards in the hand cost n less this round (`c.warm = [round, n]`) |
+| `['tithe', base, per, most]` | You choose a card of the hand; it is set aside; deals base damage, and per more for each Effort it cost |
+| `['onlyFirst', n, always]` | The enemy plays only the first n cards it shows. Not against the Mindless, unless `always` |
+| `['bleedEach', n]` | The enemy loses its Bleed in Health, and once more for each Companion card played this round, up to n more times |
+| `['thin', n]` | Each card played after this one this round costs n Health |
+| `['flatGuard', n]` | n Guard, to which attributes and gear add nothing |
+| `['unveilNow']` | The hidden cards of the enemy are shown |
+| `['veilNext', n]` `['eatMore', n]` `['onceNextMe', n]` | For the enemy: n more of its cards are hidden next round; it eats n more cards this round; your first attack next round deals n more (or less) |
+
+Counters: `blockedLast` (what your Guard blocked last round), `lastBlow` (Health taken by the last hit), `quietRounds` (rounds in a row without an attack card), `bigHand`, `frozenHand`, `guardTaken`, `riteStood`, `eaten`. Questions: `noAttackLast`, `bigInHand`, `otherCostly`, `otherAny`, `foeStarved`, `foeTookNone`, `foeWholeLast`, `foeWalled`.
+
+### The law of an enemy
+
+`law: { name, text }` holds the words, a field of the enemy does the work, and `Fight.law(S)` tells the page what it comes to in this round (`{ name, text, short, now, hot, icon }`).
+
+| Field | Enemy | Does |
+|---|---|---|
+| `starves: { need, by, most }` | The Masterless Dogs | They attacked and took less than `need` Health: their attacks deal `by` more. They took it: back to nothing |
+| `freezes: n`, `noBleed` | The Frost at Arn | The leftmost n cards become Frozen each round; it cannot gain Bleed |
+| `thaws: { wall, falls, per }` | The Thawed | Begins with `wall` Guard, loses `falls` of it a round, deals 1 more for each `per` that is missing |
+| `eats: { most, cards }` | The Tithe-Beast | The last card of your round is set aside for the fight, if it lies in the discard pile; its printed cost is added to the enemy's attacks (up to `most`). After `cards` cards it eats no more, so that a long fight never takes your whole deck |
+| `farOff: n` | The Sled | Attacks only every n-th round. In the others your attack and Companion cards deal half damage |
+| `spoilBlow` on its cards | The Bear | See above |
+| `hungers: { need }` | The She-Wolf | Her hunger adds to her attacks and grows; when she takes `need` Health in a round it ends, and she does not attack next round |
+| `veils: [[round, n], …]`, `sunrise: n` | The Ninth Night | From that round on the last n cards it shows are hidden. The fight ends after round n and is won (`fight.outlasted`) |
+
+**Hidden cards.** `k.veil` stands on a card the enemy shows: you know that it is there, and not what it is. The forecast (`preview`) leaves it out and says how many are hidden (`unseen`). To your cards it counts as an attack, so that no question gives it away. The first card is never hidden, and neither is one you have been told (`fight.ahead`). It is shown when it is played. The bots try their plays on a copy in which it is the enemy's plain attack.
+
+### Gear that you use
+
+`use: { text, fx, from }` on a piece of gear: a button on the fight screen, once in each fight, for no Effort. It is no card: nothing that counts cards counts it, and attributes add nothing. `from`: not before that round. `Fight.tools(S)` lists the gear with a button and says why one cannot be used, `Fight.useTool(S, id)` uses it, `fight.used[id]` is the round in which it was used. `sim.js` offers the buttons to the bots as the step `use:<id>`.
+<!-- EXPANSION 3A end -->
+| `['fearFlat', n]` | n Fear, to which Presence adds nothing |
+| `['turn', key, n]` with `crossed`, `cap`, `foeCap`, `floorHit`, `firstBlood` | A rule of this round: attack cards also give Guard and Guard cards also deal damage; the most Health you or the enemy can lose; the least any attack deals; the next of the two to lose Health loses n more |
+| `['bareAll']` | Nobody has Guard this round, and nobody gains any |
+| `['foeNow']` | The enemy's cards take effect now, before you go on |
+| `['twiceIn', n]` | The n-th card you play after this one takes effect once more. What takes its place on the field does so once |
+| `['warm']` | The cards you play after this one this round go to the top of the draw pile |
+| `['mouth', n]` | Each card you play draws a card, up to n times |
+| `['swapGuard', most]` | You and the enemy exchange Guard |
+| `['plainRound']` | Only attack cards and Guard cards are played this round, by both sides |
+| `['peace', n]` | No attack of either side deals damage for n rounds |
+| `['dam', n, k, most]` | For n rounds your attacks deal nothing; then the enemy loses all of it at once and k times as much more, up to `most` |
+| `['dogs', n, dmg]` | The last n Companion cards of the discard pile take effect again; for each one that is missing, one hit of dmg |
+| `['allDown']` | Every Burden is set aside for the fight (`laidDown` counts them) |
+
+New counters: `unspent`, `mirror`, `tally`, `tallyAll`, `ajar`, `wheeled`, `rendered`, `sold`, `sworn`, `bestAttr`, `paidThird`, `theirOdd`, `laidDown`. New questions: `onlyCard`, `thirdPlay`, `mirrorNone`, `renders`. Events for the page: `wheel`, `tally`, `ajar`, `again`, `swapped`, `sold`.
+<!-- EXPANSION 3B begin -->
+## Expansion 3, The Unburied
+
+The cards and enemies of `design/cards/expansion-3b.js`, the gear, followers and events of `data/x3b.js`. The rules live in one block of `fight.js` headed `EXPANSION 3B`. `x3b.test.js` plays every card in both forms and tries the rule of every enemy.
+
+| Field of a card | Does |
+|---|---|
+| `struck: fx` | On an Ally: happens each time an attack takes Health from it |
+| `saves: true` | On an Ally: if you would die in a round in which it stood beside you, you keep 1 Health, the enemy's attacks deal no more damage to you this round, and the Ally is set aside |
+| `lies: fx` | Happens at the start of each round while the card is in your discard pile |
+| `lasts: { shuffled: fx }` | Happens each time the discard pile is shuffled into the draw pile |
+| `lasts: { played: [type, fx] }` | Happens each time you play a card of that type |
+| `lasts: { twoDeeds: true }` | Your Ally does what it does each round twice |
+| `fleeting: true` | The card is gone when the round ends |
+
+| Effect | Does |
+|---|---|
+| `['fearFlat', n]` | Fear to which Presence adds nothing |
+| `['inter', fx]` | You choose a card of your discard pile. It is set aside, then `fx` happens |
+| `['exhume', n, less, type]` | You take n cards of your choice from the discard pile into your hand, no Burdens. They cost `less` Effort less until the round ends |
+| `['ontop']` `['takeTop']` | A card of your choice from the discard pile goes on top of the draw pile; the top card of the discard pile goes into your hand |
+| `['copyDown', most]` | A copy of the card goes into the discard pile, for this fight, while there are fewer than `most` of it |
+| `['copyLitany', n]` | You choose a Litany card in your hand. n copies of it go into your hand, for this fight |
+| `['afterYou']` | The first attack card of the enemy this round deals no damage to you |
+| `['power', 'foulHex', n]` `['power', 'nineNights', most]` | For the fight: each Foul card you play gives the enemy n Hex; at the end of each round the enemy gains 1 Hex for each 4 Fear on it, `most` at most |
+
+| Field of an enemy | Does |
+|---|---|
+| `getsUp: { body, unless }` | The first time it falls it gets up with `body` Health, unless the blow that fells it takes `unless` Health or more |
+| `rentBack: share` | It holds cards of yours (`['rent']` takes the top card of the discard pile, `fight.rent`). They come back when it loses that share of its maximum Health in one round (1 / 3: a third), and when the fight ends |
+| `burdenHeal`, `burdenToll` | At the end of the round it heals for each Burden in your hand; it loses Health for each Burden you play and each that is set aside. `['sin', n]` puts a Sin of the Dead on top of your draw pile |
+| `learns: n` | At half Health it keeps the n attack and Guard cards you have played most often (`fight.tally`) and plays them. The card `m_<id>` is made from yours when it is first asked for; no attack or Guard on it is higher than 12 |
+| `voicesOf`, `soloOf` | Three cards with a `voice`. At two thirds and at one third of its Health you choose the voice that plays no more. The last one plays its other card |
+| `gifts: true` | A Gift of the House goes into your hand each round. Each one used counts in `fight.gifts` and gives each of its attacks 2 more damage for the rest of the fight, 12 at most |
+
+`['shroud', n]` covers n cards of your next hand for one round (`Fight.covered(S, card)`). `Fight.foeNotes(S)` gives the page what stands beside the enemy about its rule.
+
+Gear reads these keys of `kit`: `eff`, `draw` (each round), `firstDraw` (round 1), `drain` (Health lost at the end of each round), `thirst` (Health lost in a round without an attack card), `noHeal`, `ownHex`, `litany` (at the start), `shuffleGuard`, `burdenGuard`, `allyBody`, `unbind` (at a shrine).
+<!-- EXPANSION 3B end -->

@@ -86,7 +86,8 @@ const PLACES = {
    "tollmen",
    "cutpurses",
    "bailiffs",
-   "taxfarmer"
+   "taxfarmer",
+   "nightmill"
   ],
   "gateAt": "The Gate",
   "foes": [
@@ -96,19 +97,31 @@ const PLACES = {
    "pitfighter",
    "duellist",
    "champion",
-   "bailiffs"
+   "bailiffs",
+   "welldrinker",
+   "tallowmaker"
   ],
   "wayout": [
    "reeves-champion",
    "thieftaker",
    "headsman",
    "tourney",
-   "trialchampion"
+   "trialchampion",
+   "namelender"
   ],
   "wayoutAt": "The Way Out",
   "parting": {
    "name": "The closing bell",
    "hint": "The stalls you walked past make their last offers."
+  },
+  "second": {
+   "lawName": "Paid by the crowd",
+   "lawShort": "Each round the side that lost less **Health** is paid\n> You in **coin**, the enemy in **Guard**",
+   "law": "_At the end of rounds 1 to 5 of every fight in this land:_ the side that lost less **Health** in that round is paid\n> _If you lost less:_ **Coin** [+3]\n> _If the enemy lost less:_ **Guard** of the enemy in the next round [+5!]\n> If both lost the same, nobody is paid",
+   "twist": "_In the fight against the lord of this land, if the enemy lost less:_ **Guard** of the enemy in the next round [+10!], not 5",
+   "hint": "Shops, a trainer, and a place to rest. People stand around every fight in this land and pay the side that loses less Health.",
+   "lawFight": "In rounds 1 to 5, the side that loses less **Health** in the round is paid: you [3] **coin**, the enemy [5] **Guard**.",
+   "twistFight": "The lord is paid [10] **Guard**, not 5."
   }
  },
  "pilgrim-road": {
@@ -205,7 +218,9 @@ const PLACES = {
    "flagellants",
    "relic-thief",
    "greysister",
-   "knifeman"
+   "knifeman",
+   "crossbride",
+   "tallowmaker"
   ],
   "wayout": [
    "deacon",
@@ -218,6 +233,15 @@ const PLACES = {
   "parting": {
    "name": "The vigil",
    "hint": "A night awake before the bones. No rest in it, and something sharpened by it."
+  },
+  "second": {
+   "lawName": "The hours are rung",
+   "lawShort": "_In every third round of a fight:_ each **attack** of both sides deals [5] less damage",
+   "law": "A bell is rung in rounds 3, 6, 9, and so on of every fight in this land\n_In such a round:_ damage of each of your **attacks** [-5!]\n> Damage of each of the enemy’s **attacks** [-5]",
+   "twist": "_In the fight against the lord of this land:_ each **attack** of both sides deals [8] less damage in such a round, not 5",
+   "hint": "A road of penitents. In every third round of a fight in this land, the attacks of both sides are weak.",
+   "lawFight": "In rounds 3, 6, 9, and so on, each attack of both sides deals [5] less damage.",
+   "twistFight": "In rounds 3, 6, 9, and so on, each attack of both sides deals [8] less damage."
   }
  },
  "old-road": {
@@ -315,7 +339,10 @@ const PLACES = {
    "reavers",
    "levy",
    "thresher",
-   "wychelm"
+   "wychelm",
+   "welldrinker",
+   "crossbride",
+   "secondshadow"
   ],
   "wayout": [
    "hedgeknight",
@@ -327,6 +354,15 @@ const PLACES = {
   "parting": {
    "name": "Under the milestone",
    "hint": "Travellers leave under the last stone what they are tired of carrying."
+  },
+  "second": {
+   "lawName": "Lying in wait",
+   "lawShort": "By turns you surprise the enemy and the enemy surprises you, fight after fight",
+   "law": "Every fight in this land begins with a surprise\n_In your first, third, and fifth fight here, and so on:_ you surprise the enemy\n> The enemy plays no card in round 1\n_In your second, fourth, and sixth fight here, and so on:_ the enemy surprises you\n> You have [-2!] **Effort** in round 1 and draw [2] cards less\n> A fight counts however it ends",
+   "twist": "The lord of this land always surprises you\n> You have [-1!] **Effort** in round 1 and draw [2] cards less",
+   "hint": "A long road with few places to rest. In this land you surprise the enemy in one fight, and the enemy surprises you in the next.",
+   "lawFight": "You surprise the enemy in one fight. In the next, the enemy surprises you.",
+   "twistFight": "The lord surprises you: in round 1 you have [1] **Effort** and [2] cards less."
   }
  },
  "standing-stones": {
@@ -407,7 +443,8 @@ const PLACES = {
    "cult-acolytes",
    "madhermit",
    "preacher",
-   "hildeth"
+   "hildeth",
+   "fielddoor"
   ],
   "gateAt": "The Outer Ditch",
   "foes": [
@@ -416,7 +453,9 @@ const PLACES = {
    "madhermit",
    "changeling",
    "fenlights",
-   "stonebull"
+   "stonebull",
+   "countedstone",
+   "secondshadow"
   ],
   "wayout": [
    "cult-hierophant",
@@ -429,6 +468,15 @@ const PLACES = {
   "parting": {
    "name": "Stepping out",
    "hint": "The ring would move one thing more in you. You need not let it."
+  },
+  "second": {
+   "lawName": "The stones answer",
+   "lawShort": "_In every second round:_ the first attack card each side plays happens twice",
+   "law": "_In rounds 2, 4, 6, and so on of every fight in this land:_ the first attack card each side plays happens twice\n> You pay for your card once\n> What the card costs or takes from you beside **Effort** also happens twice",
+   "twist": "_In the fight against the lord of this land:_ this holds in every round",
+   "hint": "A ring of stones. In every second round of a fight in this land, the first attack card of each side happens twice.",
+   "lawFight": "In rounds 2, 4, 6, and so on, the first attack card each side plays happens twice.",
+   "twistFight": "In every round, the first attack card each side plays happens twice."
   }
  },
  "heath": {
@@ -507,7 +555,8 @@ const PLACES = {
   "gate": [
    "footpad",
    "deserter",
-   "poacher"
+   "poacher",
+   "fielddoor"
   ],
   "gateAt": "The Heath Road",
   "foes": [
@@ -520,7 +569,9 @@ const PLACES = {
    "charcoal-burner",
    "stonebull",
    "wychelm",
-   "hildeth"
+   "hildeth",
+   "countedstone",
+   "welldrinker"
   ],
   "wayout": [
    "hedgeknight",
@@ -532,6 +583,15 @@ const PLACES = {
   "parting": {
    "name": "A night in the open",
    "hint": "Sleep under the sky, or use the dark to arrive before you are expected."
+  },
+  "second": {
+   "lawName": "No cover",
+   "lawShort": "An **attack** of either side that **Guard** stops completely still takes [2] **Health**",
+   "law": "_When **Guard** stops an attack of the enemy completely:_ you still lose [2] **Health**\n_When **Guard** stops an attack of yours completely:_ **Health** of the enemy [-2]\n> A card that attacks several times is counted for each attack",
+   "twist": "_In the fight against the lord of this land:_ [3] **Health**, not 2, for both sides",
+   "hint": "Open ground. In this land an attack that Guard stops completely still takes a little Health, on both sides.",
+   "lawFight": "An attack of either side that **Guard** stops completely still takes [2] **Health**.",
+   "twistFight": "An attack of either side that **Guard** stops completely still takes [3] **Health**."
   }
  },
  "ferry": {
@@ -609,14 +669,16 @@ const PLACES = {
    "cutpurses",
    "tollmen",
    "footpad",
-   "drowned"
+   "drowned",
+   "nightmill"
   ],
   "gateAt": "The Near Landing",
   "foes": [
    "drowned",
    "cutpurses",
    "footpad",
-   "tollmen"
+   "tollmen",
+   "welldrinker"
   ],
   "wayout": [
    "ferryman",
@@ -626,6 +688,18 @@ const PLACES = {
   "parting": {
    "name": "The ferryman’s chest",
    "hint": "His chest holds every fare he ever took. Yours are on top."
+  },
+  "second": {
+   "lawName": "High water",
+   "parting": {
+    "name": "What the water left"
+   },
+   "lawShort": "_At the end of each round:_ both sides lose [3] **Guard**\n> A side with none loses [2] **Health**",
+   "law": "_At the end of each round of a fight in this land, after the enemy’s cards:_ you lose [3] **Guard**\n> _If you have no Guard left by then:_ you lose [2] **Health** instead\nThe enemy is under the same rule\n> **Guard** of the enemy [-3], or **Health** of the enemy [-2]",
+   "twist": "_In the fight against the lord of this land:_ a side with no **Guard** loses [4] **Health**, not 2",
+   "hint": "A river crossing under water. At the end of each round of a fight here, a side with no Guard left loses Health.",
+   "lawFight": "At the end of each round, each side loses [3] **Guard**, or [2] **Health** if it has no Guard left.",
+   "twistFight": "A side with no **Guard** left loses [4] **Health**, not 2."
   }
  },
  "garrison": {
@@ -727,6 +801,15 @@ const PLACES = {
   "parting": {
    "name": "Sharing by lot",
    "hint": "The spoil of the breach is shared by lot. Soldiers’ luck."
+  },
+  "second": {
+   "lawName": "Double watch",
+   "lawShort": "_In round 1:_ the enemy plays [1] card more and you draw [1] more\nAfter a win you may trade gear",
+   "law": "_In round 1 of every fight in this land:_ the enemy plays [1] card more\n> You draw [1] card more\n_After each fight you win at a site of this land:_ you are offered 3 pieces of gear and may take 1 of them\n> Each is for a place where you carry a piece already, and that piece stays behind",
+   "twist": "_In round 1 of the fight against the lord of this land:_ the enemy plays [2] cards more\n> You draw [2] cards more\n> **Effort** in round 1 [+1]",
+   "hint": "Armourers, drill, and soldiers. Every fight in this land begins with more cards on both sides, and after a win you may trade a piece of gear.",
+   "lawFight": "In round 1, the enemy plays [1] card more and you draw [1] card more.",
+   "twistFight": "In round 1, the lord plays [2] cards more. You draw [2] cards more and have [1] **Effort** more."
   }
  },
  "fallen-hall": {
@@ -815,6 +898,15 @@ const PLACES = {
   "parting": {
    "name": "The watch relieved",
    "hint": "He is down. He could be given rest, or relieved of his harness."
+  },
+  "second": {
+   "lawName": "Nobody stays down",
+   "lawShort": "The first time a side falls, it stands up again with a quarter of its **Health**",
+   "law": "_The first time your Health falls to 0 in a fight in this land:_ you stand up again with a quarter of your maximum **Health**\n_The first time the enemy’s Health falls to 0 in a fight:_ the enemy stands up again with a quarter of its **Health**\n> From then on the enemy does not **break**\n> An enemy that **breaks** and gets away, or that you let go, does not stand up again\nMany enemies hold this hall, and the Revenant Knight is the lord of this land",
+   "twist": "_In the fight against the lord of this land:_ nobody stands up again\n> The Revenant Knight has done so once already",
+   "hint": "A ruined hall whose dead do not lie still. The first time a side falls in a fight here, it stands up again.",
+   "lawFight": "The first time a side falls, it stands up again with a quarter of its **Health**. From then on the enemy does not **break**.",
+   "twistFight": "The knight has stood up once already. In this fight, neither you nor the knight stands up again."
   }
  },
  "battlefield": {
@@ -895,7 +987,8 @@ const PLACES = {
    "resurrection",
    "levy",
    "lostsoldier",
-   "deserter"
+   "deserter",
+   "fielddoor"
   ],
   "gateAt": "The Field’s Edge",
   "foes": [
@@ -908,7 +1001,9 @@ const PLACES = {
    "plaguecart",
    "fletcher",
    "thresher",
-   "siege-wright"
+   "siege-wright",
+   "tallowmaker",
+   "crossbride"
   ],
   "wayout": [
    "hedgeknight",
@@ -922,6 +1017,15 @@ const PLACES = {
   "parting": {
    "name": "The victor’s harness",
    "hint": "A captain’s whole harness, and time to change into it."
+  },
+  "second": {
+   "lawName": "Backs to the wall",
+   "lawShort": "At half its **Health**, a side gains [12] **Guard** and deals [+2] damage with each **attack**",
+   "law": "_The first time you have half your maximum Health or less in a fight in this land:_ **Guard** [+12]\n> Damage of each of your **attacks** for the rest of the fight [+2]\n> _If you begin the fight so:_ both hold from round 1\n_The first time the enemy has half its Health or less:_ **Guard** of the enemy [+12!]\n> Damage of each of the enemy’s **attacks** for the rest of the fight [+2!]",
+   "twist": "_In the fight against the lord of this land:_ damage of each **attack** [+3], not 2, for both sides",
+   "hint": "Gear taken from the fallen. In this land a side that has lost half its Health defends itself harder and strikes harder.",
+   "lawFight": "The first time a side has half its **Health** or less, it gains [12] **Guard**, and each of its attacks deals [2] more damage.",
+   "twistFight": "Each attack then deals [3] more damage, not 2."
   }
  },
  "mine": {
@@ -1014,7 +1118,8 @@ const PLACES = {
    "changeling",
    "madhermit",
    "charcoal-burner",
-   "siege-wright"
+   "siege-wright",
+   "secondshadow"
   ],
   "wayout": [
    "mute",
@@ -1024,6 +1129,18 @@ const PLACES = {
   "parting": {
    "name": "The assay",
    "hint": "The seam’s silver could be coin, or it could be an edge."
+  },
+  "second": {
+   "lawName": "Bad air",
+   "parting": {
+    "name": "The last lamp"
+   },
+   "lawShort": "_At the end of round 6:_ both sides lose [8] **Health**, and an enemy still standing gets away",
+   "law": "A fight in this land lasts [6] rounds at most\n_At the end of round 6:_ both sides lose [8] **Health**\n> If the enemy still stands, the enemy gets away, and the fight pays nothing",
+   "twist": "The fight against the lord of this land does not end after round 6\n> _At the end of round 6 and of every round after it:_ both sides lose [6] **Health**",
+   "hint": "Silver, and little air. A fight in this land lasts 6 rounds at most.",
+   "lawFight": "At the end of round 6, both sides lose [8] **Health**. An enemy that still stands gets away.",
+   "twistFight": "This fight does not end after round 6. From then on, both sides lose [6] **Health** at the end of each round."
   }
  },
  "ice-road": {
@@ -1124,6 +1241,15 @@ const PLACES = {
   "parting": {
    "name": "A fire on the shore",
    "hint": "By the fire, you find you have learned how to keep hold of something."
+  },
+  "second": {
+   "lawName": "The fifth crack",
+   "lawShort": "_Each attack card of either side:_ 1 crack\n_The side that makes the fifth:_ **Health** [-12!]",
+   "law": "_Each time either side plays an attack card in a fight in this land:_ the ice has [1] crack more\n_At [5] cracks the ice breaks:_ the side that played that card loses [12] **Health**\n> **Guard** does not help against this\n> The count then begins again at 0",
+   "twist": "_In the fight against the lord of this land:_ the lord loses [6] **Health** when the lord breaks the ice, not 12",
+   "hint": "A frozen lake. In this land every attack card of both sides cracks the ice, and whoever makes the fifth crack falls in.",
+   "lawFight": "Each attack card of either side is [1] crack. The side that makes the fifth loses [12] **Health**.",
+   "twistFight": "The lord loses only [6] **Health** for the fifth crack, not 12."
   }
  },
  "catacomb": {
@@ -1218,7 +1344,8 @@ const PLACES = {
    "greysister",
    "mute",
    "grave-bride",
-   "resurrection"
+   "resurrection",
+   "secondshadow"
   ],
   "wayout": [
    "bone-saint",
@@ -1230,6 +1357,15 @@ const PLACES = {
   "parting": {
    "name": "Three buyers",
    "hint": "A saint’s bone, and three people at the charnel door who want it."
+  },
+  "second": {
+   "lawName": "The old hunger",
+   "lawShort": "The first **attack** of each side that takes **Health** in a round heals that side [3]",
+   "law": "_The first time in each round that an attack of yours takes Health in this land:_ **Health** [+3]\n_The first time in each round that an attack of the enemy takes Health from you:_ **Health** of the enemy [+3!]",
+   "twist": "_In the fight against the lord of this land:_ **Health** of the enemy [+5!], not 3, each time",
+   "hint": "Relics and grave goods among the dead. In this land the first attack of each round that takes Health also heals whoever made it.",
+   "lawFight": "In each round, the first attack of each side that takes **Health** heals that side [3] **Health**.",
+   "twistFight": "The lord heals [5] **Health** each time, not 3."
   }
  }
 };

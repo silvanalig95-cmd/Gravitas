@@ -1,0 +1,58 @@
+{
+ "_thread": "Expansion 3, part 1, The Long Winter (design/EXPANSION-3.md). The eight enemies and the three followers. Four of the enemies are beasts: painted as real, large, hungry animals, each with one plain thing that is wrong. The cards of x3a-foe-cards.json and the events of x3a-events.json take the same words, shortened.",
+ "enemy/mdogs": {
+  "subject": "three big starving farm dogs standing close together, grey, black and rust-brown, so thin that every rib shows through the matted fur, chewed ends of rope hanging from their necks, the grey one in front with its head low and its teeth bared",
+  "setting": "before a snowed-over barn with its door hanging open, under a heavy yellow-grey winter sky",
+  "mood": "They were somebody’s dogs until the village left. Hungry, not mad. Dull yellow light on snow."
+ },
+ "enemy/arnfrost": {
+  "subject": "a tall gaunt shape of white hoarfrost standing upright like a man, without a face, long needles of ice hanging from its arms down to the ground, and a line of dark river water showing through the middle of it",
+  "setting": "on a frozen river between black banks and bare willows, under a deep blue night sky with a small white moon",
+  "mood": "It does not hurry, because everything stops for it in the end. White needles in blue moonlight."
+ },
+ "enemy/thawed": {
+  "subject": "a drowned dead man standing heavily with his arms hanging, in a long coat of old rusted mail over brown rags, blue-white smooth skin, thick slabs of river ice still frozen to his shoulders, his chest and his hair, water running from his sleeves",
+  "setting": "on a river bank before broken grey ice floes, under a low red evening sky",
+  "mood": "Two years in the ice, and the thaw has let him go. Red light in the ice on his shoulders."
+ },
+ "enemy/tithebeast": {
+  "subject": "an enormous pale swine as tall as a cart standing square across a road, bristled hide hanging in heavy grey folds, long yellow tusks, small dark eyes, and round its neck an old wreath of straw that has grown into the skin",
+  "setting": "before the shut gate of a village palisade, with trodden snow and turnip tops at its feet, under a low iron-grey sky",
+  "mood": "It has been fed at this gate for a hundred years, and it knows the day. Grey winter light on pale hide."
+ },
+ "enemy/sled": {
+  "subject": "a long black sled without horses and without a driver standing on the ice, its two empty shafts lifted towards us, small bells hanging in a row along them, the reins held up tight in the air over the empty bench",
+  "setting": "on a wide frozen lake with one long track behind it, under a dark violet dusk sky",
+  "mood": "It has come across the lake in a straight line. Violet dusk, and bells that are still moving."
+ },
+ "enemy/chainbear": {
+  "subject": "an enormous brown bear standing on its hind legs, forepaws hanging before its chest, a broad iron collar worn into the bare red skin of its neck and four yards of rusted chain hanging from it to the ground",
+  "setting": "in a trampled clearing among snowy firs, under a pale grey winter sky",
+  "mood": "It was taught to stand like this for bread. Nobody holds the chain now. Cold flat light on brown fur."
+ },
+ "enemy/shewolf": {
+  "subject": "a huge lean grey she-wolf standing side-on with her head turned to us, ribs showing through her winter coat, the white fur of her muzzle stained dark, one hind leg set down lightly from an old wound",
+  "setting": "on a bare white hillside above a broken sheep fence, in a cold rose-coloured dawn",
+  "mood": "She has cubs somewhere behind her, and she is counting. Rose light, and pale steady eyes."
+ },
+ "enemy/ninthnight": {
+  "subject": "a towering black shape like a man in a long torn mantle, twice as high as the houses beside it, without a face, nine small pale lights burning in the dark where a face would be, its long thin arms reaching down to the snow",
+  "setting": "at the end of the street of a snow-covered town with every window dark, under a black sky without stars",
+  "mood": "Eight nights were only long. This one has stood up. Nine cold lights over dark roofs."
+ },
+ "follower/bear-leader": {
+  "subject": "a bear-leader, a stout old man with a broad red-veined face and a short white beard, in a red wool cap and a patched yellow coat, holding a thick iron ring with a broken end of chain before his chest in both hands",
+  "setting": "with the bare trees of a snowy wood dim behind his shoulders, under a pale grey sky",
+  "mood": "He has not slept since it slipped its collar. Grey winter light on a yellow coat."
+ },
+ "follower/skinner": {
+  "subject": "a skinner, a strong middle-aged woman with a hard lined face and a grey braid wound round her head, in a bloodstained leather apron over a brown wool gown, holding a short curved knife across her chest and looking at us as she would at a hide",
+  "setting": "before a rack of stretched pelts in a dim shed, in the orange light of a small fire",
+  "mood": "She is working out what it would fetch. Orange light on a curved blade."
+ },
+ "follower/sled-driver": {
+  "subject": "a sled driver, a tall young woman with a long wind-burned face and narrow eyes, in a thick grey reindeer coat with a blue scarf tied over her fair hair, holding a coil of rope harness against her chest",
+  "setting": "with a white plain and a line of dark hills behind her shoulders, under a pale violet morning sky",
+  "mood": "She has been told the lake is not safe, and she is going anyway. Violet morning light on frost."
+ }
+}

@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="ui/fight-view.css">
 <link rel="stylesheet" href="ui/run-view.css">
 <link rel="stylesheet" href="ui/voice-road.css"><!-- EXPANSION 3V (added line) -->
+<link rel="stylesheet" href="ui/ordeal-view.css"><!-- THE ORDEAL (added line) -->
+<link rel="stylesheet" href="ui/sources.css"><!-- SOURCES (added line) -->
+<link rel="stylesheet" href="ui/editions.css"><!-- EDITIONS (added line) -->
 <link rel="stylesheet" href="ui/gauntlet-view.css"><!-- gauntlet: -->
 <link rel="stylesheet" href="ui/map-view.css">
 <link rel="stylesheet" href="ui/living-view.css">
@@ -39,6 +42,7 @@
 <script src="data/troubles.js"></script>
 <script src="troubles.js"></script>
 <script src="lines.js"></script><!-- further lines for one thing, dealt by the run (design/writing) -->
+<script src="x3k.js"></script><!-- EXPANSION 3K (added line): read by keepers.js when it attaches -->
 <script src="keepers.js"></script><!-- KEEPERS (added line): read by run.js when it loads -->
 <script src="deeds.js"></script><!-- THE HAND (added line): read by run.js when it loads -->
 <script src="wanderers.js"></script><!-- THE ROAD (added line): read by run.js when it loads -->
@@ -47,11 +51,15 @@
 <script src="realms.js"></script><!-- THE REALMS (added line): read by run.js when it loads -->
 <script src="deaths.js"></script><!-- THE DEATHS (added line): read by run.js when it loads -->
 <script src="work.js"></script><!-- THE WORK (added line): read by run.js when it loads -->
+<script src="ordeal.js"></script><!-- EXPANSION 3O (added line): the Ordeals, read by run.js when it loads. A run has one only if newRun is asked for it -->
 <script src="data/ledger.js"></script><!-- THE LEDGER (added line): what anybody knows before a run begins -->
 <script src="ledger.js"></script><!-- THE LEDGER (added line): read by run.js when it loads -->
+<script src="editions.js"></script><!-- EDITIONS (added line): the rare look of a card, read by run.js when it loads -->
 <script src="run.js"></script>
 <script src="data/game.js"></script>
+<script src="ui/editions.js"></script><!-- EDITIONS (added line): how they look -->
 <script src="ui/kit.js"></script>
+<script src="ui/sources.js"></script><!-- SOURCES (added line): which lines are from real works, and from which -->
 <!-- The sounds picked in the Art Studio (window.GRAVITAS_SOUNDS), and the player of them. The game runs without both. -->
 <script src="../../sound/picked/manifest.js" onerror="void 0"></script>
 <script src="ui/sound.js"></script>
@@ -67,6 +75,7 @@
 <script src="ui/living-view.js"></script>
 <script src="ui/deeds-view.js"></script>
 <script src="ui/wanderers-view.js"></script><!-- THE ROAD (added line) -->
+<script src="ui/ordeal-view.js"></script><!-- THE ORDEAL (added line): read by run-view.js -->
 <script src="ui/ways-view.js"></script><!-- THE WAYS (added line) -->
 <script src="ui/orders-view.js"></script><!-- TRAVEL ORDERS (added line) -->
 <script src="ui/realms-view.js"></script><!-- THE REALMS (added line) -->

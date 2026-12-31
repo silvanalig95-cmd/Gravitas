@@ -1,0 +1,63 @@
+{
+  "_thread": "Expansion 3, part 3: The Old Things. The cards of an enemy (x3c-cards-foes.json) describe it in the words that stand here.",
+  "hero/drover": {
+    "subject": "a broad heavy old man of seventy with a weathered brown face and a short white beard, in a long brown sheepskin coat with the wool turned in and a wide grey felt hat, grey leg wraps and flat leather shoes, a long hazel cattle stick held upright in one hand, a small brass cattle bell hanging at his belt",
+    "setting": "standing on a wet drove road with the dim shapes of big red long-haired cattle in the mist behind him, under a pale grey dawn sky",
+    "mood": "Patient, kind, and a little lost: he has walked this road before. Soft grey first light."
+  },
+  "enemy/welldrinker": {
+    "subject": "a tall thin wet creature with grey-white skin and arms far too long for it, standing up to its hips out of the stone ring of an old well, water running from its lank black hair, its wide mouth hanging open, both long hands spread on the stone rim",
+    "setting": "in an empty village yard at night, weeds between the cobbles, a thin moon over dark roofs",
+    "mood": "It is not angry. It is thirsty. Cold moonlight on wet skin."
+  },
+  "enemy/tallowmaker": {
+    "subject": "a huge fat man with a shaved pink head and small friendly eyes, in a leather apron black with grease over a dirty yellow shirt with rolled sleeves, holding a long iron ladle against his shoulder in one hand and holding out the other hand open towards us",
+    "setting": "standing in front of a great steaming iron vat over a red fire, in a dark shed hung with bundles of pale candles",
+    "mood": "He is sure you have something for him. Red firelight on grease."
+  },
+  "enemy/secondshadow": {
+    "subject": "a man made only of flat black shadow, standing up from the ground, his edges ragged like torn cloth, no face and no eyes, holding a long sword of the same black, his feet still joined to a long shadow that runs along the ground towards us",
+    "setting": "on a bare white chalk road in open country, under a pale yellow evening sky",
+    "mood": "It does what you do, a moment later. Low yellow light around a black shape."
+  },
+  "enemy/countedstone": {
+    "subject": "a tall grey standing stone leaning forward over us, thick as three men, spotted with orange lichen, three deep cuts in a row on its face, the turf torn open at its foot as if it had just taken a step",
+    "setting": "in a ring of smaller upright stones on a moor, under a heavy violet dusk sky",
+    "mood": "It stood farther away a moment ago. Last violet light on old stone."
+  },
+  "enemy/crossbride": {
+    "subject": "a dead young woman in a heavy old-fashioned white wedding dress grey with mud along the hem, a long torn grey veil thrown back from a still white face, a wreath of brown dead flowers on her black hair, one grey hand held out with a thin gold ring on its palm, the other holding a two-handled silver cup",
+    "setting": "standing in the mud where four country roads meet, a wooden wayside cross behind her, under a green-black night sky with a low moon",
+    "mood": "She has waited so long that anybody will do. Pale moonlight on wet linen."
+  },
+  "enemy/fielddoor": {
+    "subject": "a tall plain oak door in its own heavy door posts standing upright in the middle of a mown field with no house and no wall around it, a hand's breadth open, straw blowing out of the gap, four long white fingers curled round its edge from the dark inside",
+    "setting": "in wide yellow stubble under a pale white noon sky with one long line of cloud",
+    "mood": "There is nothing behind it when you walk round it. Hard flat noon light, and black in the gap."
+  },
+  "enemy/nightmill": {
+    "subject": "an old black timber watermill with a huge mossy wheel turning over a dry stony stream bed, yellow light flickering in its one small window, its great double door standing open like a mouth with two turning millstones deep inside",
+    "setting": "in a narrow wooded valley at night, bare trees to both sides, under a black sky with pale stars",
+    "mood": "There is no water and no miller, and it does not stop. Weak yellow light in deep night."
+  },
+  "enemy/namelender": {
+    "subject": "a slim well-dressed man of no particular age with a smooth pale forgettable face and very neat black hair, in a long black velvet coat with a white collar and grey gloves, holding a black quill lightly between two fingers, a thick bundle of folded papers tied with red cord under his arm, several thin different shadows falling from his feet",
+    "setting": "standing in a tall empty hall with a long dark table and one candle behind him",
+    "mood": "He is polite, and he has plenty of time. One candle, and much dark."
+  },
+  "follower/stone-counter": {
+    "subject": "a very tall thin woman of fifty with a long narrow face and cropped grey hair, in a black wool gown with a string of small pebbles hung round her neck, holding one white pebble up between finger and thumb and looking hard at it",
+    "setting": "with three grey standing stones dim behind her, under a violet dusk sky",
+    "mood": "Strict and exact: she counts everything three times. Cool violet evening light."
+  },
+  "follower/man-without-a-name": {
+    "subject": "a plain man of no particular age with a smooth tired face that is hard to remember, in a faded grey coat and a grey cap, holding an empty name tag of wood on a string before his chest and looking a little past us",
+    "setting": "in the shadow of an archway in a busy town, blurred red and blue coats passing behind him",
+    "mood": "He is polite about it. People forget him while they talk to him. Dim grey daylight."
+  },
+  "follower/cattle-dog": {
+    "subject": "a rough black and white cattle dog with one torn ear, a white blaze down its long nose and yellow eyes, sitting upright and whole with its tongue out, a worn rope collar with a small brass bell round its neck",
+    "setting": "with the red flanks of long-haired cattle close behind it in the morning mist",
+    "mood": "It has already counted the herd and found one missing. Soft pale morning light."
+  }
+}

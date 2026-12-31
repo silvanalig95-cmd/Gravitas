@@ -1,0 +1,63 @@
+{
+ "_thread": "Expansion 3, part 1, The Long Winter (design/EXPANSION-3.md). The ten events of the winter road: what one sees on arriving, a breath before the choice. The bear, the dogs, the beast and the sled driver are those of x3a-figures.json, in the same words, shortened.",
+ "event/somebody-at-the-fire": {
+  "shot": "wide",
+  "subject": "three travellers in brown and grey cloaks sitting close round a small fire, one of them looking up at us with a wooden bowl in his hand, a free place on the log beside him",
+  "setting": "under tall black firs heavy with snow, in a deep blue dusk with the fire throwing orange light on the trunks",
+  "mood": "Civil enough, and there is soup. Orange faces in blue snow."
+ },
+ "event/a-new-grave": {
+  "shot": "close",
+  "subject": "a fresh low mound of black earth by the roadside with a broken spear set upright at its head and a torn brown glove hung over the shaft",
+  "setting": "beside a frozen cart road with snow lying everywhere but on the mound, under a low slate-grey sky",
+  "mood": "It was dug this morning, and in a hurry. Black earth on white ground."
+ },
+ "event/the-furrier": {
+  "shot": "person",
+  "subject": "a stout bearded man in a tall fur cap and a red wool coat standing behind a plank table piled with brown and grey pelts, holding up a long thick coat by its shoulders",
+  "setting": "at the side of a snowy road with two laden mules behind him, in clear cold sunlight under a pale blue sky",
+  "mood": "His prices rise with every degree of frost. Cold sun on deep fur."
+ },
+ "event/men-without-a-lord": {
+  "shot": "crowd",
+  "subject": "eight armed men in torn green coats and dented iron hats standing across a road close together, thin in the face, a bare pole without a banner in the hands of the first",
+  "setting": "on a trodden snowy road between two hedges, under a heavy yellow-grey sky",
+  "mood": "They still stand in a line, because nobody has told them anything else. Dull yellow light, empty pole."
+ },
+ "event/a-man-without-his-bear": {
+  "shot": "wide",
+  "subject": "a stout old man in a red wool cap and a patched yellow coat standing at the edge of a wood with a long pole in one hand and a broken end of chain in the other, and huge clawed footprints leading past him into the trees",
+  "setting": "before a dark fir wood deep in snow, under a pale grey afternoon sky",
+  "mood": "He calls it by its name, and it does not come. Yellow coat, black trees."
+ },
+ "event/the-last-log": {
+  "shot": "through",
+  "subject": "one short thick log lying on the floor beside a small dying fire in a bare hut, a broken stool in the corner, snow blowing in under the door",
+  "setting": "inside a low timber hut at night, in the last red light of the embers",
+  "mood": "It will burn for two hours, and the night has nine. Red embers, blue cracks in the door."
+ },
+ "event/dogs-round-a-barn": {
+  "shot": "wide",
+  "subject": "five starving farm dogs walking in a ring round a small thatched barn, a dark trodden circle in the snow under them, and one frightened face at the hatch in the gable",
+  "setting": "in a white farmyard with broken fences, in flat cold light under a yellow-grey sky",
+  "mood": "They can wait longer than he can. A dark ring on white ground."
+ },
+ "event/food-for-the-beast": {
+  "shot": "back",
+  "subject": "three villagers in brown hoods seen from behind at a half-open palisade gate, a heaped basket of turnips and bread on the ground between them, and far out on the road an enormous pale swine standing and waiting",
+  "setting": "over a snowy field, under an iron-grey sky with a red line at the horizon",
+  "mood": "Everybody looks at the basket, and nobody picks it up. Grey snow, one pale shape."
+ },
+ "event/a-sled-in-the-snow": {
+  "shot": "wide",
+  "subject": "a long wooden sled tipped sideways in a deep drift, a tall young woman in a grey reindeer coat and a blue scarf digging beside it with a board, and the heads of four big sled dogs sticking out of the snow in their harness",
+  "setting": "on a wide white plain with snow smoking along the ground, under a pale violet sky",
+  "mood": "She does not stop digging to look up. Violet light, blowing snow."
+ },
+ "event/no-morning-today": {
+  "shot": "through",
+  "subject": "a dozen villagers in dark cloaks and hoods standing in the street of a small town, every one with a lit lantern, all of them looking the same way, towards the hills where the sun should be",
+  "setting": "between snow-covered timber houses, under a black sky without stars",
+  "mood": "The bell has rung for morning twice. Small yellow lamps under a black sky."
+ }
+}

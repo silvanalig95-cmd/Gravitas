@@ -10,7 +10,7 @@ const FAMILIES = ['town', 'hold', 'holy', 'wild', 'ruin', 'war', 'under', 'water
 const DEPTHS = ['early', 'mid', 'late', 'any'];
 const BANDS = ['early', 'mid', 'late'];
 const ATTR = ['might', 'finesse', 'wits', 'will', 'presence'];
-const EFFECTS = ['coin', 'body', 'heal', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'trait', 'untrait', 'school', 'fight', 'chance', 'test', 'pick', 'say', 'var', 'carry'];
+const EFFECTS = ['coin', 'body', 'heal', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'edition', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'trait', 'untrait', 'school', 'fight', 'chance', 'test', 'pick', 'say', 'var', 'carry'];
 const NEEDS = ['coin', 'body', 'nerve', 'attr', 'trait', 'notTrait', 'card', 'burden', 'follower', 'gear', 'room'];
 const ENGINE_TERMS = ['hand', 'keepHand', 'startHand', 'maxPlays', 'roundGuard', 'guard', 'allyHits', 'piles', 'body', 'max', 'hex', 'fear', 'extraBody', 'extraHit', 'breakMore', 'noBreak', 'noYield', 'foeGuard', 'foeHeal', 'curseHeals', 'deck', 'idle', 'leaveAfter', 'hidden', 'foresee', 'ring'];
 // what this file may name while the other lists are being written
@@ -19,7 +19,9 @@ CARD_IDS.push('crownunderhill', 'marrowstone', 'taxseal', 'standardstands', 'thi
 const BURDENS = ['wound', 'debt', 'dread', 'guilt'];
 const FOLLOWERS = ['hired-blade', 'hound', 'pilgrim', 'squire', 'torchbearer'];
 FOLLOWERS.push('pack-mule', 'gutter-boy', 'sexton', 'alewife', 'runaway-novice', 'raven', 'poachers-daughter', 'pedlar', 'journeyman-smith', 'straggler', 'plague-doctor', 'gleeman', 'moneylenders-bruiser', 'poor-knight', 'destrier', 'cunning-woman', 'catchpole', 'quiet-woman', 'hostage', 'abbess-of-saint-hilds', 'hungry-child');   // the second company (data/sheet.js)
+FOLLOWERS.push('bear-leader', 'skinner', 'sled-driver');   // EXPANSION 3A
 const TRAITS = ['oathbound'];
+FOLLOWERS.push('stone-counter', 'man-without-a-name', 'cattle-dog'); CARD_IDS.push('to_ring', 'elmboard', 'wendnessdam', 'thrandpurse', 'edranload');   // EXPANSION 3C: The Old Things (x3c.js)
 const SLOTS = ['hand', 'off', 'body', 'feet', 'charm', 'pack'];
 const TYPES = ['attack', 'guard', 'curse', 'trick', 'companion'];
 const CARRY = ['gateIdle', 'noHeal'];           // 'noGate' would skip a fight, so it is not allowed here
@@ -90,11 +92,12 @@ function checkFx(where, fx, found) {
     if (op === 'card' && !CARD_IDS.includes(a)) bad(`card "${a}" may not be named yet`);
     if (op === 'cards') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'tier', 'type', 'school', 'title'])) bad('unknown key'); if (a && a.school && !['open', 'any'].includes(a.school)) bad('school ids may not be named yet'); }
     if (op === 'remove') { if (!a || !isInt(a.n) || a.n < 1 || ![false, true, 'only'].includes(a.burden)) bad('needs { n, burden: false | true | "only" }'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'burden', 'type'])) bad('unknown key'); found.needsThing = true; }
-    if (op === 'upgrade') { if (!a || !isInt(a.n) || a.n < 1) bad('needs n'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'random', 'type'])) bad('unknown key'); }
+    if (op === 'upgrade') { if (!a || !isInt(a.n) || a.n < 1) bad('needs n'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'random', 'type', 'ed'])) bad('unknown key'); }
+    if (op === 'edition' && (!a || !isInt(a.n) || a.n < 1 || !onlyKeys(a, ['n']))) bad('needs n and nothing else');
     if (op === 'burden' && !(BURDENS.includes(a) && isInt(b) && b > 0)) bad('needs a burden id and a count');
     if (op === 'mend' && !((BURDENS.includes(a) || a === 'any') && ((isInt(b) && b > 0) || b === 'all'))) bad('needs a burden id or "any", and a count or "all"');
     if (op === 'gear') bad('a named piece of gear: use gears');
-    if (op === 'gears') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.slot && !SLOTS.includes(a.slot)) bad(`unknown slot "${a.slot}"`); if (!onlyKeys(a, ['n', 'tier', 'slot', 'title'])) bad('unknown key'); }
+    if (op === 'gears') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.slot && !SLOTS.includes(a.slot)) bad(`unknown slot "${a.slot}"`); if (!onlyKeys(a, ['n', 'tier', 'slot', 'title', 'pair'])) bad('unknown key'); }
     if (op === 'follower' && !FOLLOWERS.includes(a)) bad(`follower "${a}" may not be named yet`);
     if (op === 'dismiss') found.needsThing = true;
     if ((op === 'trait' || op === 'untrait') && !TRAITS.includes(a)) bad(`unknown trait "${a}"`);
@@ -146,7 +149,7 @@ const PLAYED = EVENTS.filter(e => !e.wants);    // run.js keeps anything that ca
 for (const f of BUILD) matrix[f] = { door: { early: 0, mid: 0, late: 0 }, unknown: { early: 0, mid: 0, late: 0 } };
 for (const e of EVENTS) { const where = e.id || '(no id)';
   if (!e.id || !/^[a-z0-9-]+$/.test(e.id)) err(where, 'bad id'); if (ids.has(e.id)) err(where, 'duplicate id'); ids.add(e.id);
-  if (!onlyKeys(e, ['id', 'group', 'name', 'fits', 'depth', 'tier', 'who', 'art', 'line', 'hint', 'behind', 'text', 'options', 'from', 'later', 'wants'])) err(where, `unknown key in ${JSON.stringify(Object.keys(e))}`);
+  if (!onlyKeys(e, ['id', 'group', 'name', 'fits', 'depth', 'tier', 'who', 'art', 'line', 'hint', 'behind', 'text', 'options', 'from', 'later', 'wants', 'recalls'])) err(where, `unknown key in ${JSON.stringify(Object.keys(e))}`);
   if (!['door', 'unknown'].includes(e.group)) err(where, `unknown group "${e.group}"`);
   checkText(where, 'name', e.name, { max: 48 }); checkText(where, 'line', e.line, { max: 120 }); checkText(where, 'hint', e.hint, { noDigits: true, max: 120 }); checkText(where, 'behind', e.behind, { max: 240 }); checkText(where, 'text', e.text, { max: e.group === 'unknown' ? 300 : 220 });
   // nothing shows the line of an unknown before it is met, so its scene must open with it
@@ -160,6 +163,9 @@ for (const e of EVENTS) { const where = e.id || '(no id)';
   if (e.wants) wants.push(`${e.id}: ${e.wants}`); if (e.later) later.push(`${e.id}: ${e.later}`);
   const found = {}; let always = 0, sheet = false, foul = false;
   if (!Array.isArray(e.options) || e.options.length < 2) err(where, 'fewer than two options');
+  // EXPANSION 3A begin: `recalls`, the other words and options of an event for a run that remembers an enemy (run.js, recalled)
+  for (const r of e.recalls || []) { const at = `${where} (${r.how} ${r.who})`; if (!onlyKeys(r, ['how', 'who', 'text', 'options']) || !['slain', 'spared', 'away', 'outlasted'].includes(r.how) || !(['living', 'beast', 'lord'].includes(r.who) || FOE_IDS.includes(r.who))) err(at, 'recalls needs { how, who, text, options }'); checkText(at, 'text', r.text, { max: 400 }); if ((r.options || []).length < 2) err(at, 'fewer than two options'); if (!(r.options || []).map((o, i) => checkOption(`${at} > ${i + 1} "${o.label}"`, o)).some(x => x.always)) err(at, 'no option that is always possible'); }
+  // EXPANSION 3A end
   (e.options || []).forEach((o, i) => { const r = checkOption(`${where} > ${i + 1} "${(o && o.label) || '?'}"`, o); if (r.always) always++; if (r.sheet) sheet = true; if (o && o.foul) foul = true; for (const k of Object.keys(r.found)) found[k] = (found[k] || 0) + (r.found[k] === true ? 1 : r.found[k]); });
   if (!always) err(where, 'no option that is always possible');
   if (e.wants) continue;                         // checked, but not counted: it is not in the game yet
@@ -228,6 +234,7 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
       } catch (x) { err(at, `the engine throws: ${x.message.split('\n')[0]}`); return; } }
     (function picks(fx) { for (const x of fx || []) { if (x[0] === 'pick') take(e, x[1], at + ' > pick'); if (x[0] === 'chance') { picks(x[2]); picks(x[3]); } if (x[0] === 'test') { picks(x[3]); picks(x[4]); } } })(o.fx); }); }
   for (const e of EVENTS) take(e, e.options, e.id);
+  for (const e of EVENTS) for (const r of e.recalls || []) take(e, r.options, `${e.id} (${r.how} ${r.who})`);   // EXPANSION 3A
   // a beggar must still have a way through every event: no coin, no Nerve, 1 Body, nothing on the sheet, and sworn to do nothing foul
   for (const e of PLAYED) { seed++; try { const S = stand(e, e.options, {}, false), m = S.me; m.traits.push('oathbound'); R.refresh(S); m.body = 1; m.nerve = 0; m.coin = 0;
       const open = e.options.map((o, j) => j).filter(j => !R.lack(S, e.options[j])); if (!open.length) { err(e.id, 'a character with nothing has no option the engine allows'); continue; }

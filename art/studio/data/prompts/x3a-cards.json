@@ -1,0 +1,315 @@
+{
+ "_thread": "Expansion 3, part 1, The Long Winter (design/EXPANSION-3.md). Thirty-five cards of the player and the four of the followers. They keep the people and the things of the threads at the top of the files of their schools: the woodcutter of the Heavy school, the white surcoats of the Oath, the robes and candles of the Faith, the brown hoods of the Foul. What is new is the winter: deep snow, river ice, breath, and small fires.",
+ "card/fellit": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "a big woodcutter in a grey-brown wool hood and a sheepskin coat at the very end of a full swing, his long axe buried in the side of a tall knight in dark plate armour, who is bending over it as a trunk bends before it falls",
+  "setting": "in a wood of black pines with snow pouring down from the shaken branches, in pale blue snow light",
+  "mood": "The last stroke of many, and the whole wood feels it. Falling snow, black trunks, one bent shape of steel."
+ },
+ "card/tothebone": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "a bare-armed butcher in a brown leather apron driving a heavy cleaver down through the mailed shoulder of a man in a rust-red coat, links of mail bursting apart round the blade",
+  "setting": "in a stone hall before a broad open hearth, with orange firelight on the wall behind them",
+  "mood": "Weight first, and the edge follows it down. Orange fire on steel, and one dark red line."
+ },
+ "card/redsnow": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a line of dark red drops and deep dragging footprints running away over fresh snow, and lying across it, close to us, a long axe with a broad iron head",
+  "setting": "on a wide white slope with a dark fir wood far up at its edge, under a heavy blue-grey winter sky",
+  "mood": "He cannot get far, and he has left the way open to follow. Red on white, and a great silence."
+ },
+ "card/acrosstheice": {
+  "shot": "above",
+  "who": "two",
+  "light": "snow",
+  "subject": "a lean woman in a short grey coat running with a drawn sword over dark river ice towards a man in a rust-red coat, a star of white cracks spreading from every place her feet have touched",
+  "setting": "on a frozen river between snow-covered banks, in cold clear blue morning light on the ice",
+  "mood": "Slower would be worse. White cracks on black ice, one after another behind her."
+ },
+ "card/blowonfingers": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "two raw red hands held together before the bearded mouth of a man in a grey hood, a thick white cloud of breath rolling through the fingers",
+  "setting": "against dark fir branches loaded with snow, in pale blue winter light",
+  "mood": "They have to be able to feel the string again. White breath, red skin."
+ },
+ "card/fasterthanfear": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a narrow-faced young man in a torn green tunic lunging straight past us with a long thin sword in each hand, his eyes wide open and his teeth set",
+  "setting": "in a mountain pass under a black storm sky, with sleet driving across a band of pale yellow light",
+  "mood": "He is afraid, and he has decided to get there before it does. Sleet, and two thin grey lines of steel."
+ },
+ "card/weightofsnow": {
+  "shot": "back",
+  "who": "two",
+  "light": "snow",
+  "subject": "the bent back of an old woman in a white linen headcloth and a dark olive wool gown, her crooked stick raised, and beyond her a mounted knight in dark armour bowed deep over his saddle under a heap of snow that lies on him and on nobody else",
+  "setting": "on a brown moor where no other snow has fallen, under a yellow-grey sky",
+  "mood": "It has only snowed on one man. Dull yellow light, and a white load that grows."
+ },
+ "card/stillwarm": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "two bare hands red to the wrists held low over a dark stained cloak on the ground, steam rising round the fingers, a plain knife standing upright in the earth beside them",
+  "setting": "on frozen stubble with frost on every stalk, in low orange evening sun",
+  "mood": "The only warm thing for miles. Orange light in the steam."
+ },
+ "card/ninthcandle": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "night",
+  "subject": "nine thick wax candles in a row, eight of them burned down to low stubs and the ninth tall and white, its long flame leaning towards us like a blade",
+  "setting": "on a stone altar in a dark chapel at night, with a black window behind and frost on its bars, lit by that one flame",
+  "mood": "Eight were for the prayer. The ninth is for something else. One long gold flame in a cold dark room."
+ },
+ "card/sititout": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a broad grey-haired woman in a thick brown fur coat sitting with folded arms and shut eyes, her back leaning hard against a plank door that is bent inwards by the wind, snow blowing in at its edges",
+  "setting": "in a low log hut, in the red light of a small fire on the floor before her",
+  "mood": "She has sat out worse. Red firelight, white snow at the cracks of the door."
+ },
+ "card/theiceholds": {
+  "shot": "below",
+  "who": "two",
+  "light": "snow",
+  "subject": "a stocky man in a quilted linen coat standing with legs apart under a wooden shield that is white and thick with ice, and a great iron hammer thrown back off its face in a burst of splinters",
+  "setting": "on a frozen river under a hard pale blue winter sky",
+  "mood": "The blow was meant to break him. Ice flies, and he is still there."
+ },
+ "card/behindtheshield": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a heavy man in a dented iron hat and a rust-red hood with his whole shoulder set behind a tall flat-topped wooden shield, his other arm holding a short heavy mace back low behind him, and a spearman in grey leaning his weight against the far side",
+  "setting": "on trampled snow and mud before a timber fort, under a low lead-grey sky",
+  "mood": "He is being pushed, and he is letting them. The answer is already on its way. Dull light on a red shield."
+ },
+ "card/paidbackinfull": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a broad man in a battered shirt of mail, his wooden shield split almost through, stepping forward with a long-handled hammer swung over his head, and four paces before him a knight in dark plate stumbling back with a broken sword",
+  "setting": "on a snow-covered field with torn banners lying flat, under a deep red dusk sky",
+  "mood": "Everything he has taken goes into this one. Red dusk, black iron."
+ },
+ "card/hazelhound": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a tall lean smoke-grey hound standing over a line of dark red drops in fresh snow, head low, one forefoot lifted, looking along the line",
+  "setting": "between bare hazel stems, in pale grey winter daylight with snow on every twig",
+  "mood": "It has the scent, and it does not lose one. Grey dog, white snow, a thin red line."
+ },
+ "card/howlsatthedoor": {
+  "shot": "through",
+  "who": "many",
+  "light": "night",
+  "subject": "three people in brown and grey wool pressed against the far wall of one room, a man, a woman and an old man, all staring at a low barred door whose planks are bulging inwards",
+  "setting": "in a poor log house at night with snow driven through the cracks of the door, lit by one tallow candle on the floor",
+  "mood": "It has stopped asking to be let in. A small yellow light, and snow on the inside of the door."
+ },
+ "card/winterquarters": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "window",
+  "subject": "a dozen levy men in rust-red hoods and quilted linen coats sitting packed shoulder to shoulder in a turf hut around a small clay oven, their spears leaning together in one corner",
+  "setting": "under low black beams, in cold daylight from one small window half covered by snow",
+  "mood": "Bad food, one oven, and nobody is missing. Cold blue light from the window, warm faces."
+ },
+ "card/beatersinthewood": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dawn",
+  "subject": "a long line of farm men in brown and grey hoods walking forward through deep snow, long sticks and spears in their hands, two big rough-coated dogs pulling ahead of them",
+  "setting": "among black tree trunks, with a cold yellow dawn sky behind them",
+  "mood": "Nothing goes back through that line. Yellow light between black trunks, and breath over every head."
+ },
+ "card/bothsides": {
+  "shot": "deed",
+  "who": "many",
+  "light": "overcast",
+  "subject": "two rough-coated grey mastiffs hanging on the arms of a tall man in a torn rust-red coat, one from each side, pulling him apart like a cloth, while a dog-man in a brown hood stands behind with loose leashes",
+  "setting": "in a trampled snowy yard before a barn, under a low iron-grey sky",
+  "mood": "He can only turn to one of them. Grey fur, red cloth, dirty snow."
+ },
+ "card/standingatdawn": {
+  "shot": "below",
+  "who": "many",
+  "light": "dawn",
+  "subject": "one knight in a torn white surcoat over mail standing upright in snow to his knees, both hands on the long sword before his chest, and round him in a ring the snowed-over shapes of fallen men",
+  "setting": "before a dark stone gatehouse, under a pale gold dawn sky",
+  "mood": "They came again and again. He is where he said he would be. Pale gold on a white surcoat."
+ },
+ "card/smokehole": {
+  "shot": "through",
+  "who": "two",
+  "light": "fire",
+  "subject": "a thin man in a dark brown hood dropping feet first out of a square smoke-hole in a turf roof, a short knife in each hand, and under him a big man asleep on his back beside the hearth",
+  "setting": "in a smoky hut at night, lit from below by red embers",
+  "mood": "Nobody ever bars the roof. Red embers, blue smoke, two short knives."
+ },
+ "card/shortestday": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a red winter sun standing half sunk behind a line of black hills over a white plain, with the shadows of a few bare trees reaching all the way to our feet",
+  "setting": "over deep untouched snow, in low red sun under a dark violet sky",
+  "mood": "The day is over before anybody has started. One red half circle, and long blue shadows."
+ },
+ "card/timetheswing": {
+  "shot": "deed",
+  "who": "two",
+  "light": "clear",
+  "subject": "a big woodcutter in a grey-brown wool hood and a sheepskin coat with his long axe held back over his shoulder, quite still, watching a thin man in a yellow coat, sword in hand, who has just stretched out too far past him",
+  "setting": "on a hard frozen pond with white banks, under a clear deep blue sky",
+  "mood": "One more step. That one. Hard sun on ice, and a held breath."
+ },
+ "card/intothegap": {
+  "shot": "back",
+  "who": "two",
+  "light": "snow",
+  "subject": "the broad back of a man in a rust-red hood, his great two-handed sword swept low behind him to the ground, and before him two shields of a wall moving apart and leaving one dark gap",
+  "setting": "in falling snow on trodden white ground, in dim grey light",
+  "mood": "It will be open for as long as it takes to swing. Snow, two shields, and the dark between them."
+ },
+ "card/stepinthesnow": {
+  "shot": "pair",
+  "who": "two",
+  "light": "clear",
+  "subject": "a slender duellist in a short black coat stretched out in one long low lunge, his thin sword level, and ten paces of untouched snow behind him with one single footprint in it, a tall man in grey bending over the point",
+  "setting": "in a walled fencing yard deep in snow, under a clear pale green winter sky",
+  "mood": "One step, and then nothing more is needed. White ground, one black line."
+ },
+ "card/handsbehind": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "an old fencing master in a long black coat buttoned to the neck, thin and upright, looking down on us with both hands folded behind his back, his sword still in its sheath at his hip",
+  "setting": "in a bare wooden hall with tall windows, in cold white winter daylight",
+  "mood": "He does not think he will need it yet. White window light on a black coat."
+ },
+ "card/finishearly": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a slim woman in a white shirt and a green waistcoat already turning away and sliding a thin sword back into its sheath, while behind her a man in a rust-red coat is still on his knees, both hands pressed to his chest",
+  "setting": "in a snowy inn yard, in low golden evening sun",
+  "mood": "She has somewhere to be. Gold light on snow, and one thin line of steel going away."
+ },
+ "card/midwinterfire": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "night",
+  "subject": "one huge fire of stacked tree trunks burning in the middle of a ring of tall standing stones, the flames higher than the stones and the snow melted black around it",
+  "setting": "on a bare white hilltop at night, under a sky full of stars",
+  "mood": "They have burned one here every winter since before there were kings. Orange on old stone, and stars."
+ },
+ "card/bankedfire": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "night",
+  "subject": "a large hand in a leather mitten pushing grey ash over a heap of glowing red embers with a flat stick, one last ember still bare",
+  "setting": "in a ring of blackened stones on snowy ground at night, lit by the embers",
+  "mood": "Covered now, and there in the morning. A little red under a lot of grey."
+ },
+ "card/furandgrease": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "a farm man rubbing white fat over his weather-burned face with a greasy thumb, wrapped to the ears in a heavy brown wolf fur, ice in his beard",
+  "setting": "before a white slope with snow blowing across it, under a pale grey sky",
+  "mood": "Ugly, stinking, and warm. Brown fur, white fat, blowing snow."
+ },
+ "card/lastofthewood": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an old man in a patched grey cloak breaking a wooden chair to pieces over his knee, two of its legs already on the small fire beside him",
+  "setting": "before the bare wall of a snowed-in hut, under a dull violet dusk sky",
+  "mood": "There were four chairs in autumn. Violet dusk, one small orange fire."
+ },
+ "card/sametracks": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "one line of deep footprints crossing a snowfield towards us, each of them trodden twice, the smaller foot set exactly inside the larger one",
+  "setting": "over a wide white field with fence posts sunk almost to their tops, under a low blue-grey sky",
+  "mood": "One man broke the way. The other one only has to follow. Blue shadows in every hole."
+ },
+ "card/thinice": {
+  "shot": "below",
+  "who": "two",
+  "light": "clear",
+  "subject": "a lean man in a short green coat with a plain sword striking downwards at a man in grey, both of them on the ice of a lake, long white cracks running out from under his front foot and dark water welling up along them",
+  "setting": "on a wide frozen lake, under a clear hard blue sky",
+  "mood": "It was a good stroke, and a bad place to stand. Hard sun, black water."
+ },
+ "card/snowedin": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a low stone hut buried in snow up to the eaves, one small window glowing yellow, and before the drift where its door should be a spear stuck upright and left behind",
+  "setting": "in a white mountain hollow, under a deep blue dusk sky",
+  "mood": "Whoever wanted to come in has gone home. Blue snow, and one warm square of light."
+ },
+ "card/ninedaysrations": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "window",
+  "subject": "nine small heaps of dried meat and hard brown bread laid out in a row on a scrubbed plank, a weathered hand with a knife resting beside the last one",
+  "setting": "on a rough table under a small window, in cold grey daylight",
+  "mood": "Counted twice. There will not be a tenth. Grey light on dry bread."
+ },
+ "card/coalinthehorn": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "night",
+  "subject": "a cow’s horn held in a thick grey mitten, its wide end stopped with green moss, a red glow and a thread of smoke at the rim",
+  "setting": "against dark snowfields at night, with a pale band of stars over them",
+  "mood": "It has come forty miles like this, and it is still alight. One red point in a blue night."
+ },
+ "card/f-the-pole": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a stout old man in a red wool cap and a patched yellow coat jabbing a long wooden pole with an iron ring at its end hard against the breastbone of a man in a green coat with a short sword",
+  "setting": "on a snowy market green with bare trees, under a pale grey sky",
+  "mood": "It kept a bear at its distance for eleven years. Yellow coat, dirty snow."
+ },
+ "card/f-the-bear": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "an enormous brown bear standing on its hind legs, an iron collar round its neck with a short end of broken chain, both forepaws hanging before its chest, looking straight past us at something behind",
+  "setting": "in a clearing of a snowy fir wood, in pale blue daylight",
+  "mood": "It has come back to the only man it knows. Brown fur, white wood, one iron ring."
+ },
+ "card/f-skinning-knife": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a strong middle-aged woman in a bloodstained leather apron, her grey braid wound round her head, pulling a short curved knife upwards with one quick turn of the wrist",
+  "setting": "before a rack of stretched hides in a dim shed, in the orange light of a fire",
+  "mood": "She has done this to larger things. Orange light on a small curved blade."
+ },
+ "card/f-the-team": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "snow",
+  "subject": "six big sled dogs with thick grey and white coats, in rope harness, leaping forward together straight at us, mouths open, snow flying up from their feet",
+  "setting": "over a white plain, under a wide pale violet morning sky",
+  "mood": "Nobody holds six dogs that have started. Flying snow and open jaws."
+ }
+}

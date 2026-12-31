@@ -27,7 +27,7 @@ const KEYWORDS = {
   hex:      { name: 'Hex', home: 'curse', re: '\\bHex\\b', rule: 'A number on the enemy. At the end of every round it loses that much Health. Guard does not stop it. Hex does not fade. Wits adds to the Hex your cards give.' },
   weakened: { name: 'Weakened', home: 'all', re: 'Weakened', rule: 'Each attack of a Weakened enemy loses 6, and more with Wits. The Mindless cannot be Weakened.' },
   bleed:    { name: 'Bleed', home: 'bleed', re: '\\bBleed\\b|bleeding|bleeds', rule: 'A number on the enemy. Each time it plays an attack card it first loses Health equal to its Bleed, and its Bleed is then halved, rounding down. If that fells it, the blow never lands. Guard does not stop it. The Dead do not bleed.' },
-  fear:     { name: 'Fear', home: 'fear', re: '\\bFear\\b', rule: 'A number on the enemy. It breaks at 1 more Health for each Fear on it, never above two thirds of its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none.' },
+  fear:     { name: 'Fear', home: 'fear', re: '\\bFear\\b', rule: 'A number on the enemy. It breaks at 1 more Health for each Fear on it, never above 60% of its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none.' },
   spoil:    { name: 'Spoil', home: 'heavy', re: 'Spoil|winding up|Wind-up', rule: 'A wind-up card shows a number. Take that much from the enemy’s Health in the round it winds up, and the card it was preparing is never played.' },
   goad:     { name: 'Goad', home: 'tempo', re: '\\bGoad', rule: 'One card the enemy shows that does not attack gives way to the next attack card in the enemy’s deck, or to an attack card the enemy has at hand if the deck holds none. A drawn card gives way first, then the chosen card. The Mindless cannot be goaded.' },
   backstab: { name: 'Backstab', home: 'all', re: '\\bBackstab\\b', rule: 'A Backstab effect happens only if the target has no Guard just before the attack. On the enemy’s cards the target is you.' },
@@ -715,7 +715,7 @@ x('bleed', 'walkitdown', 'Walk It Down', 'trick', 3, 1, 'Lasting. At the end of 
 // ---- FEAR -----------------------------------------------------------------------------------------------------------
 school('fear', { name: 'The Terror', attr: 'presence', keyword: 'fear', first: 'fear',
   line: 'Cards that put Fear on the enemy, so that the enemy breaks at higher Health.',
-  plays: 'Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to two thirds of the Health the enemy started with. From that point on the enemy does everything by half and tries to get away, and Fear raises the chance that it does. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply.',
+  plays: 'Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to 60% of the Health the enemy started with. From that point on the enemy does everything by half and tries to get away, and Fear raises the chance that it does. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply.',
   beats: 'Weak against: the Dead and Fearless enemies, who take no Fear. Enemies that cannot break: Fear does not weaken those enemies, and only the cards that count Fear still help. The school deals little damage of its own.',
   with: [['company', 'Presence feeds both, and a line of spears behind you is most of an argument.'], ['oath', 'Before Witnesses is Fear and an Oath at once, and Give Quarter ends what the Fear began.']],
   against: ['heavy', 'A Headsman kills at full Health. Fear moves the Health at which a man runs, and a man who is dead in three rounds never gets there.'],
@@ -1480,7 +1480,15 @@ const DOUBTS = [
 { const SR = typeof require === 'function' ? require('./stone-rite.js') : root.StoneRite; if (SR) SR.cards({ c, school, KEYWORDS, ORIGINS, ENGINE }); }
 // ---- The second expansion (design/cards/expansion-2.js): its keywords and 145 cards, from a file of their own ----
 { const X2 = typeof require === 'function' ? require('./expansion-2.js') : root.Expansion2; if (X2) { X2.cards({ c, KEYWORDS, ENGINE }); X2.schools(SCHOOLS); } }
+// ---- The third expansion, the repairs (design/cards/expansion-3r.js): cards nobody wanted, written anew in their old places ----
+{ const X3R = typeof require === 'function' ? require('./expansion-3r.js') : root.Expansion3R; if (X3R) X3R.cards({ c, CARDS, ORDER }); }
+{ const X3 = typeof require === 'function' ? require('./expansion-3a.js') : root.Expansion3a; if (X3) X3.cards({ c, KEYWORDS, ENGINE }); }   // EXPANSION 3A: The Long Winter
+// ---- The third expansion, part 2: The Unburied (design/cards/expansion-3b.js): 35 cards and The Relic-Carver, from a file of their own ----
+{ const X3 = typeof require === 'function' ? require('./expansion-3b.js') : root.Expansion3b; if (X3) X3.cards({ c, ORIGINS, ENGINE }); }
 
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./expansion-3c.js') : root.Expansion3c; if (X3) X3.cards({ c, ORIGINS, ENGINE }); }   // The Old Things (design/cards/expansion-3c.js): 35 cards and The Drover
+// ==== EXPANSION 3C end ====
 const api = { KEYWORDS, WORDING, RATES, SCHOOLS, CARDS, ORDER, MYTHIC_RULES, REMOVED, ALIASES, ORIGINS, REWARDS, PROCESS, DOUBTS };
 api.EXP1 = x.all;   // expansion 1: for each new card, what it meets and what it is for
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Cards = api;

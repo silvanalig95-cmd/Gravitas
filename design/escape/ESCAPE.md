@@ -65,6 +65,8 @@ chance was ever seen. How much Health is left when it breaks decides how often i
 they are the harder part of the fight, and it should be short.
 Fear raises the point to two thirds of the Health at most (it was one half).
 
+**Lowered on 30 December.** With a deck of Fear cards every enemy of a trial broke, in round 2.4 on the average. Every breaking point is now 85% of the number written with the enemy (`BREAKS` in `design/cards/tempers.js`, laid on by `play/game/data/build.js`; a last stand keeps its number), and Fear raises it to 60% of the Health at most. In the same trial (96 fights a deck) the point begins at 35% of the Health instead of 41%, a deck of Fear breaks the enemy in round 2.6 to 2.8, and a plain deck needs 4.4 rounds instead of 3.9 and loses 5.8 Health instead of 4.3.
+
 ## What an enemy you let go gives
 
 By who it is (`spare` in `tempers.js`). An enemy that bargains gives more. A gift that would bring nothing gives way to a lead, and that to a rest.

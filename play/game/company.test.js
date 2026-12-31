@@ -49,7 +49,7 @@ const siteOf = (S, test) => R.world(S).sites.find(s => s && test(s, R.dealt(S, s
 // =====================================================================================================================
 { for (const id of FOLLOWERS) { const G = D.followers[id]; ok(G && G.name && G.text && G.line && G.tier >= 0 && G.tier <= 4, `follower ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `follower ${id}: a dash or a straight apostrophe`); ok(G.line.split(/[.?!] /).length <= 4 && !/\n/.test(G.line), `follower ${id}: the line of flavour is one line`); }
   for (const id of GEAR) { const G = D.gear[id]; ok(G && G.name && G.text && G.line && R.SLOTS[G.slot] && G.slot !== R.company.MULE && G.tier >= 0 && G.tier <= 4, `gear ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `gear ${id}: a dash or a straight apostrophe`); }
-  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); eq(Object.keys(D.followers).length, 32, '32 followers in the game');
+  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); ok(Object.keys(D.followers).length >= 32, '32 followers in the game, and those of the later expansions');   // EXPANSION 3A: was exactly 32
   const all = FOLLOWERS.map(id => D.followers[id]).concat(GEAR.map(id => D.gear[id]));
   for (const G of all) { const cards = [].concat(G.card || [], G.cards || []);
     for (const c of cards) { const K = X.CARDS[c]; ok(K && K.name && K.text, `${G.id}: its card ${c} is not in the game`); ok(G.text.includes(`**${K.name}**`), `${G.id}: the text does not name its card ${K.name}`); }
@@ -100,7 +100,7 @@ const siteOf = (S, test) => R.world(S).sites.find(s => s && test(s, R.dealt(S, s
 // ---- the Pack Mule: a second piece of the Pack slot ----
 { const S = fresh(5); ok(!R.slotsOf(S).includes(R.company.MULE), 'no Mule, no slot'); join(S, 'pack-mule'); ok(R.slotsOf(S).includes(R.company.MULE), 'the Mule has a slot');
   carry(S, 'couriers-satchel'); eq(S.me.gear.pack, 'couriers-satchel', 'the first piece goes to the Pack'); eq(R.swapOf(S, 'road-book'), { old: null, slot: 'pack', moved: 'couriers-satchel' }, 'what taking a second would do');
-  carry(S, 'road-book'); eq([S.me.gear.pack, S.me.gear[R.company.MULE]], ['road-book', 'couriers-satchel'], 'the second: the first goes to the Mule'); eq(S.me.kit.errand, 4, 'what the Mule carries still counts'); eq(S.me.kit.slack, 2, 'all of it');
+  carry(S, 'road-book'); eq([S.me.gear.pack, S.me.gear[R.company.MULE]], ['road-book', 'couriers-satchel'], 'the second: the first goes to the Mule'); eq(S.me.kit.named, 8, 'what the Mule carries still counts');
   const out = carry(S, 'strongbox'); eq([S.me.gear.pack, S.me.gear[R.company.MULE]], ['strongbox', 'road-book'], 'the third: the piece on the Mule is left behind'); ok(out.some(o => o.k === 'dropped' && o.id === 'couriers-satchel'), 'and it is said');
   const o2 = duel(S, 'slain', { body: 5 }); ok(!has(S, 'pack-mule') && !has(S, 'road-book') && has(S, 'strongbox') && /leaves you, because the fight ended with your Health at 5 or less/.test(words(o2)) && /Road-Book goes with The Pack Mule/.test(words(o2)), 'a fight ends at 5 Health: the Mule leaves with what it carries'); ok(!R.slotsOf(S).includes(R.company.MULE), 'and the slot is gone'); }
 { const S = fresh(5); join(S, 'pack-mule'); carry(S, 'travel-bread', 'decoy-purse'); duel(S, 'slain', { body: 6 }); ok(has(S, 'pack-mule'), 'at 6 Health the Mule stays'); }
@@ -124,6 +124,7 @@ const usualOf = id => Object.fromEntries(D.services[id].offers.filter(o => o.lab
   const S = fresh(9); quiet(S); R.open(S, { service: 'armourer' }); const raw = S.modal.offers, j = R.offersOf(S).findIndex(o => o.ware === 'gear'), k = R.offersOf(S).findIndex(o => !o.ware && o.price); ok(j >= 0 && k >= 0, 'an armourer sells gear and something else'); const p = R.offersOf(S)[j].price, q = R.offersOf(S)[k].price; quiet(S); join(S, 'pedlar'); R.open(S, { service: 'armourer', offers: raw }); eq(R.offersOf(S)[j].price, Math.ceil(p * .8), 'gear costs 20 in 100 less with The Pedlar'); eq(R.offersOf(S)[k].price, q, 'and nothing else does');
   quiet(S); join(S, 'pedlar'); carry(S, 'fen-pattens'); const c = S.me.coin, out = carry(S, 'gilt-spurs'); eq(S.me.coin, c + Math.floor(R.gearPrice('fen-pattens') / 2), 'he pays half the price of the old piece'); ok(/buys Fen Pattens from you/.test(words(out)), 'and it is said'); }
 
+R.LAWS.second = 'none';   // EXPANSION 3R: what followers and gear add is counted here under the first laws. The second ones are played in x3r.test.js
 // ---- the terms of a fight ----
 const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Object.assign({ lvl: 0 }, o)), 'no fight'); const t = S.fight.terms || {}, f = S.fight.foe; return { t, f, F: S.fight }; };
 { const S = fresh(10), base = termsOf(S).f; quiet(S); join(S, 'cunning-woman'); const a = termsOf(S); eq(a.f.hex, (base.hex || 0) + 4, 'The Cunning Woman: every enemy starts with 4 Hex'); }
@@ -181,6 +182,7 @@ const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Obj
     duel(S, 'slain', { foe, kind: 'boss' }); const M = sheet(S, M => M.kind === 'gear' && M.ids.length === 1 && M.ids[0] === id); ok(M && /^Only /.test(M.title), `${id} is left by ${foe}, slain`); upTo(S, X => X === M); R.takeGear(S, 0); clear(S); ok(has(S, id), 'and can be taken'); duel(S, 'slain', { foe, kind: 'boss' }); ok(!sheet(S, M => M.kind === 'gear' && M.ids.includes(id)), 'once in a run'); }
   const S = fresh(26); duel(S, 'slain', { foe: 'palerider', kind: 'boss' }); const M = upTo(S, M => M.kind === 'event' && M.title === 'The Pale Horse'); ok(M && /may join you as a follower/.test(M.text), 'The Pale Horse stays where the Pale Rider fell'); R.choose(S, 0); clear(S); ok(has(S, 'pale-horse'), 'and joins'); }
 
+R.LAWS.second = 'half';
 // ---- the road ----
 { const S = fresh(27), way = (kind, days) => ({ kind, days }); eq([R.daysOf(S, way('road', 3)), R.daysOf(S, way('path', 3))], [3, 3], 'the days of a way as they are');
   carry(S, 'fen-pattens'); eq([R.daysOf(S, way('path', 3)), R.daysOf(S, way('ford', 2)), R.daysOf(S, way('pass', 2)), R.daysOf(S, way('road', 3)), R.daysOf(S, way('ferry', 3)), R.daysOf(S, way('path', 1))], [2, 1, 1, 3, 3, 1], 'Fen Pattens: a path, a ford or a pass of 2 days or more is 1 day shorter');
@@ -212,8 +214,11 @@ const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Obj
     const others = R.world(S).sites.filter(s => s.kind === 'town' && s.id !== t.id && !R.dealt(S, s.id).event).slice(0, 3); for (const o of others) { quiet(S); R.jump(S, o.id, true); clear(S); } if (others.length === 3) { ok(S.me.deck.find(c => c.id === 'f-quick-fingers').up, 'after the 4th such place Quick Fingers is upgraded'); done = true; } } ok(done, 'four towns without an event were found'); }
 { // doors
   const S0 = fresh(1), s = siteOf(S0, (s, d) => s.kind === 'event' && d && d.doors); if (s) { const S = fresh(1); R.jump(S, s.id, true); const M = S.modal; if (M && M.kind === 'doors') { ok(!M.reveal, 'doors are shut'); const T = fresh(1); join(T, 'runaway-novice'); R.jump(T, s.id, true); ok(T.modal && T.modal.kind === 'doors' && T.modal.reveal, 'The Runaway Novice: you see what is behind every door'); } } }
-{ // errands
-  const S = fresh(40); carry(S, 'couriers-satchel'); join(S, 'gleeman'); eq([S.me.kit.errand, S.me.kit.slack], [10, 2], 'the Courier’s Satchel and The Gleeman: 10 coin more for a promise kept, 2 days more for each promise'); }
+{ // Favour that rises
+  const S = fresh(40); carry(S, 'couriers-satchel'); join(S, 'gleeman'); eq(S.me.kit.named, 16, 'the Courier’s Satchel and The Gleeman: 16 coin when your Favour with a realm rises');
+  const at = R.world(S).sites.find(s => s.realm >= 0 && s.kind === 'town'); S.map.at = at.id; S.me.nerve = 1; let k = 0;
+  const rise = () => { const id = 'n' + k++; S.map.errands.push({ id, kind: 'word', by: at.id, realm: at.realm, to: at.id, land: at.land, days: 1, lvl: 0, coin: 0, tier: 0, took: 0, last: null }); S.me.deck.push({ id: R.ERRANDS.card, errand: id }); R.apply(S, [['errand', 'keep', id]], []); quiet(S); };
+  const coin = S.me.coin; rise(); eq([S.map.favour[at.realm], S.me.coin - coin, S.me.nerve], [1, 16, 2], 'the coin comes, and the song gives 1 Nerve'); S.map.favour[at.realm] = 3; const c2 = S.me.coin; rise(); eq(S.me.coin, c2, 'where it cannot rise, nothing is paid'); }
 
 // ---- every sheet these rules lay can be read and played to its end, and a run with all of it saves and loads ----
 { const S = fresh(41); join(S, 'plague-doctor', 'journeyman-smith', 'hungry-child'); carry(S, 'torc-of-the-ring-giver', 'the-red-ledger'); for (let i = 0; i < 12; i++) { duel(S, 'slain'); for (let n = 0; S.modal && n < 30; n++) { const M = S.modal; if (M.kind === 'event') { for (const o of M.options) ok(Array.isArray(R.gives(S, o)), 'an option cannot be read'); } clear(S, X => X !== M); if (S.modal === M) clear(S); } const T = R.tidy(JSON.parse(JSON.stringify(S))); eq(JSON.parse(JSON.stringify(T.me)), JSON.parse(JSON.stringify(S.me)), 'the run saves and loads'); } ok(!S.over, 'twelve fights with wages, work, gifts, interest and a hungry child'); }

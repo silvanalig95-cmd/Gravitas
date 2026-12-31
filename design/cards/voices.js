@@ -540,9 +540,15 @@ require('./rivals.js').voices({ FOES });
 
 // ---- The pursuers (design/cards/hunters.js): what the nine who come after you say in a fight, from a file of their own ----
 require('./hunters.js').voices({ FOES });
+require('./expansion-3a.js').voices({ FOES });   // EXPANSION 3A: The Long Winter
 
 // ==== EXPANSION 3V begin: more occasions, what is said outside of a fight, and the lines out of old books, each with its original (voices-heroes.js, voices-books.js, voices-sources.js). They are added to the lines above; build.js calls it ====
 const more = (groups, heroes) => require('./voices-heroes.js').sort(FOES, groups, heroes);
 // ==== EXPANSION 3V end ====
+// ==== EXPANSION 3C begin ====
+require('./expansion-3c.js').voices({ FOES, HEROES });   // The Old Things: the eight, and The Drover
+// ==== EXPANSION 3C end ====
+// ---- The Unburied (design/cards/expansion-3b.js): the lines of its eight enemies and of The Relic-Carver, from a file of their own ----
+require('./expansion-3b.js').voices({ FOES, HEROES });
 
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES, more };

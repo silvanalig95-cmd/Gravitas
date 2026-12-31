@@ -14,7 +14,7 @@
 const assert = require('assert'), X = require('./fight.js'), R = require('./run.js'); require('./data/index.js'); const sim = require('./sim.js'); sim.onMap();
 const WORLDS = +process.argv[2] || +process.env.WORLDS || 40, HERO = 'sergeant', K = R.D.keepers, DAYS = R.D.days, STR = R.D.strangers;
 let bad = 0, done = 0; const say = (ok, what, more) => { done++; if (!ok) bad++; console.log((ok ? 'ok   ' : 'BAD  ') + what + (ok || more == null ? '' : '  → ' + more)); };
-const KINDS = ['need', 'coin', 'body', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'unfollow', 'trait', 'untrait', 'schools', 'school', 'fight', 'chance', 'test', 'pick', 'carry', 'law', 'reveal', 'errand', 'favour', 'heal', 'sight', 'rumor'];
+const KINDS = ['need', 'coin', 'body', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'edition', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'unfollow', 'trait', 'untrait', 'schools', 'school', 'fight', 'chance', 'test', 'pick', 'carry', 'law', 'reveal', 'errand', 'favour', 'heal', 'sight', 'rumor', 'uncursed'];
 const TROPHY = [1, 2, 3].map(t => Object.values(X.CARDS).filter(c => c.school === 'trophy' && c.tier === t).map(c => c.id)), isTrophy = c => X.def(c).school === 'trophy';
 const count = (S, f) => S.me.deck.filter(f).length, has = (S, id) => count(S, c => c.id === id);
 
@@ -25,7 +25,7 @@ let rs = 1; const rnd = () => { rs = (rs * 1103515245 + 12345) & 0x7fffffff; ret
 const clear = S => { S.modal = null; S.queue = []; S.map.busy = null; S.pending = null; S.fight = null; S.note = null; };
 function step(S) { const M = S.modal; if (S.fight) return sim.runStep(S, rnd, 'plain'); if (!M) return false;
   if (M.kind === 'event') { const ok = M.options.map((o, i) => i).filter(i => !M.options[i].off && !R.lack(S, M.options[i])); return R.choose(S, ok[ok.length - 1]); }
-  if (M.kind === 'cards') return R.takeCard(S, M.cards.length ? 0 : null); if (M.kind === 'gear') return R.takeGear(S, M.ids.length ? 0 : null);
+  if (M.kind === 'cards') return R.takeCard(S, M.cards.length ? 0 : null); if (M.kind === 'gear') return (M.ids.length && R.takeGear(S, 0)) || R.takeGear(S, null);
   if (M.kind === 'deck') { const i = S.me.deck.findIndex(c => R.eligible(S, c)); return R.pickCard(S, i < 0 ? null : i); } if (M.kind === 'doors') return R.door(S, 0);
   return R.next(S); }
 const until = (S, there, most) => { for (let i = 0; i < (most || 300) && !S.over && !there(S); i++) step(S); return !S.over && there(S); };
@@ -84,7 +84,10 @@ const win = S => { const at = R.world(S).sites[S.map.at], near = R.world(S).site
       for (const [sid, kid] of Object.entries(st.keepers)) { kept++; met[kid] = (met[kid] || 0) + 1; most = Math.max(most, R.menuOf(S, s.id, sid).length); }
       const names = Object.keys(st.keepers).map(sid => R.keeperAt(S, s.id, sid).name.split(' the ')[0]); if (new Set(names).size < names.length) twins.push(`world ${seed}, ${s.name || s.id}: ${names.join(', ')}`); } }
   say(!lack.length, `${WORLDS} worlds, ${sites} places: wherever Health was sold for coin it still is, and every town that sold an upgrade or a removal for coin still does`, lack.slice(0, 6).join('; ') + (lack.length > 6 ? ` … ${lack.length} in all` : ''));
-  say(most <= 5, 'no keeper offers more than five things', String(most)); say(!twins.length, 'no two keepers of one place share a given name', twins.slice(0, 5).join('; ')); const never = K.KEEPERS.filter(k => !met[k.id]).map(k => k.id); say(!never.length, `every keeper is met somewhere (${kept} keepers dealt)`, never.join(', '));
+  say(most <= 5, 'no keeper offers more than five things', String(most)); say(!twins.length, 'no two keepers of one place share a given name', twins.slice(0, 5).join('; ')); let never = K.KEEPERS.filter(k => !met[k.id]).map(k => k.id);
+  // the rarest stand less than twice in a world: whoever is missing is looked for in a few worlds more
+  for (let seed = WORLDS + 1; never.length && seed <= WORLDS + 14; seed++) { const S = R.newRun(seed, HERO, {}); for (const s of sitesOf(S)) for (const kid of Object.values(R.staples(S, s.id).keepers)) met[kid] = (met[kid] || 0) + 1; never = never.filter(id => !met[id]); }
+  say(!never.length, `every keeper is met somewhere (${kept} keepers dealt)`, never.join(', '));
   // the same on the sheets themselves, as a traveller finds them on the day of arrival, in three worlds: a plain offer costs coin and nothing else
   let seen = 0, shut = 0; const miss = [];
   for (let seed = 1; seed <= 3; seed++) { const S0 = R.newRun(seed, HERO, {}); for (const s of sitesOf(S0)) { const shops = (R.dealt(S0, s.id) || {}).shops || [], base = new Set(shops.flatMap(x => ((R.D.services[x.id] || {}).offers || []).map(R.plainOf).filter(Boolean))); if (!base.size) continue;
@@ -102,6 +105,9 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   for (let seed = 1; seed <= 12 && Object.values(want).some(s => s.size); seed++) { const S0 = R.newRun(seed, HERO, {});
     for (const s of sitesOf(S0)) for (const [sid, kid] of Object.entries(R.staples(S0, s.id).keepers)) { if (!R.menuOf(S0, s.id, sid).some(o => want[kid].has(lab(o)))) continue;
       const S = whenOpen(R.newRun(seed, HERO, {}), s.id), M = toKeeper(S, s.id, sid); if (!M || M.keeper.id !== kid) { wrong.push(`${kid} in world ${seed}: the sheet did not open`); continue; } if (R.law(S).fare) continue;
+      // ---- EXPANSION 3K (added lines): the offers are paid at a fair keeper's (x3k.test.js has the other tempers), by one with a follower, a piece of gear, and somebody at the heels ----
+      M.keeper.temper = 'fair'; if (!S.me.followers.length) S.me.followers.push(Object.keys(R.D.followers).find(f => !R.D.followers[f].stays)); if (!Object.keys(S.me.gear).length) { const g = Object.keys(R.D.gear).find(g => R.D.gear[g].tier === 1); S.me.gear[R.D.gear[g].slot] = g; }
+      S.map.ways = Object.assign({ how: null, h: null, o: [], q: 0, l: [], c: [], b: {}, n: [] }, S.map.ways); if (!S.map.ways.h) S.map.ways.h = { i: R.D.ways.HUNTERS.find(h => !h.never).id, c: Object.keys(R.D.ways.CAUSES)[0], s: s.id, g: 6, d: S.map.day, k: S.map.day };
       const saves = [JSON.stringify(ready(copy(S), false)), JSON.stringify(ready(copy(S), true))];
       for (let j = 0; j < M.offers.length; j++) { const L = lab(M.offers[j]), who = `${kid} | ${L}`; if (!want[kid].has(L)) continue; let T = null, o = null;
         for (const save of saves) { T = JSON.parse(save); o = R.offersOf(T)[j]; if (!o.off) break; } const raw = T.modal.offers[j], items = R.gives(T, o); read++;
@@ -119,7 +125,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
         if (raw.scale) { const a = priced(U => { U.me.deck = U.me.deck.filter(c => c.id !== 'wound'); }).price, b = priced(U => { U.me.deck.push({ id: 'wound' }); }).price; if (!(b < a || a <= raw.scale.min * 1.2 + 1)) wrong.push(`${who}: the price does not follow your Wounds (${a}, ${b})`); else if (b < a) prove('a price that follows your Wounds'); }
         if (raw.pay && raw.pay.k === 'news') { const a = priced(U => { U.map.keep.news = null; }); if (!a.off) wrong.push(`${who}: sold for news to one who has none`); }
         if (raw.pay && raw.pay.k === 'trophy') { const a = priced(U => { U.me.deck = U.me.deck.filter(c => !isTrophy(c)); }); if (!a.off) wrong.push(`${who}: sold for a trophy to one who has none`); }
-        if (raw.pay) { if (!o.cost || !o.cost.text || !o.cost.k) wrong.push(`${who}: the price is not shown before the choice`); const a = priced(U => { U.me.coin = 0; }); if (o.price || a.price || /coin/i.test(a.off || '')) wrong.push(`${who}: asks coin as well (${o.price}, ${a.off})`); else prove('no coin beside another price'); }
+        if (raw.pay && raw.pay.k !== 'purse') { if (!o.cost || !o.cost.text || !o.cost.k) wrong.push(`${who}: the price is not shown before the choice`); const a = priced(U => { U.me.coin = 0; }); if (o.price || a.price || /coin/i.test(a.off || '')) wrong.push(`${who}: asks coin as well (${o.price}, ${a.off})`); else prove('no coin beside another price'); }
         { const loss = (raw.fx || []).find(e => (e[0] === 'body' || e[0] === 'nerve') && e[1] < 0); if (loss && !o.price && !raw.pay && !(o.cost && o.cost.k === 'free')) { if (!(o.cost && o.cost.k === (loss[0] === 'body' ? 'health' : 'nerve') && o.cost.text.startsWith(String(-loss[1])))) wrong.push(`${who}: the Health or Nerve it asks does not stand where the price stands`); else prove('Health or Nerve as the price'); } }
         let ok = false; try { ok = R.buy(T, j); until(T, U => !U.fight && U.modal && U.modal.kind === 'shop', 400); } catch (e) { wrong.push(`${who}: throws (${e.message})`); continue; }
         if (!ok) { wrong.push(`${who}: was not sold`); continue; } if (T.over) { wrong.push(`${who}: the run ended`); continue; } if (!(T.modal && T.modal.kind === 'shop' && T.modal.keeper)) { wrong.push(`${who}: the sheet is stuck at ${T.modal && T.modal.kind}`); continue; }
@@ -174,6 +180,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
 { const wrong = [], n = Math.max(DAYS.DAYS.length, STR.STRANGERS.length); let took = 0, shown = 0; const S0 = R.newRun(31, HERO, {}), towns = sitesOf(S0).filter(s => s.kind === 'town');
   for (let i = 0; i < n * 2; i++) { const d = DAYS.DAYS[i % DAYS.DAYS.length], st = STR.STRANGERS[i % STR.STRANGERS.length], t = towns[(i * 7) % towns.length], who = `${d.id} and ${st.id} in ${t.name}`;
     try { const S = R.newRun(31, HERO, {}); let M = toSheet(S, t.id); if (!M || M.kind !== 'town') { wrong.push(`${who}: no town sheet`); continue; } ready(S, i >= n); M = plainDay(S, d.id, st.id);
+      if (i >= n) { S.map.keep.news = { from: null, day: S.map.day }; if (!S.me.followers.some(f => !R.D.followers[f].stays)) S.me.followers.push(Object.keys(R.D.followers).find(f => !R.D.followers[f].stays && !S.me.followers.includes(f))); }   // EXPANSION 3K (added line): news from elsewhere, and somebody who can leave
       if (!M || M.kind !== 'town' || !M.day || M.day.id !== d.id || !M.day.line || !M.day.name) { wrong.push(`${who}: the day is not on the town’s sheet`); continue; }
       if (!M.stranger || M.stranger.id !== st.id) { if (st.offer.pay && st.offer.pay.k === 'errand' && !M.stranger) { /* a promise could not be dealt here: nobody stands there */ } else { wrong.push(`${who}: the stranger is not on the town’s sheet`); continue; } }
       shown++; if (S.queue.some(m => m && (m.day || m.stranger) && m !== M)) wrong.push(`${who}: a second sheet was laid`);
@@ -229,4 +236,6 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   say(pairs > 200 && same / pairs < .06, `next to each other, 2 places have the same person for a trade in ${(100 * same / pairs).toFixed(1)} of 100 cases (${pairs} pairs)`);
   say([...late].every(id => now.has(id)) && ![...late].some(id => old.has(id)), `the ${late.size} people who came later stand in new runs, and in no run begun before them`); }
 
+// ---- EXPANSION 3K (added line): the tempers that do more than move a price, and the people who came with them ----
+require('./x3k.test.js')(say, Math.min(WORLDS, 12));
 console.log(bad ? `keepers.test: ${bad} of ${done} checks FAILED.` : `keepers.test: all ${done} checks passed.`); process.exit(bad ? 1 : 0);

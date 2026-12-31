@@ -94,6 +94,9 @@ const CAUSES = {
 // enemies nobody comes for: beasts, the dead, and what never was a person
 const UNMOURNED = ['the-pack', 'hart', 'weirthing', 'icebell', 'knocker', 'stonebull', 'boar', 'crows', 'lampreys', 'ratking', 'wychelm', 'fenlights', 'famine', 'palerider', 'mirror', 'weepingsaint', 'mute', 'choirbelow', 'yearking'];
 
+// ==== EXPANSION 3C begin ====
+UNMOURNED.push('welldrinker', 'secondshadow', 'countedstone', 'crossbride', 'fielddoor', 'nightmill');   // The Old Things
+// ==== EXPANSION 3C end ====
 // enemies the church does not forget
 const CLOTH = ['flagellants', 'confessor', 'falsepilgrim'];
 

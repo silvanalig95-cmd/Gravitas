@@ -43,6 +43,7 @@ const each = (group, list, fields) => { for (const [id, o] of list) for (const f
 each('foes', Object.entries(DATA.foes), ['habit', 'twist', 'plays', 'rule', 'yields']);
 each('schools', Object.entries(DATA.schools), ['plays', 'beats', 'rule']);
 each('heroes', Object.entries(DATA.heroes), ['hard', 'plays']);
+each('places', Object.entries(DATA.places).filter(([, p]) => p.second).map(([k, p]) => [k + ' (second law)', p.second]), ['law', 'twist', 'hint', 'lawShort', 'lawFight', 'twistFight']);   // EXPANSION 3R (added line)
 each('places', Object.entries(DATA.places), ['law', 'twist', 'hint', 'lawShort', 'lawFight', 'twistFight', 'twistFightElse', o => (o.locations || []).map((l, i) => ['locations[' + i + '].holds', l.holds])]);
 each('services', Object.entries(DATA.services), [o => (o.offers || []).map((x, i) => ['offers[' + i + '].text', x.text])]);
 each('gear', Object.entries(DATA.gear), ['text']); each('followers', Object.entries(DATA.followers), ['text', 'later']); each('traits', Object.entries(DATA.traits), ['text']);
@@ -79,6 +80,10 @@ if (DATA.deaths) { const Q = DATA.deaths, deep = (o, p) => Object.entries(o).fla
 if (DATA.work) { const Q = DATA.work, deep = (o, p) => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? (['icon', 'hue'].includes(k) ? [] : [[p + k, v]]) : v && typeof v === 'object' ? deep(v, p + k + '.') : []);
   each('work', Object.entries(Q.KINDS), ['name', 'short', 'line', 'did', 'out']); each('work', Object.entries(Q.CAMP), ['name', 'line']); each('work', Object.entries(Q.WHO), ['no']); each('work', [['said', Q.SAID], ['ask', Q.ASK], ['call', Q.CALL]], [o => deep(o, '')]); }
 // ---- end of THE WORK ----
+// ==== EXPANSION 3O begin: the Ordeals (data/stories/). Their form has a check of its own: check-stories.js ====
+if (DATA.stories) { JSON.stringify(DATA.stories, (k, v) => { if (k === 'fight' && v && v.name) names.add(v.name.toLowerCase()); return v; });   // an enemy that a story calls by a name of its own
+  const deep = (o, p) => Object.entries(o || {}).flatMap(([k, v]) => typeof v === 'string' ? (/(^|\.)(id|kind|hero|art|leaves|if|when|to|at|on|first|place|from|form|of|foe|fx|deck|zero)(\.|$)/.test(p + k) ? [] : [[p + k, v]]) : v && typeof v === 'object' && k !== 'fx' && k !== 'passage' && k !== 'out' && k !== 'win' && k !== 'yield' ? deep(v, p + k + '.') : []); each('ordeals', Object.entries(DATA.stories), [X => deep(X, '')]); }
+// ==== EXPANSION 3O end ====
 // ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
 { const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
   each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);

@@ -27,6 +27,15 @@
 "rights": "Public domain in the USA (Project Gutenberg)"
 },
 {
+"id": "11417",
+"short": "Lays of Marie de France",
+"title": "French Mediaeval Romances from the Lays of Marie de France",
+"by": "Marie de France, 12th c., translated by Eugene Mason, 1911",
+"url": "https://www.gutenberg.org/ebooks/11417",
+"text": "https://gutenberg.pglaf.org/cache/epub/11417/pg11417.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
 "id": "169",
 "short": "Well at the World’s End",
 "title": "The Well at the World's End: A Tale",
@@ -1538,5 +1547,41 @@
 "url": "https://sagadb.org/gunnlaugs_saga_ormstungu.en",
 "text": "",
 "rights": "Public domain in the USA: published before 1931"
+},
+{
+"id": "19361",
+"short": "The Babes in the Wood",
+"title": "The Babes in the Wood",
+"by": "a ballad of 1595, printed with pictures by Randolph Caldecott, 1879",
+"url": "https://www.gutenberg.org/ebooks/19361",
+"text": "https://www.gutenberg.org/cache/epub/19361/pg19361.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "2760",
+"short": "Celebrated Crimes",
+"title": "Celebrated Crimes",
+"by": "Alexandre Dumas",
+"url": "https://www.gutenberg.org/ebooks/2760",
+"text": "https://gutenberg.pglaf.org/cache/epub/2760/pg2760.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "50778",
+"short": "William of Malmesbury’s Chronicle",
+"title": "William of Malmesbury’s Chronicle of the Kings of England",
+"by": "translated by John Sharpe and J. A. Giles, 1847",
+"url": "https://www.gutenberg.org/ebooks/50778",
+"text": "https://gutenberg.pglaf.org/cache/epub/50778/pg50778.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "2048",
+"short": "Irving",
+"title": "The Sketch-Book of Geoffrey Crayon",
+"by": "Irving, Washington, 1783-1859",
+"url": "https://www.gutenberg.org/ebooks/2048",
+"text": "https://gutenberg.pglaf.org/cache/epub/2048/pg2048.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
 }
 ]

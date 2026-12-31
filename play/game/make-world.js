@@ -140,6 +140,11 @@ for (const [realm, ids] of Object.entries({ 'the Kingdom of Sevar': ['halberdier
   'the Barrow Realm': ['icebound', 'crows'], 'the Reaver Coast': ['kinsman'] })) HAND[14].people[realm].push(...ids);   // a realm has 7 people at most (world.test.js)
 // The Stone Rite (design/cards/stone-rite.js): the Year King holds the seat of the Wych Hursts, where the Church has shut its doors and the older crowning is back.
 HAND[14].lords.push(['yearking', ['Pendrock Tower']]);
+// ==== EXPANSION 3C begin ====
+HAND[14].lords.push(['namelender', ['Carvosse Castle']]);   // The Old Things (design/cards/expansion-3c.js): in the league that buys and sells everything
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B: The Unburied. The Steward of the Barrow-King holds a seat in the Barrow Realm, and The Bier is met in Hendreth, where nobody may be buried.
+HAND[14].lords.push(['barrowsteward', ['Hoar Holdfast']]); HAND[14].people['the Kingdom of Hendreth'].push('bier');
 // HAND written onto a continent the generator made
 const START = { ways: [3, 5], lord: 4, kinds: 3, within: 8 };   // what a start needs: so many ways out, so many moves to the nearest seat of a lord, and so many kinds of land within so many moves
 // The site where a run begins, by its land and the town near it: of the sites that meet START, the one with the shortest way from the town. Of several, the one with nearest to 4 ways out,

@@ -115,6 +115,7 @@
       case 'prepared': play('sharpen'); break; case 'windspoiled': case 'pledgebroken': play('guard-breaks'); break; case 'pledge': case 'pledgekept': play('rally'); break; case 'blessed': play('light', { gain: .6 }); break;
       case 'forbid': play('hex'); break; case 'trap': play('snatch'); break; case 'return': play('card-draw'); break;
       case 'breaks': play('foe-breaks'); break; case 'block': case 'held': play('guard-up'); break; case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
+      case 'wheel': case 'tally': case 'ajar': play('card-draw', { gain: .6 }); break; case 'swapped': play('guard-up'); break; case 'sold': play('quill'); break;   // EXPANSION 3C (added line)
       case 'low': play('low-health'); break; default: break; } }
   // gone: a broken enemy gets away, or you let it go. That it broke was heard when it broke.
   const fall = (how, gone) => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : gone ? 'steps' : 'foe-breaks'); };

@@ -15,7 +15,7 @@ const TUNE = {
   weaker: 2,                                                  // the strength a realm lacks while nobody rules it
   // a lord: the odds, the days somebody lesser holds the seat, how much weaker that one is, and in hundredths how often wardens of the realm have the seat afterwards
   lord: { war: 1 / 4, rival: .55, under: { p: 1 / 2, every: 5, first: 3, chance: .8, lasts: [7, 12], around: 20 }, stands: [13, 18], less: 1, wardens: 30, near: 1 },   // near: days of road within which nothing happens to a lord you go to
-  errand: 10,                                                 // coin more for each errand of the League, once Jorent sits alone
+  pays: 4,                                                    // coin more for each fight won on the League's land, once Jorent sits alone
   camps: 1,                                                   // camps fewer until a land of Aldricmark is at peace, once Wynflaed rules
   pardon: { price: 25, favour: 1 },                           // Favour with the See, once its chair was sold
   bounties: 2,                                                // bounties of the Reaver Coast, once the captains divided the ships: so many times as often
@@ -30,14 +30,14 @@ const RULERS = {
     next: { id: 'tavrel', name: 'King Tavrel', short: 'Tavrel', what: 'The dead king’s brother. By law, his heir.', comes: 'His brother Tavrel comes for the crown', line: 'He has his brother’s books burned in the yard, unread.', pic: 'heir-tavrel', stand: 'reaver-chief' },
     // Tavrel may be dead before his brother. Then it falls to the sister who prayed for both
     other: { id: 'tavra', name: 'Queen Tavra', short: 'Tavra', what: 'The dead king’s sister. She was an abbess.', comes: 'His sister Tavra leaves her abbey for the crown', line: 'She has her brother’s books burned, and does not ask what was in them.', pic: 'heir-tavra', stand: 'abbess' },
-    rule: { key: 'struck', name: 'The books are burned', icon: 'd-books', hue: 'gold', lines: ['Services in its towns cost you the same at any **Favour**', 'Its boards hold the same errands for you at any **Favour**', 'Nobody pays for your head there'], brief: '**Favour** with {R} changes no price, no board, and puts no price on you' },
+    rule: { key: 'struck', name: 'The books are burned', icon: 'd-books', hue: 'gold', lines: ['Services in its towns cost you the same at any **Favour**', 'Nobody pays for your head there'], brief: '**Favour** with {R} changes no price and puts no price on you' },
     peace: [0, 7], also: 'There is no more war with the Reaver Coast, and **Favour** with one no longer lowers the other' },
   1: { who: 'The Council of Valosse', dies: 'loses all but one', stays: true, gap: 4, empty: 'Twelve locks, twelve keys, and one man to turn them.', head: 'One alderman is left',
     by: { fever: 'The fever left one alderman of twelve at {c}.', siege: 'One alderman of twelve came out of the siege of {c}.', war: 'After {p} fell, eleven aldermen were put out of their chairs, and not gently.', land: 'The Council lost its own ground, and eleven aldermen did not come back to vote.', winter: 'The winter left one alderman of twelve at {c}.' },
     ill: 'Half the Council lies ill at {c}. It is the winter, and nothing else.', lay: 'Half the Council lay ill at {c}.', well: 'The aldermen are up again at {c}.',
     risk: { fever: 'The fever may leave one alderman of twelve: {p}.', siege: 'The siege may leave one alderman of twelve: {p}.', falls: 'If it falls, eleven aldermen may lose their chairs: {p}.', winter: 'The winter may leave one alderman of twelve.', land: 'The Council of Valosse has lost {l}, and may lose all but one.', mfever: 'The fever leaves one alderman of twelve', msiege: 'The siege leaves one alderman of twelve', mfalls: 'Eleven aldermen lose their chairs' },
     next: { id: 'jorent', name: 'Jorent', short: 'Jorent', what: 'The last alderman of Valosse.', comes: 'Jorent, the first alderman, sits alone', line: 'He has twelve keys, three kings’ letters, and nobody to count in front of.', pic: 'heir-jorent', stand: 'magistrate' },
-    rule: { key: 'errands', name: 'The letters go out', icon: 'd-letters', hue: 'gold', lines: ['Each errand from a board of its towns pays [{errand}] more **coin**'], brief: 'Its errands pay [{errand}] more **coin**' } },
+    rule: { key: 'pays', name: 'The letters go out', icon: 'd-letters', hue: 'gold', lines: ['Each fight you win in this realm pays [{pays}] more **coin**'], brief: 'Fights won there pay [{pays}] more **coin**' } },
   2: { who: 'Countess Kelda', gap: 12, empty: 'The garrisons eat what is there, and stand where they like.',
     by: { land: 'Countess Kelda lost {l}, and walked the wall one night too long.' },
     next: { id: 'odrek', name: 'Earl Odrek', short: 'Odrek', what: 'Her son. Twelve years old, a hostage at Dorvel.', comes: 'Her son Odrek is earl, a hostage at Dorvel', line: 'Their earl is twelve, and eats at another man’s table.', pic: 'heir-odrek', stand: 'squire' },
@@ -91,6 +91,9 @@ const PARDON = { label: 'A pardon', name: 'Buy a pardon', line: ['The clerk has 
 const UNFIT = ['dead', 'mindless', 'bodiless'];
 // who does not sit down in the seat of a lord, though the land knows them: beasts, spirits, and whoever only walks
 const NOSEAT = ['hart', 'the-pack', 'weirthing', 'icebell', 'knocker', 'hangedmen', 'wight', 'grave-bride', 'lostsoldier', 'fingerkeeper', 'greysister'];
+// ==== EXPANSION 3C begin ====
+NOSEAT.push('fielddoor', 'nightmill', 'crossbride', 'secondshadow', 'countedstone', 'welldrinker');   // The Old Things
+// ==== EXPANSION 3C end ====
 const SPARE = ['sergeant', 'halberdiers', 'bailiffs'];        // where nobody else is left
 
 const api = { TUNE, RULERS, BY, ROWS, RISK, SAID, SEAT, PARDON, UNFIT, NOSEAT, SPARE };

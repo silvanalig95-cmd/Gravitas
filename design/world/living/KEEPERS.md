@@ -18,7 +18,7 @@ is kept by one of 49 people. Who it is follows from the run's seed and the place
   **one offer nobody else has**.
 - **a want:** what the keeper takes in payment. One line on the sheet says it, with its symbol.
 - **a temper,** in one word on the sheet: **grasping** (asks 20% more coin), **fair**, or **open-handed** (asks 15% less). A keeper who is fair or
-  open-handed **knows you** on a later day once you have paid there, and asks 10% less. A grasping keeper does not.
+  open-handed **knows you** on a later day once you have paid there, and asks 10% less. A grasping keeper does not. (24 more tempers since: see "More tempers" below.)
 
 **What a keeper may take in payment.** Coin, Health and Nerve are prices the game had. These are new, and each is shown before the choice, in the
 place where the coin stands:
@@ -244,6 +244,127 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | **The Orphan** | She has followed you since the gate. She has not asked for anything yet. | *Let her come* (no coin): Costs no coin; The Hungry Child joins you as a follower | anywhere |
 | **The Chained Man** | He walks in irons he forged himself. He will tell you why, if you let him. | *Carry his chain a mile* (no coin): Costs no coin; Health -7; Maximum Health +3; Health +3 | anywhere |
 | **The Bee-Wife** | Honey for the cut, wax for the boot, and a sting for the price. | *Honey on the cut* (4 coin): Health +9 | anywhere |
+
+<!-- EXPANSION 3K begin (written from play/game/data/x3k.js) -->
+## More tempers, and the people who came with them
+
+A temper used to move a price up or down and nothing else. 24 more were added. Each has one line of rules on the keeper's sheet, and most of them
+ask something of you: come here first, come with a trophy, come wounded, take a second thing, leave today and come back tomorrow.
+
+- **Who has which.** Each keeper has two to four of these tempers that suit the person (`MOODS`), and the three old ones, which are dealt about once in
+  five times (`OLD` in `play/game/x3k.js`). The same keeper is a different person to deal with in another run. No town has two people of one temper
+  where another one fits. A temper is dealt only where it has something to act on: a smuggler sells wares, a jealous keeper has a rival in town.
+- **What the sheet shows.** The line under the name is the rule, and after it what it does to you now, with the number of now: "Now 20% less: 2 Wounds in
+  your deck." The usual price stands struck through beside the changed one. A second way to pay is one small button under the usual one.
+- **The safeguard holds.** A temper marked "can keep you from it" below is never given to whoever is the only plain door to Health at a place, or, in a
+  town, to an upgrade or a removal. The plain offer that the safeguard puts on a menu keeps its old price under every temper.
+- **Old runs** (`S.map.folk` below 3) keep the people and the three tempers they had.
+
+| Temper | The rule, as the sheet says it | Suits | |
+|---|---|---|---|
+| **Proud** | Asks 10% less. Each visit without a purchase adds 10%, 30% at most. | Widow, Guest-Master, Armourer, Bladesmith, Old Master, Fencing Master, Poor Knight, Bell-Founder, Chart-Maker, Dancing-Master | map only |
+| **Haggler** | The first thing today costs 20% more, each further one 20% less. | Leech, Quack, Barber, Ostler, Nailer, Pawnbroker, Chapman, Packwoman, Juggler, Fossor, Baker, Auctioneer, Letter-Cutter |  |
+| **In a hurry** | Sells you 1 thing a day, at half price. | Bone-Setter, Field Surgeon, Mess Sergeant, Army Smith, Hedge-Smith, Nailer, Old Headsman, Bell-Founder, Auctioneer, Sin-Eater | can keep you from it |
+| **Drinker** | The price is different every day, up to 40% less or more. | Field Surgeon, Brewster, Collector, Barrow-Digger, Old Soldier, Prize-Fighter, Cockpit-Keeper | can keep you from it; map only |
+| **Gambler** | You may toss for a thing: nothing to pay, or double. | Quack, Barber, Kitchen-Keeper, Ostler, Army Smith, Fence, Barrow-Digger, Poor Knight, Prize-Fighter, Juggler, Well-Keeper, Cockpit-Keeper, Chart-Maker, Chess-Player |  |
+| **Trusting** | Once, a Debt pays for up to 20 coin of a price. | Grey Sister, Midwife, Almoner, Widow, Hedge-Smith, Smith’s Widow, Factor, Old Soldier, Poor Knight, Parish Priest, Well-Keeper, Stone-Wife, Apothecary, Infirmarer, Copyist, Sanctuary-Keeper |  |
+| **War-Worn** | Asks 10% less for each Wound in your deck, up to 30%. | Bone-Setter, Field Surgeon, Mess Sergeant, Storekeeper, Old Soldier, Old Headsman, Fossor, Infirmarer |  |
+| **Devout** | 20% less with a Litany card in your deck, 20% more with a Foul one. | Grey Sister, Almoner, Guest-Master, Old Headsman, Parish Priest, Anchoress, Sacristan, Penitent Brother, Infirmarer, Bell-Founder, Copyist, Sanctuary-Keeper |  |
+| **Jealous** | 15% less if you buy here first today, 15% more if not. | Innkeeper, Nailer, Smith’s Widow, Collector, Factor, Fencing Master, Apothecary, Goldsmith, Chart-Maker, Chess-Player |  |
+| **Loyal** | 10% less or more for each point of your Favour here. | Ostler, Mess Sergeant, Armourer, Factor, Storekeeper, Parish Priest, Sanctuary-Keeper | can keep you from it; map only |
+| **Unimpressed** | Sells only 2 things until your Renown is 3, then everything 20% less. | Kitchen-Keeper, Bladesmith, Old Master, Fence, Fencing Master, Prize-Fighter, Cockpit-Keeper, Chess-Player | can keep you from it; map only |
+| **Covetous** | A trophy pays for up to 25 coin of a price. | Bladesmith, Pawnbroker, Collector, Poor Knight, Sacristan, Goldsmith, Sanctuary-Keeper |  |
+| **Grieving** | Gives you 1 thing for nothing. The next day somebody else works here. | Herbalist, Midwife, Widow, Relic-Monger, Bookseller, Drill Sergeant, Penitent Brother, Hermit, Stone-Wife, Sin-Eater, Letter-Cutter | can keep you from it; map only |
+| **Talkative** | Asks 15% more. With each thing you buy, 1 unknown site is shown. *On the road:* Asks 15% more. Buy something, and the hidden steps of this stretch are shown. | Herbalist, Quack, Bath-Keeper, Barber, Innkeeper, Brewster, Relic-Monger, Bookseller, Chapman, Packwoman, Juggler, Anchoress, Hermit, Chart-Maker, Dancing-Master |  |
+| **Crooked** | Asks 25% less. 1 thing here brings a Debt. Wits 3 shows which. | Quack, Kitchen-Keeper, Pawnbroker, Fence, Storekeeper, Juggler, Sacristan, Cockpit-Keeper, Auctioneer | in the Gauntlet at lone stalls only |
+| **Smuggler** | Wares are 1 rarity better. Each brings whoever is after you 1 day closer. | Army Smith, Fence, Chapman, Barrow-Digger, Packwoman | map only |
+| **Neighbourly** | Buy here, and the others in this town ask 15% less today. | Herbalist, Grey Sister, Bath-Keeper, Midwife, Brewster, Relic-Monger, Bookseller, Chapman, Drill Sergeant, Parish Priest, Anchoress, Penitent Brother, Well-Keeper, Infirmarer, Baker |  |
+| **Forgetful** | You may take each thing twice. The second time costs half. | Almoner, Guest-Master, Old Master, Storekeeper, Fossor, Apothecary, Baker, Copyist |  |
+| **Slow** | Asks 25% less. You get it after your next won fight. | Armourer, Bladesmith, Old Master, Hedge-Smith, Bell-Founder, Copyist, Letter-Cutter | can keep you from it |
+| **Rough** | 6 Health pays for up to 10 coin of a price. | Army Smith, Hedge-Smith, Nailer, Drill Sergeant, Prize-Fighter, Sin-Eater |  |
+| **Shrewd** | Asks 20% less, and 5% more for each 20 coin you carry. | Leech, Smith’s Widow, Pawnbroker, Factor, Sacristan, Apothecary, Goldsmith | can keep you from it |
+| **Snobbish** | 15% less if you wear Rare gear or better, 20% more if not. | Leech, Innkeeper, Armourer, Collector, Fencing Master, Goldsmith, Auctioneer, Dancing-Master |  |
+| **Sociable** | 10% less for each follower with you, 15% more without one. | Bath-Keeper, Innkeeper, Kitchen-Keeper, Ostler, Brewster, Mess Sergeant, Packwoman, Old Soldier, Baker, Dancing-Master, Letter-Cutter |  |
+| **Superstitious** | An even number of cards in your deck: 20% less. An odd one: 20% more. | Bone-Setter, Midwife, Widow, Barrow-Digger, Old Headsman, Hermit, Well-Keeper, Fossor, Stone-Wife, Chess-Player, Sin-Eater |  |
+
+### 14 more keepers
+
+| Keeper | Trade | Line | The offer nobody else has | Tempers |
+|---|---|---|---|---|
+| **The Apothecary** | Healer | Eat and drink with measure, and defy the doctors. He sells to everybody else. | *Three doses of poppy* (16 coin): Your next 3 fights: you start with Guard +10 | shrewd, jealous, forgetful, trusting |
+| **The Infirmarer** | Healer | A man who studies revenge keeps his own wounds green. | *A pair of hands for the ward* (1 follower): Health and Nerve up to your maximum; Removes every Wound from your deck | devout, war-worn, trusting, neighbourly |
+| **The Baker** | Rest | Many worry about flour who have bread enough. She lets you sleep by the oven. | *Bread for the road* (12 coin): After each of your next 5 won fights: Health +4 | neighbourly, haggler, forgetful, sociable |
+| **The Cockpit-Keeper** | Rest | A cock is brave on his own dunghill. He has room at the inn for people as well. | *A bet on yourself* (12 coin): You win your next fight with half your Health or more: Coin +30; Else: nothing | gambler, drinker, unimpressed, crooked |
+| **The Goldsmith** | Smith | Men may buy gold too dear. He buys it back. | *Melted down* (1 piece of gear): Coin: half the price of the piece | shrewd, snobbish, covetous, jealous |
+| **The Bell-Founder** | Smith | The bell always says what the fool is thinking. | *Two into one* (24 coin): Removes 2 cards of your choice from your deck; You may add 1 of 3 Rare cards to your deck | slow, devout, proud, in a hurry |
+| **The Copyist** | Trader | Of making many books there is no end. She has stopped looking for it. | *A fair copy* (26 coin): You get a second copy of 1 Common or Uncommon card in your deck | forgetful, slow, trusting, devout |
+| **The Chart-Maker** | Trader | Half of it she has walked. She will not say which half. | *The sheet for these parts* (14 coin): Every town and every service within 8 moves is shown on the map | talkative, proud, gambler, jealous |
+| **The Auctioneer** | Trader | If a man knew what would be dear, he would need to trade for only one year. | *The last lot* (all your coin, at least 40): You may take 1 of 3 Rare pieces of gear | haggler, in a hurry, snobbish, crooked |
+| **The Dancing-Master** | Trainer | The next time you dance, watch whom you take by the hand. | *Weight on the other foot* (12 coin): Finesse +1; 1 other attribute of your choice -1 | snobbish, talkative, proud, sociable |
+| **The Chess-Player** | Trainer | She lost once. She will show you the position. | *Mate in three* (14 coin): Your next 3 fights: you see the enemy’s cards for the next 3 rounds | unimpressed, superstitious, gambler, jealous |
+| **The Sin-Eater** | Shrine | She eats it off your chest with bread and salt. She has put on weight. | *Bread and salt* (6 coin): Health +5 for each Burden in your deck; The Burdens stay | superstitious, in a hurry, rough, grieving |
+| **The Sanctuary-Keeper** | Shrine | Nearest to the church, farthest from God. He has the key. | *He never saw you* (10 coin): Whoever is after you falls 3 days behind | devout, covetous, trusting, loyal |
+| **The Letter-Cutter** | Shrine | Gravestones tell the truth for about forty years. He charges by the letter. | *Your name on the wall* (24 coin): Renown +1 | slow, grieving, sociable, haggler |
+
+### 12 more strangers
+
+| Stranger | Line | The one offer |
+|---|---|---|
+| **The Oath-Helper** | He will swear that you were never there. For more he brings eleven friends. | *Eleven friends* (14 coin): Your Favour with this realm +2; Guilt in your deck +1 |
+| **The Surgeon’s Pupil** | He pays to look, and draws what he sees. His hands shake. | *Let him look* (no coin): Coin +6 for each Wound in your deck; The Wounds stay |
+| **The Town Gossip** | She knows who waters the ale. They all know that she knows. | *A word from her* (6 coin): Every keeper in this town asks 15% less today |
+| **The Young Heir** | Death at one door, and the heir at the other. He came in with a bottle. | *Toss him for it* (no coin): 50 in 100: your coin is doubled, by 40 at most; 50 in 100: you lose as much |
+| **The Sword-Swallower** | Nobody in the first row is eating. | *Hold the hilt for her* (no coin): With Will 3 or more: Nerve up to your maximum; With less: Dread in your deck +1 |
+| **The Wandering Scholar** | He wears yellow, knows the black art, and owes the inn for a week. | *A bout behind the inn* (no coin): With Finesse 3 or more: Upgrade 1 card of your choice; With less: Health -6 |
+| **The Marriage-Broker** | There are many fair words in the making of a marriage, and few when the dowry is paid. | *Be her rich cousin for an hour* (no coin): With Presence 3 or more: Coin +16; With less: Nerve -1 |
+| **The Poppy-Seller** | Poppy eases pain and brings on sleep. It does not say when to stop. | *A night without dreams* (5 coin): Health +20; Your next fight: you draw only 4 cards a round |
+| **The Crimp** | He asks which of your people can row. | *Sell him one of yours* (no coin): 1 follower of your choice leaves you; Coin +24; Guilt in your deck +1 |
+| **The Twice-Struck Man** | Lightning has found him twice. People do not stand next to him. | *Take his hand* (no coin): Upgrade 2 random cards; 1 random card is removed from your deck |
+| **The Mask-Maker** | She makes them from memory. | *A face for the road* (10 coin): Your next 2 fights: the enemy starts with 6 Fear |
+| **The Exile** | Many aunts, many uncles, many kin, and few friends. He asks if you have been past his house. | *Tell him how it is at home* (fresh news): You may take 1 of 2 pieces of gear for the Charm slot, Uncommon or Rare |
+
+### 10 more days of a town
+
+| Day | Line | What it does |
+|---|---|---|
+| **The prices are cried** | Counting often makes good friends. The crier reads every price aloud, and the shops hate him. | No keeper’s temper counts today. Everybody asks the usual price. |
+| **A sale by the candle** | All the winning is in the first buying. They bid until the candle is out. | The first thing you buy from a keeper of this town today costs 30% less. |
+| **Wolf heads are paid** | When the cattle come down from the hills, the wolves come down too, to earn their living. | One choice, *Show what you have killed* (a trophy): Coin +30 |
+| **Bread at the church door** | Fools make feasts, and wise men eat them. | One choice, *Stand in the line* (no coin): Health +10; If you carry 25 coin or more: Guilt in your deck +1 |
+| **A pig is on trial** | Show me the man, and I will show you the law. The pig has a lawyer. | One choice, *Speak for the pig* (no coin): With Presence 3 or more: your Favour with this realm +1; With less: Nerve -1 |
+| **The boy bishop** | A boy of ten is bishop until sunset. He has forbidden lessons. | Shrines ask 50% less today. Trainers ask 30% more. |
+| **Dark at noon** | It was dark at noon for as long as a psalm takes. The cocks crowed twice. | Shrines ask 40% more today. Everybody else asks 15% less. One choice, *Ring the bell with them* (no coin): Costs no coin; Health -3; Dread in your deck -1 |
+| **The smiths strike for a wager** | A good piece of steel is worth a penny. Today it is worth a crowd. | Smiths ask 25% less today. One choice, *Take the third hammer* (no coin): With Might 3 or more: Upgrade 1 random card; With less: Health -5 |
+| **The old company dines** | Fourteen places are laid. Five of them are taken. | One choice, *Sit with them* (no coin): Health +6 for each Wound in your deck; The Wounds stay |
+| **Two houses are out** | They have fought over a ditch since their grandfathers. The ditch is dry. | Healers ask 25% more today. One choice, *Stand between them* (no coin): Costs no coin; Health -8; Renown +1 |
+
+### Lines that people wrote
+
+| Who | The line in the game | The original | The work |
+|---|---|---|---|
+| Apothecary | Eat and drink with measure, and defy the doctors. He sells to everybody else. | Eat and drink measurely, and defie the mediciners. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Infirmarer | A man who studies revenge keeps his own wounds green. | This is certain, that a man that studieth revenge, keeps his own wounds green, which otherwise would heal, and do well. | Francis Bacon, Essays: Of Revenge (gutenberg.org/ebooks/575) |
+| Baker | Many worry about flour who have bread enough. She lets you sleep by the oven. | Many cares for meal that has baken bread enough. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Cockpit-Keeper | A cock is brave on his own dunghill. He has room at the inn for people as well. | A Cock is crouse upon his own midding. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Goldsmith | Men may buy gold too dear. He buys it back. | Men may buy Gold over dear. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Bell-Founder | The bell always says what the fool is thinking. | As the fool thinks ay the bell clinks. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Copyist | Of making many books there is no end. She has stopped looking for it. | of making many books there is no end; | King James Bible, Ecclesiastes 12:12 (gutenberg.org/ebooks/10) |
+| Auctioneer | If a man knew what would be dear, he would need to trade for only one year. | If a man knew what would be dear, he would be but Merchant for a year. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Dancing-Master | The next time you dance, watch whom you take by the hand. | The next time ye dance, wit whom ye take by the hand. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Sanctuary-Keeper | Nearest to the church, farthest from God. He has the key. | Neirest to the Kirk, farthest fra God. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Letter-Cutter | Gravestones tell the truth for about forty years. He charges by the letter. | Gravestones tell truth scarce forty years. | Sir Thomas Browne, Hydriotaphia, 1658 (gutenberg.org/ebooks/586) |
+| Young Heir | Death at one door, and the heir at the other. He came in with a bottle. | Dead at the one door, and heirship at the other. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Wandering Scholar | He wears yellow, knows the black art, and owes the inn for a week. | These are beggars or adventurers who wear yellow garments, come from Venusberg, know the black art, and are called rambling scholars. | The Book of Vagabonds and Beggars, translated by J. C. Hotten, 1860 (gutenberg.org/ebooks/46287) |
+| Marriage-Broker | There are many fair words in the making of a marriage, and few when the dowry is paid. | There are many fair words in the marriage making, but few in the tochergood paying. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Poppy-Seller | Poppy eases pain and brings on sleep. It does not say when to stop. | Poppy seeds, ease pain, provoke sleep. | Nicholas Culpeper, The Complete Herbal, 1653 (gutenberg.org/ebooks/49513) |
+| Exile | Many aunts, many uncles, many kin, and few friends. He asks if you have been past his house. | Many Aunts, many Eames, many kin, and few friends. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| The prices are cried | Counting often makes good friends. The crier reads every price aloud, and the shops hate him. | Oft counting makes good friends. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| A sale by the candle | All the winning is in the first buying. They bid until the candle is out. | All the winning is in the first buying. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Wolf heads are paid | When the cattle come down from the hills, the wolves come down too, to earn their living. | When the cattle come down from the hills the wolves come down also to get their livelihood. | The Master of Game, about 1410 (gutenberg.org/ebooks/43452) |
+| Bread at the church door | Fools make feasts, and wise men eat them. | Fools make feasts, and wise men eat them. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| A pig is on trial | Show me the man, and I will show you the law. The pig has a lawyer. | Shew me the man, and I will shew you the Law. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| The smiths strike for a wager | A good piece of steel is worth a penny. Today it is worth a crowd. | A good piece steil is worth a penny. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+<!-- EXPANSION 3K end -->
 
 ## Where it lives
 

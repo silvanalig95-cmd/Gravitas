@@ -9,6 +9,7 @@
 //   offer              the one choice it adds, written as an offer of data/sheet.js (label, text, price, need, fx, foul), with the additions of data/keepers.js
 //   only               where it can happen at all: a sound of a realm (east, west, north, high, hill, church, sea), a kind of land, or village, town, city
 //   more               where it is 3 times as likely
+//   flat, first        no keeper’s temper counts that day; what the first thing bought in the town that day costs, in hundredths more or less (EXPANSION 3K: play/game/x3k.js)
 //   w                  how likely it is beside the others (1 if not given)
 (function (root) { 'use strict';
 const later = (n, fx) => ({ fx: [['law', 'klater', { n, fx }]], gives: [{ k: 'law', id: 'klater', n, fx, text: `This comes after you have won ${n} more ${n === 1 ? 'fight' : 'fights'}.` }] });
@@ -120,6 +121,8 @@ const DAYS = [
     offer: O('Buy the bay with the kind eye', '_70 in 100:_ The Destrier joins you as a **follower**\n_30 in 100:_ The Pack Mule joins you as a **follower**', 20, { need: { room: true }, fx: [['chance', .7, [['follower', 'destrier']], [['follower', 'pack-mule']]]] }) },
 ];
 
+// ---- EXPANSION 3K (added line): 10 more, from data/x3k.js ----
+{ const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) DAYS.push(...X3.DAYS); }
 const api = { WEEK, LUCK, DAYS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DayData = api;
 })(typeof self !== 'undefined' ? self : this);

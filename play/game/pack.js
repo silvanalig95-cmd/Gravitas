@@ -19,7 +19,10 @@ for (const f of ['orders.js', 'ui/orders-view.js', 'ui/orders-view.css']) copy(p
 for (const f of ['realms.js', 'ui/realms-view.js', 'ui/realms-view.css']) copy(path.join(here, f), f);   // THE REALMS (added line): a land at peace, the empty seat, and what realms do (their data is in data/game.js)
 for (const f of ['deaths.js', 'ui/deaths-view.js', 'ui/deaths-view.css']) copy(path.join(here, f), f);   // THE DEATHS (added line): rulers and lords who die without you (their data is in data/game.js)
 for (const f of ['work.js', 'ui/work-view.js', 'ui/work-view.css']) copy(path.join(here, f), f);   // THE WORK (added line): followers with work, and work in camp (their data is in data/game.js)
+for (const f of ['ordeal.js', 'ui/ordeal-view.js', 'ui/ordeal-view.css']) copy(path.join(here, f), f);   // EXPANSION 3O (added line): the Ordeals (their data is in data/game.js)
 for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
+for (const f of ['editions.js', 'ui/editions.js', 'ui/editions.css']) copy(path.join(here, f), f);   // EDITIONS (added line): the rare looks of cards
+for (const f of ['ui/sources.js', 'ui/sources.css']) copy(path.join(here, f), f);   // SOURCES (added line): the mark of a line from a real work
 for (const f of ['ui/anims.js', 'ui/anims.css']) copy(path.join(here, f), f);   // ANIMATIONS (added line): the list of all fight animations
 for (const f of ['voice-road.js', 'ui/voice-road.css']) copy(path.join(here, f), f);   // EXPANSION 3V (added line): the one line said outside of a fight
 for (const f of ['ui/signs.js', 'ui/place-view.js', 'ui/place-view.css']) copy(path.join(here, f), f);   // THE PLACE (added line): the screen of a place and its large signs

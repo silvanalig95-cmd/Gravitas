@@ -465,12 +465,57 @@ The rules are in `../work.js`; the design is `design/world/living/WORK.md`. `run
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.
 
-- **A town's sheet** shows its board, its services, the choice of its day and a stranger as rectangles side by side (`.tshops > .tshop`): three to a row, two where there are two or four, the last row centred, everything on the rectangle's middle axis. The sheet is 1120px wide (900px with two to a row). Head and foot stay while the rectangles scroll; where more rectangles wait below, "More below" stands beside Leave (CSS only, `animation-timeline: scroll()`). A sheet of a run without keepers (an older save) keeps the rows it had.
+- **A town's sheet** shows its services, the choice of its day and a stranger as rectangles side by side (`.tshops > .tshop`): three to a row, two where there are two or four, the last row centred, everything on the rectangle's middle axis. The sheet is 1120px wide (900px with two to a row). Head and foot stay while the rectangles scroll; where more rectangles wait below, "More below" stands beside Leave (CSS only, `animation-timeline: scroll()`). A sheet of a run without keepers (an older save) keeps the rows it had.
 - **What a rectangle lists** comes from `HAS` (one line per thing a service sells: its symbol and the keyword in bold) and, where a keeper takes something that is not coin, one line from the keeper's `wants` with the symbol from `WANT`.
 - **A keeper's sheet** is the service sheet with the keeper's name, the picture `figure/keeper-<id>` once it is painted (until then the figure in `stand`), and one line: the temper (a term with its explanation), the want with its symbol, and "Knows you."
+- **The temper** (EXPANSION 3K): after the word stands its one line of rules, then what it does to you now (`R.temperNow`, `.know`, green or red), then the want where it is not plain coin. `offer.way` is a second, smaller button under the usual one (`.kway`, `data-do="kway:<n>"`); `offer.mark` is a red line under the price (`.kmark`).
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
+## The Ordeal on the screens (ordeal-view.js, ordeal-view.css, the block ORDEAL in run-view.js)
+
+- **No sheet lies over the map** (the designer, 30 December: fewer and smaller windows). What a story says stands in two places: the **plate** under the character at the left (name, what to do, how far,
+  the one thing you watch), and the **panel** at the right, where the map says what a place is.
+- The panel opens by itself where something is asked of you, where a passage comes with a new step, and where an Ordeal begins or ends. Otherwise only the plate changes. A click on the plate opens the whole
+  panel: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close it, except where `holds` says that you must choose first.
+- **On the map** a gold flag with the days stands at each place to go to, and the way to the nearest is drawn. Marks of promises stay (a flag that reads "A promise"), but only one way is lit.
+- **On the character's sheet** the section "Ordeals" lists what is over, with its end and the day. The rule of an end stands there only where no trait of that name says it already.
+- **A companion** in a fight has a plate of their own (`.gv-friend`), with their cards. A click plays one, for no Effort.
+- `art` may name several pictures (`ordeal-the-burning|the-bone-fire`): the first that is painted is shown, whole, in the corner. The Studio lists only the first name.
+- `node play/game/ordeal-view.test.js <game folder> [1534x862]` walks the stories with the mouse on three screen sizes and measures every decision: nothing over anything, nothing cut off, every click does what it says.
+  It ends fights behind the page's back; therefore it calls `GAME.closeFight()` after that.
+
+## Editions of cards (editions.js, ui/editions.js, ui/editions.css)
+
+Now and then a card has a rare look, as other card games print golden and shiny cards. It changes nothing about how the card plays. In the game it is called a **special edition**.
+
+The designer's rules (30 December): they come every now and then, never so often that a hand looks like a rainbow; most are earned in special moments and not found by luck; and every chance stays the same for the whole run, whatever you own already.
+
+- Which card has one is a rule (`editions.js`, no page; the numbers stand in `RULES`):
+  - **By luck**: one in 60 cards offered (rewards, shops, spoils). One in 25 enemies and one in 6 lords carry one on their Signature card, and the trophy keeps it.
+  - **By the last blow**: your card that kills the enemy in the last fight of an Ordeal always becomes one, and a card that kills a lord does in 1 of 3 cases (`F.blow` in `fight.js`, `Editions.blow`). An enemy that dies of Bleed at the end of a round, or by a companion's card, leaves none.
+  - **By events**: an upgrade may carry a look (`['upgrade', { n: 1, ed: 'blood' }]`), and so may a card that is given (`['card', id, { ed: 'gilded' }]`). The option names the look. Today: the Quenching Trough, the Bone-Fire, the Vigil of Arms, the Sleeper in the Chalk, the Ice Standard, and the Thief-Taker's Rope.
+  - **By a stranger**: the Limner in a town paints over a card of your choice (`['edition', { n: 1 }]`; each card is shown in the look it would get).
+  A run of about 30 fights ends with one to three of them in a deck of 20 to 28 cards.
+  In 7 of 10 cases it is one that fits the card, by its school or its words (`suits`). The dice are read from the run's seed and never move it: a run deals the same cards with or without editions.
+- The mark is on the one card you hold: `{ id, up, ed: 'gilded' }`. It is kept through the upgrade, the shop, the fight, and the save. Whoever copies a card must copy `ed`. A Burden has none.
+- The looks: Gilded, Moonlit, Blood print, Woodcut, Oil sheen, Full painting, Drowned, Negative print, Gold dust, Shattered. The painting is changed once, when it is drawn (`EditionLook.paint`, blend modes alone: no reading of points, no filters);
+  the border and the words get their colours from `.fF.ed-<id>`; the moving light lies in two layers over the painting (`.ed-a` goes by itself, `.ed-b` crosses once when the pointer comes).
+- The movement is slow and rests most of the time. Only `transform` and `opacity` move. A card drawn anew goes on where it was (`--et`). The menu can turn it off ("Special cards shimmer"), and it stands still where the system asks for little movement.
+- A new edition: a line in `LIST` (`editions.js`), a painting in `P` (`ui/editions.js`), its colours in `ui/editions.css`. `node editions.test.js <game folder>` checks how often they come, that the words stand where they stand on a plain card, and that all of them stop when turned off.
+
+## Whose words a line is (sources.js, sources.css)
+
+The designer (30 December) wants to see where a borrowed line comes from, and to know what is written for the game and what is not.
+
+- **Where there is room** (an event, the head of an open place, a passage of an Ordeal) the work is written below the text. **Elsewhere** a small open book stands behind the line; the pointer on it opens a box with the work, its author,
+  and the words of the original, or "Word for word as in the original". In the box of a card or a piece of gear the work is written, because nothing in a box can be pointed at. **A line without any of this was written for the game.**
+- No screen has to do anything for it. `data/build.js` writes `from` (the words → the number of the work, the original where it differs, the verse), and `sources.js` finds these words on the page after a screen is drawn and before it is measured.
+- The enemy's or your own speech stays as long as the pointer rests on its mark.
+- The menu's sheet "Whose words these are" links every work.
+- How a title and an author are shown stands in `design/writing/library/credits.json`, where the library's own wording is too long.
+- `node play/game/sources.test.js <game folder> [1534x862]`: every borrowed line has its mark once, none of ours has one, and the box names the work and stays on the screen.
+
 ## Attacks and effects on the battlefield (data/strokes.js, fight-shapes.js, fight-fx.js)
 
 What a card does is played out on the battlefield, between the card and the frame of the one it is meant for, and it is played as what the card is: a sword

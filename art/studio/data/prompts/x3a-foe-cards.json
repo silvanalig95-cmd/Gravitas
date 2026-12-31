@@ -1,0 +1,299 @@
+{
+ "_thread": "Expansion 3, part 1, The Long Winter (design/EXPANSION-3.md). The cards of the eight enemies. The same words for each of them as in x3a-figures.json, shortened: the three starving farm dogs; the shape of hoarfrost on the river; the drowned man in old mail; the great pale swine with the straw wreath grown into its neck; the black sled that nobody drives; the bear with the iron collar and the chain; the tall grey wolf; the night with nine lights for a face. They are seen from where the player stands.",
+ "card/s_unfed": {
+  "shot": "below",
+  "who": "many",
+  "light": "overcast",
+  "subject": "three big starving farm dogs with matted coats leaping at us together, grey, black and rust-brown, every rib showing, a chewed end of rope flying from the neck of the first",
+  "setting": "over a broken fence in a snowed-over farmyard, under a heavy yellow-grey sky",
+  "mood": "Nobody has fed them for eleven days. Yellow light, ribs, teeth."
+ },
+ "card/w_ring": {
+  "shot": "above",
+  "who": "many",
+  "light": "snow",
+  "subject": "three gaunt farm dogs walking in a wide circle, grey, black and rust-brown, their tracks already trodden into a deep dark ring in the snow",
+  "setting": "in the middle of a white field with nothing else in it, in flat blue-grey light",
+  "mood": "They are in no hurry about it. One dark ring on white ground."
+ },
+ "card/w_sleeve": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "the head of a big rough black farm dog with its teeth shut on the thick sleeve of a rust-red wool coat, pulling, the cloth stretched and tearing",
+  "setting": "before dim blue snow, under a last strip of orange dusk",
+  "mood": "It does not want the coat. Orange light on wet teeth."
+ },
+ "card/w_lean": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a rust-brown farm dog standing side-on, so thin that every rib and the points of its hips stand out under the short fur, its head turned to look at us",
+  "setting": "on a frozen village street in pale grey fog",
+  "mood": "It was somebody’s dog. Fog, and one pair of steady yellow eyes."
+ },
+ "card/s_heavierbythehour": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a tall faceless shape of white hoarfrost leaning down over us from above, long needles of ice hanging from both its arms, a sheet of falling snow behind it",
+  "setting": "on a frozen river between black banks, under a dark blue night sky",
+  "mood": "Every hour it leans a little further. Blue dark, white needles."
+ },
+ "card/w_rime": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "a sword, a leather glove and a coil of rope lying together on a stone, all three covered in the same thick white fur of frost, frozen to one another and to the ground",
+  "setting": "on a river bank in hard clear morning sun, under a pale green sky",
+  "mood": "They were put down for a moment. White frost on everything."
+ },
+ "card/w_breath": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "a man in a grey hood breathing out, his breath turned to a stream of small glittering ice that falls straight down from his mouth to his chest",
+  "setting": "under a black sky with a small white moon, on snowy ground",
+  "mood": "It ought to rise. Moonlight on falling ice."
+ },
+ "card/w_whiteout": {
+  "shot": "back",
+  "who": "one",
+  "light": "snow",
+  "subject": "a farm man in a dark brown cloak seen from behind, with one arm held up before his face, walking into a wall of driving snow in which nothing at all can be seen",
+  "setting": "on a white plain under a low grey-white storm sky",
+  "mood": "Whatever it is, it is in there. White on white, one dark back."
+ },
+ "card/s_twoyearsunder": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a drowned dead man in a long coat of old rusted mail over brown rags, slabs of river ice still frozen to his shoulders and hair, reaching out with both grey hands, his face smooth and blue-white, water running from his open mouth",
+  "setting": "before a river of broken ice floes, in low red evening sun",
+  "mood": "He has been two years under, and he is not tired. Red light in the ice."
+ },
+ "card/w_freezesover": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a dead man in old rusted mail standing quite still while thick clear ice closes over him from the feet upwards, already past his chest",
+  "setting": "at the edge of a frozen river in blowing snow, in grey-blue light",
+  "mood": "It will hold until he wants out. Clear ice, dark mail."
+ },
+ "card/w_meltwater": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dawn",
+  "subject": "a grey dead hand hanging from a rusted mail sleeve, water running in thin streams from every finger into a dark pool",
+  "setting": "on wet black river stones with rags of ice, in cold yellow dawn light",
+  "mood": "Everything he touches gets cold and wet, and then hard. Yellow light in falling drops."
+ },
+ "card/w_holdson": {
+  "shot": "above",
+  "who": "one",
+  "light": "storm",
+  "subject": "a dead man in old rusted mail bending over us with both grey hands stretched down and the fingers closing, lumps of river ice in his long hair",
+  "setting": "under a black storm sky with one pale rent, on a river bank",
+  "mood": "It is a grip that has had nothing to hold for two years. Storm light on wet iron."
+ },
+ "card/s_thetithe": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "an enormous pale swine as tall as a cart coming straight at us at a run, its bristled hide hanging in grey folds, a wreath of old straw grown into the skin of its neck, its long yellow tusks lowered",
+  "setting": "over a ploughed field under snow, in low red evening sun",
+  "mood": "The village has always paid it. Today it has come to fetch. Red light on yellow tusks."
+ },
+ "card/w_trough": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "an enormous pale swine with a wreath of old straw grown into its neck, its whole head down in a long stone trough, turnips and bread flying out at both sides",
+  "setting": "before the shut gate of a village wall, under a low grey sky",
+  "mood": "It has all day, and it has never been told to stop. Grey light, wet snout."
+ },
+ "card/w_turnsup": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "an enormous pale swine tearing the frozen ground open with its long tusks, clods of black earth and snow thrown high into the air before it",
+  "setting": "on a dark field under a purple storm sky heavy with snow",
+  "mood": "The ground was hard as iron yesterday. Black earth, and purple cloud."
+ },
+ "card/w_fullbelly": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an enormous pale swine lying on its side right across a narrow road between two hedges, asleep like a hill, its breath steaming",
+  "setting": "in deep trodden snow, under a dull red dusk sky",
+  "mood": "Nobody will get past until it has slept. Red dusk, one grey hill of hide."
+ },
+ "card/s_itpassesover": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a long black sled without horses or driver seen from the ground just before its two iron runners reach us, small bells flying from its empty shafts, snow thrown up at both sides",
+  "setting": "on a frozen lake at night under a white moon",
+  "mood": "There is nobody to shout to. Moonlight on two iron runners."
+ },
+ "card/w_farbells": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a tiny black sled far out on a wide frozen lake, with a long thin track behind it that comes straight towards us",
+  "setting": "under a huge violet dusk sky with one star",
+  "mood": "One hears it long before one sees it. A black point, and a long line."
+ },
+ "card/w_turnsround": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a long black sled without horses standing still on the ice after a wide turn, its empty shafts pointing straight at us, its curved track drawn in the snow behind it",
+  "setting": "on a frozen lake in light snowfall, in dim blue light",
+  "mood": "It has seen that somebody is still standing. Blue light, two black shafts."
+ },
+ "card/w_emptyseat": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "the driver’s bench of a black sled, a folded sheepskin lying on it, and the leather reins standing up tight in the empty air above it, pulled back by nothing",
+  "setting": "against a white lake in clear hard morning sun, under a blue sky",
+  "mood": "Somebody is driving. Hard sun on an empty seat."
+ },
+ "card/w_harness": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "an empty horse harness of black leather and small bells standing upright in the air and stretched tight, as though a horse were pulling inside it, coming at us out of the fog",
+  "setting": "on trodden snow in pale grey-green fog",
+  "mood": "It has the shape of a horse, and no horse. Fog, black straps."
+ },
+ "card/s_thewholebear": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "an enormous brown bear falling forwards on us from its full height, both forepaws spread, mouth open, an iron collar on its neck and a rusted chain flying up behind it",
+  "setting": "in a clearing of black firs in falling snow, in grey daylight",
+  "mood": "All of it, at once. Brown fur, a red mouth, falling snow."
+ },
+ "card/w_standsup": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an enormous brown bear rising to its full height, forepaws hanging, a rusted chain sliding up out of the snow after the iron collar on its neck",
+  "setting": "before a black fir wood, under a dark orange dusk sky",
+  "mood": "It was taught to do this for bread. Orange sky, one tall dark shape."
+ },
+ "card/w_chainswings": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "an enormous brown bear seen from the side throwing its head round, and the long rusted chain on its iron collar lifting off the ground in one wide curve",
+  "setting": "on trampled snow, under a heavy grey sky",
+  "mood": "The chain is slower than the bear, and it arrives all the same. Rust on grey."
+ },
+ "card/w_fouryards": {
+  "shot": "above",
+  "who": "one",
+  "light": "snow",
+  "subject": "an enormous brown bear seen from straight above, reared back on its hind legs, and four yards of rusted chain whipping out from its iron collar in one long curve across the snow, the ground torn open under it",
+  "setting": "on white ground in flat blue light",
+  "mood": "It was measured once, so that everybody would know where to stand. Rust, snow, torn earth."
+ },
+ "card/w_pawsaside": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "the broad forepaw of a brown bear striking sideways across the front of us, five long black claws, the iron collar and one small dark eye behind it",
+  "setting": "before snowy firs, in low yellow sun",
+  "mood": "It only wants the way free. Yellow light on black claws."
+ },
+ "card/w_rubsitsneck": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "an enormous brown bear rubbing its neck against the trunk of a pine, its eyes half shut, the fur under the iron collar worn away to raw red skin",
+  "setting": "in a bright snowy wood, under a clear pale blue sky",
+  "mood": "It has been trying to get this off for a year. Clear light, one raw ring."
+ },
+ "card/s_whatsheisowed": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a huge lean grey she-wolf in full leap out of the dark towards us, her ribs showing, her pale eyes level, her mouth shut until the last moment",
+  "setting": "over a snowed-in sheep fence at night, in white moonlight",
+  "mood": "She has waited long enough. White moon, grey fur, no sound."
+ },
+ "card/w_throat": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "the open jaws of a grey she-wolf coming up from below, the fur of her muzzle white, frost on her whiskers",
+  "setting": "before a dim slope of snow, in blue-grey light",
+  "mood": "She always goes for the same place. Blue light on long teeth."
+ },
+ "card/w_stillthere": {
+  "shot": "through",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall grey she-wolf standing quite still and looking at us between two leaning gateposts, as high at the shoulder as the gate itself",
+  "setting": "on a hill pasture in thin white fog",
+  "mood": "She was there an hour ago as well. Fog, two posts, two pale eyes."
+ },
+ "card/w_liesdown": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a tall grey she-wolf lying in the snow with her forepaws over the dark carcass of a sheep, eating, one eye on us",
+  "setting": "on a bare white hillside, in a cold rose-coloured dawn",
+  "mood": "For as long as this takes, she wants nothing else. Rose light on snow."
+ },
+ "card/s_nomorning": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "night",
+  "subject": "an endless black sky pressing down on the roofs of a snow-covered town, and where the sun should come up a tall black shape without a face, nine small pale lights where its eyes would be",
+  "setting": "seen from the street at night, with one lamp burning low",
+  "mood": "It ought to be day by now. One small lamp, nine cold lights."
+ },
+ "card/w_lampsgoout": {
+  "shot": "through",
+  "who": "many",
+  "light": "night",
+  "subject": "a narrow snowy street in which the lamps in the windows are going out one after another from the far end towards us, two watchmen in dark blue cloaks standing with a torch before the last of them",
+  "setting": "between tall timber houses at night, under a black sky without stars",
+  "mood": "The next one is ours. Three yellow lights, and then two."
+ },
+ "card/w_coldesthour": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "an old watchman in a brown sheepskin coat sitting bolt upright beside a heap of dead grey ash, his eyes shut, white frost in his beard and on the hands folded round his spear",
+  "setting": "in a wood at night, in faint blue starlight",
+  "mood": "He only wanted to rest until the fire was up again. Blue light on frost."
+ },
+ "card/w_somethingout": {
+  "shot": "back",
+  "who": "one",
+  "light": "night",
+  "subject": "the back of a man in a sheepskin coat holding up a small lantern, and at the very edge of its light, twice his height, a pair of long thin black hands just slipping away",
+  "setting": "on a snowfield at night, in a small circle of yellow light",
+  "mood": "It does not come closer. It never went away, either. A small yellow circle in a great dark."
+ },
+ "card/w_nolighter": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a pale sun like a dead coin behind thick black cloud, giving no light at all, and under it a line of crows sitting on a snowy roof with their heads under their wings",
+  "setting": "over a dark white country, under a black and grey sky",
+  "mood": "The birds have given it up. A grey disc, black roofs."
+ },
+ "card/t_nomorning": {
+  "shot": "back",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a small old man in a brown sheepskin coat seen from behind on a high snowy roof, both arms lifted, and before him the first edge of a red-gold sun coming up over the whole town",
+  "setting": "over white roofs and smoking chimneys, under a dawn sky turning from violet to gold",
+  "mood": "After nine nights. Gold on every roof at once."
+ }
+}

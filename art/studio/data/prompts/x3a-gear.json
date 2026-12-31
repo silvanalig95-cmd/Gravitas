@@ -1,0 +1,68 @@
+{
+ "_thread": "Expansion 3, part 1, The Long Winter (design/EXPANSION-3.md). The thirteen pieces of gear: winter things of the north road. Gear with a button is something you take out and use; gear that grows shows the use it has had.",
+ "gear/tinder-box": {
+  "subject": "a small round flat box of dark iron with its lid beside it, a curved fire-steel, a grey flint with a sharp edge and a pinch of black charred cloth lying in it",
+  "setting": "on a scorched wooden bench, in the light of a small fire close by",
+  "mood": "One spark is enough, if everything is dry. Warm orange light on dull iron."
+ },
+ "gear/ice-axe": {
+  "subject": "a short-handled axe with a narrow curved iron head, one side a cutting edge and the other a long spike, its ash handle wound with rough cord",
+  "setting": "lying on a slab of cracked blue river ice, in cold morning light",
+  "mood": "Made for ice, and good for shields. Blue light on grey iron."
+ },
+ "gear/drovers-sheepskin": {
+  "subject": "a thick cream-white sheepskin coat with the wool turned inside, knee-long, dark with grease at the collar and closed with two wooden toggles",
+  "setting": "hanging on a peg on a rough log wall, in low evening light from a doorway",
+  "mood": "It has slept in more ditches than its owner. Warm yellow light on dirty wool."
+ },
+ "gear/bone-whistle": {
+  "subject": "a short straight whistle cut from a yellowed leg bone, one square notch near the end, a thin plaited leather cord through a hole in it",
+  "setting": "lying on a flat black stone dusted with snow, in cold grey daylight",
+  "mood": "One note, and everything that hears it stops to listen. Grey light on old bone."
+ },
+ "gear/birch-bark-flask": {
+  "subject": "a tall round flask of pale birch bark, its seam sewn with dark root thread, a wooden stopper in the top with a leather loop, a dark stain running down from the rim",
+  "setting": "standing on a snowy log, in pale afternoon light",
+  "mood": "What is in it warms at once and is paid for later. Pale light on white bark."
+ },
+ "gear/bone-runners": {
+  "subject": "a pair of long flat smooth runners made from the shin bones of an ox, polished yellow on the under side, leather straps with iron buckles threaded through both ends",
+  "setting": "lying side by side on dark river ice scratched white, in cold clear light",
+  "mood": "Nothing gets a firm stand near them, the wearer included. Cold light on polished bone."
+ },
+ "gear/slit-visor": {
+  "subject": "a narrow band of pale grey horn, curved to lie across the eyes, with two thin level slits cut through it side by side and a leather thong at each end",
+  "setting": "lying on a dark blue wool cloth, in bright cold light",
+  "mood": "The less light it lets in, the more one sees. Hard white light, two black slits."
+ },
+ "gear/sunstone-of-varenth": {
+  "subject": "a clear yellow-white crystal as large as a fist, cut to six slanting sides, a soft patch of sunlight standing inside it and moving on the cloth beneath",
+  "setting": "lying on a fold of worn black velvet, in dim candlelight from one side",
+  "mood": "It shows where the sun is, in cloud, in snow, and at night. Gold light in a clear stone."
+ },
+ "gear/nicked-axe": {
+  "subject": "a broad long-handled war axe with a dark iron head, a row of small deep nicks filed side by side into the back of its blade, the grip black with use",
+  "setting": "lying across a coarse brown sack, in low red evening light",
+  "mood": "One nick for every lord. There is room for more. Red light on dark iron."
+ },
+ "gear/patched-coat": {
+  "subject": "a heavy knee-long coat of brown wool covered all over with sewn-on patches of leather, linen and old blanket, grey, green and rust-red, thickest over the chest",
+  "setting": "on a short wooden stand against a lime-washed wall, in calm window light",
+  "mood": "There is more patch than coat by now, and it is the better for it. Calm grey light on many cloths."
+ },
+ "gear/string-of-teeth": {
+  "subject": "a loop of dark waxed cord threaded with large yellow animal teeth of different kinds, one long curved bear tooth, a boar tusk, three wolf fangs, with bare cord left between them",
+  "setting": "lying in a ring on a grey stone, in cold side light",
+  "mood": "Nobody asks where they come from. Cold light on yellow teeth."
+ },
+ "gear/fingerless-gloves": {
+  "subject": "a pair of thick grey knitted wool gloves without fingertips, the palms lined with worn brown leather, one thumb darned in red thread",
+  "setting": "lying one over the other on the edge of a warm clay oven, in orange light",
+  "mood": "Warm where it matters, and free where it matters. Orange light on grey wool."
+ },
+ "gear/lantern-of-the-ninth-night": {
+  "subject": "a tall narrow iron lantern with a pointed roof and nine small round holes in each side, no candle in it, and still a pale steady morning light falling out of every hole",
+  "setting": "standing on a snowy window sill at night, before dark glass",
+  "mood": "It keeps the one morning that did not come. Pale gold points on blue snow."
+ }
+}

@@ -27,7 +27,7 @@ const GLOSSARY = {
   // ---- conditions ----
   hex: { name: 'Hex', icon: 'hex', colour: 'violet', text: 'At the end of each round, whoever has Hex loses that much Health. Guard does not block it. Hex on an enemy stays for the whole fight. Hex on you goes down by 1 each round. Every 2 points of Wits add 1 to the Hex your cards apply.' },
   bleed: { name: 'Bleed', icon: 'bleed', colour: 'blood', text: 'When a fighter with Bleed attacks, that fighter first loses Health equal to the Bleed, and the Bleed is then halved. Guard does not block it.' },
-  fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to two thirds of the Health the enemy started with, and makes a broken enemy 2% likelier to get away, up to 20%. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break fights on whatever its Fear, but cards of yours that count Fear still count it.' },
+  fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to 60% of the Health the enemy started with, and makes a broken enemy 2% likelier to get away, up to 20%. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break fights on whatever its Fear, but cards of yours that count Fear still count it.' },
   weakened: { name: 'Weakened', icon: 'weak', colour: 'violet', text: 'Each attack of a Weakened fighter deals 6 less damage. It lasts for the number of rounds shown. Every 2 points of Wits make the Weakened you apply 1 stronger.' },
   armour: { name: 'Armour', icon: 'armour', colour: 'steel', text: 'Each of your attacks deals that much less damage to an enemy with Armour. Hex, Bleed, and Fear are not reduced.' },
   counter: { name: 'Counter', icon: 'counter', colour: 'blood', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health for each hit you make, whether the enemy’s Guard blocks the hit or not. A card that hits three times costs you that Health three times. Your Guard does not block it.' },
@@ -52,7 +52,8 @@ const GLOSSARY = {
   'discard pile': { name: 'Discard pile', text: 'Cards you have played, and cards left in your hand when the round ends, go to your discard pile. When your draw pile is empty, the discard pile is shuffled and becomes the new draw pile. Cards you have played this round are left out until the round ends.' },
   'set aside': { name: 'Set aside', text: 'A card that is set aside takes no further part in the fight: you do not draw it again until the fight ends. It is back in your deck for the next fight.' },
   upgrade: { name: 'Upgrade', text: 'An upgraded card is a stronger form of the same card. Each card has exactly one upgraded form. An upgrade lasts for the rest of the run.' },
-  rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (black opal). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },
+  rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (bile and dried blood). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },
+  'special edition': { name: 'Special edition', text: 'A card with a rare look, such as Gilded, Moonlit, or Shattered. It plays the same as the plain card. A few are offered by chance. Your card that kills the enemy in the last fight of an Ordeal becomes one, and a card that kills a lord may. Some events and a painter in the towns give one too.' },
   follower: { name: 'Follower', icon: 'companion', colour: 'sage', text: 'Someone who travels with you. A follower adds a Companion card to your deck for as long as that follower stays with you.' },
   test: { name: 'Test', text: 'A test compares one of your attributes with a number. “Tests Will 3” means that you pass if your Will is 3 or more, and fail if it is less. Nothing is rolled. The choice shows what happens when you pass and when you fail.' },
   level: { name: 'Level', text: 'How strong an enemy is. Each level gives an enemy more Health and makes each of its attacks deal more damage (1 more for each level, for most enemies). From some levels on, more cards join its deck. All enemies gain levels with what you do in a run: every fight you win counts, and a lord counts most. Enemies in Dangerous and Deadly lands have more levels.' },
@@ -101,8 +102,8 @@ const GLOSSARY = {
   trophy: { name: 'Trophy', text: 'A card taken from an enemy you have slain. Only a slain enemy leaves a trophy, and only if it showed its Signature card during the fight. An enemy that gets away or that you let go leaves none.' },
 
   // ---- the map: errands and favour ----
-  errand: { name: 'Errand', icon: 'promise', text: 'Something a town asks you to do at a place on the map, by a day. When you take an errand, you make a promise. You keep the promise when you do what was asked by the last day. You break it when the last day passes, or when you give the errand up.' },
-  favour: { name: 'Favour', icon: 'favour', colour: 'gold', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one. When it rises, your favour with each rival of that realm falls by 1, but not below −1. It changes the prices in the towns of that realm and what their boards hold.' },
+  errand: { name: 'Errand', icon: 'promise', text: 'Something you promise somebody to do at a place on the map. The card A Promise lies in your deck until you have done it. If you give the errand up, the promise is broken.' },
+  favour: { name: 'Favour', icon: 'favour', colour: 'gold', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 for every 4 fights you win in that realm against anybody but its own people, and when you keep a promise made there. It falls by 1 when you break one. When it rises, your favour with each rival of that realm falls by 1, but not below −1. It changes the prices in the towns of that realm.' },
 
   // ---- how a fight ends ----
   breaks: { name: 'Breaking point', icon: 'flag', colour: 'bone', text: 'An enemy that can break does so as soon as its Health is at or below its breaking point, also in the middle of your round, and the fight goes on. The point is marked on its Health bar, and Fear raises it. A broken enemy does everything by half: the amounts on its cards are halved, rounded up. It plays other cards than before, and from the next round on it may get away. An enemy healed above the point is steady again. An enemy at 0 Health is slain.' },
@@ -175,13 +176,26 @@ Object.assign(GLOSSARY, {
 });
 for (const [w, mine] of [['wind-up', 'On a card of yours, a Wind-up prepares what the card says after the word. It happens at the start of next round, after the enemy has shown its cards and you have drawn yours. An attack it makes counts as an attack you have made in that round. What you have prepared is listed beside your character. On an enemy’s card: '], ['spoil', 'On a Wind-up card of yours, Spoil with a number: if you lose that much Health or more in the round in which you play the card, what it prepares does not happen. On an enemy’s card: ']]) {
   GLOSSARY[w].foe = GLOSSARY[w].text + (w === 'spoil' ? ' The number is [1] higher for every [2] levels of the enemy.' : ''); GLOSSARY[w].text = mine + GLOSSARY[w].text.replace(/^This card prepares/, 'it prepares').replace(/^Spoil with a number: /, ''); }
+// EXPANSION 3A begin: the one new word of The Long Winter (design/cards/expansion-3a.js)
+Object.assign(GLOSSARY, { frozen: { name: 'Frozen', icon: 'effort', colour: 'steel', text: 'A Frozen card costs 1 Effort more until you play it. It stays Frozen in your hand and in every pile until you play it or the fight ends. A card that is Frozen already does not become more expensive.' } });
+// EXPANSION 3A end
 // ---- KEEPERS (added block): the words the keepers, the week and the strangers add (play/game/keepers.js) ----
 Object.assign(GLOSSARY, {
   news: { name: 'News', icon: 'rumor', text: 'You carry fresh News for 7 days after you leave a village, a town, or a city. It is not news in the place it comes from. Some keepers take fresh News in payment. When you pay with it, you carry none until you leave another town.' },
   keeper: { name: 'Keeper', icon: 'man', text: 'The person who keeps a service at a place. A keeper has offers of their own, takes a payment of their own, and has a temper. The same keeper stays at that place for the whole run.' },
-  temper: { name: 'Temper', icon: 'coin', text: 'How a keeper sets prices. A Grasping keeper asks 20% more coin than others of the trade. A Fair keeper asks the usual price. An Open-handed keeper asks 15% less. A keeper you have paid on an earlier day asks 10% less coin from then on, unless that keeper is Grasping.' },
+  temper: { name: 'Temper', icon: 'coin', text: 'How a keeper deals with you. The line beside the word says what it does, and what it does to you now. A keeper you have paid on an earlier day asks 10% less coin from then on, unless that keeper is Grasping.' },
   week: { name: 'Week', icon: 'hourglass', text: 'The week has 7 days. Sunday is the holy day everywhere. Every town holds its market on one other day of the week, always the same one.' },
 });
 // ---- end of KEEPERS ----
+// ==== EXPANSION 3C begin ====
+Object.assign(GLOSSARY, {
+  pair: { name: 'Pair', icon: 'charm', colour: 'bronze', text: 'Two pieces of gear that belonged to the same dead person. Each works alone. While you wear both, they also do what both name after the word Pair. While you wear one, the other is 3 times as likely wherever gear is drawn for you.' },
+});
+// ==== EXPANSION 3C end ====
+// ---- EXPANSION 3B (added block): the word of the gear with a curse (play/game/data/x3b.js) ----
+Object.assign(GLOSSARY, {
+  cursed: { name: 'Cursed', icon: 'curse', colour: 'violet', text: 'A cursed piece of gear cannot be taken off, sold, or replaced once you wear it. No other gear goes into its slot. Every shrine frees you of it for 12 coin: you lose the piece, and the slot is empty again.' },
+});
+// ---- EXPANSION 3B end ----
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

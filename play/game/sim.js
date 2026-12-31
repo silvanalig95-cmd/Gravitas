@@ -43,12 +43,12 @@ let RITE_WORTH = 1;
 function fieldWorth(S) { const F = S.fight, R = F.rite, A = F.ally; let v = 0; if (R) { const K = X.def(R), at = X.ripeAt(R), near = Math.min(1, R.n / at); v += RITE_WORTH * (fxWorth(K.ripe) * (.3 + .6 * near) + fxWorth(K.each) * .8); } if (A) v += A.body * 1.1 + fxWorth(X.def(A).deed) * 1.2; if (F.foe.ally) v -= F.foe.ally.body * .8; return v; }
 { const value1 = value; value = (S, was) => { const v = value1(S, was); return S.fight.done ? v : v + fieldWorth(S); }; }
 // a step of the bot: a card of the hand by its uid, 'release' (the Rite is let go, which is no card), or 'block' (the way of a broken enemy is blocked)
-const step = (S, first) => first === 'release' ? X.release(S) : first === 'block' ? X.block(S) : X.play(S, first);
+let step = (S, first) => first === 'release' ? X.release(S) : first === 'block' ? X.block(S) : X.play(S, first);
 // The plan below tries the cards of the hand. Where a Rite can be released, the bot also looks at the round with the Rite released first, and takes that where it ends better.
 // A card that wants the Rite standing is so played before the release, and one that wants it released after: the bot plans again after every step.
 const withRelease = plan0 => (S, budget) => { const best = plan0(S, budget); if (!S.fight.rite || X.releasable(S)) return best; const N = copy(S); X.release(N); const was = { burdens: burdensIn(S) }, v = N.fight.done ? value(N, was) : plan0(N, budget).v; return v > best.v ? { v, first: 'release' } : best; };
 // What the Stance of the last card gives for the next round, which the state after the round does not show: a stronger first attack, cards, Effort.
-const stanceNext = T => { if (!X.standing(T).length) return 0; const s = X.stance(T); return s ? s.once * .9 + s.draw * 2.5 + s.effort * 6 + s.guardNext * .4 : 0; };
+const stanceNext = T => { if (!X.standing(T).length) return 0; const s = X.stance(T); return s ? s.once * .15 + s.draw * 2.5 + s.effort * 6 + s.guardNext * .4 : 0; };
 // The order in which plays are tried: a hand with Stance cards tries them last, so that the first lines looked at end on one of them.
 const tries = T => { const h = T.fight.hand; return h.some(c => X.def(c).stance) ? h.filter(c => !X.def(c).stance).concat(h.filter(c => X.def(c).stance)) : h; };
 function answer(S) { const F = S.fight; if (!F.ask) return; if (F.ask.do === 'pick') { const was = { burdens: burdensIn(S) }, best = F.ask.opts.map(o => { const N = copy(S); X.choose(N, [o.uid]); if (!N.fight.done) X.endRound(N); return { uid: o.uid, v: value(N, was) }; }).sort((a, b) => b.v - a.v)[0]; X.choose(S, [best.uid]); return; }
@@ -82,6 +82,56 @@ const IN_PLAY = { runhot: S => S.me.body > 18 ? 9 : -12, nowayout: S => (S.fight
     if (/^Choose a card to set aside|that is taken$/.test(A.say)) return go(o => { const K = X.def(hand(o)); return K.type === 'burden' ? 9 : -(K.tier || 0) * 2 - (pay(hand(o)) ? 1 : 0) + (['strike', 'guard'].includes(K.id) ? 1 : 0); });
     if (/take into your hand$/.test(A.say) && A.opts.every(o => o.id)) return go(o => { const K = X.def(o); return (K.tier || 0) * 2 + (K.cost != null && K.cost <= F.turn.effort ? 3 : 0) + (K.cost || 0); }); return answer0(S); }; }
 
+// ---- EXPANSION 3R: what the bots must know of the repaired cards (design/cards/expansion-3r.js) begin ----
+// A number that grows is worth what it begins with and a little of what it grows by. The damage promised for the next round (a stronger first attack, stronger attacks), Red Mist, a blade that is still coated,
+// a Doom that still has room, and what the breaking of the enemy will cost it.
+for (const k of ['fieldHit', 'lose', 'cut', 'fieldGuard']) { const f = FX_WORTH[k]; FX_WORTH[k] = e => Array.isArray(e[1]) ? f([e[0], e[1][0] + 1.5 * (e[1][2] == null ? 1 : e[1][2])]) : f(e); }
+Object.assign(IN_PLAY, { nowayout: S => (S.fight.foe.fear || 0) >= 5 ? 14 : -8, headsenthome: S => (S.fight.foe.fear || 0) >= 7 ? 22 : 11, momentum: S => 12 + 3 * Math.max(0, ...(S.fight.inPlay || []).map(c => c.gathered || 0)) });
+{ const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn) return v; const long = Math.min(1, F.foe.body / 40), P = F.pw; let x = 0; if (!F.turn.played) x += .75 * (F.turn.once || 0) + 1.6 * (F.turn.edge || 0);
+    if (P.firstEdge) x += 4 * long; if (P.butcher) x += 8 * long; if (P.coat) x += 1.8 * P.coat * P.coatHex * long; if (P.onBreak && F.foe.breakAt > 0) x += .5 * P.onBreak; if (P.still) x += 6 * long; for (const d of F.doom || []) if (d.on === 'foe' && d.room) x += .3 * d.room; return v + x; }; }
+// ---- EXPANSION 3R end ----
+
+// EXPANSION 3A begin: what the bot knows of The Long Winter (fight.js, the block of the same name): Frozen cards, cards put by or made cheaper, the laws of its enemies, what those cards ask, and gear used by a button
+{ const POWER = { quarters: 8, rations: 12 }, value0 = value;
+  value = (S, was) => { const v = value0(S, was), F = S.fight, f = F.foe; if (F.done || F.flee || !F.turn || X.brokenNow(f)) return v; const long = Math.min(1, f.body / 40), D = X.FOES[f.id] || {}; let x = 0;
+    for (const l of [F.hand, F.draw, F.discard]) for (const c of l) { if (c.frost) x -= l === F.hand ? 4 : 2; if (c.coal) x += 5 * c.coal * long; } for (const b of F.banked3 || []) x += 4 + 3 * (X.def(b.k).cost || 0); for (const k in POWER) if (F.pw[k]) x += POWER[k] * long;
+    if (D.starves) x -= 4 * (f.starved || 0) * long; if (D.eats) x -= 5 * (f.fedBy || 0) * long; if (D.hungers) x -= 3 * f.rage; return v + x; };
+  const answer0 = answer; answer = S => { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || !/^Choose a card (?:to put by|that costs less|to give up)$/.test(A.say)) return answer0(S); const card = o => F.hand.find(k => k.uid === o.uid), pay = c => { const n = X.cost(S, c); return n != null && n <= F.turn.effort; };
+    const worth = /to give up$/.test(A.say) ? o => { const c = card(o), K = X.def(c); return (X.cost(S, c) || 0) * 3 - (K.tier || 0) * 2 + (K.type === 'burden' ? 8 : 0); } : o => { const c = card(o), K = X.def(c); return (K.cost || 0) * 4 + (K.tier || 0) + (/to put by$/.test(A.say) && !pay(c) ? 6 : 0); };
+    X.choose(S, [A.opts.slice().sort((a, b) => worth(b) - worth(a))[0].uid]); }; }
+// Gear with a button: the step 'use:<id>'. It can be used once in a fight, so the round has to end better by TOOL_KEEP than without it, by less the nearer the end of the fight is
+const TOOL_KEEP = 9, withTools = plan0 => (S, budget) => { const best = plan0(S, budget), F = S.fight, was = { burdens: burdensIn(S) }; let out = best; if (F.ask || X.brokenNow(F.foe)) return best; const keep = TOOL_KEEP * Math.min(1, F.foe.body / 30) * (S.me.body < S.me.max * .35 ? .4 : 1);
+  for (const t of X.tools(S)) { if (t.why) continue; const N = copy(S); X.useTool(N, t.id); const v = (N.fight.done ? value(N, was) : plan0(N, budget).v) - keep; if (v > out.v) out = { v, first: 'use:' + t.id }; } return out; };
+{ const step0 = step; step = (S, first) => typeof first === 'string' && first.startsWith('use:') ? X.useTool(S, first.slice(4)) : step0(S, first); }
+plan = withTools(plan);
+// EXPANSION 3A end
+// ==== EXPANSION 3C begin (The Old Things): what the bots must know of the eight enemies and of the 35 cards ====
+// A card the Bride still owes, the count of the stone, what a Burden given and a name sold cost for the rest of the fight, and what a power, a dam or a truce will bring. Each part is 0 in a fight without them.
+{ const HARM = { hit: 2.2, hex: 2, heal: 1.1, guard: .3 }, harm = (id, up) => { const K = X.CARDS[id], fx = up && K.up && K.up.fx || K.fx || []; return fx.reduce((t, e) => t + (e[0] === 'drawNext' ? 3 * -e[1] : e[0] === 'burden' ? 9 : HARM[e[0]] ? HARM[e[0]] * (+e[1] || (e[1] || [])[0] || 0) : 0), 0); };
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || !F.turn) return v; const f = F.foe, odd = S.blind ? null : (X.FOES[f.id] || {}).odd, rounds = Math.min(5, f.body / 14), long = Math.min(1, f.body / 40); let x = 0;
+    if (f.offer && f.offer.pair) x -= .6 * f.shown.filter(k => k.owed).reduce((t, k) => t + harm(k.id, true), 0); if (odd === 'counted') x += [0, 3, 7][(F.tally || 0) % 3]; if (f.rendered) x -= f.rendered * 4 * rounds; if (f.sold) x += f.sold * ((14 + 3 * f.lvl) * .5 - 5 * rounds); if (odd === 'well') x += Math.min(2, F.turn.effort - 3); if (odd === 'mill') x -= ((f.wheel || 0) % 4 === 3 ? 6 : 0);
+    if (F.pw.midwife) x += (4 + Math.min(18, f.hex) * .8) * long; if (F.pw.lesson) x += 14 * long; if (F.pw.fair) x += 12 * long; if (F.pw.guardMore) x += 3 * F.pw.guardMore * long; if (F.dam) x += 1.1 * Math.min(F.dam.max, F.dam.sum * 1.5) + 4; if (F.peaceTo >= F.round) x += 12; return v + x; }; }
+// Before its first card of a round the bot tries each answer to what the enemy asks, and keeps the one after which its best round ends best. A bot that does not look (S.blind) leaves the first answer as it stands.
+const answerOffer = S => { const F = S.fight; if (F.offered === F.round || S.blind) return; F.offered = F.round; const O = X.offer(S); if (!O || O.fixed || O.opts.length < 2) return; let best = null; for (const o of O.opts) { const N = copy(S); X.pickOffer(N, o.key); const v = plan(N, 30).v; if (!best || v > best.v + .01) best = { v, key: o.key }; } X.pickOffer(S, best.key); };
+// Through the door only where there is somewhere to go: when the best round it can find still leaves it near death and the door is far from beaten.
+const throughDoor = S => { const F = S.fight; if (S.blind || !(S.map || S.g || F.leads) || (X.FOES[F.foe.id] || {}).odd !== 'door' || F.ask || F.foe.body < 14) return false; return plan(S, 40).v < -1e5 || S.me.body <= S.me.max * .3; };
+// ==== EXPANSION 3C end ====
+// ==== EXPANSION 3B: The Unburied begin ==== what the bot must know of the new Allies, of the cards that use the discard pile, and of the rules of the eight enemies.
+// ASKS3B.on = false gives the bot that does not know what those enemies ask; x3b.test.js --questions sets the two side by side.
+const ASKS3B = { on: true };
+{ const grown = n => Array.isArray(n) ? (n[0] || 0) + (n[3] || 6) * .5 : +n || 0; for (const [k, r] of [['fieldHit', 1.1], ['fieldGuard', .7], ['fearFlat', 1.4], ['hexFlat', 2.4], ['litany', 1.5], ['drawNext', 3], ['allyHeal', .8]]) FX_WORTH[k] = e => r * grown(e[1]); FX_WORTH.shed1 = () => 4;
+  Object.assign(FX_WORTH, { deedNow: () => 3 });
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn) return v; const f = F.foe, long = Math.min(1, f.body / 40), D = X.FOES[f.id] || {}; let x = 0; if (F.pw.foulHex) x += 9 * long; if (F.pw.nineNights) x += (4 + Math.min(20, f.fear || 0) * .8) * long;
+    for (const c of F.discard) { const K = X.def(c); if (K.lies) x += 1.4 * fxWorth(K.lies) * long; } if (F.ally) { const K = X.def(F.ally); x += .35 * fxWorth(K.falls) + .6 * fxWorth(K.struck) + (K.saves ? 10 : 0); }
+    if (!ASKS3B.on) return v + x; if (D.rentBack) for (const k of F.rent || []) { const K = X.def(k); x -= 1 + 2.5 * (K.cost || 0) + 1.5 * (K.tier || 0); } if (f.id === 'bier' && F.round < 6) x -= f.body * .5; if (D.gifts) x -= (2 + 16 * f.body / f.max) * Math.min(6, F.gifts || 0); if (D.getsUp && !f.upAgain && f.body < 8) x -= 5; if (D.voicesOf) x += 10 * (f.silent || []).length;
+    if (D.learns && !f.learnt) { const t = F.uTally || {}, l = Object.keys(t).sort((a, b) => t[b] - t[a]).slice(0, D.learns); for (const k of l) for (const e of X.def('m_' + k).fx) x -= e[0] === 'hit' ? .8 * e[1] * ((e[2] || {}).times || 1) : e[0] === 'guard' ? .4 * e[1] : 1.5 * e[1]; }
+    return v + x; };
+  const answer0 = answer; answer = S => { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || A.opts.some(o => o.hand)) return answer0(S); const go = f => X.choose(S, [A.opts.slice().sort((a, b) => f(b) - f(a))[0].uid]), T = o => { const K = X.def(o); return (K.tier || 0) * 2 + (K.cost || 0); };
+    if (A.say === 'Choose a card to set aside' && A.opts.every(o => o.id)) return go(o => X.def(o).type === 'burden' ? 99 : -T(o)); if (/on top of your draw pile$/.test(A.say) && A.opts.every(o => o.id)) return go(T);
+    if ((X.FOES[F.foe.id] || {}).gifts && A.opts.length === 3 && A.opts[1].fx && JSON.stringify(A.opts[1].fx).includes('draw')) { const was = { burdens: burdensIn(S) }; return go(o => { const N = copy(S); X.choose(N, [o.uid]); return N.fight.done || N.fight.ask ? value(N, was) : plan(N, 10).v; }); }
+    return answer0(S); }; }
+// ==== EXPANSION 3B end ====
+
 plan = withRelease(plan);
 const BOTS = {
   // looks ahead within the round
@@ -94,7 +144,7 @@ BOTS.long = S => { const F = S.fight; if (F.ask) return answer(S); const p = pla
 BOTS.three = S => { const F = S.fight; if (F.ask) return answer(S); if (F.turn.played >= 3) return X.endRound(S); const p = plan(S, 60); if (p.first == null) return X.endRound(S); step(S, p.first); };
 // A broken enemy: every bot knows what the three ends are worth to it, lets the enemy go where that is worth at least as much as the best round it finds, and blocks the way where that helps.
 { const plan1 = plan; plan = (S, budget) => { const best = plan1(S, budget); if (X.blocks(S)) return best; const N = copy(S); X.block(N); const b = plan1(N, budget); return b.v > best.v ? { v: b.v, first: 'block' } : best; }; }
-for (const k of Object.keys(BOTS)) { const bot = BOTS[k]; BOTS[k] = S => { const F = S.fight, low = X.brokenNow(F.foe); if (F.foe.breakAt > 0 && (F.knows !== F.foe.showed.length || F.told !== low)) { F.knows = F.foe.showed.length; F.told = low; F.ends = endsOf(S); } ENDS = F.ends || ENDS0;
+for (const k of Object.keys(BOTS)) { const bot = BOTS[k]; BOTS[k] = S => { const F = S.fight, low = X.brokenNow(F.foe); if (k !== 'careless' && !F.ask && X.oddity(S)) { answerOffer(S); if (throughDoor(S)) return X.goThrough(S); }   /* EXPANSION 3C (added words) */ if (F.foe.breakAt > 0 && (F.knows !== F.foe.showed.length || F.told !== low)) { F.knows = F.foe.showed.length; F.told = low; F.ends = endsOf(S); } ENDS = F.ends || ENDS0;
   if (low && !F.ask && 1e5 + S.me.body * 12 + 12 * ENDS.go >= plan(S, 60).v) return X.letGo(S); return bot(S); }; }
 // A fight played out. tally, if given, counts the enemy's rounds by what they ask of the player (see roundFeel).
 function playFight(S, bot, tally) { const F = S.fight; let n = 0, seen = 0; while (!F.done && n++ < 600) { if (tally && F.round !== seen) { seen = F.round; note(tally, S); } BOTS[bot || 'plain'](S); } if (!F.done) F.done = 'left'; return F.done; }
@@ -203,9 +253,9 @@ function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m 
     if (M.kind === 'result' || M.kind === 'board') return R.next(S);
     if (M.kind === 'shop') { const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare); const heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal); return ok.length && r() < .5 ? R.buy(S, one(ok)) : R.next(S); }
     if (M.kind === 'cards') { if (!M.cards.length) return R.takeCard(S, null); let b = 0; M.cards.forEach((c, i) => { if (rate(c) > rate(M.cards[b])) b = i; }); return R.takeCard(S, m.deck.length > 24 && rate(M.cards[b]) < 4 ? null : b); }
-    if (M.kind === 'gear') { const free = M.ids.findIndex(id => !m.gear[R.D.gear[id].slot]); let b = free >= 0 ? free : 0; if (free < 0) M.ids.forEach((id, i) => { if (R.D.gear[id].tier > R.D.gear[M.ids[b]].tier) b = i; }); const G = R.D.gear[M.ids[b]], have = m.gear[G.slot] && R.D.gear[m.gear[G.slot]]; return R.takeGear(S, have && have.tier >= G.tier ? null : b); }
+    if (M.kind === 'gear') { const free = M.ids.findIndex(id => !m.gear[R.D.gear[id].slot]); let b = free >= 0 ? free : 0; if (free < 0) M.ids.forEach((id, i) => { if (R.D.gear[id].tier > R.D.gear[M.ids[b]].tier) b = i; }); const G = R.D.gear[M.ids[b]], have = m.gear[G.slot] && R.D.gear[m.gear[G.slot]]; return R.takeGear(S, (have && have.tier >= G.tier) || (R.equipOff && R.equipOff(S, M.ids[b])) ? null : b); }
     if (M.kind === 'deck') { const ok = m.deck.map((c, i) => i).filter(i => R.eligible(S, m.deck[i])); if (!ok.length) return R.pickCard(S, null); const by = f => ok.reduce((a, i) => f(m.deck[i]) > f(m.deck[a]) ? i : a, ok[0]);
-      return R.pickCard(S, M.why === 'upgrade' || M.why === 'hold' ? by(rate) : by(c => (X.def(c).type === 'burden' ? 10 : 0) - rate(c))); }
+      return R.pickCard(S, M.why === 'upgrade' || M.why === 'hold' || M.why === 'edition' ? by(rate) : by(c => (X.def(c).type === 'burden' ? 10 : 0) - rate(c))); }
     // the draft of the Gauntlet: the set, and the pile, that are worth most by the same eye. A pile is left if a card in it is worth less than half of what a card is worth on the whole
     if (M.kind === 'sets') { const worth = s => s.cards.reduce((t, c) => t + rate(c), 0); let b = 0; M.sets.forEach((s, i) => { if (worth(s) > worth(M.sets[b])) b = i; }); return R.ALSO.sheets.sets(S, m.deck.length > 24 && worth(M.sets[b]) < 7 ? null : b); }
     if (M.kind === 'piles') { const p = S.g.piles[M.at]; return R.ALSO.sheets.piles(S, !p ? 0 : p.reduce((t, c) => t + rate(c) - 2, 0) > 0 ? 0 : 1); }
@@ -369,6 +419,20 @@ const WORK_TALLY = () => WORK_SEEN; let WORKSON = true, SENDS = null; const work
   toward = function (S, avoid) { const g = WORKSON && S.map && R.awayOf ? goal(S, avoid) : null; return g != null ? g : toward5(S, avoid); };
   runStep = function (S, r, bot) { if (!WORKSON || S.fight || !S.map || S.modal || S.pending || !R.workHands) return runStep6(S, r, bot); if (S.me.followers.length || R.awayOf(S)) { const A = R.awayOf(S); if (A && A.state === 'held') { const V = R.workCall(S); if (S.me.coin >= V.price * 1.5 && R.workAnswer(S, 'pay')) return true; } if (!A && SENDS !== 'never' && once(S) && send(S, r)) return true; if (S.me.body < S.me.max * CAMPS.below && !R.campOff(S)) evening(S); } return runStep6(S, r, bot); }; }
 // ---- end of THE WORK ----
+// ==== EXPANSION 3O begin: the bot and its Ordeal (ordeal.js) ====
+// `ordeals(true)`: every run begins with an Ordeal (without it, runs are as they were). The bot walks to the nearest goal, answers every beat with one of the choices it can take, a fight only while it is
+// not hurt, and lets somebody who walks with it play the first card that can be played. `ordealAs(f)`: f(S, now, open) picks the choice in its place (f gets ordealNow, and the indices that can be taken).
+// ORDEAL_TALLY() gives what was begun, met, chosen, learned and ended.
+const ORDEAL_SEEN = {}; if ('ordealHook' in R) R.ordealHook = (k, id, n) => { const t = ORDEAL_SEEN[k] = ORDEAL_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n != null) x.by[n] = (x.by[n] || 0) + 1; };
+const ORDEAL_TALLY = () => ORDEAL_SEEN; let ORDEALS = false, ORDEAL_AS = null; const ordeals = on => { ORDEALS = !!on; }, ordealAs = f => { ORDEAL_AS = f || null; };
+{ const runStep7 = runStep, toward7 = toward, fights = (V, i) => (V.choices[i].does || []).some(t => /^You fight /.test(t));
+  runStep = function (S, r, bot) { if (!ORDEALS || !R.ordealNow || !S.map) return runStep7(S, r, bot); if (!S.map.ordeal && !S.map.moves && !S.fight && !S.modal) R.ordealOn(S, {});
+    if (S.fight) { const F = S.fight; if (!F.done && F.friend && !F.wait) for (let i = 0; i < F.friend.l.length; i++) if (!X.friendNo(S, i) && X.friendPlay(S, i)) return true; return runStep7(S, r, bot); }
+    if (S.modal || R.ordealOff(S)) return runStep7(S, r, bot); const V = R.ordealNow(S), open = V ? V.choices.map((c, i) => i).filter(i => !V.choices[i].off) : [];
+    if (open.length) { const hurt = S.me.body < S.me.max * .55, l = V.holds ? open : open.filter(i => !(hurt && fights(V, i))), i = ORDEAL_AS ? ORDEAL_AS(S, V, l) : l[Math.floor(r() * l.length)]; if (i != null) return R.ordealDo(S, i); }
+    return runStep7(S, r, bot); };
+  toward = function (S, avoid) { const V = ORDEALS && S.map && R.ordealNow ? R.ordealNow(S) : null, g = V && V.where.find(g => g.site !== S.map.at), w = g && R.wayTo(S, g.site); return w && w.moves ? w.sites[1] : toward7(S, avoid); }; }
+// ==== EXPANSION 3O end ====
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
@@ -377,6 +441,7 @@ Object.assign(module.exports, { WAYS_TALLY, ways: waysOn, leads: leadsOn, drift 
 Object.assign(module.exports, { REALMS_TALLY, realms: realmsOn, mind, seat });   // THE REALMS (added line)
 Object.assign(module.exports, { DEATHS_TALLY, deaths: deathsOn });   // THE DEATHS (added line)
 Object.assign(module.exports, { WORK_TALLY, works: worksOn, sends });   // THE WORK (added line)
+Object.assign(module.exports, { ORDEAL_TALLY, ordeals, ordealAs });   // EXPANSION 3O (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();
@@ -400,3 +465,4 @@ if (require.main === module) { const args = process.argv.slice(2), mode = args[0
       console.log(`${pad(bot, 9)} ${pad(h, 10)} moves: median ${moves[runs >> 1]}, most ${moves[runs - 1]}, fewest ${moves[0]}; days a run ${(days / runs).toFixed(1)}; fights a run ${(fights / runs).toFixed(1)}; lords beaten a run ${(lords / runs).toFixed(2)}; killed by: ${top(dead)}; at: ${top(where)}`);
       console.log(`${pad('', 20)} enemy rounds: threat ${pct(T.threat / Math.max(1, T.rounds)).trim()}, set-up ${pct(T.setup / Math.max(1, T.rounds)).trim()}, dead ${pct(T.dead / Math.max(1, T.rounds)).trim()}; longest run of dead rounds ${T.run}; most dead rounds: ${Object.entries(by).filter(e => e[1].dead).sort((a, b) => b[1].dead / b[1].rounds - a[1].dead / a[1].rounds).slice(0, 5).map(([k, t]) => `${k} ${pct(t.dead / t.rounds).trim()}`).join(', ') || 'none'}`); } }
   console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`); }
+Object.assign(module.exports, { ASKS3B });   // EXPANSION 3B (added line): whether the bot knows what the enemies of The Unburied ask
