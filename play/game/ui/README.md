@@ -114,7 +114,8 @@ A town, a village, a gate, and a lone service open as one sheet with a list on t
 thing one would come for is open at once, and a click, the arrow keys, or a number opens another.
 - What is a trade shows its offers at once, cards for sale first. **What is a unique meeting shows only its line**: its choices come with the click.
 - **A painting is flavour here and never takes room from what is offered** (the designer's rule). Whoever it is stands whole in the top right corner of the open
-  thing (`soft()`, `.pl-soft.at`), 140 by 194, ending above the first offer: nothing lies over it or under it, and no part of it is blown up. What is offered begins
+  thing (`soft()`, `.pl-soft.at`), 134 by 186, a place 222 by 152, in a gold frame on all four sides, its right edge in line with the offers below; the scroll bar runs in the margin beside
+  both. Nothing lies over it or under it, and no part of it is blown up. What is offered begins
   below at full width. The town's own painting stands behind its name, at the head of the left column, and runs out into the sheet (`.pl-soft.town`). Every person
   and every service, in a town or on the road, is drawn this one way.
 - Everything lies in one of the two columns: at the end of the left one stand the facts about the town (new offers, the weekday, Favour), or what you just got, and the way out.
@@ -190,18 +191,14 @@ card, `E` or the space bar ends the round, `N` steels yourself, `Esc` closes a s
 
 Things that give way when there is no room, so that nothing lies across anything else:
 
-- The law of the land stands in the top bar, in the middle, in words that need no hovering: the symbol of the law (`Kit.icon('law-<kind>')`),
-  its name, one line on what it does in this fight (`lawFight` in `data/places.js`), and the count the law keeps (Wake and its next step, the
-  level of the mine, the round of three against the Revenant Knight, the Guard brought in on the old road, the Health paid on the pilgrim
-  road). In the fight against the lord of the land the lord's clause stands under it in the same way (`twistFight`). Where the clause
-  changes the law itself (the ice road, the standing stones, the fallen hall) only the clause stands there. A law that does nothing in
-  the fight shows nothing. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`.
-  The name of the place then stands at the left, after the round (a long name in 2 lines; in a narrow window the left end keeps the room
-  the name needs and the law stands a little right of the middle), and the right end of the bar stays free: a voice line may stand there
-  (one that would lie across the law is set in one line to the right of the law, or else left out). A fight that the run did not open (no
-  `S.ctx`, as on the trial page) shows no law unless `o.law` gives one. The bar is 50 high with a law in it and never reaches the enemy's cards:
-  in a low window, where those stand higher, two rows are set closer (`.gv-law.tight`). The bar carries the class `lawtop` (not `law`,
-  which is the kit's framed block).
+- **The head of the fight** is one bar across the screen, made like the tray at its foot (`.gv-top.lawtop`): the round and the land at the left, the law of the land in the middle, the
+  buttons at the right. The law needs no hovering: its sign (`Kit.icon('law-<kind>')`), its name above one line on what it does in this fight (`lawFight` in `data/places.js`), and at
+  its right the count it keeps with what the count means (Wake and its next step, the level of the mine, the round of three against the Revenant Knight, the Guard brought in on the old
+  road, the Health paid on the pilgrim road). In the fight against the lord of the land the lord's clause (`twistFight`) makes a second row, names and rules in columns (`.gv-law.n2`).
+  Where the clause changes the law itself (the ice road, the standing stones, the fallen hall) only the clause stands there. A law that does nothing in the fight shows nothing; the bar
+  stays. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`. A fight that the run did not open (no `S.ctx`, as on the trial
+  page) shows no law unless `o.law` gives one. The bar is 50 high, 42 in a low window (`.tight`), and never reaches the words over the enemy's cards. It carries the class `lawtop` (not
+  `law`, which is the kit's framed block). A long law stands a little left of the middle rather than losing a word.
 - Under "Answered in kind" each attack card in your hand carries the Health it costs you (a red plate with a heart on its upper edge):
   the top bar gets the class `pen1` to `pen3` from `terms.penance`, and fight-view.css draws the plate on `.card.t-attack`.
 - The block beside your figure (`.gv-terms`) now holds only what the law does not say: a condition of the site ("The chosen ground"), or
@@ -474,14 +471,18 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
 ## The Ordeal on the screens (ordeal-view.js, ordeal-view.css, the block ORDEAL in run-view.js)
 
-- **No sheet lies over the map** (the designer, 30 December: fewer and smaller windows). What a story says stands in two places: the **plate** under the character at the left (name, what to do, how far,
-  the one thing you watch), and the **panel** at the right, where the map says what a place is.
-- The panel opens by itself where something is asked of you, where a passage comes with a new step, and where an Ordeal begins or ends. Otherwise only the plate changes. A click on the plate opens the whole
-  panel: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close it, except where `holds` says that you must choose first.
+- What a story says stands in three places: the **plate** under the character at the left (name, what to do, how far, the one thing you watch), a **window** in the middle, and the **panel**
+  at the right, where the map says what a place is.
+- **The window opens by itself wherever something is asked of you or told** (the designer, 31 December: in the panel it was not clear that you have to act, and the game seemed frozen). It is
+  large when an Ordeal is dealt: at the start of a run, when the next one begins, and when you choose between two (`dealt()`; the painting whole, the passage, what to do, and what holds
+  while it lasts). It is smaller for a decision, for a scene that comes with a new step, and for the end (`asked()`); then your character stays in view beside it, for what a choice costs. The
+  large one comes once: `S.map.ordeal.seen` remembers it, so that it does not come again when a run is loaded.
+- **The panel opens only when you select the plate**: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close both, except where
+  `holds` says that you must choose first. Otherwise only the plate changes.
 - **On the map** a gold flag with the days stands at each place to go to, and the way to the nearest is drawn. Marks of promises stay (a flag that reads "A promise"), but only one way is lit.
 - **On the character's sheet** the section "Ordeals" lists what is over, with its end and the day. The rule of an end stands there only where no trait of that name says it already.
 - **A companion** in a fight has a plate of their own (`.gv-friend`), with their cards. A click plays one, for no Effort.
-- `art` may name several pictures (`ordeal-the-burning|the-bone-fire`): the first that is painted is shown, whole, in the corner. The Studio lists only the first name.
+- `art` may name several pictures (`ordeal-the-burning|the-bone-fire`): the first that is painted is shown, whole, across the window. The Studio lists only the first name.
 - `node play/game/ordeal-view.test.js <game folder> [1534x862]` walks the stories with the mouse on three screen sizes and measures every decision: nothing over anything, nothing cut off, every click does what it says.
   It ends fights behind the page's back; therefore it calls `GAME.closeFight()` after that.
 
@@ -499,18 +500,21 @@ The designer's rules (30 December): they come every now and then, never so often
   A run of about 30 fights ends with one to three of them in a deck of 20 to 28 cards.
   In 7 of 10 cases it is one that fits the card, by its school or its words (`suits`). The dice are read from the run's seed and never move it: a run deals the same cards with or without editions.
 - The mark is on the one card you hold: `{ id, up, ed: 'gilded' }`. It is kept through the upgrade, the shop, the fight, and the save. Whoever copies a card must copy `ed`. A Burden has none.
-- The looks: Gilded, Moonlit, Blood print, Woodcut, Oil sheen, Full painting, Drowned, Negative print, Gold dust, Shattered. The painting is changed once, when it is drawn (`EditionLook.paint`, blend modes alone: no reading of points, no filters);
+- The looks: Gilded, Moonlit, Blood print, Woodcut, Oil sheen, Full painting, Beryl, Negative print, Gold dust, Shattered. The painting is changed once, when it is drawn (`EditionLook.paint`, blend modes alone: no reading of points, no filters);
   the border and the words get their colours from `.fF.ed-<id>`; the moving light lies in two layers over the painting (`.ed-a` goes by itself, `.ed-b` crosses once when the pointer comes).
-- Full painting is the one edition with a frame of its own (`EditionLook.layers(ed, K).frame`): the painting runs out to the edge of the card, and a briar in old gold takes the place of the border. Behind the words one layer takes only what is brighter than itself down to its own tone (`mix-blend-mode: darken`), and a plain shade lies over it. So a white painting is darkened much, a dark one hardly, and no list of how bright each painting is has to be kept.
-- The movement is slow and rests most of the time. Only `transform` and `opacity` move. A card drawn anew goes on where it was (`--et`). The menu can turn it off ("Special cards shimmer"), and it stands still where the system asks for little movement.
+- In the other nine editions the stones of the rarity do not hang under the line as on a plain card, they are inlaid in the border: its two lines part before each stone, run round it at an even distance, and close again (`EditionLook.layers(ed, K).frame(tier)` draws the outer line, `.stones(tier)` the inner one and the stones; where each stone lies stands in `SET`). A stone lies exactly in the middle between the two lines, or its setting looks tilted. The edition tints the stones a little (`--tint`, `--tn` in `ui/editions.css`); in Shattered the great stone is cracked.
+- Full painting is the one edition with a frame of its own (`EditionLook.layers(ed, K).frame`): a briar cast in old gold on black iron, whose thorns reach a little over the painting (`ui/frame-full-0.png` to `-4.png`, one for each rarity, with its stones, round which the inner edge of the metal runs; computed as a relief by `design/cards/make-frame.py`), and the painting ends at its inner edge. Behind the words one layer takes only what is brighter than itself down to its own tone (`mix-blend-mode: darken`), and a plain shade lies over it. So a white painting is darkened much, a dark one hardly, and no list of how bright each painting is has to be kept.
+- **Each edition has a movement of its own** (`MOVES` in `ui/editions.js`, `.ed-m` and `.ed-ring` in `ui/editions.css`), which is always there and calm: Gilded has a band of warm light and glints of gold; Moonlit has mist and stars; Blood has a heartbeat and drops that run; Woodcut has the flicker of a candle; Oil Slick has colours that flow; Full Painting has motes and light on its thorns; Beryl is a cut stone of green and blue, whose facets show the painting a little moved, and light goes round them; Negative has a slit through which the painting is seen as it was painted; Gold Dust has leaves of gold that fall; Shattered has shards that catch the light one after another. A light follows the pointer over every edition (`--px`, `--py`).
+- Only `transform` and `opacity` move. A card drawn anew goes on where it was (`--et`). The menu can turn it off ("Special cards shimmer"), and it stands still where the system asks for little movement (on Windows: animation effects turned off).
 - A new edition: a line in `LIST` (`editions.js`), a painting in `P` (`ui/editions.js`), its colours in `ui/editions.css`. `node editions.test.js <game folder>` checks how often they come, that the words stand where they stand on a plain card, and that all of them stop when turned off.
 
 ## Whose words a line is (sources.js, sources.css)
 
 The designer (30 December) wants to see where a borrowed line comes from, and to know what is written for the game and what is not.
 
-- **Where there is room** (an event, the head of an open place, a passage of an Ordeal) the work is written below the text. **Elsewhere** a small open book stands behind the line; the pointer on it opens a box with the work, its author,
-  and the words of the original, or "Word for word as in the original". In the box of a card or a piece of gear the work is written, because nothing in a box can be pointed at. **A line without any of this was written for the game.**
+- **A borrowed line looks like any other** (the designer, 31 December: the source must not be written out at once). Only a small open book stands behind it, everywhere; the pointer on it opens
+  a box with the work, its author, and the words of the original, or "Word for word as in the original". In the box of a card or a piece of gear nothing can be pointed at: there the book
+  shows at once, and the work's name appears beside it after about a second. **A line without a book was written for the game.**
 - No screen has to do anything for it. `data/build.js` writes `from` (the words → the number of the work, the original where it differs, the verse), and `sources.js` finds these words on the page after a screen is drawn and before it is measured.
 - The enemy's or your own speech stays as long as the pointer rests on its mark.
 - The menu's sheet "Whose words these are" links every work.

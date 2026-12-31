@@ -101,7 +101,7 @@ function mount(el, S, opts) {
     const band = S.fight.foe.band ? { x: XR - barW - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
     // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
     // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
-    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = top - 38, rowTop = Math.round(clamp(70 + (top - 598) * .25, 70, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
+    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = top - 38, rowTop = Math.round(clamp(79 + (top - 598) * .22, 79, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
     // your markers may run out towards the middle, under the sum, but keep clear of the Effort on the hand's rule
     meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = Math.min(top - 6, Math.max(htop - 4, nameY + 100)) - (nameY + 76);
     return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1.1 && lay !== 'c', me, foe, meInfo, foeInfo, band, fdeck, zone: { l: sumY + 74 < nameY + 21 ? cl : zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr), ur0: Math.min(zr, fdeck.x - 58) },
@@ -364,8 +364,8 @@ function mount(el, S, opts) {
     const tip = { h: name || label, i: 'law', k: name ? label : null, lead: sh && rule && sh !== rule ? sh : null, t: all }, show = rule ? [sh || (long ? (/\n/.test(rule) ? rule.split('\n')[0] : (rule.match(/[^.!?]+[.!?]+/) || [rule])[0]) : rule)] : lines.slice(0, 3), more = rule ? (show[0] !== rule ? 1 : 0) : all.length - show.length;
     // a law written in lines stands as lines, one in sentences as one paragraph
     const rest = more > 0 ? `<span class="term"${K.tip(tip)}>${rule ? (/law/i.test(label) ? 'The whole law' : 'The whole rule') : `and ${more} more`}</span>` : '', inLines = show.some(x => /\n/.test(x)), set = inLines ? show.map(x => K.lines(x, { tips: false })).join('') + (rest && `<p>${rest}</p>`) : `<p>${show.map(x => K.rich(x, { tips: false })).join(' ')}${rest && ' ' + rest}</p>`;
-    if (short) return `<div class="gv-terms law short" style="left:${L.XL}px;top:44px"><div class="lawname">${K.icon('law')}<span class="term"${K.tip(tip)}>${K.esc(name || label)}</span></div></div>`;
-    return `<div class="gv-terms law" style="left:${L.XL}px;top:44px"><div class="t-label">${K.icon('law')} ${label}</div>${name ? `<div class="lawname"><span class="term"${K.tip(tip)}>${K.esc(name)}</span></div>` : ''}${set}</div>`; }
+    if (short) return `<div class="gv-terms law short" style="left:${L.XL}px;top:56px"><div class="lawname">${K.icon('law')}<span class="term"${K.tip(tip)}>${K.esc(name || label)}</span></div></div>`;
+    return `<div class="gv-terms law" style="left:${L.XL}px;top:56px"><div class="t-label">${K.icon('law')} ${label}</div>${name ? `<div class="lawname"><span class="term"${K.tip(tip)}>${K.esc(name)}</span></div>` : ''}${set}</div>`; }
   // ---- the law of the land, at the top of the fight ----
   // What the law does in this fight stands in the top bar, in words that need no hovering: its symbol, its name, one line, and the count it keeps (Wake, the level of
   // the mine, the round of three against the knight, the Guard brought in). In the fight against the lord of the land the lord's clause stands under it, in the same way.
@@ -375,20 +375,15 @@ function mount(el, S, opts) {
   if (o.terms && /law of this land/.test(o.terms.what || '') && (lawInfo() || (S.map && root.Run && root.Run.lawNow))) o.terms = null;   // also where the law of the land does nothing in a fight: then the fight does not speak of it
   { const top0 = topHtml, lines0 = termLines;
     const count = c => `<span class="cnt"${c.note ? K.tip({ h: c.label, t: c.note }) : ''}>${K.esc(c.label)} <b>${num(c.n)}</b>${c.of != null ? ` of ${num(c.of)}` : ''}</span>`;
-    const row = (cls, ic, name, line, more, tip) => `<p class="${cls}"><span class="lwn"${tip ? K.tip(tip) : ''}>${ic}${K.esc(name)}</span><span class="lwt">${K.rich(line, { tips: false })}</span>${more || ''}</p>`;
-    function lawHtml(l) { const counts = (l.tally || []).map(count).join(''), noted = (l.tally || []).find(c => c.note), tip = { h: l.name, k: `The law of ${l.land}`, t: [l.text].concat(l.twist && !l.lordDown ? [l.twist] : []).filter(Boolean) }, rows = [];
-      if (l.fight) rows.push(row('lw', K.icon(l.icon), l.name, l.fight, counts, tip));
-      if (l.lord) rows.push(row('lw lord', K.kind ? K.kind('lord') : K.icon(l.icon), l.fight ? 'The lord of this land' : `${l.name}, against the lord`, l.lord, l.fight ? '' : counts, l.fight ? null : tip));
-      else if (noted) rows.push(`<p class="lw sub">${K.esc(noted.note)}</p>`);
-      // in a low window the enemy's cards and the words over them stand higher (layout: rowTop): there 2 rows are set closer, and stay clear of them
-      let tight = false; try { tight = rows.length > 1 && L.cards.top < 82; } catch (e) {}
-      return `<div class="gv-law n${rows.length}${tight ? ' tight' : ''}">${rows.join('')}</div>`; }
-    topHtml = () => { const l = lawInfo(), h = top0(); const t = (S.fight && S.fight.terms) || {}, pen = t.penance && !t.penanceOnce ? ` pen${Math.min(3, t.penance)}` : '';   // pen: your attack cards carry the Health they cost you (fight-view.css)
-      // the round and the name of the place stand at the left, the law in the middle of the bar, and the right end stays free (a voice line may stand there)
-      const m = l ? /^<div class="gv-top">([\s\S]*)<span class="t-name">([\s\S]*?)<\/span><span><\/span><\/div>$/.exec(h) : null;
-      // the name is given the width it needs to stand in 2 lines, so that a wide law leaves it whole in a narrow window
-      const nm = String((place && place.name) || ''), ws = nm.split(' '); let need = nm.length; for (let i = 1; i < ws.length; i++) need = Math.min(need, Math.max(ws.slice(0, i).join(' ').length, ws.slice(i).join(' ').length));
-      return m ? `<div class="gv-top lawtop${pen}"><span class="lwl">${m[1]}<span class="t-name" style="min-width:${Math.min(230, need * 10 + 4)}px">${m[2]}</span></span>${lawHtml(l)}<span></span></div>` : h; };
+    const name = (ic, n, tip) => `<span class="lwn"${tip ? K.tip(tip) : ''}>${ic}<b>${K.esc(n)}</b></span>`, rule = t => `<span class="lwt">${K.rich(t, { tips: false })}</span>`;
+    // one law: its sign, and its name over its rule; at its right the count it keeps, and what the count means. With the lord of the land in the fight: two rows, name and rule in columns
+    function lawHtml(l) { const counts = (l.tally || []).map(count).join(''), noted = (l.tally || []).find(c => c.note), tip = { h: l.name, k: `The law of ${l.land}`, t: [l.text].concat(l.twist && !l.lordDown ? [l.twist] : []).filter(Boolean) };
+      const lord = l.lord ? `<div class="lw lord">${name(K.kind ? K.kind('lord') : K.icon(l.icon), l.fight ? 'The lord of this land' : `${l.name}, against the lord`, l.fight ? null : tip)}${rule(l.lord)}</div>` : '', two = !!(l.fight && lord);
+      return `<div class="gv-law ${two ? 'n2' : 'n1'}">${l.fight ? `<div class="lw">${name(K.icon(l.icon), l.name, tip)}${rule(l.fight)}</div>` : ''}${lord}${counts ? `<div class="lwc">${counts}${noted && !two ? `<span class="nt">${K.esc(noted.note)}</span>` : ''}</div>` : ''}</div>`; }
+    // the head of the fight: one bar across the screen, like the tray at its foot. At the left the round and the land, in the middle the law; the right end belongs to the buttons
+    topHtml = () => { const l = lawInfo(), h = top0(), t = (S.fight && S.fight.terms) || {}, pen = l && t.penance && !t.penanceOnce ? ` pen${Math.min(3, t.penance)}` : '';   // pen: your attack cards carry the Health they cost you (fight-view.css)
+      const m = /^<div class="gv-top">([\s\S]*)<span class="t-name">([\s\S]*?)<\/span><span><\/span><\/div>$/.exec(h); let tight = false; try { tight = L.cards.top < 90; } catch (e) { /* no layout yet */ }   // in a low window the enemy's cards stand higher
+      return m ? `<div class="gv-top lawtop${pen}${tight ? ' tight' : ''}"><span class="lwl">${m[1]}<span class="t-name">${m[2]}</span></span>${l ? lawHtml(l) : '<span></span>'}<span></span></div>` : h; };
     // the lines of terms beside your figure leave out what the law has said above
     termLines = () => { const l = lawInfo(), t = S.fight.terms; if (!l || !t) return lines0(); const skip = new Set((l.keys || []).concat(l.boss ? ['noYield'] : [])), out = []; let came = false;
       for (const k of Object.keys(t)) { if (t[k] == null || t[k] === false || skip.has(k)) continue; if (['body', 'max', 'hex', 'fear'].includes(k) && !(t.from && t.from[k])) { if (!came) out.push('The enemy has the Health, Hex, and Fear the enemy had when you last fought.'); came = true; continue; } const s = TERMS[k] && TERMS[k](t[k]); if (s) out.push(t.from && t.from[k] ? s.replace(/\.$/, `: ${t.from[k]}.`) : s); } return out; }; }
