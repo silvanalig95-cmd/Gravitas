@@ -119,4 +119,8 @@ it('a card that only stays on the table is no Wind-up, and a card that says it i
   const S = fight('yearking', ['g-hook-the-leg', 'cutshort', ...Array(8).fill('brace')]), f = S.fight.foe; body(S, 500); f.shown = [Object.assign({}, f.shown[0], { id: 'n_hart', gone: false })]; assert(!X.ASK.foeWinding(S) && !X.MIND.drawnWind(S), 'the Ally of the enemy winds nothing up'); X.OPS.spoil(S); assert(!f.shown[0].gone, 'and is not cancelled as if it did');
   const w = Object.values(X.CARDS).find(K => K.enemy && K.wind && K.wind !== K.id); f.shown[0].id = w.id; assert(X.ASK.foeWinding(S) && X.MIND.drawnWind(S), w.name + ' is one'); });
 
+// ---- an enemy may be given any card ----
+it('every card that asks whether the enemy attacks can also be played by an enemy, without asking itself for ever', () => { const L = Object.values(X.CARDS).filter(K => /foeIdle|foeAttacks|backTurned|foeQuiet/.test(JSON.stringify(K.fx || '')) && !K.enemy); assert(L.length > 5, 'there are such cards');
+  faults(L.map(K => { const S = fight('cutpurses', Array(8).fill('brace')), f = S.fight.foe; body(S, 900); f.shown[0] = Object.assign({}, f.shown[0], { id: K.id }); try { X.ASK.foeIdle(S); X.preview(S); X.endRound(S); return ''; } catch (e) { return K.id + ': ' + e.message; } }).filter(Boolean), 'they stop the fight'); });
+
 console.log(process.exitCode ? 'plans: some checks FAILED' : `${n} checks passed`);

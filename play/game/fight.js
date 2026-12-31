@@ -76,7 +76,8 @@ const hits = c => { const go = l => (l || []).some(e => e[0] === 'hit' || (FORKS
 // Of an even chance either half counts, because nobody knows yet which one comes. `sure` looks at the half that will come: only the rules ask that, never a page.
 function does(S, c, op, sure) { const peek = p => { const T = { seed: S.seed }; return rand(T) < p; }, go = l => (l || []).some(e => e[0] === op || (e[0] === 'if' && go(test(S, e[1], 'foe') ? e[2] : e[3])) || (e[0] === 'chance' && (sure ? go(peek(e[1]) ? e[2] : e[3]) : go(e[2]) || go(e[3])))); return go(def(c).fx); }
 // `hits` asks whether a card holds an attack at all; `strikes` whether it attacks this round as things stand
-const strikes = (S, c, sure) => hits(c) && does(S, c, 'hit', sure);
+// A card may ask whether its own side attacks this round, and attack either way: while a card is being asked, it counts as an attack, or it would ask itself without end
+const asked = new Set(), strikes = (S, c, sure) => { if (!hits(c)) return false; if (asked.has(c)) return true; asked.add(c); try { return does(S, c, 'hit', sure); } finally { asked.delete(c); } };
 // Ranged: an attack from out of reach. Guard stops it like any other, but nothing of yours answers it: cards and powers that ask whether the
 // enemy attacks read a Ranged attack as none. The enemy is still attacking, so it is not Open.
 const ranged = c => !!def(c).ranged;
