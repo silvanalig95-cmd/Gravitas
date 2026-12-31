@@ -1,16 +1,1184 @@
 {
+  "sword": [
+    {
+      "way": "recorded",
+      "name": "Slow Swosh 40",
+      "prompt": "Made of: Slow Swosh 40; Chop Hard and Withdraw; impactPunch_heavy_002; chopping_meat.wav",
+      "by": "qubodup, editor_adp, Kenney, helenacm",
+      "licence": "CC0 1.0",
+      "seconds": 0.53,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Sword Swipes",
+      "prompt": "Made of: Sword Swipes; Sword hit (low metal); Axe Slash 2; impactPlate_heavy_000",
+      "by": "Pinball_Wiz, xkeril, smokebomb99, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.54,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Sword Swing Connect",
+      "prompt": "Made of: Sword Swing Connect; Knife Stab.wav",
+      "by": "GrayEpic, neilsher",
+      "licence": "CC0 1.0",
+      "seconds": 0.43,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "windy movement 29",
+      "prompt": "Made of: windy movement 29; knifeSlice; 23) Sword impact; splat2.ogg; Hit 6",
+      "by": "qubodup, Kenney, GET_Accel, gprosser, NearTheAtmoshphere",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.54,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "axe": [
+    {
+      "way": "recorded",
+      "name": "windy movement 29",
+      "prompt": "Made of: windy movement 29; chop.wav; Chopping Wood_01.wav",
+      "by": "qubodup, hazure, CGEffex",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.37,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "swing.mp3",
+      "prompt": "Made of: swing.mp3; Chopping wood.wav; impactPunch_heavy_003",
+      "by": "orangesheepdog, 14FPanskaSilovsky_Petr, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.48,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Sword Swipe6.wav",
+      "prompt": "Made of: Sword Swipe6.wav; TreeChop3; Crunching Bones.wav; impactPunch_heavy_000",
+      "by": "LukeSharples, super8ude, spookymodem, Kenney",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.48,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Chopping Wood_02.wav",
+      "prompt": "Made of: Chopping Wood_02.wav; Axe Slash 2; splat2.ogg",
+      "by": "CGEffex, smokebomb99, gprosser",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
   "spear": [
     {
-      "way": "b",
-      "name": "Shaft and mail",
-      "prompt": "TrackType: SFX, an ash spear thrust into chainmail, links bursting, thick stab into flesh, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
-      "seconds": 2,
-      "seed": 60404,
-      "model": "stable_audio_3_medium.safetensors",
-      "steps": 8,
-      "cfg": 1,
-      "made": "2026-12-30T10:39:16Z",
-      "take": 4
+      "way": "recorded",
+      "name": "Sharp Swosh 18",
+      "prompt": "Made of: Sharp Swosh 18; Knife throw 1.aif; impactPunch_heavy_004",
+      "by": "qubodup, kylepyke, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.49,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Single Clean Light Sword Whoosh",
+      "prompt": "Made of: Single Clean Light Sword Whoosh; Dart Thud 3; chopping_meat.wav",
+      "by": "deleted_user_6479820, CosmicEmbers, helenacm",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.3,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    }
+  ],
+  "dagger": [
+    {
+      "way": "recorded",
+      "name": "Knife Stab.wav",
+      "prompt": "Made of: Knife Stab.wav; impactPunch_medium_000",
+      "by": "neilsher, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.3,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Chopping",
+      "prompt": "Made of: Chopping; impactPunch_medium_001; splatter.wav",
+      "by": "editor_adp, Kenney, MattLeschuck",
+      "licence": "CC0 1.0",
+      "seconds": 0.31,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "hammer": [
+    {
+      "way": "recorded",
+      "name": "windy movement 29",
+      "prompt": "Made of: windy movement 29; Rubber Metal Wood Impact Collision Bang; impactSoft_heavy_002",
+      "by": "qubodup, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.64,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "hammer_earth",
+      "prompt": "Made of: hammer_earth; Metal Hammer on Metal",
+      "by": "joseph.larralde, qubodup",
+      "licence": "CC0 1.0",
+      "seconds": 0.6,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Concrete block hitting the ground.flac",
+      "prompt": "Made of: Concrete block hitting the ground.flac; huge_hammer.aif; impactPlate_heavy_000",
+      "by": "CGEffex, Ferdinger, Kenney",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.65,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "fist": [
+    {
+      "way": "recorded",
+      "name": "PUNCH-BOXING-02.wav",
+      "prompt": "Made of: PUNCH-BOXING-02.wav",
+      "by": "newagesoup",
+      "licence": "CC0 1.0",
+      "seconds": 0.38,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Hit 6",
+      "prompt": "Made of: Hit 6; impactPunch_medium_000",
+      "by": "NearTheAtmoshphere, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.39,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "FGHTImpt-Samsung Galaxy Smartphone, CU_Boxing Glove Hits_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: FGHTImpt-Samsung Galaxy Smartphone, CU_Boxing Glove Hits_Nicholas Judy_TDC.flac; impactPunch_heavy_002",
+      "by": "Nicholas A. Judy, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.38,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy Impacts",
+      "prompt": "Made of: Heavy Impacts",
+      "by": "RICHERlandTV",
+      "licence": "CC BY 3.0",
+      "seconds": 0.22,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "shield-bash": [
+    {
+      "way": "recorded",
+      "name": "metal bang.mp3",
+      "prompt": "Made of: metal bang.mp3; impactWood_heavy_002",
+      "by": "Link-Boy, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.53,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Bump against metal plate 02 170704_1197.wav",
+      "prompt": "Made of: Bump against metal plate 02 170704_1197.wav; Clang",
+      "by": "klankbeeld, egomassive",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "METLImpt-Samsung Galaxy Smartphone, CU_Giant Tub_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: METLImpt-Samsung Galaxy Smartphone, CU_Giant Tub_Nicholas Judy_TDC.flac; impactWood_heavy_003; impactPunch_heavy_003",
+      "by": "Nicholas A. Judy, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "whip": [
+    {
+      "way": "recorded",
+      "name": "Whip Crack Swish",
+      "prompt": "Made of: Whip Crack Swish",
+      "by": "deleted_user_6479820",
+      "licence": "CC0 1.0",
+      "seconds": 0.31,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Throwing / Whip Effect",
+      "prompt": "Made of: Throwing / Whip Effect; FGHTImpt-Blue Snowball Microphone, CU_Smacks, Hand_The Designer's Choice_GNRL2.flac",
+      "by": "denao270, Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.24,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "arrow": [
+    {
+      "way": "recorded",
+      "name": "Arrow Loose and Flyby",
+      "prompt": "Made of: Arrow Loose and Flyby; SHOOTING_ARROW_SINGLE_ARCHERY_FOLEY_02; impactPunch_heavy_004",
+      "by": "saturdaysoundguy, JoeDinesSound, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Bow Release (Bow and Arrow) 3",
+      "prompt": "Made of: Bow Release (Bow and Arrow) 3; Arrow  Loose.wav; ArrowHit03.mp3",
+      "by": "Ali_6868, saturdaysoundguy, Yap_Audio_Production",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.65,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "bolt": [
+    {
+      "way": "recorded",
+      "name": "Crossbow Fire 2",
+      "prompt": "Made of: Crossbow Fire 2; impactWood_light_001; Knife throw 2.aif; impactPunch_heavy_004",
+      "by": "Ali_6868, Kenney, kylepyke",
+      "licence": "CC0 1.0",
+      "seconds": 0.55,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Hiss and hard stop",
+      "prompt": "Made of: Arrow Whoosh 1; Crossbow Shot; heavy impact 1; Arrow Impact 2; seax-unsheathe-02",
+      "by": "Ali_6868, spookymodem, aropson, Vehicle",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.37,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 117
+    }
+  ],
+  "thrown-knife": [
+    {
+      "way": "recorded",
+      "name": "Single Clean Light Sword Whoosh",
+      "prompt": "Made of: Single Clean Light Sword Whoosh; Knife throw 1.aif",
+      "by": "deleted_user_6479820, kylepyke",
+      "licence": "CC0 1.0",
+      "seconds": 0.43,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Lanzamiento_Cuchillo_s.wav",
+      "prompt": "Made of: Lanzamiento_Cuchillo_s.wav; Chopping; impactPunch_medium_001",
+      "by": "Samusasi, editor_adp, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.28,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "stone": [
+    {
+      "way": "recorded",
+      "name": "Rockfall in one breath",
+      "prompt": "Made of: Single Rock hit dirt 2; Rockfall (8lrs,grnlzr,Eq) 1; RockSlide01; Heavy stone door opens; and a tone of our own",
+      "by": "worthahep88, newlocknew, falcospizaetus, PostProdDog",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 0.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "Stone splits in two",
+      "prompt": "Made of: Stone hit; Stone Impact Rubble Debris 5; Stone Impact Rubble Debris 2; Rock drop, rock foley; and a tone of our own",
+      "by": "CamoMano, Sheyvan, SoundGuy1billione",
+      "licence": "CC0 1.0",
+      "seconds": 0.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    }
+  ],
+  "hooves": [
+    {
+      "way": "recorded",
+      "name": "Horse, mail, and iron",
+      "prompt": "Made of: Horses Galloping; Chainmail Rustle Sound; Plate Armor- Hit 4; Ground hit",
+      "by": "bfederi1, BeezleFM, Samulis, Christyboy100",
+      "licence": "CC0 1.0, CC BY 4.0, CC BY 3.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    },
+    {
+      "way": "recorded",
+      "name": "The lance strikes home",
+      "prompt": "Made of: Hooves, Hard Muddy Surface / Layer 05; wood breaking; Heavy Impact; and a tone of our own",
+      "by": "kalhan, SoundCollectah, SilverIllusionist",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    },
+    {
+      "way": "recorded",
+      "name": "The ground shakes under them",
+      "prompt": "Made of: Frame drum oneshot RAW 01; Frame drum oneshot RAW 06; Frame drum oneshot RAW 03; Hooves, Hard Muddy Surface / Layer 03; Rockslide",
+      "by": "cabled_mess, kalhan, juskiddink",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 0.67,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    },
+    {
+      "way": "recorded",
+      "name": "A beast charges",
+      "prompt": "Made of: Deep Growl; Horse gallop with breaths POV processed; Ground hit",
+      "by": "supersound23, fredzed, Christyboy100",
+      "licence": "CC BY 4.0, CC0 1.0, CC BY 3.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 117
+    }
+  ],
+  "claws": [
+    {
+      "way": "recorded",
+      "name": "Tearing_cloth.WAV",
+      "prompt": "Made of: Tearing_cloth.WAV; splat.ogg",
+      "by": "13FPanska_Cerny_Jan, gprosser",
+      "licence": "CC0 1.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Rip 10.aif",
+      "prompt": "Made of: Rip 10.aif; RippingCloth8.wav",
+      "by": "duncanlewismackinnon, FrogPrince79",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.49,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "bite": [
+    {
+      "way": "recorded",
+      "name": "dragon roar mild 17",
+      "prompt": "Made of: dragon roar mild 17; Crunching Bones.wav; impactPunch_heavy_001",
+      "by": "bevibeldesign, spookymodem, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.48,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "DogPlaySnarls02.wav",
+      "prompt": "Made of: DogPlaySnarls02.wav; Breaking bones.wav",
+      "by": "nickyg11p, apolloaiello",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.24,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "birds": [
+    {
+      "way": "recorded",
+      "name": "BIRDCrow-Samsung Galaxy Smartphone, CU_Angry Crows, Cawing, Fighting_The Designer's Choice_GNRL1.flac",
+      "prompt": "Made of: BIRDCrow-Samsung Galaxy Smartphone, CU_Angry Crows, Cawing, Fighting_The Designer's Choice_GNRL1.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "aleteo 3.2.wav",
+      "prompt": "Made of: aleteo 3.2.wav; Crow Call; Crow Caw",
+      "by": "jos1964, qubodup",
+      "licence": "CC0 1.0",
+      "seconds": 0.84,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "A Murder of Crows in the Daytime.wav",
+      "prompt": "Made of: A Murder of Crows in the Daytime.wav",
+      "by": "kactus23",
+      "licence": "CC0 1.0",
+      "seconds": 0.68,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Hooded Crow: Panic Cawing",
+      "prompt": "Made of: Hooded Crow: Panic Cawing; WINGMisc-CU_Bat Wings, Flapping_Nicholas Judy_TDC.flac",
+      "by": "Mish7913, Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.96,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "swarm": [
+    {
+      "way": "recorded",
+      "name": "Agressive Bees",
+      "prompt": "Made of: Agressive Bees",
+      "by": "dlp_coasters",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Bees swarming",
+      "prompt": "Made of: Bees swarming",
+      "by": "Frederik_Sunne",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "BunchOfFlies.wav",
+      "prompt": "Made of: BunchOfFlies.wav; Bees.wav",
+      "by": "HerbertBoland, peachmaster",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.86,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "fire": [
+    {
+      "way": "recorded",
+      "name": "Swung like a torch",
+      "prompt": "Made of: Torch Swing; Fire Burst Flash; Intense Sizzling 1; and a tone of our own",
+      "by": "SilverIllusionist, Za-Games, Yoyodaman234",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 0.69,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "It catches and roars",
+      "prompt": "Made of: Flame Ignition; Fire Magic Impact; and a tone of our own",
+      "by": "hykenfreak, EminYILDIRIM",
+      "licence": "CC BY 4.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    },
+    {
+      "way": "recorded",
+      "name": "Thrown by a mage",
+      "prompt": "Made of: Mage FireBall Skill; JM FX Fireball 01; and a tone of our own",
+      "by": "EminYILDIRIM, Julien Matthey",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    }
+  ],
+  "lightning": [
+    {
+      "way": "recorded",
+      "name": "Strikes right beside you",
+      "prompt": "Made of: Close lightning strike 2018 07 07; and a tone of our own",
+      "by": "csengeri",
+      "licence": "CC0 1.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "The sky tears open",
+      "prompt": "Made of: Thunder close Boem; and a tone of our own",
+      "by": "hantorio",
+      "licence": "CC BY 3.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    }
+  ],
+  "light": [
+    {
+      "way": "recorded",
+      "name": "Chanting",
+      "prompt": "Made of: Chanting; Tibetan bowl_right hit.wav",
+      "by": "Penumbradubstep, dersinnsspace",
+      "licence": "CC0 1.0",
+      "seconds": 1.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Bowl struck, choir opens",
+      "prompt": "Made of: Tibetan bowl_right hit.wav; Choir Sting 7; and a tone of our own",
+      "by": "dersinnsspace, nomiqbomi",
+      "licence": "CC0 1.0",
+      "seconds": 1.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "Dawn through the vault",
+      "prompt": "Made of: Freeze Hit; Dramatic choir 3; Medieval Bell D3; Tibetan bowl_right hit.wav",
+      "by": "JustInvoke, jobro, wuola, dersinnsspace",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 1.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "High bell, deep men",
+      "prompt": "Made of: Men Tenor Choir; Medieval Bell D4; deep gong; and a tone of our own",
+      "by": "liezen3, wuola, Rodrigo The Mad",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 1.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    },
+    {
+      "way": "recorded",
+      "name": "Awe, out of silence",
+      "prompt": "Made of: Freeze Hit; and a tone of our own",
+      "by": "JustInvoke",
+      "licence": "CC BY 3.0",
+      "seconds": 1.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    }
+  ],
+  "hex": [
+    {
+      "way": "recorded",
+      "name": "Bones and breath",
+      "prompt": "Made of: eating your soul; Waterphone_Hit_With_Leather_Mallet_With_Water_Movement_1_Contact_Mic.wav; Ghost Breathing; and a tone of our own",
+      "by": "ChunaawChika09, TheSoundcatcher, FunWithSound",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    },
+    {
+      "way": "recorded",
+      "name": "A knot pulled tight",
+      "prompt": "Made of: Reversed Voice; Dissonant Sting 2; Deafening Whispers; Wooden Desk Low Hit 1 1",
+      "by": "komit.wav, nomiqbomi, unfa, Joao_Janz",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    },
+    {
+      "way": "recorded",
+      "name": "The bell that dooms",
+      "prompt": "Made of: Bowed Bell 03.wav; Reverse Bell; Whispers, 'Schizophrenic' or Ghost-like voices; and a tone of our own",
+      "by": "soundjoao, treygridley, belarathbone",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 118
+    }
+  ],
+  "dread": [
+    {
+      "way": "recorded",
+      "name": "Waterphone_Hit_With_Leather_Mallet_With_Water_Movement_1_Contact_Mic.wav",
+      "prompt": "Made of: Waterphone_Hit_With_Leather_Mallet_With_Water_Movement_1_Contact_Mic.wav",
+      "by": "TheSoundcatcher",
+      "licence": "CC BY 3.0",
+      "seconds": 1.2,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Wind Howl",
+      "prompt": "Made of: Wind Howl; Ominous Metal Sheet (Ogg)",
+      "by": "Dentrabert, modusmogulus",
+      "licence": "CC0 1.0",
+      "seconds": 1.2,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "cold": [
+    {
+      "way": "recorded",
+      "name": "Chipping large Ice Block 1.wav",
+      "prompt": "Made of: Chipping large Ice Block 1.wav; WindWhistleReverb2.wav",
+      "by": "kev_durr, ciaranm758",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 1.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "ice grinding cracking freezing designed",
+      "prompt": "Made of: ice grinding cracking freezing designed",
+      "by": "kyles",
+      "licence": "CC0 1.0",
+      "seconds": 0.79,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "roots": [
+    {
+      "way": "recorded",
+      "name": "Wood winds around you",
+      "prompt": "Made of: Wood Creak  01; dry branches cracking; and a tone of our own",
+      "by": "dheming, SoundCollectah",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "Thorns crawl over stone",
+      "prompt": "Made of: Slow Leather Stretch; Stone Impact Rubble Debris 5; Wood Creak 03; and a tone of our own",
+      "by": "OldCouches, Sheyvan, dheming",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    },
+    {
+      "way": "recorded",
+      "name": "The forest closes its hand",
+      "prompt": "Made of: wood breaking; Wood Creak  01; 0006 Leather Creaking; few small branches snapping, close up, high frequency,H6; Frame drum oneshot RAW 01",
+      "by": "SoundCollectah, dheming, swelltoe77, Bini_trns, cabled_mess",
+      "licence": "CC0 1.0, CC BY 4.0, CC BY 3.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 117
+    }
+  ],
+  "spirits": [
+    {
+      "way": "recorded",
+      "name": "Female Ghost Singing",
+      "prompt": "Made of: Female Ghost Singing; wind_howling_03",
+      "by": "MadamVicious, Fasolt",
+      "licence": "CC0 1.0",
+      "seconds": 1.2,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Four_Voices_Whispering_2.wav",
+      "prompt": "Made of: Four_Voices_Whispering_2.wav; Wind Howl 4 inch Pipe",
+      "by": "geoneo0, Takkyi",
+      "licence": "CC0 1.0",
+      "seconds": 1.07,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "poison": [
+    {
+      "way": "recorded",
+      "name": "Venom hisses in",
+      "prompt": "Made of: Intense Sizzling 4; fizzlehiss; and a tone of our own",
+      "by": "Yoyodaman234, Saltbearer",
+      "licence": "CC0 1.0",
+      "seconds": 0.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "The snake strikes",
+      "prompt": "Made of: Snake Hiss; Poison Spell Magic; and a tone of our own",
+      "by": "xoiziox, qubodup",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.69,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    }
+  ],
+  "snatch": [
+    {
+      "way": "recorded",
+      "name": "knifeSlice",
+      "prompt": "Made of: knifeSlice; coins - in cloth 02.wav",
+      "by": "Kenney, Anthousai",
+      "licence": "CC0 1.0",
+      "seconds": 0.41,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "coins - in cloth 09",
+      "prompt": "Made of: coins - in cloth 09; cloth1",
+      "by": "Anthousai, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.54,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "cloth2",
+      "prompt": "Made of: cloth2; coins - in cloth 08",
+      "by": "Kenney, Anthousai",
+      "licence": "CC0 1.0",
+      "seconds": 0.55,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "guard-holds": [
+    {
+      "way": "recorded",
+      "name": "Bump against metal plate 02 170704_1197.wav",
+      "prompt": "Made of: Bump against metal plate 02 170704_1197.wav; Sword_Clash (40).wav",
+      "by": "klankbeeld, JohnBuhr",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.42,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Punching a Door",
+      "prompt": "Made of: Punching a Door; Sword_Clash (31); impactPlate_heavy_004",
+      "by": "Kodack, JohnBuhr, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.42,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "guard-breaks": [
+    {
+      "way": "recorded",
+      "name": "Box_Shatter",
+      "prompt": "Made of: Box_Shatter; Sword_Clash (22).wav; impactSoft_heavy_002",
+      "by": "PkBiggums, JohnBuhr, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.65,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "wood breaking.aiff",
+      "prompt": "Made of: wood breaking.aiff; Steel - Angle iron drop big; WOODImpt-Samsung Galaxy Smartphone, CU_Board Drop 05_Nicholas Judy_TDC.flac",
+      "by": "SoundCollectah, ldezem, Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "parry": [
+    {
+      "way": "recorded",
+      "name": "Sword_Clash (46).wav",
+      "prompt": "Made of: Sword_Clash (46).wav",
+      "by": "JohnBuhr",
+      "licence": "CC0 1.0",
+      "seconds": 0.49,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Sword_Clash (52).wav",
+      "prompt": "Made of: Sword_Clash (52).wav; impactPunch_medium_001",
+      "by": "JohnBuhr, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.34,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    }
+  ],
+  "dodge": [
+    {
+      "way": "recorded",
+      "name": "Twist and duck",
+      "prompt": "Made of: Deep Whoosh #4; SFX WHOOSHYKORN falling 01; Bag leather; and a tone of our own",
+      "by": "Kinoton, MrFossy, Ko0kix",
+      "licence": "CC0 1.0",
+      "seconds": 0.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    }
+  ],
+  "ward": [
+    {
+      "way": "recorded",
+      "name": "A low field closes",
+      "prompt": "Made of: Mystical object aura; Block (3); and a tone of our own",
+      "by": "DrMinky, johnfolker",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "Stone circle wakes",
+      "prompt": "Made of: Aura; 20180315 Rock grinding; Stone slab; and a tone of our own",
+      "by": "Casonika, cabled_mess, Scottrex05",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "Glass wall in the air",
+      "prompt": "Made of: Magic spell shield on whoosh build up; Bowed 05; and a tone of our own",
+      "by": "ryusa, soundjoao",
+      "licence": "CC BY 3.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    }
+  ],
+  "armour": [
+    {
+      "way": "recorded",
+      "name": "Buckled tight",
+      "prompt": "Made of: Bag of chainmail chunks; Wooden Chest Lid Latches Close 02; Plate Armor- Drop 4; Bag leather; and a tone of our own",
+      "by": "kermite607, The_Frisbee_of_Peace, Samulis, Ko0kix",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "Forged onto you",
+      "prompt": "Made of: Plate Armor- Rustle 5; Knight Right Footstep Forest/Grass 5 (With Chainmail); Shield Slam 2; and a tone of our own",
+      "by": "Samulis, Ali_6868, CTCollab",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    },
+    {
+      "way": "recorded",
+      "name": "A coat of black scales",
+      "prompt": "Made of: chain drop; Quick Chain Drops; Belt Buckle Handling 1 12; leather-bag-cloth-movement-4; and a tone of our own",
+      "by": "satanicupsman, Hitrison, Joao_Janz, jarhead123",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    }
+  ],
+  "bark": [
+    {
+      "way": "recorded",
+      "name": "Stone skin closes over you",
+      "prompt": "Made of: 20180315 Rock grinding; Stone Impact Rubble Debris 4; Stone slab; and a tone of our own",
+      "by": "cabled_mess, Sheyvan, Scottrex05",
+      "licence": "CC0 1.0",
+      "seconds": 0.55,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "Layer over layer of bark",
+      "prompt": "Made of: Wood Crack 2; Bark Breaking; wood break small 1; Wood Creak 03; and a tone of our own",
+      "by": "utsuru, nathanaelsams, TheHiraHira, dheming",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 0.55,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    },
+    {
+      "way": "recorded",
+      "name": "Deep knock in the trunk",
+      "prompt": "Made of: Wooden Desk Low Hit 1 1; 0006 Leather Creaking; and a tone of our own",
+      "by": "Joao_Janz, swelltoe77",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.51,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 117
+    }
+  ],
+  "rally": [
+    {
+      "way": "recorded",
+      "name": "Warcry Yarghh! - British Male",
+      "prompt": "Made of: Warcry Yarghh! - British Male; Bass Drum Sample 2.aif",
+      "by": "theuncertainman, YSJ_Sounds",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.85,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "angry mob loop.aiff",
+      "prompt": "Made of: angry mob loop.aiff; Bass Drum Sample 2.aif",
+      "by": "benjaminharveydesign, YSJ_Sounds",
+      "licence": "CC0 1.0",
+      "seconds": 0.85,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Battle Cry 6",
+      "prompt": "Made of: Battle Cry 6; MUSCPerc-Samsung Galaxy Smartphone, CU_Bass Drum, Bang, Hit_Nicholas Judy_TDC.flac",
+      "by": "LiamG_SFX, Nicholas A. Judy",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.75,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Group of people - Cheering - Outside - 04.wav",
+      "prompt": "Made of: Group of people - Cheering - Outside - 04.wav; MUSCPerc-Samsung Galaxy Smartphone, CU_Bass Drum, Bang, Hit_Nicholas Judy_TDC.flac; MUSCPerc-CU_Big Timpani Impact_Nicholas Judy_TDC.flac",
+      "by": "Sirderf, Nicholas A. Judy",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.85,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "sharpen": [
+    {
+      "way": "recorded",
+      "name": "knife sharpen 01.wav",
+      "prompt": "Made of: knife sharpen 01.wav",
+      "by": "Anthousai",
+      "licence": "CC0 1.0",
+      "seconds": 0.58,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Knife Sharpening",
+      "prompt": "Made of: Knife Sharpening",
+      "by": "ObieDaz",
+      "licence": "CC BY 3.0",
+      "seconds": 0.59,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "sharpen_1.wav",
+      "prompt": "Made of: sharpen_1.wav",
+      "by": "Snapper4298",
+      "licence": "CC0 1.0",
+      "seconds": 0.47,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "drink": [
+    {
+      "way": "recorded",
+      "name": "Cork pop.wav",
+      "prompt": "Made of: Cork pop.wav; Human Drinking Swallowing Liquid Water",
+      "by": "mfearnley, deleted_user_7146007",
+      "licence": "CC0 1.0",
+      "seconds": 0.65,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Squeaky cork pull",
+      "prompt": "Made of: Squeaky cork pull; clean wet gulps.wav",
+      "by": "Kinoton, Wizage",
+      "licence": "CC0 1.0",
+      "seconds": 0.79,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Drinking_Water.wav",
+      "prompt": "Made of: Drinking_Water.wav",
+      "by": "georgisound",
+      "licence": "CC0 1.0",
+      "seconds": 0.79,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "heal": [
+    {
+      "way": "recorded",
+      "name": "Warm breath, low voices",
+      "prompt": "Made of: Inhale; and a tone of our own",
+      "by": "guitargeorge-2",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "Pain lets go",
+      "prompt": "Made of: Healing 3 (Soothing Rinse); and a tone of our own",
+      "by": "SilverIllusionist",
+      "licence": "CC BY 4.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "Hands laid on the wound",
+      "prompt": "Made of: Healing 2 (Tranquillity); Heal Magic Buff; and a tone of our own",
+      "by": "SilverIllusionist, EminYILDIRIM",
+      "licence": "CC BY 4.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    }
+  ],
+  "weaken": [
+    {
+      "way": "recorded",
+      "name": "Strength runs out",
+      "prompt": "Made of: Man Sighing; and a tone of our own",
+      "by": "purplereptar",
+      "licence": "CC0 1.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "The bowed string slackens",
+      "prompt": "Made of: BowedCymbal 1; Sighs3 ses1; and a tone of our own",
+      "by": "ceich93, freesound",
+      "licence": "CC0 1.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    }
+  ],
+  "struck": [
+    {
+      "way": "recorded",
+      "name": "Hit 6",
+      "prompt": "Made of: Hit 6; Voice_AdultMale_PainGrunts_07",
+      "by": "NearTheAtmoshphere, MrFossy",
+      "licence": "CC0 1.0",
+      "seconds": 0.38,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy Impacts",
+      "prompt": "Made of: Heavy Impacts; impactPlate_heavy_003; human grunts 2",
+      "by": "RICHERlandTV, Kenney, Halgrimm",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 0.33,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Rubber Metal Wood Impact Collision Bang",
+      "prompt": "Made of: Rubber Metal Wood Impact Collision Bang; Male grunt.MP3",
+      "by": "qubodup, SoundsForHim",
+      "licence": "CC0 1.0",
+      "seconds": 0.37,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "foe-breaks": [
+    {
+      "way": "recorded",
+      "name": "Steel - Angle iron drop big",
+      "prompt": "Made of: Steel - Angle iron drop big; Footsteps Running Away Fading",
+      "by": "ldezem, Rudmer_Rotteveel",
+      "licence": "CC0 1.0",
+      "seconds": 1.15,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Sword_Clash (52).wav",
+      "prompt": "Made of: Sword_Clash (52).wav; impactSoft_heavy_002; Running in forest/grass.MP3",
+      "by": "JohnBuhr, Kenney, SoundsForHim",
+      "licence": "CC0 1.0",
+      "seconds": 1.19,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
     }
   ],
   "foe-dies": [
@@ -61,6 +1229,1040 @@
       "cfg": 1,
       "made": "2026-12-30T10:28:54Z",
       "take": 11
+    }
+  ],
+  "you-die": [
+    {
+      "way": "recorded",
+      "name": "Door - Heartbeat ",
+      "prompt": "Made of: Door - Heartbeat ; funeral bell-cloche funèbre.wav",
+      "by": "Soughtaftersounds, aoristos",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 3.19,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Old Church Bell.wav",
+      "prompt": "Made of: Old Church Bell.wav; WindBlowing.wav",
+      "by": "dsp9000, ciaranm758",
+      "licence": "CC0 1.0",
+      "seconds": 3.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Waterphone_Hit_With_Leather_Mallet_With_Water_Movement_1_Contact_Mic.wav",
+      "prompt": "Made of: Waterphone_Hit_With_Leather_Mallet_With_Water_Movement_1_Contact_Mic.wav; Heartbeat (Dumpf-Dumpf)",
+      "by": "TheSoundcatcher, magnuswaker",
+      "licence": "CC BY 3.0, CC0 1.0",
+      "seconds": 2.93,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "low-health": [
+    {
+      "way": "recorded",
+      "name": "heart beat lav mic",
+      "prompt": "Made of: heart beat lav mic",
+      "by": "martian",
+      "licence": "CC0 1.0",
+      "seconds": 1.28,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Heartbeat",
+      "prompt": "Made of: Heartbeat",
+      "by": "ricniclas",
+      "licence": "CC0 1.0",
+      "seconds": 1.37,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "won": [
+    {
+      "way": "recorded",
+      "name": "Horn over a silent field",
+      "prompt": "Made of: Dark Timpani 4; Battle horn 1; hunting-horn-bass; and a tone of our own",
+      "by": "Sorinious_Genious, kirmm, nanoPlink",
+      "licence": "CC0 1.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "Low voices, one drum",
+      "prompt": "Made of: Epic Drum; Men Tenor Choir; and a tone of our own",
+      "by": "Terry93D, liezen3",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "A bell for the living",
+      "prompt": "Made of: Medieval Bell D3; Dark Timpani 6; Men Tenor Choir; Choir Sting 7",
+      "by": "wuola, Sorinious_Genious, liezen3, nomiqbomi",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    },
+    {
+      "way": "recorded",
+      "name": "Black banner raised",
+      "prompt": "Made of: BRAAMS HIT - 1; Small Shofar; Shield Slam 2; Dramatic choir 1",
+      "by": "XHALE303, Sauron974, CTCollab, jobro",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 115
+    },
+    {
+      "way": "recorded",
+      "name": "Spears struck on the ground",
+      "prompt": "Made of: Shield Bash Impact; Dark Timpani 2; war horn",
+      "by": "Hybrid_V, Sorinious_Genious, adharca",
+      "licence": "CC BY 4.0, CC0 1.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    }
+  ],
+  "shuffle": [
+    {
+      "way": "recorded",
+      "name": "Shuffle.wav",
+      "prompt": "Made of: Shuffle.wav",
+      "by": "BMacZero",
+      "licence": "CC0 1.0",
+      "seconds": 0.75,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "GAMEMisc-Blue Snowball Microphone_Cards, Shuffle 03_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: GAMEMisc-Blue Snowball Microphone_Cards, Shuffle 03_Nicholas Judy_TDC.flac; GAMEMisc-Blue Snowball Microphone_Deck of Cards, Thump on Table_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.72,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Card Shuffle",
+      "prompt": "Made of: Card Shuffle",
+      "by": "empraetorius",
+      "licence": "CC BY 3.0",
+      "seconds": 0.58,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "button": [
+    {
+      "way": "recorded",
+      "name": "Bone die set down",
+      "prompt": "Made of: Knuckles Bone Crack 1 2; Wood Click 2; Wooden Desk Low Hit 1 5",
+      "by": "Joao_Janz, Sawuare",
+      "licence": "CC0 1.0",
+      "seconds": 0.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    }
+  ],
+  "sheet": [
+    {
+      "way": "recorded",
+      "name": "Turn over the book page 2",
+      "prompt": "Made of: Turn over the book page 2",
+      "by": "phantastonia",
+      "licence": "CC0 1.0",
+      "seconds": 0.46,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "OBJBook-Blue Snowball Microphone_Book, Page, Turn 01_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: OBJBook-Blue Snowball Microphone_Book, Page, Turn 01_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.44,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Old Heavy Parchment.wav",
+      "prompt": "Made of: Old Heavy Parchment.wav",
+      "by": "Dredile",
+      "licence": "CC0 1.0",
+      "seconds": 0.37,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Page Turn - 20",
+      "prompt": "Made of: Page Turn - 20",
+      "by": "SpaceJoe",
+      "licence": "CC0 1.0",
+      "seconds": 0.24,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "coin-in": [
+    {
+      "way": "recorded",
+      "name": "handleCoins",
+      "prompt": "Made of: handleCoins",
+      "by": "Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.48,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "coins - in cloth 02.wav",
+      "prompt": "Made of: coins - in cloth 02.wav",
+      "by": "Anthousai",
+      "licence": "CC0 1.0",
+      "seconds": 0.47,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "coins - in cloth 05.wav",
+      "prompt": "Made of: coins - in cloth 05.wav; GAMEMisc-Blue Snowball Microphone_Card, Hit on Other Card_Nicholas Judy_TDC.flac",
+      "by": "Anthousai, Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.47,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "coin-out": [
+    {
+      "way": "recorded",
+      "name": "coins dropped on wood",
+      "prompt": "Made of: coins dropped on wood",
+      "by": "ssierra1202",
+      "licence": "CC0 1.0",
+      "seconds": 0.46,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "OBJCoin-Samsung Galaxy Smartphone, CU_Quarter, Drop, Spin 06_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: OBJCoin-Samsung Galaxy Smartphone, CU_Quarter, Drop, Spin 06_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.42,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "OBJCoin-Samsung Galaxy Smartphone, CU_Quarter, Drop, Spin 09_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: OBJCoin-Samsung Galaxy Smartphone, CU_Quarter, Drop, Spin 09_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.38,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Silver Quarter 1",
+      "prompt": "Made of: Silver Quarter 1",
+      "by": "greenvwbeetle",
+      "licence": "CC0 1.0",
+      "seconds": 0.41,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "OBJCoin-Samsung Galaxy Smartphone, CU_Nickel, Drop, Spin 03_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: OBJCoin-Samsung Galaxy Smartphone, CU_Nickel, Drop, Spin 03_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.42,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "gear": [
+    {
+      "way": "recorded",
+      "name": "Belt, buckle, and blade",
+      "prompt": "Made of: Bag of chainmail chunks; leather-bag-cloth-movement-6; Craft Item 2; Heavy Impact",
+      "by": "kermite607, jarhead123, SilverIllusionist",
+      "licence": "CC0 1.0, CC BY 3.0, CC BY 4.0",
+      "seconds": 0.47,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "Strapped on tight",
+      "prompt": "Made of: Leather Suitcase Foley; Steel - Chain drop; leather-bag-cloth-movement-1; Wooden Desk Low Hit 1 1",
+      "by": "Gammelsmurfen778, ldezem, jarhead123, Joao_Janz",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 114
+    },
+    {
+      "way": "recorded",
+      "name": "Dropped into the pack",
+      "prompt": "Made of: chain drop; body-fall-1; Open Bag Sound",
+      "by": "satanicupsman, CosmicEmbers, Rickplayer",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 0.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 116
+    }
+  ],
+  "upgrade": [
+    {
+      "way": "recorded",
+      "name": "Anvil - Lokomo A 100 kg - Hammer on horn 1 time short",
+      "prompt": "Made of: Anvil - Lokomo A 100 kg - Hammer on horn 1 time short; impactSoft_heavy_001",
+      "by": "ldezem, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.89,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Anvil - Lokomo A 100 kg - Hammer on back 1 time",
+      "prompt": "Made of: Anvil - Lokomo A 100 kg - Hammer on back 1 time; impactSoft_heavy_000",
+      "by": "ldezem, Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.9,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    }
+  ],
+  "quill": [
+    {
+      "way": "recorded",
+      "name": "OBJWrite-Blue Snowball Microphone, MCU_Quill, Pen, Writing_Nicholas Judy_TDC.flac",
+      "prompt": "Made of: OBJWrite-Blue Snowball Microphone, MCU_Quill, Pen, Writing_Nicholas Judy_TDC.flac",
+      "by": "Nicholas A. Judy",
+      "licence": "CC0 1.0",
+      "seconds": 0.43,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Scribble_short.wav",
+      "prompt": "Made of: Scribble_short.wav",
+      "by": "waldram",
+      "licence": "CC0 1.0",
+      "seconds": 0.52,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "writing-short-18",
+      "prompt": "Made of: writing-short-18",
+      "by": "newagesoup",
+      "licence": "CC0 1.0",
+      "seconds": 0.33,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "steps": [
+    {
+      "way": "recorded",
+      "name": "Footsteps_In_Gravel.wav",
+      "prompt": "Made of: Footsteps_In_Gravel.wav",
+      "by": "n_audioman",
+      "licence": "CC BY 3.0",
+      "seconds": 1.23,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "The gravel walk, shorter",
+      "prompt": "Made of: Footsteps_In_Gravel.wav",
+      "by": "n_audioman",
+      "licence": "CC BY 3.0",
+      "seconds": 1.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 111
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy boots in mud",
+      "prompt": "Made of: Footsteps on Mud with Raincoat; Bag leather; leather-bag-cloth-movement-4",
+      "by": "jb_stems, Ko0kix, jarhead123",
+      "licence": "CC0 1.0, CC BY 3.0",
+      "seconds": 1.36,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 112
+    },
+    {
+      "way": "recorded",
+      "name": "Boots, mail, and pack",
+      "prompt": "Made of: Knight Right Footstep on Gravel 2 (With Chainmail); Knight Left Footstep on Gravel 2 (With Chainmail); Chainmail Rustle Sound; Boots Gravel Footstep 1 25",
+      "by": "Ali_6868, BeezleFM, Joao_Janz",
+      "licence": "CC0 1.0, CC BY 4.0",
+      "seconds": 1.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 113
+    }
+  ],
+  "bell": [
+    {
+      "way": "recorded",
+      "name": "funeral bell-cloche funèbre.wav",
+      "prompt": "Made of: funeral bell-cloche funèbre.wav",
+      "by": "aoristos",
+      "licence": "CC0 1.0",
+      "seconds": 2.54,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Old Church Bell.wav",
+      "prompt": "Made of: Old Church Bell.wav",
+      "by": "dsp9000",
+      "licence": "CC0 1.0",
+      "seconds": 2.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Church Clock Strikes 8.wav",
+      "prompt": "Made of: Church Clock Strikes 8.wav",
+      "by": "JarredGibb",
+      "licence": "CC0 1.0",
+      "seconds": 2.46,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Churchbell 1",
+      "prompt": "Made of: Churchbell 1",
+      "by": "derjuli",
+      "licence": "CC0 1.0",
+      "seconds": 2.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Churches of Ohrid 2.wav",
+      "prompt": "Made of: Churches of Ohrid 2.wav",
+      "by": "cms4f",
+      "licence": "CC0 1.0",
+      "seconds": 2.4,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "gate": [
+    {
+      "way": "recorded",
+      "name": "cemeterygate16.aif",
+      "prompt": "Made of: cemeterygate16.aif",
+      "by": "celadon_noise",
+      "licence": "CC0 1.0",
+      "seconds": 1.56,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "cemeterygate3.aif",
+      "prompt": "Made of: cemeterygate3.aif",
+      "by": "celadon_noise",
+      "licence": "CC0 1.0",
+      "seconds": 1.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "door": [
+    {
+      "way": "recorded",
+      "name": "doorOpen_1",
+      "prompt": "Made of: doorOpen_1; doorClose_4",
+      "by": "Kenney",
+      "licence": "CC0 1.0",
+      "seconds": 0.92,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Squeaky_Door_Close.wav",
+      "prompt": "Made of: Squeaky_Door_Close.wav",
+      "by": "Tabook",
+      "licence": "CC0 1.0",
+      "seconds": 1.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "door open + creak - outside to inside.wav",
+      "prompt": "Made of: door open + creak - outside to inside.wav",
+      "by": "Anthousai",
+      "licence": "CC0 1.0",
+      "seconds": 1.01,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "campfire": [
+    {
+      "way": "recorded",
+      "name": "start a fire",
+      "prompt": "Made of: start a fire; Fire_Wood_Crackle_Dry.WAV",
+      "by": "lifehappenedtome, 29chaza",
+      "licence": "CC0 1.0",
+      "seconds": 1.5,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "fire_short.wav",
+      "prompt": "Made of: fire_short.wav",
+      "by": "13FPanska_Kolar_Jan",
+      "licence": "CC0 1.0",
+      "seconds": 2.09,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "horn": [
+    {
+      "way": "recorded",
+      "name": "13FMokroluskyT_troubeni.WAV",
+      "prompt": "Made of: 13FMokroluskyT_troubeni.WAV",
+      "by": "13FPanska_Mokrolusky_Tomas",
+      "licence": "CC0 1.0",
+      "seconds": 2.1,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "F Horn - sustain - D3 (MOHorn_sus_D2_v4_1.wav)",
+      "prompt": "Made of: F Horn - sustain - D3 (MOHorn_sus_D2_v4_1.wav)",
+      "by": "Samulis",
+      "licence": "CC0 1.0",
+      "seconds": 2.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "F Horn - sustain - C2 (MOHorn_sus_C1_v1_1.wav)",
+      "prompt": "Made of: F Horn - sustain - C2 (MOHorn_sus_C1_v1_1.wav); F Horn - sustain - D3 (MOHorn_sus_D2_v4_1.wav)",
+      "by": "Samulis",
+      "licence": "CC0 1.0",
+      "seconds": 2.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "ferry": [
+    {
+      "way": "recorded",
+      "name": "Water_Paddle_heavy_029.wav",
+      "prompt": "Made of: Water_Paddle_heavy_029.wav; Water_Paddle_med_017.wav; Water_Paddle_med_014.wav",
+      "by": "EpicWizard",
+      "licence": "CC0 1.0",
+      "seconds": 1.45,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "SHIP SOUND REQUEST!.wav",
+      "prompt": "Made of: SHIP SOUND REQUEST!.wav",
+      "by": "hello_flowers",
+      "licence": "CC0 1.0",
+      "seconds": 1.8,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    },
+    {
+      "way": "recorded",
+      "name": "Water_Paddle_heavy_027.wav",
+      "prompt": "Made of: Water_Paddle_heavy_027.wav; Water_Paddle_heavy_029.wav; tree_creak_4",
+      "by": "EpicWizard, Comradar",
+      "licence": "CC0 1.0",
+      "seconds": 1.52,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 106
+    }
+  ],
+  "raven": [
+    {
+      "way": "recorded",
+      "name": "Crow Caw",
+      "prompt": "Made of: Crow Caw",
+      "by": "qubodup",
+      "licence": "CC0 1.0",
+      "seconds": 0.63,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Crow Call",
+      "prompt": "Made of: Crow Call",
+      "by": "qubodup",
+      "licence": "CC0 1.0",
+      "seconds": 0.89,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "corvo.mp3",
+      "prompt": "Made of: corvo.mp3",
+      "by": "sonia98cristina",
+      "licence": "CC0 1.0",
+      "seconds": 0.7,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-heath": [
+    {
+      "way": "recorded",
+      "name": "Wind in dry grass",
+      "prompt": "Made of: Schillig, Wangerland - wind in grass",
+      "by": "udo noll",
+      "licence": "CC BY 3.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Crows before a storm",
+      "prompt": "Made of: Zielonnka, forest road - crows and incoming storm",
+      "by": "maciej janasik",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Wind in grass, crows, far thunder",
+      "prompt": "Made of: Schillig, Wangerland - wind in grass; Latvia, Daugavpils, evening crows; THUN-Samsung Galaxy Smartphone, CU_Roll, Long, Booming, Distant BG Crickets_Nicholas Judy_TDC.flac",
+      "by": "udo noll, alas23/sala, Nicholas A. Judy",
+      "licence": "CC BY 3.0, Public domain, CC0 1.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "amb-forest": [
+    {
+      "way": "recorded",
+      "name": "Ravens, wind in one tree",
+      "prompt": "Made of: Poznan, Suchy Las, near garbage dump field - ravens and tree in the wind",
+      "by": "maciej janasik",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Wood at night, an owl",
+      "prompt": "Made of: Via De Fin, Trieste, Italy - night ambience, owl",
+      "by": "udo noll",
+      "licence": "CC BY 3.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "amb-marsh": [
+    {
+      "way": "recorded",
+      "name": "Frogs and wind in a swamp",
+      "prompt": "Made of: Pakalniai, Lithuania, swamp, frogs, wind",
+      "by": "alas23/sala",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Reeds in the wind",
+      "prompt": "Made of: Utena, Lithuania, reeds in wind - reeds in wind",
+      "by": "alas23/sala",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "amb-mountain": [
+    {
+      "way": "recorded",
+      "name": "Howling wind over a hill",
+      "prompt": "Made of: Troon, Camborne, Cornwall TR14, UK - Howling Wind",
+      "by": "djake",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    }
+  ],
+  "amb-sea": [
+    {
+      "way": "recorded",
+      "name": "Gulls on a windy day",
+      "prompt": "Made of: Greatstone, Kent, UK - Gulls On A Windy Day",
+      "by": "tsaudiovisual",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy waves on rocks",
+      "prompt": "Made of: Ploumanach, lighthouse, France - Heavy waves medium distance",
+      "by": "Yponomeutaneko !",
+      "licence": "Public domain",
+      "seconds": 70.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "amb-ice": [
+    {
+      "way": "recorded",
+      "name": "Lake ice, quiet",
+      "prompt": "Made of: Pušyno g. 150, Utena 28215, Lithuania - Heartbeat of Nature LAKE ICE",
+      "by": "Kim Ha Sun",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    },
+    {
+      "way": "recorded",
+      "name": "Gusts of icy snow, wolves far off",
+      "prompt": "Made of: Punnetts Town, UK - Gusty Wind, Icy Snow; Lake Superior Provincial Park, ON, Canada - Wolves Howling at Rabbit Blanket",
+      "by": "rubicana, ariejvdven",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "amb-catacomb": [
+    {
+      "way": "recorded",
+      "name": "Drips in a cave",
+      "prompt": "Made of: Madeira, Levada do Norte - cave",
+      "by": "maciej janasik",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Drops in an abandoned tunnel",
+      "prompt": "Made of: Corniglia - drops in railroad tunnel",
+      "by": "maciej janasik",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-mine": [
+    {
+      "way": "recorded",
+      "name": "Dripping gallery",
+      "prompt": "Made of: Rosselange, France - Remoteness in the mine",
+      "by": "Vincent Duseigne",
+      "licence": "CC BY 3.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    }
+  ],
+  "amb-battlefield": [
+    {
+      "way": "recorded",
+      "name": "A flock of crows",
+      "prompt": "Made of: City Park, Yambol, Bulgaria - flock of crows",
+      "by": "ivan.bachev",
+      "licence": "Public domain",
+      "seconds": 50.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Wind, low fires, crows far off",
+      "prompt": "Made of: Schillig, Wangerland - wind in grass; Royal National Park, NSW, Australia - campfire by marley lagoon; Knossos Ruins, Crete - crows",
+      "by": "udo noll, Jeremy Hegge, maciej janasik",
+      "licence": "CC BY 3.0, Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    },
+    {
+      "way": "recorded",
+      "name": "Flies, thin wind, a raven",
+      "prompt": "Made of: Pacheco Canyon, New Mexico - Fly Dances Around Your Head; Schillig, Wangerland - wind in grass; Raven 2.mp3",
+      "by": "mediaslinger, udo noll, Bidone",
+      "licence": "Public domain, CC BY 3.0, CC0 1.0",
+      "seconds": 40.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 105
+    }
+  ],
+  "amb-hall": [
+    {
+      "way": "recorded",
+      "name": "Wind in an abandoned hall",
+      "prompt": "Made of: Puerto Percy, Región de Magallanes y de la Antártica Chilena, Chil - storm_log - abandoned sport hall",
+      "by": "carsten stabenow",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Pigeons in an empty building",
+      "prompt": "Made of: dawna Remiza w Stoczni Cesarskiej, Narzędziowców 10, 80-864 Gdańsk, Polska - pigeons",
+      "by": "Krzysztof Topolski",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-rain": [
+    {
+      "way": "recorded",
+      "name": "Steady rain",
+      "prompt": "Made of: Kærengen 8, 2630 Taastrup, Denmark - Summer rain and thunder",
+      "by": "Benjamin Trimoreau",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy rain",
+      "prompt": "Made of: Kærengen 8, 2630 Taastrup, Denmark - Summer rain and thunder",
+      "by": "Benjamin Trimoreau",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Heavy rain with thunder",
+      "prompt": "Made of: Kærengen 8, 2630 Taastrup, Denmark - Summer rain and thunder; THUN-Samsung Galaxy Smartphone, CU_Roll, Long, Booming, Distant BG Crickets_Nicholas Judy_TDC.flac; THUN-Samsung Galaxy Smartphone, Distant_Rolling_Nicholas Judy_TDC.flac",
+      "by": "Benjamin Trimoreau, Nicholas A. Judy",
+      "licence": "Public domain, CC0 1.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "amb-town": [
+    {
+      "way": "recorded",
+      "name": "A medieval market",
+      "prompt": "Made of: Siegburg, Deutschland - Rundgang über den mittelalterlichen Weihnachtsmarkt / Stroll through the medieval Christmas market",
+      "by": "Matthes",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Smith at a medieval market",
+      "prompt": "Made of: Siegburg, Deutschland - Schmied auf dem mittelalterlichen Weihnachtsmarkt / Blacksmith on the medieval Christmas market",
+      "by": "Matthes",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Market in Vic",
+      "prompt": "Made of: Carrer de la Soledat, Vic, Spain - Medieval market in Vic",
+      "by": "RorySmith",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-village": [
+    {
+      "way": "recorded",
+      "name": "Farmyard, hens, a cock, a cow",
+      "prompt": "Made of: Aukštadvario seniūnija, Litauen - Lithuania, farm house , morning time; Chicken clucking 1; Chicken clucking 2; Chicken; Morning rooster crow; Bovines - Cattle; Cow Mooing",
+      "by": "Frank Schulte, MBPL, D4XX, JoMungus, TheKingOfGeeks360",
+      "licence": "Public domain, CC0 1.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Morning at a farmhouse",
+      "prompt": "Made of: Aukštadvario seniūnija, Litauen - Lithuania, farm house , morning time",
+      "by": "Frank Schulte",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
+    },
+    {
+      "way": "recorded",
+      "name": "Sheep with bells",
+      "prompt": "Made of: Zakopane, Pod Reglami touristic trail - sheep bells",
+      "by": "maciej janasik",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-tavern": [
+    {
+      "way": "recorded",
+      "name": "A hearth",
+      "prompt": "Made of: Colonel's House (fireplace), Kłodzko, Poland - 944 fireplace hiss and crackling",
+      "by": "Piotrek Zyla",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Hearth and a hall eating",
+      "prompt": "Made of: Colonel's House (fireplace), Kłodzko, Poland - 944 fireplace hiss and crackling; Połczyn-Zdrój, Polen - dining hall at \"Gryf\"",
+      "by": "Piotrek Zyla, awareh",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-camp": [
+    {
+      "way": "recorded",
+      "name": "Camp fire",
+      "prompt": "Made of: Royal National Park, NSW, Australia - campfire by marley lagoon",
+      "by": "Jeremy Hegge",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Fire, crickets, an owl far off",
+      "prompt": "Made of: Royal National Park, NSW, Australia - campfire by marley lagoon; Kotayk, Arménie - Wind in the tall grass; Tawny owl.WAV; Adult and young wolves howling far away",
+      "by": "Jeremy Hegge, Vincent Duseigne, Sparrer, Sacha.Julien",
+      "licence": "Public domain, CC BY 3.0, CC0 1.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 104
+    }
+  ],
+  "amb-siege": [
+    {
+      "way": "recorded",
+      "name": "Slow drums far away, fire",
+      "prompt": "Made of: Royal National Park, NSW, Australia - campfire by marley lagoon; Troon, Camborne, Cornwall TR14, UK - Howling Wind; Via Maqueda, 161, 90127 Palermo PA, Italien - Palermo - Via Maqueda - Easter procession - drums",
+      "by": "Jeremy Hegge, djake, Frank Schulte",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-plague": [
+    {
+      "way": "recorded",
+      "name": "Funeral bell far away, crows, shovels",
+      "prompt": "Made of: Schillig, Wangerland - wind in grass; Latvia, Daugavpils, evening crows; funeral bell-cloche funèbre.wav; digging",
+      "by": "udo noll, alas23/sala, aoristos, Tiaan123",
+      "licence": "CC BY 3.0, Public domain, CC0 1.0",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 103
+    }
+  ],
+  "amb-shrine": [
+    {
+      "way": "recorded",
+      "name": "In a monastery chapel",
+      "prompt": "Made of: Mariánský Týnec monastery, Kralovice, Czechia - chapel ambience",
+      "by": "john grzinich",
+      "licence": "Public domain",
+      "seconds": 60.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 101
+    },
+    {
+      "way": "recorded",
+      "name": "Steps in a cathedral",
+      "prompt": "Made of: Truro, Cornwall, UK - Inside Truro Cathedral",
+      "by": "Amber-Zoe Cheesman",
+      "licence": "Public domain",
+      "seconds": 50.0,
+      "made": "2026-12-31T00:00:00Z",
+      "take": 102
     }
   ],
   "mus-town": [

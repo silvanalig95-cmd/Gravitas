@@ -34,8 +34,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   const idle = () => { const s = S(); return !s.modal && !s.fight && !s.over && !s.pending && !(s.map && s.map.busy); }, foeOf = id => F().FOES[id] || {};
   // the pictures: their own once it is painted, and until then the one that stands in
   const first = l => l.filter(Boolean).find(n => K.final(n)) || null, faceOf = h => first(['enemy/' + h.id, h.look, 'figure/' + h.stand, 'enemy/' + h.stand, 'hero/' + h.stand]), whoOf = V => first(['figure/lead-' + V.id, 'figure/' + V.stand, 'enemy/' + V.stand, 'follower/' + V.stand]), placeOf = V => first(['place/lead-' + V.id, V.art]);
-  const tall = (n, stand) => n ? `<div class="wv-pic">${K.pix('', 336, 465, 1, '', '', n)}</div>` : `<div class="wv-pic px">${K.figure(stand, 2, { of: false })}</div>`, wide = n => n ? `<div class="wy-scene">${K.pix('', 620, 424, 1, '', '', n)}</div>` : '';
-  const purse = m => `<div class="purse">${K.val('coin', m.coin, { label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { label: 'Health' })}${K.val('nerve', `${m.nerve} / ${m.nerveMax}`, { label: 'Nerve' })}</div>`;
+  const tall = (n, stand) => K.scene(n) || K.scene('figure/' + stand), wide = n => K.scene(n);
   const fact = (icon, html, cls) => `<span class="wv-f${cls ? ' ' + cls : ''}">${ic(icon)}<span>${html}</span></span>`;
   // a rectangle: what is meant by a word shows itself on the pointer
   function tile(o, act) { const t = { act, moves: [], def: { verb: o.verb }, cost: null, label: o.days ? days(o.days) : o.foe && !o.days ? 'A fight' : 'At once' }, T = Object.assign({}, o, t); let h = DV.tile(T); const at = h.indexOf('<span class="thas">'), head = h.slice(0, at); let body = h.slice(at); const X = F(), name = (n, tip) => { if (n && !/data-tip="(card|gear)/.test(body)) body = body.replace(esc(n), all => `<span class="term"${K.tip(tip)}>${all}</span>`); };
@@ -44,7 +43,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   // ---- who is after you ----
   function hunt(M) { const s = S(), h = R.hunter(s); if (!h) return ''; const l = R.huntAnswers(s, M.near), near = !!M.near, f = h.facts, lead = near ? (kept().r ? `${h.by} ${h.sex === 'n' ? 'have' : 'has'} caught you on the way.` : `${h.by} ${h.sex === 'n' ? 'have' : 'has'} found you.`) : M.word ? h.word : foeOf(h.foe).line || h.word;
     return env.sheet(`town kt wv-meet wy-hunt h-hunter${count(l.length)}`, `${tall(faceOf(h), h.stand)}
-      <div class="wv-head">${purse(s.me)}<span class="t-label dv-k">${ic('hunter', 'lv-sym')} Somebody is after you</span><h3 class="term"${K.tip({ rvFoe: h.foe })}>${esc(h.name)}</h3><p class="wy-what">${esc(cap(h.what))}</p><p class="text">${esc(lead)}</p><p class="wy-deed">${ic(h.deedIcon)}<span>${esc(h.deed)}</span></p>
+      <div class="wv-head"><span class="t-label dv-k">${ic('hunter', 'lv-sym')} Somebody is after you</span><h3 class="term"${K.tip({ rvFoe: h.foe })}>${esc(h.name)}</h3><p class="wy-what">${esc(cap(h.what))}</p><p class="text">${esc(lead)}</p><p class="wy-deed">${ic(h.deedIcon)}<span>${esc(h.deed)}</span></p>
         <div class="wv-facts wy-facts">${fact('road', near ? `${h.sex === 'n' ? 'They are' : h.sex === 'f' ? 'She is' : 'He is'} here` : `<b>${h.days}</b> ${h.days === 1 ? 'day' : 'days'} behind you`, 'bad')}${f.map(x => fact(x.icon, K.rich(x.text))).join('')}${h.weaker && !near ? fact('body', K.rich(`Has [${h.weaker}]% less **Health** by now`), 'good') : ''}</div></div>
       <div class="tshops">${l.map(o => tile(o, 'hunt')).join('')}</div>
       <div class="foot"><span class="wv-one">${near ? esc(h.payNo || '') : 'You need do nothing now. The days you spend bring them nearer, and the days you save leave them behind.'}</span>${near ? '' : K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Go on your way', { attrs: 'data-do="next"' })}</div>`); }
@@ -52,7 +51,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   // ---- a lead: who knows more, or the place itself ----
   function lead(M) { const s = S(), V = R.leadSheet(s, M.id); if (!V) return ''; const out = M.out && M.out.length ? env.outTiles(M.out) : '', pic = V.end ? wide(placeOf(V)) : tall(whoOf(V), V.stand);
     return env.sheet(`town kt wv-meet wy-lead h-lead${V.end ? ' end' : ''}${count(V.opts.length)}`, `${pic}
-      <div class="wv-head">${purse(s.me)}<span class="t-label dv-k">${ic('lead', 'lv-sym')} ${V.end ? 'A place on no chart' : `A lead: ${esc(V.name)}`}</span><h3>${esc(V.who)}</h3><p class="text">${esc(V.line)}</p><div class="wv-facts">${V.facts.map(f => fact(f.icon, esc(f.text), f.bad ? 'bad' : '')).join('')}</div>${out}</div>
+      <div class="wv-head"><span class="t-label dv-k">${ic('lead', 'lv-sym')} ${V.end ? 'A place on no chart' : `A lead: ${esc(V.name)}`}</span><h3>${esc(V.who)}</h3><p class="text">${esc(V.line)}</p><div class="wv-facts">${V.facts.map(f => fact(f.icon, esc(f.text), f.bad ? 'bad' : '')).join('')}</div>${out}</div>
       <div class="tshops">${V.opts.map(o => tile(o, 'leaddo')).join('')}</div>
       <div class="foot"><span class="wv-one">${V.end ? 'You can do one of these.' : 'One of these is enough.'}</span>${K.btn(M.town ? `Back to ${esc(M.town.title || 'the sheet')}` : 'Leave it', { quiet: true, attrs: 'data-do="next"' })}</div>`); }
   // what you were told, on the sheet where you heard it
@@ -68,9 +67,9 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
     return DV.shape((h.slice(0, i) + box + h.slice(i)).replace('<p class="nil">Nobody here offers anything.</p>', '')); }
   // ---- what came of it: a face, or the place, beside the words ----
   function outcome(M, h) { const q = M.hunt || M.lead, isH = !!M.hunt, id = isH ? q.id : q.i, X = isH ? R.D.ways.HUNTERS.find(x => x.id === id) : R.D.leads.LEADS.find(x => x.id === id); if (!X || (M.lead && M.lead.src)) return h; const st = !isH && X.steps[0];
-    const n = isH ? faceOf(X) : q.end ? placeOf(X) : whoOf({ id, stand: st.stand }), i = n ? n.indexOf('/') : -1, kind = n && (n.slice(0, i) === 'enemy' ? 'foe' : n.slice(0, i));
+    const n = isH ? faceOf(X) : q.end ? placeOf(X) : whoOf({ id, stand: st.stand });
     if (!M.how) h = h.replace(/<div class="t-label">[^<]*<\/div>/, () => `<div class="t-label dv-k h-${isH ? 'hunter' : 'lead'}">${ic(isH ? 'hunter' : 'lead', 'lv-sym')} ${esc(isH ? X.name : q.end ? X.name : 'A lead')}</div>`);
-    if (n && !/<div class="ehead"><span class="kit-plate/.test(h)) h = h.replace('<div class="ehead">', () => `<div class="ehead">${q.end && !isH ? `<span class="wy-small">${K.pix('', 250, 171, 1, '', '', n)}</span>` : K.plate(kind, n.slice(i + 1), 110, 142)}`); return h; }
+    if (n && !/class="k-scene/.test(h)) h = h.replace('<div class="ehead">', () => K.scene(n) + '<div class="ehead">'); return h; }
   // ---- the strip ----
   function strip(h) { const s = S(), l = [], x = R.hunter(s); if (x) l.push(`<button type="button" class="wv-chip go wy-chip h-hunter${x.days <= 2 ? ' near' : ''}" data-do="hunter"${K.tip({ h: x.name, k: cap(x.what), t: [x.deed, 'Select this to see what you can do.'] })}>${ic('hunter', 'lv-sym')}<b>${esc(x.by)}</b><i><em>${x.caught ? '' : x.days}</em> ${x.caught ? 'is here' : x.days === 1 ? 'day behind' : 'days behind'}</i></button>`);
     if (idle()) for (const id of R.leadsHere(s)) { const y = R.leads(s).find(z => z.id === id); if (y) l.push(`<button type="button" class="wv-chip go h-lead" data-do="lead:${id}"${K.tip({ h: y.name, k: 'A lead', t: y.step ? [y.line, 'It is 1 day from here, off the road.'] : `${cap(y.who)} is here, and knows more.` })}>${ic('lead', 'lv-sym')}<b>${esc(y.name)}</b><i>${y.step ? '1 day off the road' : 'somebody here knows more'}</i></button>`); }

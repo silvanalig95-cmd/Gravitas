@@ -1,7 +1,16 @@
 # Sounds for Gravitas
 
-The sounds are made on your own computer: ComfyUI makes them, and you choose the takes the game uses. All of it happens in the Studio: start
-`Start Gravitas Art Studio.cmd` and open **Sounds** at the top of its page.
+The effects and the ambience are **recordings made by people**, free to use, cut and mixed for this game (since 31 December). Who made them stands in
+[CREDITS.md](CREDITS.md), and in the game under Menu, "Whose sounds these are". A sound without a fitting recording can still be made on your own computer:
+ComfyUI makes it, and you choose the takes in the Studio (start `Start Gravitas Art Studio.cmd` and open **Sounds** at the top of its page).
+
+## The recordings
+
+- They lie in `picked` as `<sound>__101` and up; the numbers below 100 are takes made with ComfyUI. The game does not tell them apart and plays all takes of a sound by turns.
+- 169 effects for 60 sounds and 37 loops for 18 kinds of ambience, all chosen by ear.
+- No fitting recording yet: blood, bleeding, Guard gained, growing stronger, the start of a fight, a card drawn, a card removed, water. Guard gained borrows from armour,
+  growing stronger from the rally, blood from a blow that strikes you, a removed card from the quill; the others are silent. An enemy's death still has its four made takes.
+- Every effect is as short as its moment on the screen: a blow under half a second, a spell up to about one second, the end of a fight two to three.
 
 ## Once: get ComfyUI ready
 
@@ -57,19 +66,28 @@ its settings are those of ComfyUI's own template. Measured on the small model, w
 A take is heard as soon as it is in use and the page of the game is loaded again. Nothing has to be cut or made louder: the game cuts off the silence
 before a sound and brings every take to the loudness of its kind, as the ear hears it. The harder a blow, the louder and the deeper it sounds. Playing a
 card makes no sound; what the card does is heard. A sound that has no take yet is silent, or its nearest relative is heard (an axe sounds like the sword).
-The button with the loudspeaker, at the top right beside the one for the full screen, has one level for the volume, and turns the
-sound off. It is there from the first take in use on.
+
+**Several things at once are never a blast.** At most three effects sound together. Of what happens in one moment, the two or three that matter most are heard: an end before
+a blow or a spell, a blow before what comes of it, and that before coins and papers. The later sounds of a burst come softer, and a new one lowers the end of the older ones.
+Measured on eight busy rounds: without this they were up to 9 dB louder than a single blow, with it 0 to 4 dB.
+
+**The ambience stays in the background**, 18 dB below the effects, and changes slowly. It follows the land you stand in, the town, the camp, and what lies over a place
+(a siege, a sickness). About one day in seven it rains over open land. The sea is heard on the coast.
+
+The button with the loudspeaker, at the top right beside the one for the full screen, has a level for each kind of sound, and turns the sound off.
 
 ## For whoever works on this
 
 - `sounds.json`: every sound, with its directions, their words, length, and model, the number of takes to make of each, and the seed. `trial`
   marks the trial. `aside` names the groups that are set aside.
 - What the Studio writes, and the workflows it sends, stand in `art/studio/README.md` under "The sounds".
-- **Ambience and music are set aside** since 30 December: the designer found that they do not suit the game, and wants effects only, if anything. Their 26
-  sounds (91 directions) stay in `sounds.json`; with `"aside": []` they are back on the page of the Studio, and in the game as soon as one is in use, with
-  their levels in its panel. They then need the music model
+- A recording's record in `picks.json` has `way: "recorded"`, what it is made of (`prompt`), its authors (`by`), and its licences (`licence`). `CREDITS.md` and
+  `picked/credits.js` (the list the game shows) are made from the same source; whoever adds a recording adds it to all three.
+- **Music is set aside** since 30 December; scores written and produced by composers, under free licences, are being looked for. The ambience is back since 31 December, as
+  recordings; the directions for made ambience stay in `sounds.json` and are not needed.
+  For made music the model would be ACE Music V1 Flash
   ([ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true),
-  6.9 GB, into `ComfyUI\models\checkpoints`) and ComfyUI 0.49. One piece had been chosen, `picked/mus-town__5.opus`; it is kept and not played.
+  6.9 GB, into `ComfyUI\models\checkpoints`) with ComfyUI 0.49. One piece had been chosen, `picked/mus-town__5.opus`; it is kept and not played.
 - For then: all the music is made with ACE Music V1 Flash. The directions written for Stable Audio 3 stand in the history of `sounds.json` (186c8c4). Pieces
   without voices say so at the start of their words, have section tags without lines, and the language `zxx`.
 - Section tags with a note (`[Verse 1 - Low Male Choir, Slow Unison]`) are the strongest control the music model has; a tag without lines

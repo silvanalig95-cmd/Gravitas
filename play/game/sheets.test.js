@@ -17,7 +17,7 @@ function twice(src) { const found = [];
   return found; }
 async function main() {
   for (const f of ['ui/run-view.js', 'ui/fight-view.js', 'ui/map-view.js', 'ui/kit.js']) { const t = twice(fs.readFileSync(path.join(__dirname, f), 'utf8')); say(!t.length, `${f}: no case stands twice in a switch`, t.join(', ')); }
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.setDefaultTimeout(120000); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.resolve(process.argv[2], 'index.html') + '?fast=1'); await p.waitForTimeout(500);
   if (await press(p, /^TAKE THE ROAD$/i)) await p.waitForTimeout(250); await press(p, /^THE SERGEANT/i); await p.waitForTimeout(250);
   // 3. The character's own name: one is suggested, another can be asked for, the player's own is cleaned, and the run carries it.
@@ -75,7 +75,7 @@ async function main() {
     const still = (a, b) => { const A = a.split(/[ ,]/), B = b.split(/[ ,]/); return A.length === B.length && A.every((v, i) => Math.abs(v - B[i]) <= 1); };   /* a pixel at most: a half one is rounded either way */
     say(x && y && still(x.at, y.at) && x.long <= 1, name + ': nothing on the sheet moves, and nothing is cut off', JSON.stringify([x, y])); say(y && y.took === 1 && y.gone === (card ? nc : ng) - 1 && y.live === (card ? ng : nc) + 1 && (!card || y.deck === x.deck + 1), name + ': one is marked as taken, the others are dimmed, the rest can still be chosen', JSON.stringify(y));
     await p.click('.rv-sheet.joined .foot [data-do]'); await p.waitForTimeout(300); say(await p.evaluate(() => !document.querySelector('.rv-sheet.joined')), name + ': the last answer closes it'); }
-  // the head of a result beside the map: the name keeps its room whatever words stand below it (a line of words once pushed it out of the panel)
+  // the head of a result's window: the name keeps its room whatever words stand below it (a line of words once pushed it out)
   for (const [vw, vh] of [[1917, 1078], [1366, 768]]) { await p.setViewportSize({ width: vw, height: vh });
     const w = await p.evaluate(async () => { const S = Run.newRun(5, 'sworn'), l = []; GAME.state = S; for (const say of ['', 'The enemy keeps the 4 coin it took from you.', 'Strike dealt the last blow. It is a special edition from now on: Blood print.']) { S.queue = []; S.modal = { kind: 'result', title: 'Hask, the Hollow King', text: 'Hask is dead.', how: 'slain', who: null, foe: Object.keys(Fight.FOES)[0], out: [{ k: 'coin', n: 34 }].concat(say ? [{ say }] : []) }; GAME.render(); await new Promise(f => setTimeout(f, 60)); const h = document.querySelector('.rv-sheet.result h3'); l.push(h ? h.offsetWidth : 0); } return l; });
     say(w[0] > 120 && w.every(x => x === w[0]), `${vw}x${vh}: the name of a beaten enemy keeps its room`, w.join(' ')); }

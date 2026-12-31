@@ -26,8 +26,7 @@ const HUE = { good: '#8fd0c4', gold: '#e6c275', war: '#e0685a', dearth: '#e2a253
 // env: what run-view.js hands over { R, S (the state, asked anew), esc, plural, sheet, outTiles, placePic, deeds (the rectangles of ui/deeds-view.js) }
 function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n, c) => K.icon(n, c), DV = env.deeds, F = () => root.Fight, cap = t => t ? t[0].toUpperCase() + t.slice(1) : t, rich = t => K.rich(t), sym = (n, hue) => ic(n, 'lv-sym h-' + hue);
   const W = () => R.world(S()), landName = l => W().lands[l].name, days = n => plural(n, 'day');
-  const first = l => l.filter(Boolean).find(n => K.final(n)) || null, tall = (n, stand) => n ? `<div class="wv-pic">${K.pix('', 336, 465, 1, '', '', n)}</div>` : `<div class="wv-pic px">${K.figure(stand, 2, { of: false })}</div>`;
-  const purse = m => `<div class="purse">${K.val('coin', m.coin, { label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { label: 'Health' })}${K.val('nerve', `${m.nerve} / ${m.nerveMax}`, { label: 'Nerve' })}</div>`;
+  const first = l => l.filter(Boolean).find(n => K.final(n)) || null, tall = (n, stand) => K.scene(n) || K.scene('figure/' + stand);
   // ---- one form for each measure: how near a land is to peace, and how strong a realm is ----
   const marks = (n, need) => `<span class="rl-pips" aria-hidden="true">${Array.from({ length: need }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
   const T = () => R.D.realms.TUNE;
@@ -41,8 +40,8 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   // ---- the seat is empty ----
   function seat(M) { const s = S(), V = R.seatView(s); if (!V) return ''; const p = env.placePic(W().sites[V.site], true, 'lord'), n = first(['place/empty-seat']) || (p && p.name), L = stand(V.land), group = (name, l, tip) => l.length ? `<span class="rl-g"><em${tip ? ` class="term"${tip}` : ''}>${name}</em>${lines(l)}</span>` : '';
     const tile = o => `<div class="tshop tdo dv rl-ans h-${o.hue}"><span class="tbody"><span class="rl-mark">${ic(o.icon)}</span><b>${esc(o.name)}</b><i>${esc(o.line)}</i></span>${group('At once', o.now)}${group('From now on', o.from, K.tip({ h: o.name, i: o.icon, t: o.all.join('\n') }))}${group('Ahead', o.then)}${o.moves.length ? `<span class="dv-ms">${DV.moves(o.moves)}</span>` : ''}<span class="tbuy">${K.btn(esc(o.verb), { quiet: true, attrs: `data-do="seat:${o.id}"` })}</span></div>`;
-    return env.sheet(`town kt wv-meet wy-lead end rl-seat${V.answers.length === 4 ? ' four' : V.answers.length === 2 ? ' two' : ''}`, `${n ? `<div class="wy-scene">${K.pix('', 620, 424, 1, '', '', n)}</div>` : ''}
-      <div class="wv-head">${purse(s.me)}<span class="t-label dv-k h-gold">${ic('r-lord', 'lv-sym')} ${esc(V.name)}</span><h3>${esc(V.title)}</h3><p class="text">${esc(V.line)}</p><p class="rl-ask">${esc(V.ask)}</p>
+    return env.sheet(`town kt wv-meet wy-lead end rl-seat${V.answers.length === 4 ? ' four' : V.answers.length === 2 ? ' two' : ''}`, `${K.scene(n)}
+      <div class="wv-head"><span class="t-label dv-k h-gold">${ic('r-lord', 'lv-sym')} ${esc(V.name)}</span><h3>${esc(V.title)}</h3><p class="text">${esc(V.line)}</p><p class="rl-ask">${esc(V.ask)}</p>
         <div class="wv-facts"><span class="wv-f h-gold">${ic('r-crown')}<span>${V.owner >= 0 ? `It belongs to <b>${esc(V.ownerName)}</b>` : 'It belongs to no realm'}</span></span>${L && !L.wild ? `<span class="wv-f h-good">${ic('r-peace')}<span>${V.peace ? 'It is at peace' : `Peace: ${toward(L)}`}</span></span>` : ''}</div></div>
       <div class="tshops">${V.answers.map(tile).join('')}</div>
       <div class="foot"><span class="wv-one">What you choose holds for the rest of the run, or until somebody takes the land by force.</span></div>`); }
@@ -50,7 +49,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   // ---- wardens on the road ----
   function post(M) { const s = S(), V = R.postView(s); if (!V) return ''; const f = V.foe, n = first(['figure/' + R.D.realms.WARDEN_PICS[V.realm.id], 'enemy/' + f]), X = R.realmState(s, V.act.realm), foe = F().FOES[f] || {}, tile = o => { const g = o.gate, t = Object.assign({}, o, { act: 'post', moves: [], def: { verb: o.verb }, cost: null, label: o.days ? days(o.days) : o.id === 'fight' ? 'A fight' : 'At once', gate: g ? { ok: g.ok, text: g.text, need: g.text, rows: [] } : undefined }); let h = DV.tile(t); if (o.id === 'fight') h = h.replace('No cost', 'A fight, alone'); if (o.id === 'ride' || o.id === 'known') h = h.replace('No cost', o.id === 'ride' ? 'A fight, with help' : 'No toll'); return h; };
     return env.sheet('town kt wv-meet rl-post four h-war', `${tall(n, foe.fig || 'warden')}
-      <div class="wv-head">${purse(s.me)}<span class="t-label dv-k h-war">${ic('r-post', 'lv-sym')} ${esc(cap(V.short))}</span><h3>${esc(V.title)}</h3><p class="text">${esc(V.line)}</p><p class="text rl-free">${esc(V.free)}</p>
+      <div class="wv-head"><span class="t-label dv-k h-war">${ic('r-post', 'lv-sym')} ${esc(cap(V.short))}</span><h3>${esc(V.title)}</h3><p class="text">${esc(V.line)}</p><p class="text rl-free">${esc(V.free)}</p>
         <div class="wv-facts"><span class="wv-f h-war">${ic('hourglass')}<span>Here until day <b>${V.act.to}</b></span></span><span class="wv-f h-gold">${ic('r-crown')}<span>${cap(esc(V.short))}: ${strength(X)}</span></span><span class="wv-f h-gold">${ic('favour')}<span>Your Favour with them: <b>${V.favour}</b></span></span></div></div>
       <div class="tshops">${V.answers.map(tile).join('')}</div>
       <div class="foot"><span class="wv-one">You may also turn round. The days are yours.</span>${K.btn('Turn back', { quiet: true, attrs: 'data-do="next"' })}</div>`); }

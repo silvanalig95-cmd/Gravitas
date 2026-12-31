@@ -191,7 +191,8 @@ const TIP = { wait: 280, helpWait: 240, off: false, el: null, anchor: null, time
 function tip(spec) { return spec == null ? '' : ` data-tip="${esc(typeof spec === 'string' ? spec : JSON.stringify(spec))}"`; }
 // lines of a reckoning: [what, how much, class?], and the sum under a rule. class 'head': the line of one card; 'sub': a line that belongs to the head above it
 const rowsHtml = spec => `<div class="rows">${(spec.rows || []).map(r => `<div${r[2] ? ` class="r-${esc(r[2])}"` : ''}><span>${rich(r[0], { tips: false })}</span><b>${esc(r[1])}</b></div>`).join('')}${spec.sum ? `<div class="sum"><span>${esc(spec.sum[0])}</span><b>${esc(spec.sum[1])}</b></div>` : ''}</div>`;
-const wordHtml = (w, foe) => { const g = gloss(w, foe); return g ? `<div class="w"><b>${g.icon ? icon(g.icon, g.colour && 'sym-' + g.colour) : ''}${esc(g.name)}${g.kind ? `<i>${esc(g.kind)}</i>` : ''}</b>${rich(g.text, { tips: false })}</div>` : ''; };
+// brief: the short of a long explanation (glossary: brief, foeBrief), for the words beside a whole card, where several stand at once
+const wordHtml = (w, foe, brief) => { const g = gloss(w, foe); return g ? `<div class="w"><b>${g.icon ? icon(g.icon, g.colour && 'sym-' + g.colour) : ''}${esc(g.name)}${g.kind ? `<i>${esc(g.kind)}</i>` : ''}</b>${rich(brief && (foe && g.foe ? g.foeBrief : g.brief) || g.text, { tips: false })}</div>` : ''; };
 // A long explanation (more than about 35 words: a law, mostly) is not set as one block. Each sentence is a line of a list, with its
 // numbers and the game's own words marked as they are elsewhere. A run of amounts said in the same words ("on level 1 pays 8 coin, on
 // level 2 pays 16 coin, and on level 3 pays 32 coin") is set as a small table, in the text's own words; anything else stays a line.
@@ -233,18 +234,24 @@ function makes(K, id, foe) { const F = X(), out = [], seen = {}, add = (cid, sid
   return out; }
 // what stands beside a card: its bold words explained, the cards it makes shown. spec: { id, up, side } or, for a card that is no card of the game, { words, side }.
 function helpParts(spec) { const F = X(), foe = spec.side === 'foe', S = CFG.state(); let words = spec.words || [], cards = [];
-  if (spec.id && F && F.CARDS[spec.id]) { const I = info({ id: spec.id, up: !!spec.up }, S, { side: spec.side }); words = I.words.slice(); for (const w of spec.more || []) { const k = side(norm(w), foe); if (gloss(k) && !words.includes(k)) words.push(k); } cards = makes(I.K, spec.id, foe);
+  if (spec.id && F && F.CARDS[spec.id]) { const I = info({ id: spec.id, up: !!spec.up }, S, { side: spec.side }); words = I.words.slice(); const own = words.indexOf(I.K.type); if (own > 0) words.unshift(words.splice(own, 1)[0]); for (const w of spec.more || []) { const k = side(norm(w), foe); if (gloss(k) && !words.includes(k)) words.push(k); } cards = makes(I.K, spec.id, foe);
     for (const k of cards) for (const w of info({ id: k.id }, S, { side: k.side || undefined }).words) if (!words.includes(w)) words.push(w); }   // and the words of the cards it makes
   return { words, cards, foe, S, ed: spec.ed && root.EditionLook ? root.EditionLook.words(spec.ed) : null }; }
 function helpHtml(spec) { const P = helpParts(spec); if (!P.words.length && !P.cards.length && !P.ed) return null;
-  const W = (P.ed ? `<div class="w ed"><b>${esc(P.ed.name)}</b>${esc(P.ed.text)}</div>` : '') + P.words.map(w => wordHtml(w, P.foe)).join(''), C = P.cards.map(k => `<figure><figcaption>${esc(k.label)}</figcaption>${card({ id: k.id }, P.S, { side: k.side || undefined, tips: false })}</figure>`).join('');
+  const W = (P.ed ? `<div class="w ed"><b>${esc(P.ed.name)}</b>${esc(P.ed.text)}</div>` : '') + P.words.map(w => wordHtml(w, P.foe, true)).join(''), C = P.cards.map(k => `<figure><figcaption>${esc(k.label)}</figcaption>${card({ id: k.id }, P.S, { side: k.side || undefined, tips: false })}</figure>`).join('');
   return `${W ? `<div class="words">${W}</div>` : ''}${C ? `<div class="cards${P.cards.length > 1 ? ' many' : ''}">${C}</div>` : ''}`; }
 // a card shown whole, with its words explained beside it: what opens from a card's name plate (Kit.mini)
 function cardTip(spec) { const F = X(); if (!F) return null; let id = spec.card, up = !!spec.up; if (/\+$/.test(id)) { id = id.slice(0, -1); up = true; }
   if (!F.CARDS[id]) return null; const ref = Object.assign({ id, up }, spec.ed ? { ed: spec.ed } : null), S = spec.ahead && CFG.ahead ? CFG.ahead(id) : CFG.state(), I = info(ref, S, { side: spec.side }), more = helpHtml(Object.assign({ id, up, side: spec.side }, spec.ed ? { ed: spec.ed } : null));
-  return `<div>${card(ref, S, { side: spec.side, tips: false })}</div><div class="side"><h4>${esc(I.K.name)}</h4><span class="k">${esc(I.kind)}</span>${I.K.flavour ? `<p class="flav">${esc(I.K.flavour)}</p>` : ''}${I.K.most ? `<p>Your deck can hold no more than ${I.K.most} of this card.</p>` : ''}${[].concat(spec.t || []).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('')}${spec.foot ? `<p class="foot">${esc(spec.foot)}</p>` : ''}</div>${more ? `<div class="kit-help in">${more}</div>` : ''}`; }
+  return `<div class="whole">${card(ref, S, { side: spec.side, tips: false })}<div class="side"><span class="k">${esc(I.kind)}</span>${I.K.flavour ? `<p class="flav">${esc(I.K.flavour)}</p>` : ''}${I.K.most ? `<p>Your deck can hold no more than ${I.K.most} of this card.</p>` : ''}${[].concat(spec.t || []).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('')}${spec.foot ? `<p class="foot">${esc(spec.foot)}</p>` : ''}</div></div>${more ? `<div class="kit-help in">${more}</div>` : ''}`; }
+// The explanations beside a card stand in one column, or in two or three where one would be taller than the card or than the screen.
+// want: the height they may take before a further column is opened. What still does not fit the screen is set smaller.
+function columns(el, want) { const w = el.querySelector('.words'), vw = root.innerWidth - 12, vh = root.innerHeight - 12; if (!w) return; const n = w.children.length;
+  for (let c = 1; c <= Math.min(3, n); c++) { w.style.setProperty('--n', c); if (c > 1 && el.offsetWidth > vw) { w.style.setProperty('--n', c - 1); break; } if (w.offsetHeight <= want) break; }
+  const over = Math.min(vh / el.offsetHeight, vw / el.offsetWidth); if (over < 1) el.style.zoom = Math.max(.6, over).toFixed(3); }
 function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAttribute('data-tip'); if (!spec) return; if (spec[0] === '{') { try { spec = JSON.parse(spec); } catch (e) { return; } }
   const html = tipHtml(spec, a); if (!html) return; const el = TIP.el = doc.createElement('div'); el.className = 'kit-tip' + (typeof spec === 'object' && spec.card || (typeof spec === 'string' && spec.startsWith('card:')) ? ' withcard' : ''); el.setAttribute('role', 'tooltip'); el.innerHTML = html; if (root.Sources) root.Sources.mark(el); doc.body.appendChild(el);   // Sources: whose words these are (sources.js)
+  const whole = el.querySelector('.whole'); if (whole) columns(el, whole.offsetHeight);
   const r = a.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 9;
   let x = r.left + Math.min(0, (r.width - Math.min(w, 60)) / 2), y = r.bottom + gap; if (y + h > vh - 6) y = vh - h - 3 >= r.bottom + 2 ? vh - h - 3 : r.top - gap - h >= 6 ? r.top - gap - h : Math.max(6, vh - h - 6);
   if (y < r.bottom && y + h > r.top) x = r.right + gap + w <= vw - 6 ? r.right + gap : r.left - gap - w;   // no room above or below: stand beside it
@@ -255,7 +262,7 @@ function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAtt
   x = Math.max(6, Math.min(x, vw - w - 6)); const keep = spec && spec.clear && doc.querySelector(spec.clear), kr = keep && keep.getBoundingClientRect(); if (kr && y < kr.bottom && y + h > kr.top && x + w > kr.left && x < kr.right && kr.left - gap - w >= 6) x = kr.left - gap - w;
   el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; }
 function showHelp(cw) { if (TIP.off || !cw.isConnected) return; let spec; try { spec = JSON.parse(cw.getAttribute('data-help')); } catch (e) { return; }
-  const html = helpHtml(spec); if (!html) return; const el = TIP.help = doc.createElement('div'); el.className = 'kit-help'; el.innerHTML = html; doc.body.appendChild(el);
+  const html = helpHtml(spec); if (!html) return; const el = TIP.help = doc.createElement('div'); el.className = 'kit-help'; el.innerHTML = html; doc.body.appendChild(el); columns(el, root.innerHeight - 12);
   const c = cw.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 12, side = cw.closest('[data-help-side]'), left = !!side && side.getAttribute('data-help-side') === 'left' && c.left - gap - w >= 6, right = !left && (c.right + gap + w <= vw - 6 || c.left - gap - w < 6);   // data-help-side="left" on the card or around it: the explanation opens to the left where it has room
   el.style.left = Math.round(right ? Math.min(c.right + gap, Math.max(6, vw - w - 6)) : c.left - gap - w) + 'px'; el.style.top = Math.round(Math.max(6, Math.min(c.top, vh - h - 6))) + 'px'; }
 function hideHelp() { clearTimeout(TIP.helpTimer); TIP.helpFor = null; if (TIP.help) { TIP.help.remove(); TIP.help = null; } }
@@ -268,7 +275,7 @@ if (doc) {
   doc.addEventListener('mousedown', hideTip, true); doc.addEventListener('scroll', hideTip, true); doc.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
   doc.documentElement.addEventListener('mouseleave', hideTip);
 }
-tip.hide = hideTip; tip.use = f => { TIP.resolvers.push(f); }; tip.html = tipHtml; tip.help = helpHtml;
+tip.hide = hideTip; tip.use = f => { TIP.resolvers.push(f); }; tip.html = tipHtml; tip.help = helpHtml; tip.show = showTip; tip.showHelp = showHelp;
 Object.defineProperty(tip, 'wait', { get: () => TIP.wait, set: n => { TIP.wait = n; TIP.helpWait = Math.min(TIP.helpWait, n); } });
 Object.defineProperty(tip, 'off', { get: () => TIP.off, set: b => { TIP.off = !!b; if (b) hideTip(); } });
 const term = (key, label) => `<span class="term"${tip(key)}>${label == null ? esc((gloss(key) || { name: key }).name) : label}</span>`;
@@ -402,7 +409,7 @@ function final(name, key) { if (!FIN.n || !name) return null; const i = name.ind
   if ((!p || !p.file) && kind === 'enemy') { const n = standFor(name.slice(i + 1)), f = n && final(n, key); return f ? Object.assign({}, f, { name: own, kind }) : null; }
   if (!p || !p.file) return null; let nth = 0; const by = key != null && key !== '' ? String(key) : LOOK;
   if (kind !== 'card' && by != null && Array.isArray(p.more) && p.more.length) { const all = [p].concat(p.more.filter(m => m && m.file)); nth = mixed(by + '|' + own) % all.length; p = all[nth]; }
-  return { name: own, kind, nth, src: (p.file[0] === '/' ? '' : FIN.base) + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
+  return { name: own, kind, nth, src: (p.file[0] === '/' ? '' : FIN.base) + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h, box: (root.GRAVITAS_FOCUS || {})[p.t] || null }; }
 // every thing of the game that has a placeholder picture, by the address of that placeholder
 function things() { if (THINGS && THINGS.art === CFG.art) return THINGS; const by = new Map(), names = {}, F = X(), D = (root.Run && root.Run.D) || {};
   const add = (src, name, called) => { if (!src) return; names[name] = called; const l = by.get(src); if (l) l.push(name); else by.set(src, [name]); };
@@ -484,20 +491,25 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
     if (box && box.classList) { box.classList.remove('noart'); if (box.classList.contains('kit-fig')) { box.classList.add('final'); const bw0 = box.offsetWidth; box.classList.toggle('slight', bw0 > 0 && bw0 < 110); box.classList.toggle('mid', bw0 >= 110 && bw0 < 190); const hc = cv.previousElementSibling; if (hc && hc.classList.contains('kit-halo')) hc.remove(); } }
     cut(cv); }
   const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || (f.kind === 'follower' && ih > iw))));
-  let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); }
+  let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); if (f.box) { sx = iw * hold(f.box[0], f.box[2], sw / iw); sy = ih * hold(f.box[1], f.box[3], sh / ih, true); } }
+  else if (f.box && cw && ch && !cv.closest('.c-win')) aim(cv, f.box, cw / iw, ch / ih);
   // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to about 1.36)
   const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
   const ed = box && box.dataset ? box.dataset.ed || '' : '', key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy), ed].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
   const full = toned(r, level), src = smaller(r, String(level), full, bw * iw / (sw * (full.width || iw))), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); if (ed && root.EditionLook) root.EditionLook.paint(ed, g, bw, bh, f.src); cv._key = key; }
+// Where a picture is cut, its figure stays in view (GRAVITAS_FOCUS, data/focus.js: where the figure stands, in thousandths). a, b: from where to where it stands; part: how much
+// of the picture is seen, both of 1. A figure that fits stands in the middle; of one that does not, the upper part is shown (top), or its middle. Returns where the cut begins.
+function hold(a, b, part, top) { a /= 1000; b /= 1000; const s = top && b - a > part * .94 ? a - part * .05 : (a + b - part) / 2; return Math.max(0, Math.min(1 - part, s)); }
+function aim(cv, b, kx, ky) { const k = Math.max(kx, ky), px = kx / k, py = ky / k, at = (s, part) => part > .995 ? 50 : Math.round(1000 * s / (1 - part)) / 10; let x = at(hold(b[0], b[2], px), px); if (cv.dataset.flip === '1') x = 100 - x; const p = `${x}% ${at(hold(b[1], b[3], py, true), py)}%`; if (cv._aim !== p) { cv._aim = p; cv.style.objectPosition = p; } }
 // A frame around a picture may show only a part of its field (a tile that showed the head of a pixel figure). A finished picture
 // covers what is seen: where less than three quarters of the field is inside the frame, the picture fills the frame instead.
 function cut(cv) { let p = cv.parentElement, frame = null; for (let n = 0; p && n < 3 && !frame; n++, p = p.parentElement) { if (p.classList.contains('kit-fig') || p.classList.contains('c-win')) return; const o = root.getComputedStyle(p); if (o.overflowX === 'hidden' || o.overflowY === 'hidden') frame = p; }
   if (!frame || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), c = frame.getBoundingClientRect(); if (!r.width || !c.width) return;
   const seen = Math.max(0, Math.min(r.right, c.right) - Math.max(r.left, c.left)) * Math.max(0, Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top)); if (seen >= .75 * r.width * r.height) return;
   const k = r.width / cv.offsetWidth; cv._was = [cv.style.width, cv.style.height, cv.style.margin]; cv.style.width = c.width / k + 'px'; cv.style.height = c.height / k + 'px'; cv.style.margin = `${(c.top - r.top) / k}px 0 0 ${(c.left - r.left) / k}px`; cv.classList.add('cut'); }
-function unfinish(cv) { cv._final = null; cv._key = null; BAKE.wait.delete(cv); cv.className = cv.className.replace(/\b(final(-\w+)?|cut)\b/g, '').replace(/\s+/g, ' ').trim(); cv.style.backgroundImage = ''; if (cv._was) { cv.style.width = cv._was[0]; cv.style.height = cv._was[1]; cv.style.margin = cv._was[2]; cv._was = null; }
+function unfinish(cv) { cv._final = null; cv._aim = null; cv.style.objectPosition = ''; cv._key = null; BAKE.wait.delete(cv); cv.className = cv.className.replace(/\b(final(-\w+)?|cut)\b/g, '').replace(/\s+/g, ' ').trim(); cv.style.backgroundImage = ''; if (cv._was) { cv.style.width = cv._was[0]; cv.style.height = cv._was[1]; cv.style.margin = cv._was[2]; cv._was = null; }
   const box = cv.parentNode; if (box && box.classList) { box.classList.remove('final', 'slight', 'mid');   // a figure that stood as a panel stands free again, with its outline
     if (box.classList.contains('kit-fig') && doc && !(cv.previousElementSibling && cv.previousElementSibling.classList.contains('kit-halo'))) { const hc = doc.createElement('canvas'); hc.className = 'kit-halo'; hc.width = hc.height = 1; hc.setAttribute('aria-hidden', 'true'); box.insertBefore(hc, cv); } } }
 // The web pack lays several pictures on one sheet (pack-web.py), because a page there may hold only so many files. Such a picture's
@@ -606,6 +618,14 @@ function plate(kind, id, w, h, o) { o = o || {}; const who = kind === 'figure' &
   const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
   const pw = k === 'place' ? 364 : 96, ph = k === 'place' ? 150 : k === 'gear' ? 96 : 128, mul = n2(Math.max(iw / pw, ih / ph));
   return `<span class="kit-plate${m === 3 ? ' slight' : m === 6 ? ' mid' : ''}${name ? ' named' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="width:${w}px;height:${h}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${fin ? pix('', iw, ih, 1, '', '', of, o.look) : src ? `<span class="tp" style="left:${n2((iw - pw * mul) / 2)}px;top:${n2((ih - ph * mul) / 2)}px">${pix(src, pw, ph, mul, '', '', false)}</span>` : ''}<i class="ov"></i></span>${name ? `<span class="kf-base">${esc(name)}</span>` : ''}</span>`; }
+
+// ---- the picture of a window ----
+// It always stands at the window's top right. Somebody (an enemy, a figure, a character, a follower) stands there whole, in the golden frame. A place or an event lies larger,
+// reaches into the corner, and runs out into the window towards the words and downwards: such a picture may be cut. The styles (.k-scene, run-view.css) keep the words clear of
+// it, and artFit (run-view.js) takes it smaller where the window would not fit the screen. '' where nothing is painted.
+const WHOLE = { enemy: 2 / 3, hero: 2 / 3, figure: 624 / 864, follower: 1 };
+function scene(of, key) { if (!of) return ''; const i = of.indexOf('/'); if (of.slice(0, i) === 'figure' && FIN.n) of = behind(of.slice(i + 1)) || of; const f = final(of, key); if (!f) return ''; const r = WHOLE[f.kind];
+  return `<div class="k-scene ${r ? 'who' : 'wide'}"${r ? ` style="--r:${r.toFixed(4)}"` : ''} aria-hidden="true">${r ? pix('', Math.round(300 * r), 300, 1, '', '', of, key) : pix('', 700, 479, 1, '', '', of, key)}</div>`; }
 
 // ---------------------------------------------------------------------------------------------------------------- the card
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
@@ -777,6 +797,8 @@ Object.assign(COUNTED, { unspent: n => `${n} Effort you have not spent`, mirror:
 // ==== EXPANSION 3C end ====
 // How far the painting runs on under the words, and which part of it stands above them, by the lines of the text: a long text leaves the painting little room of its own, so there it runs further and is moved up (kit.css, .c-art)
 const reach = n => { const t = Math.max(0, Math.min(1, (n - 3.5) / 3.5)); return `--un:${Math.round(96 + 36 * t)}px;--up:${Math.round(28 + 72 * t)}%`; };
+// An Ally shows who it is: its painting is moved up until the figure stands above the words (kit.css, .fig), its head never above the edge of the card
+const shown = (K, fin) => K.type === 'ally' && fin && fin.box ? `;--ft:${fin.box[1] / 1000};--fb:${fin.box[3] / 1000}` : '';
 // EDITIONS (ui/editions.js): the rare look of this one card, or null. A Burden has none.
 const edOf = (c, K, S, o) => root.EditionLook && root.Editions && K.type !== 'burden' ? root.Editions.of(c, S, o.side) : null;
 function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref, S, o), K = I.K, ed = edOf(I.c, K, S, o), EL = ed ? root.EditionLook.layers(ed, K) : null, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
@@ -784,7 +806,7 @@ function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, ed ? { ed } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${n.price ? icon('body') : I.now.length > 1 && NUMBER_IC[n.k] ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}${W.n > 5.6 ? ' deep' : ''}${ed ? ` ed-${ed}` : ''}" style="${reach(W.n)}${K.at != null ? `;--at:${K.at}%` : ''}${ed ? ';' + root.EditionLook.style(ed, K, W.n) : ''}">
+  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}${W.n > 5.6 ? ' deep' : ''}${ed ? ` ed-${ed}` : ''}${shown(K, fin) ? ' fig' : ''}" style="${reach(W.n)}${shown(K, fin)}${K.at != null ? `;--at:${K.at}%` : ''}${ed ? ';' + root.EditionLook.style(ed, K, W.n) : ''}">
     <div class="c-in"><div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}"${ed ? ` data-ed="${ed}"` : ''}>${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}${EL ? EL.over.replace('%P', () => src || fin ? pix(src, 96, 96, 2.125, '', '', of) : '') : ''}</div></div>
     <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>
       <div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div>
@@ -824,7 +846,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
   const z = cw >= o.w && ch >= o.h ? Math.max(1, Math.floor(Math.min(cw / o.w, ch / o.h) * 2) / 2) : Math.min(1, cw / mw, ch / mh);
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
+const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place
