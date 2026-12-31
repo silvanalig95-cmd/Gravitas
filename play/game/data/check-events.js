@@ -20,8 +20,12 @@ const BURDENS = ['wound', 'debt', 'dread', 'guilt'];
 const FOLLOWERS = ['hired-blade', 'hound', 'pilgrim', 'squire', 'torchbearer'];
 FOLLOWERS.push('pack-mule', 'gutter-boy', 'sexton', 'alewife', 'runaway-novice', 'raven', 'poachers-daughter', 'pedlar', 'journeyman-smith', 'straggler', 'plague-doctor', 'gleeman', 'moneylenders-bruiser', 'poor-knight', 'destrier', 'cunning-woman', 'catchpole', 'quiet-woman', 'hostage', 'abbess-of-saint-hilds', 'hungry-child');   // the second company (data/sheet.js)
 FOLLOWERS.push('bear-leader', 'skinner', 'sled-driver');   // EXPANSION 3A
-const TRAITS = ['oathbound'];
+// ==== EXPANSION 4c begin ====
+FOLLOWERS.push('w4-man-from-the-nets', 'w4-widow-of-ravensey', 'w4-cradle-cat'); EFFECTS.push('w4did', 'w4law'); NEEDS.push('otherLaw');   // The Drowned Shore (x4c.js)
+// ==== EXPANSION 4c end ====
+const TRAITS = ['oathbound'], DID = new Set(EVENTS.flatMap(e => (JSON.stringify([e.options, e.recalls || []]).match(/"w4did","\w+"/g) || []).map(x => x.split('"')[3])));   // DID: EXPANSION 4c, what the events of The Drowned Shore remember
 FOLLOWERS.push('stone-counter', 'man-without-a-name', 'cattle-dog'); CARD_IDS.push('to_ring', 'elmboard', 'wendnessdam', 'thrandpurse', 'edranload');   // EXPANSION 3C: The Old Things (x3c.js)
+CARD_IDS.push('j4_loom');   // EXPANSION 4B (x4b.js)
 const SLOTS = ['hand', 'off', 'body', 'feet', 'charm', 'pack'];
 const TYPES = ['attack', 'guard', 'curse', 'trick', 'companion'];
 const CARRY = ['gateIdle', 'noHeal'];           // 'noGate' would skip a fight, so it is not allowed here
@@ -96,7 +100,7 @@ function checkFx(where, fx, found) {
     if (op === 'edition' && (!a || !isInt(a.n) || a.n < 1 || !onlyKeys(a, ['n']))) bad('needs n and nothing else');
     if (op === 'burden' && !(BURDENS.includes(a) && isInt(b) && b > 0)) bad('needs a burden id and a count');
     if (op === 'mend' && !((BURDENS.includes(a) || a === 'any') && ((isInt(b) && b > 0) || b === 'all'))) bad('needs a burden id or "any", and a count or "all"');
-    if (op === 'gear') bad('a named piece of gear: use gears');
+    if (op === 'gear' && a !== 'w4-grey-bridle' /* EXPANSION 4c */) bad('a named piece of gear: use gears');
     if (op === 'gears') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.slot && !SLOTS.includes(a.slot)) bad(`unknown slot "${a.slot}"`); if (!onlyKeys(a, ['n', 'tier', 'slot', 'title', 'pair'])) bad('unknown key'); }
     if (op === 'follower' && !FOLLOWERS.includes(a)) bad(`follower "${a}" may not be named yet`);
     if (op === 'dismiss') found.needsThing = true;
@@ -149,7 +153,7 @@ const PLAYED = EVENTS.filter(e => !e.wants);    // run.js keeps anything that ca
 for (const f of BUILD) matrix[f] = { door: { early: 0, mid: 0, late: 0 }, unknown: { early: 0, mid: 0, late: 0 } };
 for (const e of EVENTS) { const where = e.id || '(no id)';
   if (!e.id || !/^[a-z0-9-]+$/.test(e.id)) err(where, 'bad id'); if (ids.has(e.id)) err(where, 'duplicate id'); ids.add(e.id);
-  if (!onlyKeys(e, ['id', 'group', 'name', 'fits', 'depth', 'tier', 'who', 'art', 'line', 'hint', 'behind', 'text', 'options', 'from', 'later', 'wants', 'recalls'])) err(where, `unknown key in ${JSON.stringify(Object.keys(e))}`);
+  if (!onlyKeys(e, ['id', 'group', 'name', 'fits', 'depth', 'tier', 'who', 'art', 'line', 'hint', 'behind', 'text', 'options', 'from', 'later', 'wants', 'recalls', 'kinds' /* EXPANSION 4c */])) err(where, `unknown key in ${JSON.stringify(Object.keys(e))}`);
   if (!['door', 'unknown'].includes(e.group)) err(where, `unknown group "${e.group}"`);
   checkText(where, 'name', e.name, { max: 48 }); checkText(where, 'line', e.line, { max: 120 }); checkText(where, 'hint', e.hint, { noDigits: true, max: 120 }); checkText(where, 'behind', e.behind, { max: 240 }); checkText(where, 'text', e.text, { max: e.group === 'unknown' ? 300 : 220 });
   // nothing shows the line of an unknown before it is met, so its scene must open with it
@@ -164,7 +168,7 @@ for (const e of EVENTS) { const where = e.id || '(no id)';
   const found = {}; let always = 0, sheet = false, foul = false;
   if (!Array.isArray(e.options) || e.options.length < 2) err(where, 'fewer than two options');
   // EXPANSION 3A begin: `recalls`, the other words and options of an event for a run that remembers an enemy (run.js, recalled)
-  for (const r of e.recalls || []) { const at = `${where} (${r.how} ${r.who})`; if (!onlyKeys(r, ['how', 'who', 'text', 'options']) || !['slain', 'spared', 'away', 'outlasted'].includes(r.how) || !(['living', 'beast', 'lord'].includes(r.who) || FOE_IDS.includes(r.who))) err(at, 'recalls needs { how, who, text, options }'); checkText(at, 'text', r.text, { max: 400 }); if ((r.options || []).length < 2) err(at, 'fewer than two options'); if (!(r.options || []).map((o, i) => checkOption(`${at} > ${i + 1} "${o.label}"`, o)).some(x => x.always)) err(at, 'no option that is always possible'); }
+  for (const r of e.recalls || []) { const at = `${where} (${r.how} ${r.who})`; if (!onlyKeys(r, ['how', 'who', 'text', 'options']) || !['slain', 'spared', 'away', 'outlasted', 'w4' /* EXPANSION 4c: something you did in another event */].includes(r.how) || !(r.how === 'w4' ? DID.has(r.who) : ['living', 'beast', 'lord'].includes(r.who) || FOE_IDS.includes(r.who))) err(at, 'recalls needs { how, who, text, options }'); checkText(at, 'text', r.text, { max: 400 }); if ((r.options || []).length < 2) err(at, 'fewer than two options'); if (!(r.options || []).map((o, i) => checkOption(`${at} > ${i + 1} "${o.label}"`, o)).some(x => x.always)) err(at, 'no option that is always possible'); }
   // EXPANSION 3A end
   (e.options || []).forEach((o, i) => { const r = checkOption(`${where} > ${i + 1} "${(o && o.label) || '?'}"`, o); if (r.always) always++; if (r.sheet) sheet = true; if (o && o.foul) foul = true; for (const k of Object.keys(r.found)) found[k] = (found[k] || 0) + (r.found[k] === true ? 1 : r.found[k]); });
   if (!always) err(where, 'no option that is always possible');

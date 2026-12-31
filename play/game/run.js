@@ -70,19 +70,20 @@ function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { caus
 // ---- what things cost and what is offered ----
 function weighted(S, list, w) { let t = 0; for (const x of list) t += w(x); let r = rand(S) * t; for (const x of list) { r -= w(x); if (r < 0) return x; } return list[list.length - 1]; }
 function drawN(S, list, n, w) { const out = [], left = list.slice(); while (out.length < n && left.length) { const x = weighted(S, left, w); out.push(x); left.splice(left.indexOf(x), 1); } return out; }
-// A card of two schools (`schools`) is offered only to who has both open, and then in either of them. A token (a Recruit, a Pitfall) is made by other cards and never offered.
-const inSchool = (S, K, school) => K.token ? false : K.schools ? K.schools.every(s => S.me.schools.includes(s)) && (!school || school === 'open' || school === 'any' || K.schools.includes(school)) : school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
+// A card of two schools (`schools`) is offered to who has one of the two open. With only one of them yours it comes seldom (HALF), and a card that does nothing without the other school comes only once your deck brings what it needs (ALSO.stands, draft.js). A token (a Recruit, a Pitfall) is made by other cards and never offered.
+const bothOpen = (S, K) => K.schools.every(s => S.me.schools.includes(s));
+const inSchool = (S, K, school) => K.token ? false : K.schools ? (bothOpen(S, K) || (K.schools.some(s => S.me.schools.includes(s)) && !!ALSO.stands && ALSO.stands(S, K.id))) && (!school || school === 'open' || school === 'any' || K.schools.includes(school)) : school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
 // `most` on a card: how many copies of it your deck may hold. A card you hold that many of is no longer offered, and a shop that still has one does not sell it to you.
 const fullOf = (S, id) => { const K = Fight.CARDS[id]; return !!K && K.most != null && S.me.deck.filter(c => c.id === id).length >= K.most; };
 // Oath and Foul undo each other: one Foul card played breaks every Oath card. Whichever of the two you have first, by a school of yours or by a card in your deck, keeps the other out of what you are offered.
 const RIVAL = { oath: 'foul', foul: 'oath' }, holds = (S, t) => S.me.schools.includes(t) || S.me.deck.some(c => (Fight.def(c).traits || []).includes(t));
 const undoes = (S, t) => !!RIVAL[t] && !holds(S, t) && holds(S, RIVAL[t]), clashes = (S, K) => (K.traits || []).some(t => undoes(S, t)), openSchools = S => Object.keys(D.schools).filter(id => !S.me.schools.includes(id) && !D.schools[id].closed && !undoes(S, id));
-const PAIR = 3;   // how much more often a card of both your schools comes up: there are few of each pair, and most runs should see one
+const PAIR = 3, HALF = .8;   // how often a card of two schools comes up, against a card of one: PAIR if both are yours (there are few of each pair, and most runs should see one), HALF if one of them is (there are many of those)
 function drawCards(S, o) { return Editions.dress(S, drawPlain(S, o)); }
 function drawPlain(S, o) { o = o || {}; if (S.g && ALSO.draw) { const l = ALSO.draw(S, o); if (l) return l; }   // the Gauntlet has a draft of its own (draft.js)
   const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
   const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && !clashes(S, K) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
-  return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].schools ? PAIR : C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
+  return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].schools ? (bothOpen(S, C[id]) ? PAIR : HALF) : C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
 // EXPANSION 3B (added line): the cursed piece in a slot, which cannot be taken off. Nothing is offered for that slot, and `cursed: true` asks for cursed pieces only
 const boundIn = (S, slot) => { const id = S.me.gear[slot]; return id && D.gear[id] && D.gear[id].cursed ? id : null; };
 function drawGear(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = ODDS[band(S)], worn = Object.values(S.me.gear);
@@ -364,8 +365,9 @@ function answer(S, q, j) { const N = choices(S)[q], M = S && S.modal; if (!N) re
 
 // ---- fights ----
 function termsFor(S, n, extra, foe) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
-  if (S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); coTerms(S, n, t, foe); return t; }
-function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.map ? localFoe(S) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
+  if (S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t, foe); coTerms(S, n, t, foe); return t; }
+const sought = n => !!(n.hunt || n.lead || n.deed || n.post || n.ordeal);   // a fight against somebody in particular (a pursuer, whoever a lead or an Ordeal is about): no law of the land puts another in their place. A rival of the road cannot be fought where the law does that (wanderers.js)
+function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.map ? localFoe(S) : null) : n.foe; if (L.foe && !sought(n)) foe = L.foe(S, n, foe);
   if (n.type === 'gate' && S.carry.noGate) { delete S.carry.noGate; foe = null; }
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way. There is no fight here.', out: [] }); return true; }
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
@@ -796,7 +798,7 @@ const LAND = {
     do: { lots(S, out, n) { for (const x of shuffle(S, ['gear', 'gear', 'coin', 'coin', 'blank', 'blank']).slice(0, n)) { if (x === 'coin') apply(S, [['coin', 10]], out); else if (x === 'gear') apply(S, [['gears', { n: 2, tier: [0, 2], title: 'Your lot' }]], out); else out.push({ say: 'A blank lot. It gives nothing.' }); } } } },
   'fallen-hall': { init(S, v, land) { const K = Fight.FOES['revenant-knight'], body = 90 + (K ? K.body[1] : 8) * ((land.level || 0) + growth(S)); Object.assign(v, { body, max: body, hex: 0, fear: 0, met: 0, down: false }); }, pays: false,
     foe(S, n, foe) { return landVars(S).down ? null : Fight.FOES['revenant-knight'] ? 'revenant-knight' : foe; }, empty: () => 'The Revenant Knight is slain. There is no fight here.',
-    terms(S, n, t) { const v = landVars(S); Object.assign(t, { body: v.body, max: v.max, hex: v.hex, fear: v.fear, noBreak: true, noYield: true }); if (n.type !== 'boss') t.leaveAfter = 3; },
+    terms(S, n, t, foe) { if (sought(n) && foe !== 'revenant-knight') return; const v = landVars(S); Object.assign(t, { body: v.body, max: v.max, hex: v.hex, fear: v.fear, noBreak: true, noYield: true }); if (n.type !== 'boss') t.leaveAfter = 3; },
     after(S, F, how, c, out) { const v = landVars(S), f = F.foe; if (f.id !== 'revenant-knight' || v.down) return; if (c.kind !== 'camp') v.met++; v.body = Math.max(1, f.body); v.hex = f.hex; v.fear = f.fear; if (how !== 'slain') return;
       v.down = true; apply(S, [['coin', (12 + 2 * f.lvl) * (c.kind === 'boss' ? Math.max(0, v.met - 1) : v.met)]], out); if (c.kind === 'boss') return;
       out.push({ say: `The Revenant Knight is slain. You are paid for all ${plural(v.met, 'fight')} against this enemy at once.` }); push(S, { kind: 'cards', title: 'Spoils', cards: drawCards(S, { tier: [1, 3], lift: 1 }) });
@@ -1501,6 +1503,37 @@ ERRANDS.kinds.hunt.own.push('welldrinker', 'secondshadow', 'countedstone', 'cros
 // what a hunted enemy of The Unburied is called: the dead by their names, and the rest under their own
 Object.assign(ERRANDS.kinds.hunt.as, { tenant: '{m}, who pays no rent', unabsolved: '{m} the Unabsolved|church', twiceburied: 'Sir {m}, twice buried|high' }); ERRANDS.kinds.hunt.own.push('spademan', 'bier', 'shroudweaver', 'emptychoir');
 // ==== EXPANSION 3B end ====
+// ==== EXPANSION 4A begin: a trait does what a piece of gear with the same words does ====
+// kit.price, kit.noToll, and kit.spoils were read from gear and followers only, so a trait that promised one of them did nothing. `terms`: a rule of its own in each fight, as a follower may have one (WORLD.md).
+{ const marked = S => S.me.traits.map(t => D.traits[t]).filter(Boolean), kitOf = T => T.kit || {}, shift0 = priceShift, toll0 = coToll, won0 = coWon, terms0 = coTerms;
+  priceShift = function (S, X, o) { const l = shift0(S, X, o); for (const T of marked(S)) if (kitOf(T).price) l.push({ name: T.name, n: kitOf(T).price }); return l; };
+  coToll = function (S, d) { if (toll0(S, d)) return true; const T = marked(S).find(T => kitOf(T).noToll); if (!T) return false; if (S.map.busy) S.map.busy.free = true; push(S, { kind: 'result', title: d.title || 'A crossing', text: `A toll of ${d.toll.coin} coin is asked here, but not of you (${T.name}). You cross, and the crossing is free for the rest of the run.`, out: [] }); return true; };
+  coWon = function (S, F, how, c, out) { won0(S, F, how, c, out); for (const T of marked(S)) { const n = kitOf(T).spoils; if (n) { out.push({ say: `${T.name}: ${n > 0 ? 'you gain' : 'you lose'} ${Math.abs(n)} coin.` }); apply(S, [['coin', n]], out); } } };
+  coTerms = function (S, n, t, foe) { terms0(S, n, t, foe); for (const T of marked(S)) for (const k in T.terms || {}) { const v = T.terms[k]; t[k] = typeof v !== 'number' ? t[k] == null ? v : t[k] : k === 'answer' ? Math.min(t[k] || v, v) : (t[k] || 0) + v; } }; }
+// ==== EXPANSION 4A end ====
+
+// ==== EXPANSION 4c begin (The Drowned Shore; data/x4c.js, WORLD.md "The Drowned Shore") ====
+ERRANDS.kinds.hunt.own.push('w4_net', 'w4_horse', 'w4_whale', 'w4_village', 'w4_crew', 'w4_nix', 'w4_thold', 'w4_reeve', 'w4_lamps', 'w4_skorvald');   // hunted under their own names
+// What this run remembers of its events: S.past.w4 = [keys], the latest last, and S.past.w4next = the events that come back, in the order you set them off. An event of an unknown site gives its place to the first of
+// these that suits the land you are in, unless you had been told what waits there. Where an event `recalls` a key (how: 'w4'), its words and options for that key take the place of its own.
+ALSO.fx.w4did = (S, e) => { const P = S.past = S.past || {}, l = P.w4 = P.w4 || []; if (l.includes(e[1])) l.splice(l.indexOf(e[1]), 1); l.push(e[1]); if (e[2] && !(P.w4seen || []).includes(e[2])) { const n = P.w4next = P.w4next || []; if (!n.includes(e[2])) n.push(e[2]); } };
+{ const recalled0 = recalled; recalled = function (S, e, M) { const P = (S && S.past) || {}; for (const r of (e && e.recalls) || []) { if (r.how !== 'w4' || !(P.w4 || []).includes(r.who) || (P.told || {})[e.id] === 'w4:' + r.who) continue; S.past.told = S.past.told || {}; S.past.told[e.id] = 'w4:' + r.who; return Object.assign(M, { text: r.text, options: r.options, recalls: r.who }); } return recalled0(S, e, M); }; }
+{ const lay0 = layEvent, fitsHere = (S, e) => { const land = landAt(S), K = land && D.places[land.kind], f = (e && e.fits) || []; return !!K && (!e.kinds || e.kinds.includes(land.kind)) && (f.includes('any') || f.includes(K.family)); };
+  layEvent = function (S, d, from, site) { const P = S.past || {}, e = d && d.event ? eventById(d.event) : null, open = site && e && e.group === 'unknown' && d.option == null && !(S.map && S.map.busy && S.map.busy.knew), id = open ? (P.w4next || []).find(x => fitsHere(S, eventById(x))) : null;
+    if (id) P.w4next.splice(P.w4next.indexOf(id), 1); const now = id || (e && e.id); if (now && S.past) (P.w4seen = P.w4seen || []).push(now); return lay0(S, id ? Object.assign({}, d, { event: id, options: null }) : d, from, site); }; }
+// the other law of the land you are in, from now on (S.map.laws holds the lands that are under their second law)
+const turnable = S => { const land = S.map ? landAt(S) : null; return land && D.places[land.kind].second && LAND[land.kind + '-2'] ? land : null; };
+ALSO.fx.w4law = (S, e, out) => { const land = turnable(S); if (!land) return; const M = S.map, was = M.laws || [], l = M.lands[land.id] = M.lands[land.id] || { vars: {}, entered: 1, lordDown: false }; M.laws = was.includes(land.id) ? was.filter(x => x !== land.id) : was.concat(land.id).sort((a, b) => a - b); worldOf(S); l.vars = {}; const L = ruleOf(S, land); if (L.init) L.init(S, l.vars, land); if (L.enter) L.enter(S, l.vars, land); out.push({ say: `Another law holds in ${land.name} now: ${lawWords(lawKey(S, land)).name}.` }); };
+{ const needs0 = needs, gives0 = gives; needs = function (S, o) { const l = needs0(S, o); if (o.need && o.need.otherLaw) l.push({ k: 'need', what: 'otherLaw', met: !!turnable(S), text: 'Needs a land with another law.' }); return l; };
+  // what the page shows for the two effects (sym and tag, see ui/run-view.js), also among the gains of a won fight, a chance, or a test
+  const told = (S, l) => l.map(x => { for (const k of ['win', 'yes', 'no']) if (Array.isArray(x[k])) x[k] = told(S, x[k]); if (x.k === 'pick') for (const o of x.options) o.items = told(S, o.items || []); if (x.k === 'unknown' && x.id === 'w4did') return { k: 'law', id: 'w4did', sym: 'hourglass', tag: 'Comes back later', text: S.map ? 'This comes back later in the run.' : 'This may come back later in the run.' }; if (x.k !== 'unknown' || x.id !== 'w4law') return x; const land = turnable(S), P = land && lawWords(land.kind + (isSecond(S, land) ? '' : '-2')); return { k: 'law', id: P ? P.name : null, sym: P ? 'law-' + land.kind + (isSecond(S, land) ? '' : '-2') : 'hourglass', tag: P ? `Law: ${P.name}` : 'Another law', text: P ? `From now on the law of ${land.name} is ${P.name}.` : 'Another law holds in this land from now on.' }; });
+  gives = function (S, o, opt) { return told(S, gives0(S, o, opt)); }; }
+// The Man From the Nets: so many ways over water, then he goes. The Widow of Ravensey: so many of the dead slain, then she has learned
+{ const moved0 = coMoved; coMoved = function (S, w, out) { moved0(S, w, out); for (const G of things(S)) { const W = G.swims; if (!W || !W.ways.includes(w.way)) continue; const me = co(S, G.id); me.swum = (me.swum || 0) + 1; if (me.swum < W.n) { out.push({ say: `${G.name} looks at the water for a long time (${me.swum} of ${W.n}).` }); continue; } out.push({ say: `${G.name} goes over the side and does not come up again.` }); apply(S, [['unfollow', G.id]].concat(W.fx), out); } }; }
+{ const won0 = coWon; coWon = function (S, F, how, c, out) { won0(S, F, how, c, out); if (how !== 'slain' || ((Fight.FOES[F.foe.id] || {}).voice || {}).nature !== 'dead') return; for (const G of things(S)) { const L = G.lays; if (!L || !withYou(S, G)) continue; const me = co(S, G.id); if (me.laid >= L.n) continue; me.laid = (me.laid || 0) + 1; if (me.laid < L.n) { out.push({ say: `${G.name} closes their eyes (${me.laid} of ${L.n}).` }); continue; } coGrow(S, G, out); apply(S, [['max', L.max]], out); } }; }
+{ const note0 = company.note; company.note = function (S, id) { const G = D.followers[id], me = ((S.me && S.me.co) || {})[id] || {}, l = [note0(S, id)]; if (G && G.swims) l.push(`Ways over water together: ${me.swum || 0} of ${G.swims.n}.`); if (G && G.lays) l.push(`The dead slain together: ${me.laid || 0} of ${G.lays.n}.`); return l.filter(Boolean).join('\n'); }; }
+Object.assign(api, { recalled, needs, gives, turnable });
+// ==== EXPANSION 4c end ====
 
 // What was put by for a fight that a choice set off (setsOff, above) is taken up again when the fight and all it brought have been told. This stands last, outside
 // every other rule of a fight's end.

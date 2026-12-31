@@ -176,6 +176,9 @@ require('./expansion-3a.js').scripts({ s, cards });   // EXPANSION 3A: The Long 
 // ---- The Unburied (design/cards/expansion-3b.js): the plans of its eight enemies, from a file of their own ----
 require('./expansion-3b.js').scripts({ s, cards });
 
+// ==== EXPANSION 4F begin ====
+require('./expansion-4f.js').scripts({ s, cards });   // The run of the Gauntlet: what your cards say when a rival holds them
+// ==== EXPANSION 4F end ====
 // ==== EXPANSION 3C begin ====
 require('./expansion-3c.js').scripts({ s });   // The Old Things: the plans of the eight
 // ==== EXPANSION 3C end ====
@@ -196,6 +199,9 @@ Object.assign(cards, {
   stillness: 'The enemy gains {g8} Guard.',
   flick: 'Deals {a4}.' });
 // ==== EXPANSION 4E end ====
+// ==== EXPANSION 4c begin ====
+require('./expansion-4c.js').scripts({ s, cards });   // The Drowned Shore: the plans of the ten
+// ==== EXPANSION 4c end ====
 // a row as the game reads it: a card is its id, 'a|b' a list, 'a?q:b' an object, and what grows the list of what stands there each time round
 const entry = x => { const plus = /^\++/.exec(x), l = (plus ? x.slice(plus[0].length) : x).split('>').map(one); return plus || l.length > 1 ? { grow: Array(plus ? plus[0].length : 0).fill(null).concat(l) } : l[0]; };
 const one = x => { if (x.includes('|')) return x.split('|'); const m = /^(\w[\w-]*)\?(!?\w+)(?::([\w-]+))?$/.exec(x); return m ? Object.assign({ if: m[2], then: m[1] }, m[3] ? { else: m[3] } : {}) : x; };

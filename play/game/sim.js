@@ -13,6 +13,7 @@
 // The bots are plain. They show which numbers are far out, not how a good player fares.
 'use strict';
 const X = require('./fight.js'), R = require('./run.js');
+require('./draft.js');   // which cards of two schools the Journey offers (Run.ALSO.stands)
 
 // A copy to try things on. The bots do not know how the dice fall when a broken enemy tries to get away (fight.js, A BROKEN ENEMY): on a copy nothing is thrown, F.maybe keeps the chance, and value() weighs it.
 const copy = S => { const C = X.clone(S); if (C.fight) C.fight.blind = true; return C; };
@@ -131,6 +132,24 @@ const ASKS3B = { on: true };
     if ((X.FOES[F.foe.id] || {}).gifts && A.opts.length === 3 && A.opts[1].fx && JSON.stringify(A.opts[1].fx).includes('draw')) { const was = { burdens: burdensIn(S) }; return go(o => { const N = copy(S); X.choose(N, [o.uid]); return N.fight.done || N.fight.ask ? value(N, was) : plan(N, 10).v; }); }
     return answer0(S); }; }
 // ==== EXPANSION 3B end ====
+
+// ==== EXPANSION 4B begin ==== what the bot must know of the 60 cards of design/cards/expansion-4b.js: what an effect promised for next round is worth, the three powers, and the Rites that grow with what you did
+{ const grown = n => Array.isArray(n) ? (n[0] || 0) + (n[3] || 6) * .5 : +n || 0; for (const [k, f] of Object.entries({ guardFlat: e => .7 * grown(e[1]), ripen: e => 3 * grown(e[1]), drop: () => 8, winBack: e => 1.2 * grown(e[1]), later: e => .7 * fxWorth(e[2]), turn: e => e[1] === 'open' ? 4 : 0, bleed: e => 1.2 * grown(e[1]), twiceIn: () => 9 })) if (!FX_WORTH[k]) FX_WORTH[k] = f;
+  const POWER = { philene: 10, lastWinter: 18, halvel: 16 }, has = (F, id) => [F.hand, F.draw, F.discard].some(l => l.some(c => c.id === id)), sets = K => (K.traits || []).includes('once') || K.id === 'recruit';
+  Object.assign(IN_PLAY, { j4_pace: S => 3 + 2 * [S.fight.hand, S.fight.draw, S.fight.discard].flat().filter(c => X.def(c).type === 'companion').length, j4_hands: () => 12, j4_round: S => 7 + 40 / (4 + S.me.deck.length), j4_altarsafe: () => 9, j4_leftover: S => 3 + 2.5 * Math.min(6, [S.fight.hand, S.fight.draw, S.fight.discard].flat().filter(c => sets(X.def(c))).length) + (S.fight.pw.lastWinter ? 20 : 0), j4_loom: () => 0 });
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn || X.brokenNow(F.foe)) return v; const long = Math.min(1, F.foe.body / 40), R = F.rite; let x = 0;
+    for (const k in POWER) if (F.pw[k]) x += POWER[k] * long; if (F.paid && (has(F, 'j4_skorvald') || has(F, 'j4_names'))) x += .5 * Math.min(20, F.paid) * long;
+    if (R && /^j4_(?:moot|altar|leans)$/.test(R.id)) { const near = Math.min(1, R.n / X.ripeAt(R)); for (const e of X.def(R).ripe) if (Array.isArray(e[1])) x += 1.1 * (X.num(S, e[1], 'me', R) - e[1][0] - 1.5 * e[1][2]) * (.3 + .6 * near); }
+    if (S.me.deck.some(c => c.id === 'j4_grind')) x += 1.5 * long * Math.max(0, [F.hand, F.draw, F.discard, F.inPlay || []].flat().filter(c => c.up).length - S.me.deck.filter(c => c.up).length); return v + x; }; }
+// ==== EXPANSION 4B end ====
+// ==== EXPANSION 4c begin ====
+// what the bots must know of The Drowned Shore: cards in the net and cards sent for, the villagers, the rope, the breath, the stakes, and what the new trophies bring. A bot that does not look (S.blind) knows none of it
+{ Object.assign(FX_WORTH, { falseOne: () => 7, haul: () => 5, bothEdge: e => .5 * e[1], saved: e => 2 * e[1], breach: () => 0 });
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn) return v; const f = F.foe, D = X.FOES[f.id] || {}, long = Math.min(1, f.body / 40); let x = 0;
+    if (F.pw.stake) x += 9 * F.pw.stake * long; if (F.pw.ebbflood) x += 3 * F.pw.ebbflood * long; for (const b of F.haul || []) x += 4 + 3 * (X.def(b.k).cost || 0); if (S.blind || !D.shore) return v + x;
+    if (D.nets) for (const b of F.net || []) x += 2 + 3 * (X.def(b.k).cost || 0) - 4 * long; if (D.folk) x -= 2.5 * (F.folk || 0) * long; if (D.rope) x -= 5 * (F.rope || 0) - (F.ashore > F.round ? 6 : 0); if (D.breath) x += 2.2 * F.breath * long; if (D.stakes) x += (4 - 1.5 * F.round / 3) * (F.stakes || 0) * long;
+    if (D.wall && F.wall < 8 && S.me.body < 12) x -= 4; return v + x; }; }
+// ==== EXPANSION 4c end ====
 
 plan = withRelease(plan);
 const BOTS = {

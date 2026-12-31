@@ -2033,6 +2033,12 @@ for (const [kind, foes, gate, lord] of [['market-town', ['welldrinker', 'tallowm
   ['standing-stones', ['countedstone', 'secondshadow'], ['fielddoor'], []], ['ferry', ['welldrinker'], ['nightmill'], []], ['battlefield', ['tallowmaker', 'crossbride'], ['fielddoor'], []], ['pilgrim-road', ['crossbride', 'tallowmaker'], [], []], ['mine', ['secondshadow'], [], []], ['catacomb', ['secondshadow'], [], []]]) {
   const K = KINDS[kind]; if (foes.length) K.foes.push(...foes); if (gate.length) K.gate.foes.push(...gate); if (lord.length) K.wayout.foes.push(...lord); }
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4c begin ====
+// ---- The Drowned Shore (design/cards/expansion-4c.js): where its ten enemies stand. The seat of Lagvar Half-Tide is Eel Landing in the Ash Reaches (play/game/make-world.js) ----
+for (const [kind, foes, gate, lord] of [['ferry', ['w4_lamps', 'w4_net', 'w4_horse', 'w4_nix', 'w4_village', 'w4_crew'], ['w4_whale', 'w4_thold', 'w4_reeve'], ['w4_skorvald']], ['ice-road', ['w4_net', 'w4_crew'], ['w4_whale'], []], ['heath', ['w4_horse', 'w4_nix'], ['w4_thold'], []],
+  ['old-road', ['w4_nix'], [], []], ['market-town', ['w4_nix'], [], []], ['pilgrim-road', ['w4_lamps', 'w4_village'], [], []], ['mine', ['w4_nix'], [], []], ['standing-stones', [], ['w4_thold'], []], ['garrison', [], ['w4_reeve'], []]]) {
+  const K = KINDS[kind]; if (foes.length) K.foes.push(...foes); if (gate.length) K.gate.foes.push(...gate); if (lord.length) K.wayout.foes.push(...lord); }
+// ==== EXPANSION 4c end ====
 const api = { FAMILIES, DEPTHS, TIERS, TIER_COLOURS, COLUMNS, STEP_KINDS, HOW, HOLDS, LAW_HOLDS, TILT, KINDS, NEW_FOES, STATES,
   LAW_GROUPS, MECHANISMS, PARTING_IDEAS, RECIPE, CHECKLIST, DEPTH, ROAD_ODDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Places = api;

@@ -1,0 +1,530 @@
+{
+ "_thread": "Expansion 4, part 4C: The Drowned Shore. A flat coast of mud, dykes and grey water. What the sea has had for a long time is grey-white, wrinkled and hung with green weed; what the bog has had is leather-brown. The cards of an enemy describe it in the words of its figure. The fork, the trap, the boots and the lead belong to people who live by the tide: worn, tarred, mended.",
+ "enemy/w4_lamps": {
+  "subject": "three wreckers standing close together, in front a broad bearded man in a dark brown sheepskin coat who holds a long pole with a lit iron lantern at its top, behind him a thin woman in a rust-red hood with a coil of rope over her shoulder and a boy in a grey cap with a short boathook held low",
+  "setting": "on the bare edge of a cliff at night, black sea and a line of white surf far below, under a night sky with torn clouds",
+  "mood": "Patient people at their usual work. One warm lantern against the cold dark."
+ },
+ "enemy/w4_net": {
+  "subject": "a huge old fishing net of thick black tarred cord standing upright by itself like a hunched figure taller than a man, hung with lead weights, green weed, an iron gauntlet and a small shoe, water running from every mesh",
+  "setting": "on wet shingle at the edge of a grey sea, empty drying poles behind it, under a low storm-grey sky",
+  "mood": "Nobody is holding it. Flat grey light on wet black cord."
+ },
+ "enemy/w4_horse": {
+  "subject": "a tall handsome grey horse with a long dripping mane and green weed in its tail, standing sideways with its head turned to us, wearing an old leather bridle, its hooves set backwards on its legs",
+  "setting": "at the edge of a black mountain lake with reeds and thin mist, under a pale grey dawn sky",
+  "mood": "It is waiting to be mounted. Cold early light on a wet coat."
+ },
+ "enemy/w4_nix": {
+  "subject": "a very tall thin river woman with grey-white skin, long green-black hair that hangs to the ground like weed, and arms far too long for her, in a colourless clinging shift, one flat white hand held out before her, palm down",
+  "setting": "standing up to the shins in a slow dark river under the arch of a stone bridge, green evening light on the water behind her",
+  "mood": "Unhurried. She has all the breath in the world. Dim green light under old stone."
+ },
+ "enemy/w4_village": {
+  "subject": "three drowned villagers standing close together, in front an old woman with a wrinkled grey-white face, a white cap full of weed and both arms held out, behind her a broad man in a dark Sunday coat with a candle that is out, and a young woman in a blue kerchief",
+  "setting": "in the water-filled street of a village, thatched roofs and a church tower in the green mist behind them, under a low grey sky",
+  "mood": "They believe you have come home. Pale light through sea mist."
+ },
+ "enemy/w4_crew": {
+  "subject": "three drowned sailors standing in a line one behind the other, grey-white and wrinkled, in torn dark wool caps and soaked brown jerkins, the first a huge man with crabs in his beard, a thick wet rope running over all their shoulders",
+  "setting": "on the tilted deck of a wrecked ship, a broken mast behind them, under a dull yellow storm sky",
+  "mood": "They have been hauling since she struck. Heavy yellow light on wet wood and rope."
+ },
+ "enemy/w4_whale": {
+  "subject": "an enormous old black whale lying stranded, its long back overgrown with green weed and grey barnacles, its small dark eye open and turned to us, its great tail half raised behind it",
+  "setting": "in the shallow mouth of a wide brown river, tiny wooden houses on the far bank, under a heavy violet storm sky",
+  "mood": "It is not dead, and it is tired of being touched. Bruised evening light on wet black skin."
+ },
+ "enemy/w4_thold": {
+  "subject": "a tall leather-brown bog man with a calm sunken face and a short red beard, naked to the waist, a plaited cord tight round his neck, a woven hurdle of withies hanging from his shoulders like a cloak, one long wooden stake still through it, one brown hand raised",
+  "setting": "rising to the knees out of a black peat pool, cotton grass and bare birches behind him, under a dull red dusk sky",
+  "mood": "He was put down with care, and it was not enough. Red last light on wet brown skin."
+ },
+ "enemy/w4_reeve": {
+  "subject": "a hard lean man of fifty with a grey cropped beard, in a long dark blue wool coat smeared with clay and a flat felt cap, a silver chain of office on his chest, a long narrow dyke spade held upright in one hand",
+  "setting": "on the top of a high grass dyke, black water almost level with it on one side, low farm roofs far below on the other, under a black storm sky with a yellow break",
+  "mood": "He has given the sea worse men than you. Harsh yellow light under a storm."
+ },
+ "enemy/w4_skorvald": {
+  "subject": "a huge drowned sea-king with a grey-white face and a long wet beard, a rusted crown of iron points grown over with barnacles, in a long corroded mail shirt hung with weed, a round shield thick with black mussels on one arm, a broad notched axe held low in the other hand",
+  "setting": "standing on a wide shining flat of wet sand, the ribs of longships behind him and a far white line of water across the whole horizon, under a deep violet dusk sky",
+  "mood": "The sea goes out for him, and it comes back with him. Last violet light on wet sand."
+ },
+ "follower/w4-man-from-the-nets": {
+  "subject": "a broad hairless man of no clear age with pale greenish skin, webbed fingers and round dark eyes that do not blink, wrapped in a brown fisherman's blanket that he holds closed at the chest with one hand, a piece of torn net over his shoulder",
+  "setting": "in front of a tarred fishing hut at grey evening, nets on poles behind him",
+  "mood": "Quiet, patient, and not listening to you but to the water. Soft grey evening light."
+ },
+ "follower/w4-widow-of-ravensey": {
+  "subject": "an old woman with a long brown lined face and grey hair under a black wool shawl, in a faded green market dress, holding a small unlit horn lantern against her chest with both hands",
+  "setting": "on a dyke at dusk with a church tower standing in the water far behind her, under a dull orange sky",
+  "mood": "She has counted them, and three are missing. Warm last light on a tired, steady face."
+ },
+ "follower/w4-cradle-cat": {
+  "subject": "a lean grey tabby cat sitting upright on the rim of a small wooden rocking cradle, its tail stretched out to one side for balance, its yellow eyes on us",
+  "setting": "the cradle afloat on calm brown flood water with the tops of willows behind it, under a pale yellow morning sky",
+  "mood": "Level, and determined to stay so. Clear low morning light."
+ },
+ "gear/w4-arnvids-lead": {
+  "subject": "a long narrow lead sounding weight shaped like a candle, dull grey and dented, with an iron ring at its top and a tarred brown line with small knots of red cloth coiled beside it",
+  "setting": "on a wet grey plank, in the low light of a lantern that stands out of view",
+  "mood": "A pilot's own lead, handled for thirty years. Warm light on dull grey metal."
+ },
+ "gear/w4-arnvids-boots": {
+  "subject": "a pair of knee-high fisherman's boots of thick dark greased leather with flat soles, each closed with one wide strap, a small knot of red cloth on each strap",
+  "setting": "standing upright side by side on wet ribbed sand, small pools of grey water round them",
+  "mood": "Left behind neatly. Soft silver light of low water."
+ },
+ "gear/w4-bailing-scoop": {
+  "subject": "a deep wooden scoop with a short thick handle, carved from one piece of pale alder, dark with water inside, its lip worn thin on one side",
+  "setting": "lying in the bottom of a tarred boat between two ribs, in a finger of brown water",
+  "mood": "Plain and very much used. Grey daylight on wet wood."
+ },
+ "gear/w4-long-line": {
+  "subject": "a flat round coil of thin tarred brown cord, wound in many even turns, with one large iron hook laid across the middle of it",
+  "setting": "on the lid of an old wooden chest, in the warm light of a candle that stands out of view",
+  "mood": "It goes down further than it looks. Candlelight on tarred cord and dark iron."
+ },
+ "gear/w4-half-tide-ring": {
+  "subject": "a broad finger ring of dark silver, one half of it polished bright and the other half crusted with tiny grey barnacles, a single drop of water hanging from it",
+  "setting": "lying on a folded piece of green velvet, in the low light of a candle that stands out of view",
+  "mood": "Half of it belongs to the sea. Warm light on dark silver and one drop."
+ },
+ "gear/w4-tarred-coat": {
+  "subject": "a knee-length coat of heavy canvas stiff with black tar, with wide sleeves and three horn toggles down the front, cracked along the folds",
+  "setting": "standing on a short wooden stand against a wall of tarred boards, in the light of a small fire that is out of view",
+  "mood": "It keeps out the sea and most other things. Warm red light on black canvas."
+ },
+ "gear/w4-eel-fork": {
+  "subject": "a flat iron eel fork with five broad blunt tines side by side like the fingers of an open hand, on a short piece of grey ash shaft",
+  "setting": "lying across a pile of cut green reeds, in soft morning light",
+  "mood": "Made to hold, not to stab. Clear light on worn grey iron."
+ },
+ "gear/w4-eel-trap": {
+  "subject": "a long narrow basket trap woven of brown willow, shaped like a bottle, with a funnel of sharp withies in its open mouth",
+  "setting": "lying on wet planks beside a tuft of green water weed, in low golden evening light",
+  "mood": "Easy to get into. Warm low light through woven willow."
+ },
+ "gear/w4-grey-bridle": {
+  "subject": "an old horse bridle of dark green-black leather with a tarnished silver bit, beads of water standing on every strap, a strand of grey mane caught in one buckle",
+  "setting": "hanging from a single iron hook on a damp stone wall, in the pale light of a candle that stands out of view",
+  "mood": "It has never been dry. Cold pale light on wet leather and silver."
+ },
+ "gear/w4-dahoune": {
+  "subject": "one great old key of dark bronze as long as a hand, its bow shaped like two waves that meet, its broad bit cut like a small castle gate, sea-green in the grooves and worn gold at the edges",
+  "setting": "on a folded cloth of deep red silk, in the warm light of a candle that stands out of view",
+  "mood": "It opened one gate, once too often. Deep warm light on old bronze."
+ },
+ "card/f-w4-brings-it-up": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a broad hairless man with pale greenish skin and round dark eyes rising out of the water to the chest, a piece of brown net round his shoulders, holding up a small dripping iron-bound box",
+  "setting": "beside the wet side of a wooden boat, under a pale overcast sky with long bars of cloud",
+  "mood": "He was gone a long time. Silver daylight on water and wet skin."
+ },
+ "card/f-w4-back-under": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "an old woman in a black wool shawl and a faded green dress standing firm with one arm stretched out and a horn lantern in her hand, ten paces before her a drowned man in a dark coat walking backwards into the sea",
+  "setting": "on a wide wet beach, under a dull orange dusk sky",
+  "mood": "She tells them to go home, and they go. Last orange light on wet sand."
+ },
+ "card/f-w4-balance": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "a lean grey tabby cat standing on the high rim of a tilting wooden cradle, its back arched, its tail stretched far out to one side",
+  "setting": "afloat on brown flood water, a row of willow tops behind it, under a clear pale blue morning sky",
+  "mood": "It leans to whichever side is higher. Clear bright morning light."
+ },
+ "card/s_w4lamp": {
+  "shot": "back",
+  "who": "many",
+  "light": "night",
+  "subject": "a broad bearded man in a dark brown sheepskin coat seen from behind, holding a long pole with a lit iron lantern at its top, and far below him a small ship with a pale sail turning towards the rocks",
+  "setting": "on the edge of a cliff at night, white surf in the dark, a torn moonlit sky",
+  "mood": "They think it is the harbour. One warm light, and black water."
+ },
+ "card/t_w4lamp": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a lit iron lantern hanging from the tip of a crooked pole planted in the turf, its flame steady behind horn panes",
+  "setting": "on an empty cliff top above a black sea, under a night sky with a thin moon",
+  "mood": "Nobody lives here. Warm yellow light in a wide cold dark."
+ },
+ "card/w4_lampup": {
+  "shot": "deed",
+  "who": "two",
+  "light": "night",
+  "subject": "a thin woman in a rust-red hood and a broad man in a brown sheepskin coat raising a long pole with a lit lantern at its top, both leaning back against its weight",
+  "setting": "on a bare cliff top at night, a pale line of surf far below, under a sky of torn clouds",
+  "mood": "Up it goes, as on every bad night. Warm lantern light on two faces."
+ },
+ "card/w4_salvage": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dawn",
+  "subject": "farm men in brown hoods and women in rust-red kerchiefs dragging chests and barrels out of the surf in a long line up the sand",
+  "setting": "on a wide beach at first light, a broken hull in the breakers behind them, under a pale yellow dawn sky",
+  "mood": "Everything that floats belongs to somebody else now. Thin yellow light on wet sand."
+ },
+ "card/s_w4haul": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "a huge black tarred net rising out of the sea like a wave about to fall, lead weights swinging along its lower edge, water pouring from the meshes",
+  "setting": "over a shingle beach, under a dark green storm sky with a pale break",
+  "mood": "Nobody is pulling, and still it comes in. Green storm light through black cord."
+ },
+ "card/w4_meshes": {
+  "shot": "through",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "the torn round gap in a tarred black net, with an iron gauntlet, a bone comb and a small shoe hanging in the meshes round it, and a grey beach far behind",
+  "setting": "close before the eye, sea water dripping from the cords, a low grey sky beyond",
+  "mood": "It lets nothing through that is worth having. Flat wet daylight."
+ },
+ "card/w4_leadline": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a thick wet rope hung with dull lead weights lashing up out of shallow water in one long curve, spray flying from it",
+  "setting": "at the edge of a pebble beach, dark sea behind it, under a low red sun",
+  "mood": "It only looks like something left lying there. Red light in the spray."
+ },
+ "card/s_w4under": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a tall grey horse with a long dripping mane galloping off the end of a sandy bank, a rider in a rust-red cloak pressed flat on its neck, black water opening before them",
+  "setting": "over a wide mountain lake, under a heavy grey sky with bars of cloud",
+  "mood": "It gallops off, and it does not turn at the water. Cold silver light."
+ },
+ "card/t_w4under": {
+  "shot": "pair",
+  "who": "two",
+  "light": "fog",
+  "subject": "a man in a brown leather coat wading chest-deep out of a lake towards us with a plain sword raised over the water, and far behind him the dark shape of a horse going under",
+  "setting": "in a black lake with reeds, under thick white fog",
+  "mood": "In up to the neck, both of you. White fog on black water."
+ },
+ "card/w4_touchit": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a farm girl in a blue kerchief standing beside the bent head of a tall grey horse with a dripping mane, her palm resting on its wet neck, her face calm",
+  "setting": "at the edge of a dark lake with reeds, under a pale pink dawn sky",
+  "mood": "It lets you. That is the first part. Soft pink light on a wet grey coat."
+ },
+ "card/w4_hooves": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a tall grey horse rearing high, its front hooves set backwards on the legs, water and weed flying from its mane",
+  "setting": "over the shallow edge of a lake with thin ice on it, snow falling from a dull white-grey sky",
+  "mood": "Something is wrong with its feet, and they are coming down. Pale snow light."
+ },
+ "card/s_w4stay": {
+  "shot": "back",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a swimmer in a brown shirt seen from behind, only his dark wet head and shoulders above the river, and before him a very tall grey-white woman with long weed-green hair leaning down with both long arms held open",
+  "setting": "under the arch of a stone bridge, pale daylight on the water beyond",
+  "mood": "She would like some company. Green water light under old stone."
+ },
+ "card/w4_handonhead": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dusk",
+  "subject": "a very long flat white hand resting on the crown of a dark wet head at the waterline, pressing down without haste",
+  "setting": "in a slow black river at dusk, a last streak of orange sky lying on the water",
+  "mood": "There is no hurry in it at all. One orange streak on black water."
+ },
+ "card/w4_weedhair": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "long green-black hair drifting out over a river from under a low stone arch, winding slowly round a broken wooden oar",
+  "setting": "on still dark water, thick white fog behind the bridge",
+  "mood": "It is not weed. Pale fog light on wet dark strands."
+ },
+ "card/s_w4parish": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fog",
+  "subject": "a whole drowned village walking up a beach in Sunday clothes, dark coats and white caps, a man with a tall church cross in the first row",
+  "setting": "out of a grey sea with a church tower standing in it, in thick pale fog",
+  "mood": "All of them have come, as on any holy day. White fog, dark clothes."
+ },
+ "card/w4_doors": {
+  "shot": "through",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a village street seen through a dark arched gateway, a grey-white figure in Sunday clothes stepping out of each open door, all turned towards us",
+  "setting": "knee-deep in still green water, thatched roofs above, under a pale grey sky",
+  "mood": "One door, and then the next one. Still green light."
+ },
+ "card/w4_wethands": {
+  "shot": "below",
+  "who": "many",
+  "light": "night",
+  "subject": "three grey-white drowned men in dark coats leaning down from above with their arms stretched towards us, water running from their sleeves",
+  "setting": "over the edge of a stone quay at night, a small moon behind their heads",
+  "mood": "They only want to help you in. Cold moonlight on wet cloth."
+ },
+ "card/w4_knowyou": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "an old woman with a wrinkled grey-white face and weed in her white cap, both arms held out and a kind smile",
+  "setting": "in the doorway of a flooded room, grey daylight from one small window behind her",
+  "mood": "She has kept your supper. Pale window light on standing water."
+ },
+ "card/s_w4rope": {
+  "shot": "back",
+  "who": "many",
+  "light": "storm",
+  "subject": "a huge drowned sailor in a torn dark wool cap seen from behind, a thick wet rope over his shoulder, and beyond him five more leaning into the same rope",
+  "setting": "on the tilted deck of a wreck, under a dull yellow storm sky",
+  "mood": "All of them pull at once. Heavy yellow storm light."
+ },
+ "card/w4_belay": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "drowned sailors in dark caps standing in one close line along the rail of a wreck, a thick rope tight over all their shoulders",
+  "setting": "on a black hull lying on a sandbank, under a deep red dusk sky",
+  "mood": "They have it fast, and they do not let go. Red light behind black shapes."
+ },
+ "card/w4_oar": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a huge drowned man with crabs in his beard and a soaked brown jerkin, swinging a broken oar high over his head with both arms",
+  "setting": "on the tilted deck of a wreck, a broken mast behind him, under a black storm sky with a yellow break",
+  "mood": "He has no better use for it now. Yellow storm light on wet wood."
+ },
+ "card/s_w4roll": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "the huge barnacled black flank of a whale turning over in shallow water and pushing up a brown wave as high as a house",
+  "setting": "in a wide river mouth, tiny boats tossed at its edge, under a violet storm sky",
+  "mood": "It is only making itself comfortable. Bruised light on wet black skin."
+ },
+ "card/w4_tail": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "the black flukes of a whale filling the sky as they come down, water streaming from both edges",
+  "setting": "over a small empty wooden boat, under a heavy grey sky",
+  "mood": "The shadow arrives first. Dull light round a black shape."
+ },
+ "card/w4_tailup": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a whale's huge black tail standing upright out of a calm sea, water running off it in long threads",
+  "setting": "in a wide river mouth, against a low orange sun",
+  "mood": "It stands there for a moment. Orange light through falling water."
+ },
+ "card/w4_liesstill": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "a long grey-black back like a low island in calm shallows, green weed growing on it and a row of white gulls standing along the top",
+  "setting": "in a wide blue bay, under a clear pale sky",
+  "mood": "Sailors have lit their fires on it. Still, bright morning light."
+ },
+ "card/w4_blows": {
+  "shot": "close",
+  "who": "many",
+  "light": "fog",
+  "subject": "a thick foul grey spout bursting high out of the back of a black whale, three fishermen in brown hoods in a small boat holding their sleeves before their faces",
+  "setting": "on flat grey water, in thick yellowish fog",
+  "mood": "Its breath is older than they are. Dirty yellow light."
+ },
+ "card/s_w4peat": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall leather-brown bog man with a short red beard standing to his knees in black water, a woven hurdle of withies raised above his head in both arms, black peat water pouring from it",
+  "setting": "in a peat pool, bare birches behind him, under a dull red dusk sky",
+  "mood": "He knows how heavy it is. Red light on wet brown skin."
+ },
+ "card/t_w4peat": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "overcast",
+  "subject": "one fist in a grey wool sleeve closed round the top of a long black wooden stake that stands in wet peat",
+  "setting": "on an open bog with cotton grass, under a pale overcast sky",
+  "mood": "Somebody put it there for a reason. Flat silver daylight."
+ },
+ "card/w4_onehand": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fog",
+  "subject": "a leather-brown hand with perfect fingernails standing up between the woven sticks of a hurdle, black water round it",
+  "setting": "in a peat pool with cotton grass at its edge, thick white fog behind",
+  "mood": "It has only come up to look. White fog on black water."
+ },
+ "card/w4_withy": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "a tall leather-brown bog man with a short red beard striding out of a peat pool, the long plaited cord round his neck whipping out before him",
+  "setting": "on a dark bog with bare birches, under a night sky with a thin moon",
+  "mood": "They never took it off him. Thin moonlight on wet cord."
+ },
+ "card/s_w4breach": {
+  "shot": "back",
+  "who": "two",
+  "light": "storm",
+  "subject": "a lean man in a long dark blue coat and a flat felt cap seen from behind on top of a dyke, one arm pointing down, and below him a man in a brown hood stumbling backwards into a gap where water pours in",
+  "setting": "on a high grass dyke, under a black storm sky with a yellow break",
+  "mood": "The gap has to be filled with something. Harsh yellow light on black water."
+ },
+ "card/t_w4breach": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "a long grass dyke broken open in the middle, brown water pouring through the gap in one smooth heavy fall",
+  "setting": "onto flat green fields with a row of willows, under a dark blue storm sky",
+  "mood": "It holds, and then it does not. Cold light on falling water."
+ },
+ "card/w4_mend": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "night",
+  "subject": "dyke-men in grey hoods and clay-smeared brown coats with sods and bundles of straw, kneeling close together in a gap of a dyke, two torches on poles above them",
+  "setting": "at night, black water level with the top of the dyke, under a starless blue-black sky",
+  "mood": "They have done it before, and it has to be done again. Red torchlight on wet clay."
+ },
+ "card/w4_spades": {
+  "shot": "deed",
+  "who": "many",
+  "light": "overcast",
+  "subject": "three broad dyke-men in brown hoods and clay-smeared grey coats coming on in step, each with a long narrow spade raised over one shoulder",
+  "setting": "knee-deep in brown mud below a grass dyke, under a low grey sky",
+  "mood": "They cut straight, whatever is in the way. Dull daylight on wet iron."
+ },
+ "card/s_w4ninth": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a huge drowned sea-king with a barnacled iron crown and a mussel-covered round shield standing upright in the curl of an enormous green wave that rises behind and above him",
+  "setting": "over a flat of wet sand, under a black storm sky with a pale green break",
+  "mood": "Eight came before it. This is his. Green light through a wall of water."
+ },
+ "card/t_w4ninth": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a wide flat shore where the water lies far out on one side and high on the other, a single line of foam running between",
+  "setting": "with the black ribs of a longship standing in the wet sand, under a pale yellow dawn sky",
+  "mood": "It goes out, and it comes back. Soft yellow light on wet sand."
+ },
+ "card/w4_goesout": {
+  "shot": "back",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a fisherman in a brown hood seen from behind on the edge of a quay, and before him a harbour bay gone suddenly dry, small boats lying on their sides in the shining mud, a thin white line across the whole horizon",
+  "setting": "under a low red sun and a dark violet sky",
+  "mood": "It is far too quiet. Red light on wet mud."
+ },
+ "card/w4_crews": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "ranks of drowned reavers in dark mail and rust-red cloaks with round shields wading ashore through white surf, a crowned giant in front of them",
+  "setting": "on a dark beach with longship ribs, under a deep violet dusk sky",
+  "mood": "All his ships are in. Last violet light on foam."
+ },
+ "card/w4_mussels": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a drowned reaver in long rusted mail and a dark cloak holding up a round wooden shield so thick with black mussels and grey barnacles that its red paint can hardly be seen",
+  "setting": "in shallow surf, bright sea behind him, under a clear cold sky",
+  "mood": "It has grown better with the years. Clear light on wet shell."
+ },
+ "card/w4_silt": {
+  "shot": "back",
+  "who": "one",
+  "light": "fog",
+  "subject": "a man in a rust-red cloak seen from behind, sunk to the shins in shining grey mud and leaning forward on a staff, thin water closing in across the flat before him",
+  "setting": "on an endless mud flat, in pale white fog",
+  "mood": "Every step takes a little longer. White fog on grey mud."
+ },
+ "card/w4_spring": {
+  "shot": "pair",
+  "who": "two",
+  "light": "night",
+  "subject": "a man in a rust-red hood sitting on the ridge of a thatched roof just above still flood water, and far off a second small figure on the top of a church tower, a huge full moon low behind it",
+  "setting": "under a deep blue night sky without clouds",
+  "mood": "It has never come this far up before. Cold white moonlight on water."
+ },
+ "event/w4-man-in-the-net": {
+  "shot": "close",
+  "subject": "a brown fishing net on wet planks with a broad pale greenish man sitting upright in it, his round dark eyes wide open, three fishermen in grey hoods standing round him with a lantern",
+  "setting": "on the deck of a small fishing boat at dusk, calm dark water behind, under a dull orange sky",
+  "mood": "He breathes, and he does not answer. Warm lantern light on wet pale skin."
+ },
+ "event/w4-hand-under-the-boat": {
+  "shot": "wide",
+  "subject": "a small wooden ferry boat standing quite still at a slant in the middle of a wide lake, its ferryman in a brown hood leaning on his oar and staring down at the dark water",
+  "setting": "with long black reeds far off, under a heavy violet evening sky",
+  "mood": "Something has it from below. Last violet light on flat water."
+ },
+ "event/w4-lamp-on-the-cliff": {
+  "shot": "through",
+  "subject": "a lit lantern on a tall pole and two men in dark sheepskin coats beside it on the edge of a cliff, a small ship with a pale sail far out behind them",
+  "setting": "seen from the mouth of a dark cave, black surf below, under a torn moonlit sky",
+  "mood": "There is no harbour here. One warm light in a cold night."
+ },
+ "event/w4-wreck-at-low-water": {
+  "shot": "wide",
+  "subject": "a broken merchant ship lying on its side on wide wet sand, its ribs open, chests and torn sailcloth spilled from its hold",
+  "setting": "at low water, a grey sea waiting far behind it, under a pale yellow sky with dark bars of cloud",
+  "mood": "There is time until evening. Thin yellow light on wet sand."
+ },
+ "event/w4-the-sluice": {
+  "shot": "close",
+  "subject": "an old timber sluice gate in a high grass dyke with a heavy wooden wheel on top and an iron handle left in it, brown water standing almost at its upper edge",
+  "setting": "with flat green fields far below it, under a low storm-grey sky",
+  "mood": "Three turns would do it. Dull light on wet oak."
+ },
+ "event/w4-people-on-the-roof": {
+  "shot": "back",
+  "subject": "a ferryman in a brown hood seen from behind in the bow of a flat boat, and before him a drowned village with whole families in grey and red blankets sitting on the ridges of thatched roofs",
+  "setting": "in wide brown flood water with willow tops, under a cold yellow dawn sky",
+  "mood": "They have been there all night. Cold yellow light on brown water."
+ },
+ "event/w4-forest-in-the-sea": {
+  "shot": "wide",
+  "subject": "hundreds of black tree trunks cut off at the height of a knee, standing in long rows out into the shallow sea",
+  "setting": "on a wide shore washed bare by a storm, small pools between the trunks, under a clearing sky of pale green and grey",
+  "mood": "The cuts still look fresh. Pale green light after a storm."
+ },
+ "event/w4-bell-under-water": {
+  "shot": "close",
+  "subject": "the top of a stone church tower with one dark bronze bell in it, standing under clear green water, a shoal of small silver fish passing through its arch",
+  "setting": "straight below the shadow of a small boat, faint roofs deeper down",
+  "mood": "It is ringing. Dim green light that comes from far above."
+ },
+ "event/w4-grey-horse-on-the-shore": {
+  "shot": "pair",
+  "subject": "a tall fine grey horse with a wet mane and an old leather bridle standing with its head raised, and a long way off a man in a rust-red cloak who has stopped walking",
+  "setting": "on a long bare lake shore with black water behind, under a pale grey morning sky",
+  "mood": "It is far too good a horse to be nobody's. Cold early light on a wet coat."
+ },
+ "event/w4-new-moon": {
+  "shot": "person",
+  "subject": "an old skipper with a short white beard and a brown weathered face, in a dark blue wool coat, both arms folded, his head tilted back and his eyes on the new moon",
+  "setting": "on a quay at dusk with the mast of a loaded ship behind him, under a deep blue dusk sky with a thin new moon",
+  "mood": "He has seen it before, once. Blue dusk and one hanging lantern."
+ }
+}

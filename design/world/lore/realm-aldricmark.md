@@ -181,6 +181,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Wulfheard, Oswulf, Burgwine, Ealdwine, Aethelmod, Dunwine, Wulfmaer, Aelfmaer; women Cenflaed, Aethelburh, Beornflaed, Wulfwynn, Osthild, Frithswith, Leofgifu. For more, the high tongue in `NAMES.md`. *Inns:* the Hand on Iron at Hunfrith, the Three Ships at Vesmar, the Inn at Ashstow, which needs no name. *Bells* have names here and are spoken of as persons: Big Hunfrith, Late Edburga.
+*Persons, all free:* men Wulfheard, Burgwine, Ealdwine, Aethelmod, Dunwine, Wulfmaer, Aelfmaer; women Cenflaed, Aethelburh, Beornflaed, Wulfwynn, Osthild, Frithswith, Leofgifu. For more, the high tongue in `NAMES.md`. *Inns:* the Hand on Iron at Hunfrith, the Three Ships at Vesmar, the Inn at Ashstow, which needs no name. *Bells* have names here and are spoken of as persons: Big Hunfrith, Late Edburga.
 
 Pattern: Wessex under Alfred, and Mercia under Æthelflæd; the harrying of the north in 1069–1070; the witan; heriot, boon work, and the lords’ want of hands after the great pestilence.

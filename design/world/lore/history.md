@@ -381,13 +381,13 @@ Pattern: the town chronicles of London and Augsburg, where a two-headed calf sta
 
 ### Years with a name
 
-Eight years are called by a name in most of the land. Children learn them as a rhyme, in an order that is not the right one. A stretch of the Gauntlet can stand in such a year: the names and the kings Orvan and Ulmar come from there and are so far only in a working copy of the game. The years and what happened in them are `[true]`.
+Eight years are called by a name in most of the land. Children learn them as a rhyme, in an order that is not the right one. A stretch of the Gauntlet can stand in such a year: the names and the kings Castent and Kervan come from there (`play/game/data/x4f.js`). The years and what happened in them are `[true]`.
 
 | Name | Year | What happened | What people have kept |
 |---|---|---|---|
-| The Truce of Tavel | 222 | Two kings who had fought for nine summers had no men left for a tenth. They met on a bridge at Tavel and each took home the other’s youngest child. No lord on either side was killed for twelve years, and it was held a shame to finish off somebody who had thrown his weapon away. | The word *tavel*: to let somebody go and be sorry about it later. |
-| The Year of Orvan’s War | 231 | King Orvan of the south coast began with the best harness that anybody had seen and won everything until midsummer. After that he had to pay for it. | “Orvan’s spring”: a good beginning. |
-| The Year of Ulmar’s Penny | 239 | Ulmar, king in the east, let the silver be mixed with lead. Everything was cheap to whoever had something else to give. His own soldiers cut off the hand of his mint-master, and in the year after that his own. | Pennies are bitten to this day. |
+| The Truce of Fulm | 222 | Two kings who had fought for nine summers had no men left for a tenth. They met on a bridge at Fulm and each took home the other’s youngest child. No lord on either side was killed for twelve years, and it was held a shame to finish off somebody who had thrown his weapon away. | The word *fulm*: to let somebody go and be sorry about it later. |
+| The Year of Castent’s War | 231 | King Castent of the south coast began with the best harness that anybody had seen and won everything until midsummer. After that he had to pay for it. | “Castent’s spring”: a good beginning. |
+| The Year of Kervan’s Penny | 239 | Kervan, king in the east, let the silver be mixed with lead. Everything was cheap to whoever had something else to give. His own soldiers cut off the hand of his mint-master, and in the year after that his own. | Pennies are bitten to this day. |
 | The Hungry Year | 318 | The rye failed on the south coast and in the vale. Saint Cuthred let off the tithe. | see [[persons#Cuthred]] |
 | The Year of the Great Ebb | 488 | On one day in March the sea went out and did not come back for the length of a mass. Fishermen walked out and picked up what lay there. It came in again higher, and at Vindar and Westerholm it went back for good within the summer. | One does not walk out to look. |
 | The Still Year | 495 | After the Blue Winter and the fever. A person could go for a day through ploughland without meeting anybody. Those who were left had time, and all the land that they wanted. Many of them said later that they had never been so calm. | It is not mentioned at table. |

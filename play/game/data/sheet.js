@@ -655,6 +655,9 @@ hires('sighting-stone', { label: 'A coin from under the hill', text: 'You get Th
 // ==== EXPANSION 3C begin ====
 { const X3 = typeof require === 'function' ? require('./x3c.js') : root.X3c; if (X3) { add(GEAR, 'Gear', X3.GEAR); add(FOLLOWERS, 'Follower', X3.FOLLOWERS); add(CARDS, 'Card', X3.CARDS.map(card)); } }   // The Old Things: seven pairs of gear and three followers
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4c begin ====
+{ const X4 = typeof require === 'function' ? require('./x4c.js') : root.X4cData; if (X4) { add(GEAR, 'Gear', X4.GEAR); add(FOLLOWERS, 'Follower', X4.FOLLOWERS); add(CARDS, 'Card', X4.CARDS.map(card)); } }   // The Drowned Shore: ten pieces of gear and three followers
+// ==== EXPANSION 4c end ====
 const api = { GEAR, FOLLOWERS, TRAITS, CARDS, SERVICES, PLACE_SERVICES, PRICES };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameSheet = api;
 })(typeof self !== 'undefined' ? self : this);

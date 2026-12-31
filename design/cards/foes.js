@@ -4015,6 +4015,9 @@ const DOUBTS = [
 // ==== EXPANSION 3C begin ====
 { const X3 = typeof require === 'function' ? require('./expansion-3c.js') : root.Expansion3c; if (X3) X3.foes({ cards, foes }); }   // The Old Things (design/cards/expansion-3c.js): eight enemies, their cards and their trophies
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4c begin ====
+{ const X4 = typeof require === 'function' ? require('./expansion-4c.js') : root.Expansion4c; if (X4) X4.foes({ cards, foes }); }   // The Drowned Shore (design/cards/expansion-4c.js): ten enemies, their cards and their trophies
+// ==== EXPANSION 4c end ====
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;
 })(typeof self !== 'undefined' ? self : this);

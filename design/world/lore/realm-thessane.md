@@ -179,6 +179,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Sophran, Lucilan, Theodran, Gelasian, Hyacinan, Eusebian; women Irenis, Simothere, Octanere, Maririne, Theonine, Zenolis, Celetis. For more, the book tongue in `NAMES.md`. A lay brother keeps his own name. *Inns:* the Seventh Office, the Clean Sheet at Ephane, the Badge at Lystrene. *Bells* are numbered.
+*Persons, all free:* men Sophran, Theodran, Gelasian, Hyacinan, Eusebian; women Irenis, Simothere, Octanere, Maririne, Theonine, Zenolis. For more, the book tongue in `NAMES.md`. A lay brother keeps his own name. *Inns:* the Seventh Office, the Clean Sheet at Ephane, the Badge at Lystrene. *Bells* are numbered.
 
 Pattern: the prince-bishops of Durham and Münster; Avignon’s chamber; the pardons of 1300 and 1476; pilgrim badges; the Inquisition of Fournier, who asked well and wrote it down.

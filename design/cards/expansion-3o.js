@@ -12,7 +12,7 @@ const CARDS = {
     flavour: 'It was correct the first time as well.', how: 'The end of an Ordeal.' },
   // The outlaw
   tr_hotiron: { id: 'tr_hotiron', name: 'Hot Iron', type: 'guard', cost: 0, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'brace',
-    text: 'You lose [2] Health. Gain {g12} Guard.', fx: [['lose', 2], ['guard', 12]], up: { text: 'You lose [2] Health. Gain {g16} Guard.', fx: [['lose', 2], ['guard', 16]] },
+    text: 'You lose [2] Health. Gain {g12} Guard.', fx: [['pay', 2], ['guard', 12]], up: { text: 'You lose [2] Health. Gain {g16} Guard.', fx: [['pay', 2], ['guard', 16]] },
     flavour: 'Nine steps, and do not let go before the ninth.', how: 'The end of an Ordeal.' },
   tr_bareback: { id: 'tr_bareback', name: 'Bare Is Your Back', type: 'attack', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'cleave',
     text: 'Deal {a9}. If nobody follows you, deal {a17} instead.', fx: [['if', 'alone', [['hit', 17]], [['hit', 9]]]], up: { text: 'Deal {a12}. If nobody follows you, deal {a22} instead.', fx: [['if', 'alone', [['hit', 22]], [['hit', 12]]]] },
@@ -33,7 +33,7 @@ const CARDS = {
     flavour: '“It is true that the smoke makes the eyes smart.”', said: 'true it is that the smoke makes one’s eyes smart', how: 'The end of an Ordeal.' },
   // The poisoned lord
   tr_smallsip: { id: 'tr_smallsip', name: 'A Small Sip', type: 'trick', cost: 0, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'nick',
-    text: '**Once in a fight**. You lose [1] Health. Draw [2] cards.', kw: ['once'], fx: [['lose', 1], ['draw', 2]], up: { text: '**Once in a fight**. You lose [1] Health. Draw [3] cards.', fx: [['lose', 1], ['draw', 3]] },
+    text: '**Once in a fight**. You lose [1] Health. Draw [2] cards.', traits: ['once'], fx: [['pay', 1], ['draw', 2]], up: { text: '**Once in a fight**. You lose [1] Health. Draw [3] cards.', fx: [['pay', 1], ['draw', 3]] },
     flavour: 'You taste it first. If you can still count to a hundred, your lord may eat.', how: 'The end of an Ordeal.' },
   tr_whatheleft: { id: 'tr_whatheleft', name: 'What He Left You', type: 'attack', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'cleave',
     text: 'Deal {a8}, and [1] more for each 2 Health you are missing (up to [12] more).', fx: [['hit', [8, 'missing', 0.5, 12]]], up: { text: 'Deal {a11}, and [1] more for each 2 Health you are missing (up to [16] more).', fx: [['hit', [11, 'missing', 0.5, 16]]] },
@@ -56,7 +56,7 @@ const CARDS = {
     flavour: '“Deal me my destiny, and do it out of hand.”', how: 'The end of an Ordeal.' },
   // It travels with you
   tr_breatheonthem: { id: 'tr_breatheonthem', name: 'Breathe on Them', type: 'trick', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'nick',
-    text: 'You lose [2] Health. The enemy gains {h7} **Hex**.', fx: [['lose', 2], ['hex', 7]], up: { text: 'You lose [2] Health. The enemy gains {h10} **Hex**.', fx: [['lose', 2], ['hex', 10]] },
+    text: 'You lose [2] Health. The enemy gains {h7} **Hex**.', fx: [['pay', 2], ['hex', 7]], up: { text: 'You lose [2] Health. The enemy gains {h10} **Hex**.', fx: [['pay', 2], ['hex', 10]] },
     flavour: '“These breathed death in every place.”', how: 'The end of an Ordeal.' },
   // Forty in the snow
   tr_onyourfeet: { id: 'tr_onyourfeet', name: 'On Your Feet', type: 'guard', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'brace',
@@ -81,7 +81,7 @@ const CARDS = {
     text: 'Deal {a17}. The enemy deals [4] less damage this round.', fx: [['hit', 17], ['cut', 4]], up: { text: 'Deal {a23}. The enemy deals [6] less damage this round.', fx: [['hit', 23], ['cut', 6]] },
     flavour: '“Thorolf was by then so heavy, that they could bring him no further.”', how: 'The end of an Ordeal.' },
   tr_glossy: { id: 'tr_glossy', name: 'Glossy', type: 'companion', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'hired',
-    text: 'Deal {c15}. You lose [2] Health.', fx: [['hit', 15], ['lose', 2]], up: { text: 'Deal {c20}. You lose [2] Health.', fx: [['hit', 20], ['lose', 2]] },
+    text: 'Deal {c15}. You lose [2] Health.', fx: [['hit', 15], ['pay', 2]], up: { text: 'Deal {c20}. You lose [2] Health.', fx: [['hit', 20], ['pay', 2]] },
     flavour: '“Glossy shall live on till autumn, and then be slaughtered.” “Over-late will it be then.”', how: 'The end of an Ordeal.' },
   // The white bird
   tr_oneofthree: { id: 'tr_oneofthree', name: 'One of Three', type: 'trick', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'nick',

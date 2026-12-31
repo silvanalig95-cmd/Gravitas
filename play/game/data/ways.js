@@ -97,6 +97,9 @@ const UNMOURNED = ['the-pack', 'hart', 'weirthing', 'icebell', 'knocker', 'stone
 // ==== EXPANSION 3C begin ====
 UNMOURNED.push('welldrinker', 'secondshadow', 'countedstone', 'crossbride', 'fielddoor', 'nightmill');   // The Old Things
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4c begin ====
+UNMOURNED.push('w4_net', 'w4_horse', 'w4_nix', 'w4_village', 'w4_crew', 'w4_whale', 'w4_thold', 'w4_skorvald');   // The Drowned Shore
+// ==== EXPANSION 4c end ====
 // enemies the church does not forget
 const CLOTH = ['flagellants', 'confessor', 'falsepilgrim'];
 

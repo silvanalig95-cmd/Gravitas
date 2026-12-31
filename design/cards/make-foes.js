@@ -10,7 +10,7 @@ const TIER = ['common', 'uncommon', 'rare', 'legendary', 'mythic'];
 const card = id => D.cards[id] || Player[id] || D.STANDINS[id] || GAME.cards[id];
 const show = t => (t || '').replace(/\{[a-z](\d+)\}/g, '$1').replace(/\[(\d+)\]/g, '$1').replace(/\|/g, '\\|');
 // EXPANSION 3A begin: a rule of the fight with a name (law: { name, text }); a number that grows with the level stands as it is at level 0
-const lawText = f => `${f.law.name}. ` + f.law.text.replace(/\{(\w+)\}/g, (m, k) => { const v = [f.starves, f.thaws, f.eats, f.hungers, { sunrise: f.sunrise }].map(o => (o || {})[k]).find(x => x != null); return Array.isArray(v) ? v[0] : v == null ? m : v; });
+const lawText = f => `${f.law.name}. ` + f.law.text.replace(/\{(\w+)\}/g, (m, k) => { const v = [f.starves, f.thaws, f.eats, f.hungers, { sunrise: f.sunrise }, f.lure, f.nets, f.deep, f.folk, f.breath, f.rope, f.rolls, f.stakes, f.wall, f.tide /* the last ten: EXPANSION 4c */].map(o => (o || {})[k]).find(x => x != null); return Array.isArray(v) ? v[0] : v == null ? m : v; });
 // EXPANSION 3A end
 const name = id => { const k = card(id); if (!k) throw new Error('No card "' + id + '".'); return k.name; };
 const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');

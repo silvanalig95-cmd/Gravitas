@@ -85,6 +85,12 @@ for (const [kind, ids] of Object.entries({ 'pilgrim-road': ['spademan', 'bier', 
 for (const [kind, ids] of Object.entries({ 'pilgrim-road': ['emptychoir'], catacomb: ['emptychoir', 'twiceburied'], 'fallen-hall': ['emptychoir', 'twiceburied'], battlefield: ['twiceburied'], 'old-road': ['twiceburied'], 'ice-road': ['twiceburied'] })) ALSO_ELITES[kind] = (ALSO_ELITES[kind] || []).concat(ids);
 for (const [kind, ids] of Object.entries({ 'ice-road': ['barrowsteward'] })) ALSO_LORDS[kind] = (ALSO_LORDS[kind] || []).concat(ids);
 // EXPANSION 3B end
+// ==== EXPANSION 4c begin ====
+// The Drowned Shore (design/cards/expansion-4c.js). Lagvar has a seat of his own on the map (make-world.js) and is listed for the kind of land it lies in
+for (const [kind, ids] of Object.entries({ ferry: ['w4_lamps', 'w4_net', 'w4_horse', 'w4_nix', 'w4_village', 'w4_crew'], heath: ['w4_horse', 'w4_nix'], 'old-road': ['w4_nix'], 'market-town': ['w4_nix'], 'ice-road': ['w4_crew', 'w4_net'], 'pilgrim-road': ['w4_lamps', 'w4_village'], mine: ['w4_nix'] })) ALSO_FIGHTS[kind] = (ALSO_FIGHTS[kind] || []).concat(ids);
+for (const [kind, ids] of Object.entries({ ferry: ['w4_whale', 'w4_thold', 'w4_reeve'], heath: ['w4_thold'], 'standing-stones': ['w4_thold'], garrison: ['w4_reeve'], 'ice-road': ['w4_whale'] })) ALSO_ELITES[kind] = (ALSO_ELITES[kind] || []).concat(ids);
+for (const [kind, ids] of Object.entries({ ferry: ['w4_skorvald'] })) ALSO_LORDS[kind] = (ALSO_LORDS[kind] || []).concat(ids);
+// ==== EXPANSION 4c end ====
 // The names a service goes by in a town, and at a site of its own where the kind of the land has no name for it. Which one is drawn from the site's seed.
 // No name stands in two rows, so that no two services of one town share one.
 const NAMES = {
@@ -302,6 +308,7 @@ function campers(W, site, DATA) { const c = context(W, site, DATA), K = c.K; if 
 function eventPool(c, group, anywhere) { const town = c.site.kind === 'town', fam = c.K.family, out = [];
   for (const e of c.DATA.events || []) { if (e.wants || !e.options || !e.options.length || (group && e.group !== group)) continue; const fits = e.fits || ['any'], d = e.depth;
     if (anywhere < 1 && !(d === 'any' || !d || d === c.band || (c.band === 'late' && d === 'mid'))) continue;
+    if (e.kinds && !e.kinds.includes(c.K.kind)) continue;   // EXPANSION 4c (added line): an event for some kinds of land only
     const w = anywhere > 1 ? 1 : town ? (fits.includes('town') || (SETTLED.includes(fam) && fits.includes(fam)) ? 2 : fits.includes('any') && !OUTBACK.includes(e.id) ? 1 : 0)
       : fits.includes(fam) ? 2 : fits.includes('any') || c.ground.some(f => fits.includes(f)) ? 1 : 0;
     if (w) out.push({ e, w: w * (TIER_W[e.tier || 0] || 1) }); }

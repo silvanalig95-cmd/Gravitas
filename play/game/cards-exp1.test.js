@@ -1,7 +1,7 @@
 // Checks on the cards of expansion 1 (design/cards/expansion-1.md): every new card is played in both its forms and does what its words say.
 // Run: node play/game/data/build.js && node play/game/cards-exp1.test.js
 'use strict';
-const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, NEW = Object.keys(require('../../design/cards/cards.js').EXP1).filter(id => !require('../../design/cards/expansion-3r.js').WHY[id]);   // the cards that expansion 3 has written anew are played in x3r.test.js
+const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, NEW = Object.keys(require('../../design/cards/cards.js').EXP1).filter(id => !require('../../design/cards/expansion-3r.js').WHY[id] && !require('../../design/cards/expansion-4b.js').WHY[id]);   // the cards that expansion 3 has written anew are played in x3r.test.js
 X.use({ cards: DATA.cards, foes: DATA.foes });
 // a few plain enemies of the test's own, so that the checks do not move when the real enemies do
 const E = (name, type, fx, o) => Object.assign({ name, type, enemy: true, school: 'enemy', text: '', fx }, o);

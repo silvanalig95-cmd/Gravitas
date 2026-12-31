@@ -11,7 +11,8 @@
 const node = typeof module !== 'undefined' && module.exports, Fight = node ? require('./fight.js') : root.Fight, Run = node ? require('./run.js') : root.Run, KIN = node ? require('./data/kin.js') : root.KIN, D = Run.D;
 const RULES = {
   own: 1, common: .6, other: .12, full: 3,               // how often a school comes, against each other: yours, the common cards, and every other school before you hold a card of it. With `full` cards of it, it comes as often as your own
-  pair: 3, pairAt: 2,                                   // cards of two schools come this much more often than single ones, and only if each of the two is yours or stands in your deck with this many cards
+  pair: 3, pairAt: 2,                                   // cards of two schools come this much more often than single ones, if each of the two is yours or stands in your deck with this many cards
+  half: .9,                                             // and this often if only one of the two is yours: there are many of those
   sets: { n: 3, other: .45 },                           // in a set, other schools come more often: it brings what it needs with it
   piles: { n: 3, lift: 1 },                             // the card that is left at the end is drawn as if it were this many grades rarer
   most: 5,                                              // no pile grows beyond this
@@ -26,14 +27,16 @@ function shares(S, other) { C = Fight.CARDS; const m = S.me, count = {}, b = oth
   for (const s of Object.keys(D.schools)) if (!D.schools[s].closed) w[s] = m.schools.includes(s) ? RULES.own : b + (RULES.own - b) * Math.min(1, (count[s] || 0) / RULES.full); return { w, count }; }
 // what the deck brings, thing by thing
 function does(S) { const n = {}, l = S.me.deck.map(c => Fight.def(c)); for (const t in T) n[t] = l.filter(K => T[t].brings(K)).length; return n; }
-// a card stands on its own if it is one of your own schools or a common one, or if your deck brings what it needs
-const alone = (S, id, n) => C[id].school === 'common' || schoolsOf(C[id]).some(s => S.me.schools.includes(s)) || !(NEEDS[id] || []).some(t => n[t] < T[t].fed);
+const stands = (id, n) => !(NEEDS[id] || []).some(t => n[t] < T[t].fed);   // your deck brings what the card needs
+Run.ALSO.stands = (S, id) => !NEEDS[id] || stands(id, does(S));   // the Journey asks here for cards of two schools of which one is yours (run.js, inSchool)
+// a card stands on its own if it is one of your own schools or a common one, or if your deck brings what it needs. Of a card of two schools, both count
+const alone = (S, id, n) => C[id].schools && !C[id].schools.every(s => S.me.schools.includes(s)) ? stands(id, n) : C[id].school === 'common' || schoolsOf(C[id]).some(s => S.me.schools.includes(s)) || stands(id, n);
 // every card that may be offered at all, with its weight: first the school is weighed, then the card within it by its rarity
 function pool(S, o, other) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = Run.ODDS[Run.band(S)], lift = o.lift || 0, { w, count } = shares(S, other), m = S.me, sum = {}, l = [], near = s => m.schools.includes(s) || (count[s] || 0) >= RULES.pairAt;
   const by = K => Math.max(.5, odds[Math.min(4, K.tier + lift)] || 0);
   for (const id in C) { const K = C[id]; if (K.type === 'burden' || K.bound || K.enemy || K.token || K.tier == null || K.tier < lo || K.tier > hi || OUT.includes(K.school) || (o.type && K.type !== o.type)) continue; const ss = schoolsOf(K); if (!ss.every(s => w[s])) continue;
-    if (K.schools && !ss.every(near)) continue; if ((K.tier >= 3 && m.deck.some(c => c.id === id)) || Run.fullOf(S, id) || Run.clashes(S, K)) continue; l.push({ id, K, ss, by: by(K) }); if (!K.schools) sum[K.school] = (sum[K.school] || 0) + by(K); }
-  for (const x of l) x.w = x.ss.reduce((t, s) => t + w[s] * x.by / (sum[s] || 60), 0) / x.ss.length * (x.K.schools ? RULES.pair : 1); return l; }
+    const both = ss.every(near); if (K.schools && !both && !ss.some(s => m.schools.includes(s))) continue; if ((K.tier >= 3 && m.deck.some(c => c.id === id)) || Run.fullOf(S, id) || Run.clashes(S, K)) continue; l.push({ id, K, ss, both, by: by(K) }); if (!K.schools) sum[K.school] = (sum[K.school] || 0) + by(K); }
+  for (const x of l) x.w = x.ss.reduce((t, s) => t + w[s] * x.by / (sum[s] || 60), 0) / x.ss.length * (x.K.schools ? (x.both ? RULES.pair : RULES.half) : 1); return l; }
 const draw = (S, l, n) => { const out = [], left = l.slice(); while (out.length < n && left.length) { const x = Run.weighted(S, left, x => x.w); out.push(x.id); left.splice(left.indexOf(x), 1); } return out; };
 // cards offered one by one (Run.drawCards asks here). A reward that names a school of its own is drawn as in the Journey
 function offer(S, o) { if (o && o.school && o.school !== 'open' && o.school !== 'any') return null; const n = does(S), l = pool(S, o).filter(x => alone(S, x.id, n)); return draw(S, l, (o && o.n) || 3).map(id => ({ id })); }
@@ -57,14 +60,17 @@ Run.ALSO.sheets.sets = (S, j) => { const X = S.modal; if (!X || X.kind !== 'sets
 
 // ---- three piles ----
 // The piles belong to the run. Whatever can no longer be offered (a card you hold too many of, an Oath beside Foul) is changed for another before they are laid out.
+// EXPANSION 4B begin: nor do an Oath and a Foul card lie in one pile (it is taken whole)
+const sides = id => schoolsOf(C[id]).concat(C[id].traits || []), meet = (id, p) => { const l = sides(id); return (p || []).some(c => c && c.id !== id && sides(c.id).some(q => l.includes(q === 'oath' ? 'foul' : q === 'foul' ? 'oath' : ''))); };
+// EXPANSION 4B end
 function readyPiles(S) { C = Fight.CARDS; const G = S.g, P = G.piles || (G.piles = Array.from({ length: RULES.piles.n }, () => [])), fits = id => { const K = C[id]; return !!K && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !Run.fullOf(S, id) && !Run.clashes(S, K); };
-  for (const p of P) { for (let i = 0; i < p.length; i++) if (!fits(p[i].id)) p[i] = one(S); if (!p.length) p.push(one(S)); } return P; }
-const one = (S, lift) => { const lying = new Set((S.g.piles || []).flat().filter(Boolean).map(c => c.id)), n = does(S), l = pool(S, { tier: [0, 3], lift }).filter(x => alone(S, x.id, n) && !lying.has(x.id)); return { id: draw(S, l, 1)[0] }; };
+  for (const p of P) { for (let i = 0; i < p.length; i++) if (!fits(p[i].id) || meet(p[i].id, p.slice(0, i))) p[i] = one(S, 0, p.filter((c, k) => k !== i)); if (!p.length) p.push(one(S)); } return P; }
+const one = (S, lift, p) => { const lying = new Set((S.g.piles || []).flat().filter(Boolean).map(c => c.id)), n = does(S), l = pool(S, { tier: [0, 3], lift }).filter(x => alone(S, x.id, n) && !lying.has(x.id) && !meet(x.id, p)); return { id: draw(S, l, 1)[0] }; };
 Run.ALSO.ways.piles = S => { readyPiles(S); Run.push(S, { kind: 'piles', title: 'Three piles', at: 0 }); };
 // j: 0 takes what lies there (or, when all three were left, the card nobody has seen), 1 leaves this pile and goes on to the next, null goes without anything
 Run.ALSO.sheets.piles = (S, j) => { const X = S.modal; if (!X || X.kind !== 'piles') return false; const P = S.g.piles, p = P[X.at]; S.note = [];
   if (p) for (const c of p) c.seen = true;
-  if (j === 1 && p) { if (p.length < RULES.most) p.push(one(S)); X.at++; return true; }
+  if (j === 1 && p) { if (p.length < RULES.most) p.push(one(S, 0, p)); X.at++; return true; }
   if (j === 1) return false; S.last = { sheet: 'piles', id: j == null ? null : X.at }; if (j === 0) { const l = p ? p.map(c => c.id) : [one(S, RULES.piles.lift).id]; Run.apply(S, l.map(id => ['card', id]), S.note); if (p) { P[X.at] = [one(S)]; debt(S, (l.length - 1) * RULES.worth); } } Run.advance(S); return true; };
 
 const api = { RULES, THINGS: T, NEEDS, GAINS, shares, does, alone, pool, offer, makeSets, readyPiles };

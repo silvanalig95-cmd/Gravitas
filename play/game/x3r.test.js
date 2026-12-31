@@ -1,7 +1,7 @@
 // Checks on the repairs of expansion 3: the cards written anew (design/cards/expansion-3r.js), the second laws of the lands (data/x3r.js) and which enemies a land offers late (data/x3r.js).
 // Run: node play/game/data/build.js && node play/game/x3r.test.js [cards|laws|foes]
 'use strict';
-const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, CAT = require('../../design/cards/cards.js').CARDS, NEW = Object.keys(require('../../design/cards/expansion-3r.js').WHY), only = process.argv[2];
+const assert = require('assert'), X = require('./fight.js'), DATA = require('./data/game.js').DATA, CAT = require('../../design/cards/cards.js').CARDS, NEW = Object.keys(require('../../design/cards/expansion-3r.js').WHY).filter(id => !require('../../design/cards/expansion-4b.js').WHY[id]), only = process.argv[2];
 let checks = 0; const failed = [], played = {};
 const eq = (a, b, what) => { checks++; assert.strictEqual(a, b, `${what}: ${a}, not ${b}`); }, ok = (x, what) => { checks++; assert(x, what); };
 
@@ -18,7 +18,7 @@ if (!only || only === 'cards') { X.use({ cards: DATA.cards, foes: DATA.foes });
   const find = (S, id) => S.fight.hand.find(c => c.id === id), inPlay = (S, id) => (S.fight.inPlay || []).some(c => c.id === id), now = (S, id) => X.text(find(S, id) || S.fight.inPlay.find(c => c.id === id), S, 'me');
   const play = (S, id) => { const c = find(S, id); assert(c, `${id} is not in the hand`); const why = X.refusal(S, c); assert(!why, `${id} cannot be played: ${why}`); const a = snap(S); assert(X.play(S, c.uid), `${id} was not played`); if (NEW.includes(id)) played[id + (c.up ? '+' : '')] = true; return delta(a, snap(S)); };
   const pick = (S, i) => { const A = S.fight.ask; assert(A, 'no question is asked'); assert(X.choose(S, [A.opts[i || 0].uid])); }, end = S => { const a = snap(S); assert(X.endRound(S), 'the round did not end'); return delta(a, snap(S)); };
-  const card = (id, f) => { for (const up of [false, true]) { try { f(up, (a, b) => up ? b : a, o => duel(up, o)); } catch (e) { failed.push(`${id}${up ? '+' : ''}: ${e.message}`); } } }, JAB = Array(20).fill('jab'), MANY = Array(14).fill('strike');
+  const card = (id, f) => { if (!NEW.includes(id)) return;   /* EXPANSION 4B: written anew once more, played in x4b.test.js */ for (const up of [false, true]) { try { f(up, (a, b) => up ? b : a, o => duel(up, o)); } catch (e) { failed.push(`${id}${up ? '+' : ''}: ${e.message}`); } } }, JAB = Array(20).fill('jab'), MANY = Array(14).fill('strike');
 
   card('savestrength', (up, n, D) => { const S = D({ foe: 'x_post', hand: ['savestrength'], draw: MANY }); S.fight.turn.effort = 2; eq(play(S, 'savestrength').effort, 0, 'cost'); eq(end(S).lost, 0, 'Guard for 2 Effort holds 4'); eq(S.fight.turn.effort, 5, 'Effort next round');
     const T = D({ foe: 'x_brute', hand: ['savestrength'], draw: MANY }); T.fight.turn.effort = 5; play(T, 'savestrength'); eq(end(T).lost, 20 - n(12, 15), 'Guard for 3 Effort and no more'); eq(T.fight.turn.effort, 6, 'and no more than 3 Effort'); });

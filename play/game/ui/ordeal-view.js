@@ -6,19 +6,23 @@
 //   the panel    at the right, where the map says what a place is: only when you select the plate. All that is known of the Ordeal, and what is still to choose
 //   the map      a gold flag at each place to go to, and the way to the nearest one
 //
+// EXPANSION 4A: a new step that brings a rule you have not read yet opens the window and shows the rule, so that no rule begins without a word.
 //   OrdealView.make({ R, S, K, esc, ui, sheet, evArt, told, pickRow, away }) → { look(), plate(), panel(), marks(l), act(d), sig(), marksOf() }
 (function (root) { 'use strict';
 function make({ R, S, K, esc, ui, sheet, evArt, told, pickRow }) {
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, ic = K.icon, rich = t => K.rich(String(t || ''));
   let N = null, key = null, story = null;   // what the rules say now, what the panel last opened for, and the story it stood in
   const bare = t => String(t || '').replace(/\d+/g, '#');
+  const seen = new Set(); let fresh = [];   // EXPANSION 4A: the rules that were shown, and those that are new with this step
   const keyOf = n => [n.id, n.over ? 'over' : '', bare(n.ask || n.goal), n.choices.map(c => bare(c.say)).join('/')].join('|');
   const read = () => { const s = S(); N = s && s.map && !s.over && R.ordealNow ? R.ordealNow(s) : null; return N; };
   // asked for after each step of the run: does the panel open by itself?
   // Which Ordeal the large window has shown stands in the run itself, so that it does not come again when a run is taken up later.
   function look() { const n = read(), o = n && S().map.ordeal; if (!n) { ui.od = null; key = null; return; } const k = keyOf(n), first = !!n.id && n.id !== story && !n.over && o.seen !== n.id, two = !n.id && n.choices.length > 0; if (n.holds) ui.od = 'asks';
     if (k === key) { if (ui.od === 'asks' && !n.choices.length && !n.over && !n.passage) ui.od = null; return; }
-    key = k; ui.od = first || two ? 'new' : n.choices.length || n.over ? 'asks' : n.passage && n.id === story ? 'asks' : null; if (n.id) story = n.id; if (first) o.seen = n.id; }
+    // EXPANSION 4A: what is new among the rules; after a decision it is still new, for it was not shown there
+    if (first) seen.clear(); const same = !!n.id && n.id === story, news = (n.rules || []).filter(t => !seen.has(bare(t))); fresh = same && !n.choices.length && !n.over ? news : []; if (!n.choices.length || !same && !first) for (const t of news) seen.add(bare(t));
+    key = k; ui.od = first || two ? 'new' : n.choices.length || n.over ? 'asks' : same && (n.passage || fresh.length) ? 'asks' : null; if (n.id) story = n.id; if (first) o.seen = n.id; }
   const busy = () => { const s = S(); return !!(s.modal || s.pending || s.fight || ui.moving || ui.fault); };
 
   // ---- the one thing you watch, in a few words ----
@@ -48,7 +52,7 @@ function make({ R, S, K, esc, ui, sheet, evArt, told, pickRow }) {
     return `<div class="rv-veil od-veil"><div class="rv-sheet ordeal od-new${pic(n.art, 1216) ? '' : ' bare'}"><div class="odn-art">${pic(n.art, 1216)}</div><div class="odn-face"><div class="t-label">Your Ordeal</div><h2>${esc(n.title)}</h2><div class="odn-cols"><div>${passage(n.passage)}</div><div>${n.line ? `<p class="od-line">${esc(n.line)}</p>` : ''}<div class="t-label">What to do</div><p class="od-do">${rich(n.goal || n.ask)}</p>${where(n.where.slice(0, 3))}${!asks && n.rules.length ? `<div class="t-label odn-while">While it lasts</div>${n.rules.map(t => `<p class="odn-rule">${rich(t)}</p>`).join('')}` : ''}</div></div>${asks ? `${n.goal && n.ask ? `<p class="odn-ask">${rich(n.ask)}</p>` : ''}${optsOf(n)}` : ''}</div><div class="foot">${n.holds ? '' : K.btn(asks ? 'Not now' : 'Begin', { quiet: asks, attrs: 'data-do="ordeal:close"' })}</div></div></div>`; }
   // ---- the window: a decision, a scene, or the end ----
   function asked() { const n = N, art = pic(n.art, 1000), asks = n.choices.length > 0;
-    const says = n.over ? list('From now on', n.facts) : asks ? `<p class="odn-ask">${rich(n.ask || n.goal)}</p>${cardsOf(n) ? pickRow({ cards: n.choices.map(c => c.card) }, 'ordeal:do') : optsOf(n)}` : `<div class="t-label odn-next">What to do</div><p class="od-do">${rich(n.goal)}</p>${where(n.where.slice(0, 3))}`;
+    const says = n.over ? list('From now on', n.facts) : asks ? `<p class="odn-ask">${rich(n.ask || n.goal)}</p>${cardsOf(n) ? pickRow({ cards: n.choices.map(c => c.card) }, 'ordeal:do') : optsOf(n)}` : `<div class="t-label odn-next">What to do</div><p class="od-do">${rich(n.goal)}</p>${where(n.where.slice(0, 3))}${fresh.length ? `<div class="t-label odn-while">From now on</div>${fresh.map(t => `<p class="odn-rule">${rich(t)}</p>`).join('')}` : ''}`;
     return `<div class="rv-veil od-veil mid"><div class="rv-sheet ordeal od-new mid${art ? '' : ' bare'}"><div class="odn-art">${art}</div><i class="odn-gap"></i><div class="odn-face"><div class="t-label">Your Ordeal${n.over ? ' is over' : ''}</div><h2>${esc(n.over ? n.goal : n.title)}</h2>${passage(n.passage)}${n.line ? `<p class="od-line">${esc(n.line)}</p>` : ''}${says}</div><div class="foot">${n.holds ? '' : K.btn(asks ? 'Not now' : 'Go on', { quiet: asks, attrs: 'data-do="ordeal:close"' })}</div></div></div>`; }
   // ---- the panel: the Ordeal whole ----
   function panel() { const n = N; if (!n || !ui.od || busy()) return ''; if (ui.od === 'new' && !n.over) return dealt(); if (ui.od !== 'whole' || n.over || cardsOf(n)) return asked(); const art = pic(n.art, 400);

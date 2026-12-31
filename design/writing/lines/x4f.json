@@ -1,0 +1,58 @@
+[
+ {
+  "at": "years/hungry/line",
+  "text": "There was very great hunger, and corn so dear as no man remembered before.",
+  "original": "This year there was very great hunger over all England, and corn so dear as no man remembered before",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/war/line",
+  "text": "There was soon tribulation in the land, for every man that might soon robbed another.",
+  "original": "Then was there soon tribulation in the land; for every man that might, soon robbed another.",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/still/line",
+  "text": "You might go a whole day’s journey, and never find a man sitting in a town, nor the land tilled.",
+  "original": "thou mightest go a whole day's journey and never shouldest thou find a man sitting in a town, nor the land tilled.",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/penny/line",
+  "text": "The penny was so bad that a man who had a pound at a market could not exchange twelve pence of it for anything.",
+  "original": "the penny was so adulterated, … that a man who had a pound at a market could not exchange twelve pence thereof for anything.",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/truce/line",
+  "text": "He made a truce with the people, and they gave him hostages.",
+  "original": "where he made a truce with the people, and they gave him hostages.",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/nights/line",
+  "text": "Neither light, nor orb, nor anything at all of it was seen.",
+  "original": "that neither light, nor orb, nor anything at all of it was seen.",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/tides/line",
+  "text": "There was so great an ebb of the tide everywhere in one day, as no man remembered before.",
+  "original": "In this year also was so great an ebb of the tide everywhere in one day, as no man remembered before",
+  "source": "657",
+  "instead": true
+ },
+ {
+  "at": "years/winter/line",
+  "text": "The fowls and fishes perished through much cold and hunger.",
+  "original": "yea, fowls and fishes through much cold and hunger perished.",
+  "source": "657",
+  "instead": true
+ }
+]

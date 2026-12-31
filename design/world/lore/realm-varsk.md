@@ -188,6 +188,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Stenmund, Rothgar, Frekar, Hjorek, Askmund, Ivark, Snorund; women Hilska, Ryska, Uldra, Gauta. For more, the northern sound in `NAMES.md`. By-names are given for a loss: Two-Fingers, Late, No-Boots. *Inns:* the Pot at Ravorn, the Dry Mitten at Torrek, the Drop at Askorn. *Dogs* have better names than people.
+*Persons, all free:* men Rothgar, Frekar, Hjorek, Snorund; women Hilska, Uldra, Gauta. For more, the northern sound in `NAMES.md`. By-names are given for a loss: Two-Fingers, Late, No-Boots. *Inns:* the Pot at Ravorn, the Dry Mitten at Torrek, the Drop at Askorn. *Dogs* have better names than people.
 
 Pattern: the Teutonic frontier and the Scottish march; Novgorod for furs, bark, and tally; the winters of 1315 and of the 1430s; the snow burials of Norway and Russia.

@@ -41,7 +41,7 @@ The game’s texts are in English and use words that belong to our history. This
 
 **12. NAMES.md offers names that are in use.** Its list of free names still holds *Tatwine, Hildeth, Sweyn, Sigrid, Yngva, Wulfrun, Thold*. *Done:* every name of the list that stands in `character-names.json` or in [[register]] is struck.
 
-**13. Names that are too close to each other** by the rule of `NAMES.md`, all from before this book or from the working copies: *Thorgar* and *Thurgar* · *Vessane*, *Tessane*, and *Thessane* · *Morvane* and *Marvane* · *Orsel* and *Orsen* · the Gauntlet’s *Orvan* and Saint *Orran* · its *Ulmar* and *Ulmor* Toll · its *Tavel* and *Tavrel*. *Proposal:* rename the first of each while it is still in a working copy.
+**13. Names that are too close to each other** by the rule of `NAMES.md`: *Thorgar* and *Thurgar* · *Vessane*, *Tessane*, and *Thessane* · *Morvane* and *Marvane* · *Orsel* and *Orsen*. *Settled* with expansion 4: only *Thurgar*, *Thessane*, *Marvane*, and *Orsen* stand in the game.
 
 **14. The See’s and the League’s lists.** *Mesane*, *Ultane*, *Hartesse*, and *Brisosse* in `NAMES.md` are close to names that have come into use since. *Done.*
 

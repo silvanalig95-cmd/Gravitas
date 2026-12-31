@@ -86,4 +86,7 @@ require('./expansion-3c.js').tempers({ t });   // The Old Things: the two that c
 // ==== EXPANSION 3C end ====
 // ---- The Unburied (design/cards/expansion-3b.js), from a file of its own ----
 require('./expansion-3b.js').tempers({ t });
+// ==== EXPANSION 4c begin ====
+require('./expansion-4c.js').tempers(t);   // The Drowned Shore: the two that can break
+// ==== EXPANSION 4c end ====
 module.exports = { tempers: T, BREAKS, TEMPERS: ['coward', 'order', 'bolts', 'bargains', 'stand'], SPARES: ['lead', 'favour', 'gear', 'tale', 'rest'] };

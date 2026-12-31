@@ -13,8 +13,8 @@
 const X4E = {
   // How often what comes, against each other. none: a stretch with nothing new (in the first stretch, and later). again: what you have met in this run comes that much more seldom.
   ODDS: { first: 3, none: 3.6, again: 1.6, gift: .4, hap: .55 },
-  // three more ways in which a fight that pays cards lays them out (beside three: 5, sets: 2.4, piles: 1.6 of gauntlet.js)
-  WAYS: { dear: .9, table: .9, showed: .9 },
+  // two more ways in which a fight that pays cards lays them out (beside three: 5, sets: 2.4, piles: 1.6 of gauntlet.js)
+  WAYS: { dear: .9, table: .9 },
 
   RULES: {
     'g4-blood': { w: .65, name: 'The First to Bleed', sign: 'fight', rule: 'The first side to take Health with an attack deals **2** more with each attack for the rest of the fight.', terms: { blood: 2 } },

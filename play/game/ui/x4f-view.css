@@ -1,0 +1,26 @@
+/* Gravitas — the run of the Gauntlet (ui/x4f-view.js), over gauntlet-view.css: the small fixed place in the strip, and the sheets of the run. */
+.gstrip:has(.grun) { gap: 16px; padding: 0 18px; } .gstrip:has(.grun) .glord .t-label, .grival .t-label { margin-bottom: 2px; font-size: 10px; line-height: 1; } .gstrip:has(.grun) .glord b { font-size: 15px; line-height: 1.08; } .gstrip .grival small { font-size: 14px; line-height: 1.05; } .gstrip:has(.grun) .gwhere { max-width: 190px; } .gstrip:has(.grun) .gwhere .t-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gstrip:has(.grun) .gwhere b { display: block; overflow: hidden; text-overflow: ellipsis; } .gstrip:has(.grun) .glord { flex: 0 1 auto; max-width: 236px; } .gstrip:has(.grun) .glord b { white-space: normal; text-wrap: balance; } .gstrip:has(.grun) .glevel { padding-left: 16px; }
+.grun { flex: none; display: flex; align-items: center; gap: 10px; padding-left: 15px; border-left: 1px solid var(--line); }
+.grival { display: flex; align-items: center; gap: 9px; width: 136px; cursor: help; } .grival > div { min-width: 0; flex: 1; } .grival .t-label { margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; }
+.grival small { font-size: 14.5px; line-height: 1.12; color: var(--text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .grival small em { font-style: normal; color: var(--title); }
+.grival.wants small { color: #e08a7a; } .grival.gone { opacity: .5; }
+.gr4s { display: flex; align-items: center; gap: 7px; } .gr4 { position: relative; width: 34px; height: 34px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--line); cursor: help; } .gr4:hover { border-color: var(--accd); } .gr4 .ic { font-size: 19px; }
+.gr4 i { position: absolute; right: -3px; bottom: -6px; padding: 1px 3px 0; background: var(--bg2); font: 700 13px/1 'Cormorant Garamond', serif; font-style: normal; color: var(--title); }
+.gr4s.many { display: grid; grid-template-rows: repeat(2, 27px); grid-auto-flow: column; gap: 5px 6px; } .gr4s.many .gr4 { width: 31px; height: 27px; } .gr4s.many .ic { font-size: 17px; } .gr4s.many i { bottom: -3px; }
+.gs.r4 { border-color: #8d4a40; }
+.gminis { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 7px; }
+.gterm.year { border-left-color: var(--acc); } .gterm.year .t-label { color: var(--acc); } .rv-sheet .gterm.year p.fl { font-size: 15.5px; margin: 7px 0 0 !important; }
+
+.rv-sheet.event.gfight.r4sheet { width: 1180px; max-width: 100%; box-sizing: border-box; flex-direction: column; gap: 18px; padding: 24px 28px 22px; }
+.r4head { display: flex; align-items: center; gap: 20px; margin: 0; } .r4head > div { flex: 1; min-width: 0; } .r4head > :not(div) { order: 2; } .r4head .t-label { color: var(--acc); } .r4head h3 { font-size: 27px; margin: 6px 0 6px; } .r4head p { margin: 0; font-size: 17px; line-height: 1.4; }
+.r4row { display: grid; gap: 16px; align-items: stretch; } .r4row.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .r4row.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r4box { display: flex; flex-direction: column; padding: 16px 18px 16px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); min-height: 300px; box-sizing: border-box; } .r4box:hover { border-color: var(--accd); }
+.r4box h4 { margin: 0; font: 600 19px/1.2 'Cinzel', serif; letter-spacing: .04em; color: var(--title); } .r4box > .fl { margin: 5px 0 0; font-size: 16px; line-height: 1.35; } .r4box .sch { margin-top: 7px; } .r4box .sch .own { color: var(--acc); }
+.r4body { flex: 1; display: flex; flex-direction: column; gap: 10px; margin-top: 13px; } .r4body > p { margin: 0; font-size: 17px; line-height: 1.4; } .r4body > .gc { align-self: center; }
+.r4box > .foot { margin-top: 14px; padding: 0; } .r4box > .foot .btn { width: 100%; min-width: 0; }
+.r4card { padding: 9px 11px 10px; background: var(--well); border-left: 2px solid var(--line); } .r4card p { margin: 6px 0 0; font-size: 16px; line-height: 1.35; } .r4out { margin-top: auto !important; padding-top: 4px; font-size: 16px !important; color: var(--muted); } .r4out b { color: var(--title); }
+.r4load { display: flex; gap: 20px; align-items: flex-start; } .r4load > div { flex: 1; } .r4load .t-label { color: var(--acc); } .r4load .t-label.good { color: var(--good); display: block; margin-top: 16px; } .r4load p { margin: 5px 0 0; font-size: 17.5px; line-height: 1.4; }
+.r4ask { font-size: 18px !important; color: var(--title); min-height: 2.8em; } .r4sheet .gterm p { font-size: 17px; } .r4none { display: flex; justify-content: center; } .r4sheet .r4none .btn { width: auto; min-width: 280px; }
+.r4body .gsign { align-self: center; margin: 12px 0 8px; font-size: 46px; }
+@media (max-width: 1600px) { .grival { width: 132px; } .gr4 { width: 31px; height: 31px; } .grun { padding-left: 14px; gap: 10px; } }
+@media (max-height: 900px) { .rv-sheet.event.gfight.r4sheet { gap: 13px; padding: 18px 24px 16px; } .r4box { padding: 13px 15px; min-height: 260px; } .r4card { padding: 7px 10px 8px; } .r4body { gap: 8px; margin-top: 10px; } .r4head h3 { font-size: 24px; } }

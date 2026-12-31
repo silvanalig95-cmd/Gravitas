@@ -179,6 +179,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Narloss, Tamveck, Tresveck, Uleck, Lannack, Polrethan, Carrannon; women Ternoweth, Lowena, Keresa, Sennara. For more, the hill sound in `NAMES.md`. *Inns:* the Penny Owed at Orrangate, the Two Laws at the border, the Cap and Candle at Menock. A stranger is called “friend” until he has a name.
+*Persons, all free:* men Narloss, Tamveck, Tresveck, Uleck, Lannack, Carrannon; women Ternoweth, Keresa, Sennara. For more, the hill sound in `NAMES.md`. *Inns:* the Penny Owed at Orrangate, the Two Laws at the border, the Cap and Candle at Menock. A stranger is called “friend” until he has a name.
 
 Pattern: England under the interdict of 1208–1214 and France in 1200; the silver of Freiberg, Kuttenberg, and Alston; the finger-speech of silent monks; Greyfriars bodysnatchers for the resurrection men.

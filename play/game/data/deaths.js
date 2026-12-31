@@ -94,6 +94,9 @@ const NOSEAT = ['hart', 'the-pack', 'weirthing', 'icebell', 'knocker', 'hangedme
 // ==== EXPANSION 3C begin ====
 NOSEAT.push('fielddoor', 'nightmill', 'crossbride', 'secondshadow', 'countedstone', 'welldrinker');   // The Old Things
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4c begin ====
+NOSEAT.push('w4_net', 'w4_horse', 'w4_nix', 'w4_village', 'w4_crew', 'w4_whale', 'w4_thold');   // The Drowned Shore
+// ==== EXPANSION 4c end ====
 const SPARE = ['sergeant', 'halberdiers', 'bailiffs'];        // where nobody else is left
 
 const api = { TUNE, RULERS, BY, ROWS, RISK, SAID, SEAT, PARDON, UNFIT, NOSEAT, SPARE };

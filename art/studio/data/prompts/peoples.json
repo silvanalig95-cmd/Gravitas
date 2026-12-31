@@ -1,0 +1,52 @@
+{
+ "figure/people-giant": {
+  "subject": "a stooped old giant three times the height of the low farmhouse roof beside his hip, long arms hanging to his knees, green moss grown into his grey beard, a coat sewn from many cowhides, a whole oak house door held on his left arm as a shield",
+  "setting": "standing in a snowed-in farmyard among low stone walls and one small bare tree, with a river of grey ice far behind him under a heavy blue-grey winter sky",
+  "mood": "Old, slow, and near the end of his kind. Cold blue snow light from the side."
+ },
+ "figure/people-knocker": {
+  "subject": "a dwarf miner, broad and only chest-high, with slate-grey skin and a short grey beard, two round eyepieces of smoked horn before pale eyes, a wide leather brim on his cap with a small burning oil lamp at its front, a short iron hammer held low in one fist",
+  "setting": "at the timbered mouth of a mine gallery with black water standing on its floor behind him, under a low dull yellow evening sky",
+  "mood": "Stubborn and owed money for a long time. The small lamp lights his face, the day is nearly gone."
+ },
+ "figure/people-fair": {
+  "subject": "a tall slender woman of the elves seen from the side and half from behind, a calm beautiful face turned over her shoulder, a long pale green gown, her whole back open and hollow like a rotten tree trunk with dark bark edges and nothing inside",
+  "setting": "between black alder trunks on a wet forest floor strewn with last year's leaves, with a pale green mist behind her under a dusk sky",
+  "mood": "Friendly, exact, and wrong. A cold green evening light from behind the trees."
+ },
+ "figure/people-tusked": {
+  "subject": "a heavy grey-brown orc soldier with a broad flat nose and two thick tusks rising from his lower jaw, both tusks capped with bands of dull metal, a patched mail coat, a dented round shield hanging on his back, a long-handled axe resting on one shoulder",
+  "setting": "on a trampled muddy field beside a cold campfire, with a line of empty tents behind him under a low rust-red dawn sky",
+  "mood": "Tired rather than angry, and not paid yet. Dull red light from the horizon."
+ },
+ "figure/people-saltborn": {
+  "subject": "a barefoot young woman with long dripping black hair and large round black eyes without any white, a coarse wet linen shift, a heavy grey sealskin folded over her left arm and held tight against her body",
+  "setting": "on black tidal rocks among brown seaweed, with a grey sea breaking behind her under a slate-green storm sky",
+  "mood": "Homesick, and ready to run. Wet grey-green light off the sea."
+ },
+ "figure/people-lowfolk": {
+  "subject": "a lean rat-man standing upright, no taller than a boy, a long grey-furred snout and torn round ears under a deep brown hood, quick thin fingers, a long coat sewn all over with pockets, a bare tail behind his heels, a small knotted bundle held against his chest",
+  "setting": "in a narrow brick drain under a town with shallow black water along its middle, with a grated opening far behind him that lets in the orange light of a street fire",
+  "mood": "Watchful and used to being blamed. Orange light from behind, the rest is wet and dark."
+ },
+ "figure/people-moth": {
+  "subject": "a thin dust-white figure with a narrow human face, large dark eyes, and two long feathered feelers laid back over the head like hair, broad pale moth wings with brown eye marks folded round the shoulders like a cloak, one hand held out open towards a candle",
+  "setting": "in a dark empty barn, with the single candle burning on a barrel before it and pale dust hanging in the air behind",
+  "mood": "Gentle, and unable to look away. One small warm flame in a great deal of dark."
+ },
+ "figure/people-quarried": {
+  "subject": "a broad standing figure of rough grey stone in the shape of a person, the face worn smooth by weather with only two shallow hollows left for eyes, orange and grey lichen over the shoulders, deep chisel marks round the feet, thick arms hanging still",
+  "setting": "in a ring of old standing stones on a bare moor, with one gap in the ring behind it, under a violet evening sky with torn clouds",
+  "mood": "Patient past all reason. Low violet light along the edges of the stone."
+ },
+ "figure/people-cinder": {
+  "subject": "a wiry young man with skin like cracked black charcoal, a dull red glow deep in the cracks along his neck and forearms, short ash-grey hair, a scorched leather apron over a torn shirt, both bare hands held out before him with thin smoke rising from the fingers",
+  "setting": "on a burnt field of black stubble and grey ash, with the charred posts of a house behind him under a dark brown smoky sky",
+  "mood": "Young, short of time, and aware of it. The only warm light comes out of his own skin."
+ },
+ "figure/people-hob": {
+  "subject": "a tiny old house spirit no taller than a man's knee, a wrinkled brown face with a long nose and tufted ears, a grown man's shirt cut down and belted with string, bare feet, a birch broom over one shoulder with a small cloth bundle tied to its handle",
+  "setting": "on the worn doorstep of an empty farmhouse, with a tall wooden door standing open on darkness behind him and dead leaves on the threshold, under a grey-gold autumn evening",
+  "mood": "Offended, proud, and without a home. Low gold light from one side."
+ }
+}

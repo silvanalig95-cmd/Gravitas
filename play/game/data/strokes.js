@@ -235,6 +235,27 @@
   // ==== EXPANSION 4D begin ==== people who remember (play/game/data/x4d.js)
   for (const [k, ids] of Object.entries({ mob: 'f-p4-every-goose', bolt: 'f-p4-on-account', light: 'f-p4-he-speaks-first', cut: 'f-p4-his-fathers-sword', wall: 'f-p4-yngvas-shield', stand: 'p4-old-scar' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== EXPANSION 4D end ====
+  // ==== EXPANSION 4A: eight more Ordeals (design/cards/expansion-4a.js) begin ====
+  for (const [k, ids] of Object.entries({ charge: 'q4-to-the-ground', bite: 'q4-on-the-girdle', feint: 'q4-somebody-elses-lot', mob: 'q4-hand-in-hand', pay: 'q4-the-musicians', horn: 'q4-his-pipe', snatch: 'q4-the-towns-purse', wall: 'q4-a-little-window q4-what-the-wall-holds',
+    mend: 'q4-bread-in-the-basket q4-whole-and-sound', claws: 'q4-another-shape', stand: 'q4-fear-me-not q4-bide-with-thee', spirits: 'q4-every-seven-years', sands: 'q4-till-another-day', heavy: 'q4-tyrfing', breath: 'q4-between-life-and-death', poison: 'q4-both-edges', guard: 'q4-half-a-ring',
+    cuts: 'q4-two-souls', ward: 'q4-fear-not', light: 'q4-friend-at-need', rally: 'q4-now-i-can-walk', read: 'q4-reckoning-clear' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== EXPANSION 4A end ====
+  // ==== EXPANSION 4B begin ====
+  // two schools in one card, and the cards without a school (design/cards/expansion-4b.js)
+  for (const [k, ids] of Object.entries({ rope: 'j4_hold', rally: 'j4_newman j4_cameback j4_pace', guard: 'j4_tire j4_letthru j4_kneel', feint: 'j4_slip', poison: 'j4_threshold', stone: 'j4_ownhands j4_leans j4_moot j4_roof', whip: 'j4_whip', armour: 'j4_mail', hex: 'j4_names', candles: 'j4_ends j4_altarsafe j4_backwards j4_philene',
+    cuts: 'j4_another j4_step', stand: 'j4_backs j4_boards', read: 'j4_litnames j4_orders', dagger: 'j4_bead j4_woundopen j4_again j4_gate j4_dropsleft', measure: 'j4_intime', light: 'j4_altar', blood: 'j4_lightheaded', heavy: 'j4_arm j4_skorvald', dread: 'j4_door', oath: 'j4_hand', axe: 'j4_rested j4_never', shields: 'j4_table',
+    drink: 'j4_meal', charge: 'j4_shoulder', wall: 'j4_doors j4_cartwood j4_nights j4_yard j4_halvel', arrow: 'j4_arrow', breath: 'j4_round', club: 'j4_answer', parry: 'j4_hands', hammer: 'j4_wait', ready: 'j4_twothings', horn: 'j4_store', cards: 'j4_leftover', sharpen: 'j4_grind', spear: 'j4_pullout', fire: 'j4_winter', net: 'j4_loom' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  for (const [k, ids] of [['stone', 'j4_round'], ['cut', 'j4_twothings']]) HITS[k] = ((HITS[k] || '') + ' ' + ids).trim();
+  // ==== EXPANSION 4B end ====
+  // ==== EXPANSION 4F begin: the run of the Gauntlet (design/cards/expansion-4f.js) ====
+  for (const [k, ids] of Object.entries({ pay: 'r4_chest', ward: 'r4_jaw r4_verse r4_office', bell: 'r4_bell', read: 'r4_letter', candles: 'r4_lamp', drink: 'r4_seed', guard: 'r4_halfshield', wall: 'r4_marrend', hex: 'r4_thread', rope: 'r4_cord', spear: 'r4_boy r4_corwen', dagger: 'r4_awl r4_gorn', cut: 'r4_cut r4_blade', blood: 'r4_red', heavy: 'r4_ostrand' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== EXPANSION 4F end ====
+  // ==== EXPANSION 4c begin ====
+  // The Drowned Shore (design/cards/expansion-4c.js, play/game/data/x4c.js)
+  for (const [k, ids] of Object.entries({ light: 's_w4lamp t_w4lamp w4_lampup', pay: 'w4_salvage', rope: 's_w4haul t_w4haul w4_meshes s_w4rope t_w4rope w4_belay', club: 'w4_leadline w4_oar', water: 's_w4under t_w4under s_w4ninth t_w4ninth w4_crews w4_silt w4_goesout w4_spring w4_liesstill f-w4-brings-it-up w4_blows t_w4breach',
+    snatch: 's_w4stay t_w4stay', stand: 'w4_touchit', hooves: 'w4_hooves', fist: 'w4_handonhead w4_wethands f-w4-back-under', whip: 'w4_weedhair', mob: 's_w4parish t_w4parish', bash: 'w4_doors', dread: 'w4_knowyou', heavy: 's_w4roll w4_tail s_w4peat', guard: 't_w4roll w4_mussels', charge: 'w4_tailup', shatter: 't_w4peat',
+    irons: 'w4_onehand w4_withy', shout: 's_w4breach', wall: 'w4_mend', dust: 'w4_spades', claws: 'f-w4-balance' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+// ==== EXPANSION 4c end ====
   const BY_ID = {}, TWICE = [], HIT_BY_ID = {}; for (const k in HITS) for (const id of HITS[k].split(' ')) HIT_BY_ID[id] = k; const TOOL = {}; for (const k in WITH) for (const id of WITH[k].trim().split(/\s+/)) TOOL[id] = k; for (const k in TABLE) for (const id of TABLE[k].trim().split(/\s+/)) { if (BY_ID[id]) TWICE.push(id); BY_ID[id] = k; }
 
   // ---- a card that is not in the table: by its name, then by its school and its data -------------------------------------------------------------

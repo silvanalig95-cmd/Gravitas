@@ -551,4 +551,7 @@ require('./expansion-3c.js').voices({ FOES, HEROES });   // The Old Things: the 
 // ---- The Unburied (design/cards/expansion-3b.js): the lines of its eight enemies and of The Relic-Carver, from a file of their own ----
 require('./expansion-3b.js').voices({ FOES, HEROES });
 
+// ==== EXPANSION 4c begin ====
+require('./expansion-4c.js').voices({ FOES });   // The Drowned Shore: the lines of its ten enemies
+// ==== EXPANSION 4c end ====
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES, more };

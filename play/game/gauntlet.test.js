@@ -6,7 +6,10 @@
 //        [--shape hunt|siege|night|two|empty|plain] (every stretch after the first has it, where it can) [--stake never|always|hale|wise] [--ways weak|first|second|coin] [--rest never|always|low]
 'use strict';
 const assert = require('assert'), X = require('./fight.js'), R = require('./run.js'), World = require('./world.js'), Land = require('./land.js');
-const { heroes } = require('./data/index.js'), G = require('./gauntlet.js'), Sim = require('./sim.js');
+const { heroes } = require('./data/index.js'), G0 = require('./gauntlet.js'), Sim = require('./sim.js');
+// ==== EXPANSION 4F begin: the checks read the stretches as they are without what lasts a whole run (the rival, the Year …), which x4f.test.js reads. The runs of --runs have all of it (without it: --bare) ====
+const G = process.argv.includes('--runs') && !process.argv.includes('--bare') ? G0 : Object.assign({}, G0, { newRun: (seed, hero, o) => G0.newRun(seed, hero, Object.assign({ plain: true }, o)) });
+// ==== EXPANSION 4F end ====
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : i >= 0 ? true : d; };
 const dice = seed => { let a = (seed * 7919 + 1) & 0x7fffffff; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; r(); return r; };
 const D = R.D, bump = (o, k, n) => { o[k] = (o[k] || 0) + (n == null ? 1 : n); };
@@ -66,7 +69,7 @@ if (args.includes('--runs')) return many();
 let checks = 0; const ok = (x, m) => { checks++; assert(x, m); }, SEEDS = 400;
 
 // EXPANSION 4E (x4e.js): the lines below also know its shapes (a gate of three fights, markets you see from the start, the stronger enemy first), its three ways to win a card, and its kinds of pay. What is new in a stretch is checked in x4e.test.js.
-const mark4 = s => s.gate ? 'G' : s.k === 'market' && !s.road ? 'M' : LETTER[s.k] || 'R', PAID4 = ['gift', 'dead', 'gate', 'gates'], WAYS4 = ['dear', 'table', 'showed'];
+const mark4 = s => s.gate ? 'G' : s.k === 'market' && !s.road ? 'M' : LETTER[s.k] || 'R', PAID4 = ['gift', 'dead', 'gate', 'gates'], WAYS4 = ['dear', 'table'];
 // ---- 1. how a stretch is dealt. The dealing asks nothing of the fights, so it can be read for many stretches of many seeds without playing them ----
 const isFightStep = s => ['fight', 'elite', 'lord'].includes(s.k), fightish = k => k === 'fight' || k === 'elite' || k === 'lord', isRoad = k => ['market', 'stall', 'doors', 'event', 'job'].includes(k), sells = k => k === 'market' || k === 'stall', spoils = {}, moods = {}, roads = {}, kinds = new Set(), placesSeen = new Set(), ordersSeen = new Set(), people = new Set(), shapes = {}, ways = {}, LETTER = { fight: 'F', elite: 'E', camp: 'C', lord: 'L', hunt: 'H', rest: 'N' }; let twice = 0, asked = 0, couldAsk = 0, alts = 0;
 for (let seed = 1; seed <= SEEDS; seed++) { const S = G.newRun(seed, heroes[seed % heroes.length]), T = G.newRun(seed, heroes[(seed + 1) % heroes.length]), g = S.g, met = {}, used = new Set(), faces = []; let lastPlace = null, lastMarket = [], lastOrder = '', lastRoad = null, dry = 0, bare = 0, special = null, lastWay = null;

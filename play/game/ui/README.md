@@ -382,7 +382,7 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
 - `run-view.js` draws the result of every other fight (`.joined`). `modal()` here takes over only where the sheet holds sets or piles.
 - The strip names the shape of the stretch beside its number, with its rule on hover. A short rest is a smaller, dashed mark; a choice of two enemies is a double mark.
 - **What is new in a stretch** (`x4e-view.js`, `x4e-view.css`; `GauntletNew.lay(v, H)`, called from `gauntlet-view.js` as `N4`). A decision is one sheet with its choices side by side (`turn`; `.gturn`, `.g4c`): sign and name, one effect a line with green or red at its left, the cards or the coin, one button each.
-  A toll sets them one under the other (`.g4way`). How you begin and where you stand are columns on the sheet of the fight itself (`picks`). What you take from the dead, a name, the dear card, and what the enemy showed you stand under the result of the fight in the place of the draft (`part`), the six cards on the table too (`.g4table`,
+  A toll sets them one under the other (`.g4way`). How you begin and where you stand are columns on the sheet of the fight itself (`picks`). What you take from the dead, a name, and the dear card stand under the result of the fight in the place of the draft (`part`), the six cards on the table too (`.g4table`,
   with what each does in the lord's hand under it). Their height stays the same after a click. The rule of a stretch stands beside its number in the strip, on the first sheet, and on the sheet of each fight; the names they call you are signs in the strip.
 
 ## The law of the land on the map screens (map-view.js, run-view.js)
@@ -537,7 +537,7 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **The window opens by itself wherever something is asked of you or told** (the designer, 31 December: in the panel it was not clear that you have to act, and the game seemed frozen). It is
   large when an Ordeal is dealt: at the start of a run, when the next one begins, and when you choose between two (`dealt()`; the painting whole, the passage, what to do, and what holds
   while it lasts). It is smaller for a decision, for a scene that comes with a new step, and for the end (`asked()`); then your character stays in view beside it, for what a choice costs. The
-  large one comes once: `S.map.ordeal.seen` remembers it, so that it does not come again when a run is loaded.
+  smaller one also comes with a step that brings a rule you have not read yet, and shows that rule ("From now on"). The large one comes once: `S.map.ordeal.seen` remembers it, so that it does not come again when a run is loaded.
 - **The panel opens only when you select the plate**: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close both, except where
   `holds` says that you must choose first. Otherwise only the plate changes.
 - **On the map** a gold flag with the days stands at each place to go to, and the way to the nearest is drawn. Marks of promises stay (a flag that reads "A promise"), but only one way is lit.

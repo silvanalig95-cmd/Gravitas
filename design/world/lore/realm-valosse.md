@@ -171,6 +171,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Castent, Gerlent, Umbrent, Tornace, Bertrace, Bonface; women Marilesse, Lisosse, Ideane, Valevesse, Clarisse, Corinesse, Noventesse, Ophesse. For more, the western sound in `NAMES.md`. *Inns:* the Covered Jar at Valosse, the Ninth Bell at Marvane, the Two Laws at Quillane. *Ships* are named for virtues, and insured for them: the Patience, the Fair Copy, the Good Delivery.
+*Persons, all free:* men Gerlent, Tornace, Bonface; women Marilesse, Lisosse, Ideane, Valevesse, Clarisse, Corinesse, Noventesse, Ophesse. For more, the western sound in `NAMES.md`. *Inns:* the Covered Jar at Valosse, the Ninth Bell at Marvane, the Two Laws at Quillane. *Ships* are named for virtues, and insured for them: the Patience, the Fair Copy, the Good Delivery.
 
 Pattern: Venice, Lübeck, and the Hanseatic towns; the banks of Florence and Edward III; the health office that hid the plague at Marseille; rotten boroughs.

@@ -34,7 +34,7 @@ const told = (t, o) => { const h = K.lines(String(t || ''), o); return h.startsW
 // The kit asks every page for what it does not know itself; the game that is on the screen answers.
 const LIVE = { D: null, S: () => null, slots: {} };
 const para = (t, cls) => t ? K.lines(String(t), { tips: false, cls }) : '';   // a text in lines stands as a list, one in sentences as a paragraph (Kit.lines)
-const beside = (cardId, html) => cardId && root.Fight.CARDS[cardId] ? `<div>${K.card({ id: cardId }, LIVE.S(), { tips: false })}</div><div class="side">${html}</div>` : html;
+const beside = (cardId, html) => cardId && root.Fight.CARDS[cardId] ? `<div>${K.card({ id: cardId }, LIVE.S(), { tips: false })}</div><div class="by">${html}</div>` : html;
 K.tip.use(spec => { const D = LIVE.D, S = LIVE.S(); if (!D || !spec || typeof spec !== 'object') return null;
   if (spec.rvGear) { const G = D.gear[spec.rvGear]; if (!G) return null; const slot = LIVE.slots[G.slot] || G.slot, w = S && S.me && LIVE.swap ? LIVE.swap(G.id) : {}, old = w.old ? D.gear[w.old] : null, moved = w.moved ? D.gear[w.moved] : null, note = S && S.me && LIVE.note ? LIVE.note(G.id) : '';
     return beside(spec.card, `<h4>${esc(G.name)}</h4><span class="k">${esc(K.RARITY[G.tier] || '')} gear · ${esc(slot)} slot</span>${para(G.text)}${moved ? `<p class="no">${esc(moved.name)} goes to the Mule${old ? `, and ${esc(old.name)} is left behind` : ''}.</p>` : old ? `<p class="no">It replaces ${esc(old.name)} in your ${esc(slot)} slot.</p>` : ''}${para(note)}${para(G.line, 'foot')}`); }
@@ -520,8 +520,8 @@ function start(el, opts) {
       return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="deckpick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true, ed: M.ed || c.ed } : M.why === 'edition' ? { id: c.id, up: c.up, ed: root.Editions.own(S, c, i) } : c, S)}</button>`).join('')}</div>
         <div class="foot">${M.must ? '' : K.btn('None of them', { quiet: true, attrs: 'data-do="deckpick:none"' })}</div>`); }
     if (M.kind === 'town') return townSheet(M);
-    if (M.kind === 'shop') { const off = R.offersOf(S);
-      return sheet('shop', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${M.town ? `A service in ${esc(M.town.title)}` : 'A service'}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
+    if (M.kind === 'shop') { const off = R.offersOf(S), pic = S.g && M.who ? K.scene('figure/' + M.who) : '';   // in the Gauntlet a keeper stands where everybody stands: at the top right. In a town place-view.js lays the sheet anew
+      return sheet('shop', `${pic}<div class="ehead">${pic ? '' : whoFig(M.who)}<div><div class="t-label">${M.town ? `A service in ${esc(M.town.title)}` : 'A service'}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
         <div class="shopbody"><div class="offers">${off.map((o, j) => o.ware === 'card' ? '' : offer(o, j)).join('')}</div>${off.some(o => o.ware === 'card') ? `<div class="wcards">${off.map((o, j) => o.ware === 'card' ? offer(o, j) : '').join('')}</div>` : ''}</div>
         <div class="foot${S.note && S.note.length ? ' with' : ''}">${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Leave', { attrs: 'data-do="next"' })}</div>`); }   // what you just got stands in the foot, beside the way out: both stay in sight while the offers scroll
     return ''; }

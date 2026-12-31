@@ -793,3 +793,14 @@ Added by one marked block at the end of `run.js`, which lays `keepers.js` over `
 
 - **A pair** is two pieces of gear that belonged to the same dead person. `pair` on each names the other, and `both` on one of them holds what the two do together (`kit`, `terms`, `card`). Each works alone. While you wear both, `both` counts once: `refresh` adds the `kit` and the card, `coTerms` the terms of a fight. While you wear one, the other is 3 times as likely wherever gear is drawn (`PARTNER`, `drawGear`). `R.pairOf(S, id)` gives the other piece and whether you wear it, `R.pairsOf(S)` the pairs you wear whole. `['gears', { pair: true }]` offers only pieces of a pair.
 - **The Door in the Field** is an enemy through which you can leave the fight. The fight then pays nothing. **On the map** `doorLeads` reads the sites near you that are no fight and that you have not finished, the nearest first: the further the door stands open, the farther away it leads. You arrive there at once, no day passes, and the door still stands where it was. The sites seen through it are known afterwards, however the fight ends. **In the Gauntlet**, where there is no map, it leads past the next step of the road, and from the fifth step it stands open past the next two; never past a camp, a rest, a hunt or a lord. The fight page says on the button where it leads.
+
+<!-- EXPANSION 4c begin -->
+## The Drowned Shore: events that lead to other events, and a law that changes (run.js: EXPANSION 4c, data/x4c.js)
+
+- `['w4did', key, event]`: the run remembers `key` in `S.past.w4`. The event named after it is put on a list (`S.past.w4next`) and takes the place of the next event at an unknown site that suits the land you are in, unless you had been told what waits there. So what you did comes back while it still matters. In the Gauntlet nothing is moved: there an event remembers only if it is dealt.
+- `recalls` knows a new `how`: `'w4'`, with the key as `who`. Each event uses a memory once.
+- `['w4law']`: the other law of the land you are in holds from now on (`S.map.laws`). What the old law had counted is forgotten. Both effects are shown on an option as a symbol with a word (`gives`: `{ k: 'law', sym, tag, text }`). `need: { otherLaw: true }` closes the option where a land has only one law.
+- `kinds: ['ferry']` on an event: it is dealt in these kinds of land only, and never in the Gauntlet.
+- Followers: `swims { ways, n, fx }` leaves after n ways over water, and `fx` is what he leaves you. `lays { n, max }`: after n of the dead slain with her, her card is upgraded and your maximum Health rises by `max`.
+- Lagvar Half-Tide holds the seat at Eel Landing in the Ash Reaches. The other nine are listed in `land.js`, most of them for ferry land.
+<!-- EXPANSION 4c end -->

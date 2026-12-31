@@ -2015,5 +2015,43 @@
 "url": "https://www.gutenberg.org/ebooks/8733",
 "text": "https://gutenberg.pglaf.org/cache/epub/8733/pg8733.txt",
 "rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "5314",
+"short": "Grimms’ Household Tales",
+"title": "Household Tales by Brothers Grimm",
+"by": "Grimm, Jacob, 1785-1863; Grimm, Wilhelm, 1786-1859; Hunt, Margaret, 1831-1912 [Translator]",
+"url": "https://www.gutenberg.org/ebooks/5314",
+"text": "https://gutenberg.pglaf.org/cache/epub/5314/pg5314.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "39028",
+"short": "Servian Popular Poetry",
+"title": "Servian Popular Poetry",
+"by": "Bowring, John, 1792-1872 [Translator]",
+"url": "https://www.gutenberg.org/ebooks/39028",
+"text": "https://gutenberg.pglaf.org/cache/epub/39028/pg39028.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "golden-legend-3",
+"short": "The Golden Legend",
+"title": "The Golden Legend, or Lives of the Saints, volume 3",
+"by": "compiled by Jacobus de Voragine, 1275, in English by William Caxton, 1483, edited by F. S. Ellis, 1900",
+"url": "https://sourcebooks.fordham.edu/basis/goldenlegend/GoldenLegend-Volume3.asp",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Caxton 1491; Ellis 1901"
+},
+{
+"id": "verstegan-restitution",
+"short": "A Restitution of Decayed Intelligence",
+"title": "A Restitution of Decayed Intelligence in Antiquities",
+"by": "Richard Verstegan, 1605, in the print of 1628",
+"url": "https://archive.org/details/bib_fict_4705710",
+"text": "",
+"rights": "Public domain: published in 1605 and 1628",
+"died": "Verstegan 1640"
 }
 ]

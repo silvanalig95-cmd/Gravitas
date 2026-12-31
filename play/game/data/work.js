@@ -106,6 +106,9 @@ Object.assign(WHO, (typeof require === 'function' ? require('./x3a.js') : root.X
 // ==== EXPANSION 4D begin ====
 { const X4 = typeof require === 'function' ? require('./x4d.js') : root.X4DData; if (X4) Object.assign(WHO, X4.WORK); }   // People who remember: five followers with a wish
 // ==== EXPANSION 4D end ====
+// ==== EXPANSION 4c begin ====
+{ const X4 = typeof require === 'function' ? require('./x4c.js') : root.X4cData; if (X4) Object.assign(WHO, X4.WORK); }   // The Drowned Shore: three followers
+// ==== EXPANSION 4c end ====
 // EXPANSION 3B begin: the followers of The Unburied (x3b.js)
 Object.assign(WHO, {
   'courteous-dead': { good: 'word', can: ['delay', 'ahead'], camp: ['watch+'], home: ['coin', 8] }, 'washer-of-the-dead': { good: 'ahead', can: ['word'], camp: ['mend+', 'forage'], home: ['mend', 'wound'] },

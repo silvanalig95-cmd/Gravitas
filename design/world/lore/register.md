@@ -274,6 +274,7 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **Britesse** | person | the League | paper-maker at Tesent | [[realm-valosse]] |
 | **Brother Ansgod** | person | the See | lay beside Saint Velian, and may lie in his place | [[faith-and-the-dead]] |
 | **Casdoran** | person, bishop 300–329 | the See | made Aldric a saint and got a roof for it | [[realm-thessane]] |
+| **Castent** | person, about 231 | the south coast | king; won until midsummer | [[history]] |
 | **Ceolwynn** | person | the Barrow Realm | spinner, dead | [[realm-barrow]] |
 | **Clesine** | person | the See | teaches the alphabet to grown men at Flintpale | [[realm-thessane]] |
 | **Crallock** | person | Hendreth | grandson of the weir | [[realm-hendreth]] |
@@ -312,6 +313,7 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **Joross** | person | nobody | the missing king’s seeker | [[factions]] |
 | **Josserace the warden** | person | the League | first warden of the west, 260 | [[history]] |
 | **Kalva** | person | the March | clears turnips at Meldar | [[realm-varsk]] |
+| **Kervan** | person, about 239 | the east | king; let the silver be mixed with lead | [[history]] |
 | **Kjorn** | person | the island | child of ten who steered a ship | [[realm-reavers]] |
 | **Knarik** | person | the island | steersman of the Late Guest | [[realm-reavers]] |
 | **Kosard Reed** | person | Sevar | dyke-hand at Elderhithe | [[realm-sevar]] |
@@ -336,7 +338,6 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **Oligent** | person | the League | insurer of ships named for virtues | [[realm-valosse]] |
 | **Olock** | person | Hendreth | bell-hider of Kelvern | [[realm-hendreth]] |
 | **Ordlaf** | person | Aldricmark | groom at Brackmouth | [[realm-aldricmark]] |
-| **Orvan** | person, about 231 | the south coast | king; won until midsummer | [[history]] |
 | **Osgeard of Vesmar** | person, about 184 | Aldricmark | the king who hired the three ships | [[history]] |
 | **Pedoran** | person | the See | friar at Yew Sound | [[realm-thessane]] |
 | **Polsel** | person | Sevar | one of the four of the Rust Street, at Murel | [[persons]] |
@@ -373,7 +374,6 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **Tilly Wick** | person | the Barrow Realm | candle-maker | [[realm-barrow]] |
 | **Trewen** | person | Hendreth | guide at Kelvern | [[realm-hendreth]] |
 | **Tyrnar Late** | person | the March | levy man at Coldmuster, day two hundred | [[realm-varsk]] |
-| **Ulmar** | person, about 239 | the east | king; let the silver be mixed with lead | [[history]] |
 | **Unnar** | person | the March | honey-man of Uldar | [[realm-varsk]] |
 | **Urard** | person, d. 259 | Morvar | king; sold by his cook | [[history]] |
 | **Vestra Long** | person | Sevar | coffin-carrier from Dunmar | [[realm-sevar]] |
@@ -708,6 +708,7 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **The Four Shires** | land | Aldricmark | Brackmouth, Vesmar, Cuthred’s, the Barrows | [[realm-aldricmark]] |
 | **The Fourth Man** | inn | Sevar | at Tolmar | [[realm-sevar]] |
 | **Frost Hollows** | land | the Barrow Realm | the Winter Minster and its frozen meadows | [[realm-barrow]] |
+| **Fulm** | bridge | not on the map | where two kings made a truce, 222 | [[history]] |
 | **The Gall** | river | on the map | the Stonebourne Ice and the Arn Ice | [[old-things]] |
 | **Gallow Water** | lake | on the map | Saint Velian’s Way; by Larkwell | [[history]] |
 | **The Glass Mile** | land | nobody | a ring of warm stones | [[nobodys-lands]] |
@@ -786,7 +787,6 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **The Stonebourne Ice** | land | nobody | the last farms, and strokes on their doors | [[nobodys-lands]] |
 | **The Stoneward Pale** | land | the March | Brannok’s three hundred and ten | [[realm-varsk]] |
 | **Tallow Water** | lake | on the map | Cross Mead; by Old Gap | [[realm-thessane]] |
-| **Tavel** | bridge | not on the map | where two kings made a truce, 222 | [[history]] |
 | **The Tertane Straight** | land | the League | the third road, which goes under the sea | [[realm-valosse]] |
 | **Thessane Fields** | land | the See | the bishop’s city and its ponds | [[realm-thessane]] |
 | **The Thorm** | river | on the map | the Ravorn Liberty; past Ravorn | [[places]] |
@@ -1047,12 +1047,12 @@ Every name in this book, with one line and the file in which it is told. The nam
 
 From the realm files, chapter *Names to use*. They belong to nobody yet. Whoever takes one moves it up into the first table.
 
-- **Aldricmark** ([[realm-aldricmark#Names to use]]): Persons, all free: men Wulfheard, Oswulf, Burgwine, Ealdwine, Aethelmod, Dunwine, Wulfmaer, Aelfmaer; women Cenflaed, Aethelburh, Beornflaed, Wulfwynn, Osthild, Frithswith, Leofgifu. For more, the high tongue in `NAMES.md`. Inns: the Hand on Iron at Hunfrith, the Three Ships at Vesmar, the Inn at Ashstow, which needs no name. Bells have names here and are spoken of as persons: Big Hunfrith, Late Edburga.
+- **Aldricmark** ([[realm-aldricmark#Names to use]]): Persons, all free: men Wulfheard, Burgwine, Ealdwine, Aethelmod, Dunwine, Wulfmaer, Aelfmaer; women Cenflaed, Aethelburh, Beornflaed, Wulfwynn, Osthild, Frithswith, Leofgifu. For more, the high tongue in `NAMES.md`. Inns: the Hand on Iron at Hunfrith, the Three Ships at Vesmar, the Inn at Ashstow, which needs no name. Bells have names here and are spoken of as persons: Big Hunfrith, Late Edburga.
 - **The Barrow Realm** ([[realm-barrow#Names to use]]): Of the dead, all free: the oldest forms of the high tongue: men Hygeberht, Sigeferth, Beorhtwulf, Cuthgar, Wilmaer; women Tidburh, Eanswith, Ceolburh, Eadgifu. Of the living: the same, worn shorter in daily use: Heor, Tilly, Wig. Places: what a thing is. Inn: the Unchanged at Hollowness.
-- **Hendreth** ([[realm-hendreth#Names to use]]): Persons, all free: men Narloss, Tamveck, Tresveck, Uleck, Lannack, Polrethan, Carrannon; women Ternoweth, Lowena, Keresa, Sennara. For more, the hill sound in `NAMES.md`. Inns: the Penny Owed at Orrangate, the Two Laws at the border, the Cap and Candle at Menock. A stranger is called “friend” until he has a name.
+- **Hendreth** ([[realm-hendreth#Names to use]]): Persons, all free: men Narloss, Tamveck, Tresveck, Uleck, Lannack, Carrannon; women Ternoweth, Keresa, Sennara. For more, the hill sound in `NAMES.md`. Inns: the Penny Owed at Orrangate, the Two Laws at the border, the Cap and Candle at Menock. A stranger is called “friend” until he has a name.
 - **The island** ([[realm-reavers#Names to use]]): Of the crews, all free: men Selthor, Yrgil, Gnamund, Hallgrim, Orril, Brennil, Svarron, Assgrim, Kolland, Gunnand, Dyrgrim; women Gudril, Thorunn, Ragnil, Borghil, Eyvil, Svanna. Of the Isle people: northern and shorter. Of those from Sevar: the eastern list. Ships: the Late Guest, the Oar of Nobody, the Good Brother, the Widow of Garvik. Inn: there is one, at Fen Crossing, called the Toll.
-- **Sevar** ([[realm-sevar#Names to use]]): Persons, all free: men Hendel, Ennel, Kervan, Sunnard; women Morla, Besna, Lursa, Vensa, Hadra, Estla, Ruska. For more, the eastern sound in `NAMES.md`. Clerks are known by office: the Clerk of the Green Cloth, the Clerk of Damp. Inns: the Fourth Man at Tolmar, the Dry Cellar at Dorvel, the Two Heads at Lucor. Ships: the Widow’s Dowry, the Second Son, the Nelra.
-- **The See** ([[realm-thessane#Names to use]]): Persons, all free: men Sophran, Lucilan, Theodran, Gelasian, Hyacinan, Eusebian; women Irenis, Simothere, Octanere, Maririne, Theonine, Zenolis, Celetis. For more, the book tongue in `NAMES.md`. A lay brother keeps his own name. Inns: the Seventh Office, the Clean Sheet at Ephane, the Badge at Lystrene. Bells are numbered.
-- **The League** ([[realm-valosse#Names to use]]): Persons, all free: men Castent, Gerlent, Umbrent, Tornace, Bertrace, Bonface; women Marilesse, Lisosse, Ideane, Valevesse, Clarisse, Corinesse, Noventesse, Ophesse. For more, the western sound in `NAMES.md`. Inns: the Covered Jar at Valosse, the Ninth Bell at Marvane, the Two Laws at Quillane. Ships are named for virtues, and insured for them: the Patience, the Fair Copy, the Good Delivery.
-- **The March** ([[realm-varsk#Names to use]]): Persons, all free: men Stenmund, Rothgar, Frekar, Hjorek, Askmund, Ivark, Snorund; women Hilska, Ryska, Uldra, Gauta. For more, the northern sound in `NAMES.md`. By-names are given for a loss: Two-Fingers, Late, No-Boots. Inns: the Pot at Ravorn, the Dry Mitten at Torrek, the Drop at Askorn. Dogs have better names than people.
+- **Sevar** ([[realm-sevar#Names to use]]): Persons, all free: men Hendel, Ennel; women Morla, Besna, Lursa, Vensa, Hadra, Estla, Ruska. For more, the eastern sound in `NAMES.md`. Clerks are known by office: the Clerk of the Green Cloth, the Clerk of Damp. Inns: the Fourth Man at Tolmar, the Dry Cellar at Dorvel, the Two Heads at Lucor. Ships: the Widow’s Dowry, the Second Son, the Nelra.
+- **The See** ([[realm-thessane#Names to use]]): Persons, all free: men Sophran, Theodran, Gelasian, Hyacinan, Eusebian; women Irenis, Simothere, Octanere, Maririne, Theonine, Zenolis. For more, the book tongue in `NAMES.md`. A lay brother keeps his own name. Inns: the Seventh Office, the Clean Sheet at Ephane, the Badge at Lystrene. Bells are numbered.
+- **The League** ([[realm-valosse#Names to use]]): Persons, all free: men Gerlent, Tornace, Bonface; women Marilesse, Lisosse, Ideane, Valevesse, Clarisse, Corinesse, Noventesse, Ophesse. For more, the western sound in `NAMES.md`. Inns: the Covered Jar at Valosse, the Ninth Bell at Marvane, the Two Laws at Quillane. Ships are named for virtues, and insured for them: the Patience, the Fair Copy, the Good Delivery.
+- **The March** ([[realm-varsk#Names to use]]): Persons, all free: men Rothgar, Frekar, Hjorek, Snorund; women Hilska, Uldra, Gauta. For more, the northern sound in `NAMES.md`. By-names are given for a loss: Two-Fingers, Late, No-Boots. Inns: the Pot at Ravorn, the Dry Mitten at Torrek, the Drop at Askorn. Dogs have better names than people.
 

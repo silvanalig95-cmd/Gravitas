@@ -85,6 +85,16 @@ const CLASH = [['oath', 'foul']];
   move('secondeffort', 'heavy.needs', 'fine'); move('showofforce', null, 'heavy.more'); move('headsenthome', 'fear.needs', 'fear.more'); move('standsto', 'company.needs', 'company.more'); move('walkitdown', 'bleed.needs', 'bleed.more'); move('openhim', null, 'bleed.more');
   move('hisback', 'open.needs', 'open.more'); move('layiton', null, 'hex.more'); move('nr_wasted', 'rites.needs', 'rites.more'); for (const id of l('savestrength nostepback nr_beck nr_whin nr_sky butcher leaddance unhurried')) move(id, null, 'fine'); }
 // ---- EXPANSION 3R end ----
+// ==== EXPANSION 4B begin ====
+// two schools in one card, and the cards without a school (design/cards/expansion-4b.js)
+{ const more = { company: ['j4_newman j4_pace', 'j4_hold j4_another'], hex: ['j4_ends j4_backwards', ''], litany: ['j4_litnames j4_altar j4_intime', 'j4_bead j4_kneel j4_altarsafe'], rites: ['j4_ownhands j4_philene', 'j4_backs j4_hand'], fear: ['j4_gate', 'j4_door'], bleed: ['j4_step j4_lightheaded', 'j4_woundopen'], oaths: ['j4_moot', ''],
+    known: ['', 'j4_dropsleft j4_orders'], many: ['j4_hands', 'j4_again'], health: ['j4_skorvald', 'j4_names j4_cameback j4_letthru j4_mail j4_whip'], guard: ['j4_slip', 'j4_leans j4_doors'], open: ['', 'j4_woundopen j4_gate'], heavy: ['j4_halvel', ''], held: ['', 'j4_wait'], once: ['', 'j4_leftover'] };
+  for (const k in more) { THINGS[k].needs.push(...l(more[k][0]).filter(Boolean)); THINGS[k].more.push(...l(more[k][1]).filter(Boolean)); }
+  const open0 = THINGS.open.brings; THINGS.open.brings = K => open0(K) || l('j4_hold j4_newman j4_tire j4_slip j4_threshold j4_lightheaded j4_door j4_dropsleft').includes(K.id);
+  const health0 = THINGS.health.brings; THINGS.health.brings = K => health0(K) || K.id === 'j4_names';
+  if (!THINGS.fear.more.includes('nowheretorun')) THINGS.fear.more.push('nowheretorun'); FINE.push('rollwith');   // written anew in the same file
+  FINE.push(...l('j4_rested j4_boards j4_arrow j4_answer j4_yard j4_round j4_never j4_tire')); }
+// ==== EXPANSION 4B end ====
 const api = { THINGS, FINE, CLASH };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KIN = api;
 })(typeof self !== 'undefined' ? self : this);

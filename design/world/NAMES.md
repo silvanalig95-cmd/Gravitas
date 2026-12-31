@@ -237,6 +237,23 @@ The designer ruled, after the register was settled: names should not all be Engl
 | Dravent | person, its captain | Ironwall (1815) | Writes about the money. | new |
 | Redham | town | Redham (2379) | Founded by deserters. | map |
 
+<!-- EXPANSION 4c begin -->
+### The Drowned Shore (expansion 4, part 4C)
+
+| Name | What | Where | Known for | From |
+|---|---|---|---|---|
+| Lagvar Half-Tide | person, sea-king, dead | Eel Landing (2391) | Went down with eleven ships. Comes in with the flood and goes out with the ebb. | new |
+| Thold | person, dead | the bogs of the Hursts | Put under a hurdle with three stakes. | new |
+| Ravensey | drowned village | off the Ash Reaches | The sea took it on a Sunday, with everybody in it. | new |
+| The Lamps of Arness | wreckers | Arness (2264) | They hang a lamp where there is no harbour. The Good Hope steered by it. | new |
+| The Grey Horse | a water horse | Thull Mere, in Hendreth | Its hooves point the wrong way. | new |
+| The Long Woman | in the river | the Ourn, in the See | She holds people under. | new |
+| The Dyke-Reeve | person, officer | Elderhithe (442) | Whoever will not mend the dyke is built into it. | new |
+| The Widow’s Dowry | ship | on the sands | Sank with her crew still hauling. | new |
+| Arnvid | person, pilot, dead | Ormness (2188) | His boots were found on the sand. | new |
+| Dahoune | key of a sea-gate | Lagvar has it | The town behind the gate is gone. | new |
+<!-- EXPANSION 4c end -->
+
 ### On the roads, belonging nowhere
 
 | Name | What | Where | Known for | From |
@@ -353,6 +370,17 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
 **Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thesk. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek, Halvard. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+
+<!-- EXPANSION 4B begin -->
+**Taken from that list by the cards of expansion 4, part B** (`design/cards/expansion-4b.js`):
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Skorvald | person, of the crews | Fought with an axe, and had more cuts than anybody. Skorvald Had Paid Already. | new |
+| Saint Philene | person, saint | Went to break the stones, and sang among them instead. Saint Philene Among the Stones. | new |
+| Halvel | place, a bridge | Two bridges, one built on the back of the other. The Twice-Built Bridge of Halvel. | new |
+| Polrethan | place, a village in Hendreth | A hut above it has a loom that nobody owns. The Loom at Polrethan. | new |
+<!-- EXPANSION 4B end -->
 
 ## 2. Bosses with a fixed seat
 

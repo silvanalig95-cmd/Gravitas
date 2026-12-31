@@ -1,0 +1,163 @@
+{
+ "_thread": "Expansion 4, part F, the run of the Gauntlet (design/gauntlet/GAUNTLET.md, THE RUN). Six things somebody asks you to carry, each seen close on its way, and seven cards that are not finished, each with what it becomes: the first of a pair shows the poor thing or the beginner, the second the same thing or the same person grown up, in another light and from another side.",
+ "card/r4_chest": {
+  "shot": "back",
+  "who": "one",
+  "light": "dusk",
+  "subject": "the broad back of a carrier in a patched green wool cloak, bent forward under a heavy iron-bound oak chest that is roped high between his shoulders and hangs lower on one side",
+  "setting": "on a narrow causeway between dark reed beds, with a watchtower far ahead under a dull red dusk sky with long bars of cloud",
+  "mood": "He was told not to ask what is in it. Red light on wet reeds and iron bands."
+ },
+ "card/r4_jaw": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "an old brown jawbone with a row of worn teeth resting on a cushion of dark red cloth inside a small open box of gilded wood with a pointed lid",
+  "setting": "on the stone sill of a deep priory window, with a grey cloister garden outside and pale daylight falling across the cloth",
+  "mood": "Somebody has counted the teeth and will count them again. Quiet grey daylight on old gold."
+ },
+ "card/r4_bell": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a green bronze church bell as high as a man's hip, wrapped to its shoulder in two coarse brown blankets and tied round with hemp rope, the bare lip of the bell showing dark beneath the cloth",
+  "setting": "in the straw on the floor of an ox wagon, with a muddy village street and a low storm-grey sky behind it",
+  "mood": "It has been told to be silent, and it is not good at it. Flat grey light on green metal."
+ },
+ "card/r4_letter": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a rider's hand in a cracked brown leather glove holding a flat folded yellow packet towards us, three round seals of dark red wax in a row along its fold, the last one still wet and shining",
+  "setting": "in front of a low camp fire on a dark moor, with the shape of a fallen horse dim behind the flames",
+  "mood": "It is late already. Orange firelight in the soft wax."
+ },
+ "card/r4_lamp": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "a broad-shouldered woman of forty in a deep brown wool hood holding a small round clay lamp close before her with both hands, her calm face lit from below by its short yellow flame",
+  "setting": "among the broken stones of a fallen tower, under a deep blue night sky full of small stars",
+  "mood": "It has not gone out since the tower fell. One small yellow light in a wide blue night."
+ },
+ "card/r4_seed": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "an open sack of coarse grey linen full to the brim with golden seed corn, a small wooden scoop standing upright in the grain and a few kernels spilled beside it",
+  "setting": "on dry cracked brown earth between two bare furrows, in low golden evening sun with long shadows",
+  "mood": "Enough for one field, or for one bad week. Gold on cracked earth."
+ },
+ "card/r4_halfshield": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a farm man in a quilted linen coat peering over the torn upper edge of a round wooden shield that is broken clean across the middle, only its lower half still strapped to his forearm, pale splinters standing up along the break",
+  "setting": "before a rough wall of grey field stones, under a low cloudy sky with a streak of pale yellow",
+  "mood": "It covers whatever he holds it in front of, and nothing else. Dull daylight on raw split wood."
+ },
+ "card/r4_marrend": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a tall woman in a mail shirt and a dark blue surcoat standing over us behind a great round wooden shield, its two halves joined again across the middle by a broad band of riveted iron",
+  "setting": "in the breach of a high town wall, with roofs and one church tower behind her against an orange evening sky",
+  "mood": "One rim again, and a whole town behind it. Low orange sun along the iron band."
+ },
+ "card/r4_thread": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "an old woman's thin hand pulling one long red thread out of the hem of a grey wool cloak that hangs from a peg, the cloth already puckered in deep folds along the line of the thread",
+  "setting": "against a whitewashed cottage wall, in cool light from a small window",
+  "mood": "It does not matter where you begin. Cool light, grey wool, one red line."
+ },
+ "card/r4_cord": {
+  "shot": "through",
+  "who": "one",
+  "light": "night",
+  "subject": "a hooded woman in a black wool cloak sitting very straight beside a rush light, a long red cord with nine thick knots running from her lap across the floor towards us and out of sight",
+  "setting": "seen through the broken curved gap of a ruined wall, in a low hut at night with bundles of dried herbs dim behind her",
+  "mood": "It was tied for a brother, and it was long enough for everybody. One weak yellow flame, and a red line on dark boards."
+ },
+ "card/r4_verse": {
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a young monk in an undyed wool habit standing seen from the side with his mouth half open and his eyes raised, one hand lifted as if to catch a word, a shut book under his other arm",
+  "setting": "at the bend of a slow misty river between bare willows, under a pale rose dawn sky",
+  "mood": "It begins with a river. After that he hums. Rose light on slow water."
+ },
+ "card/r4_office": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fire",
+  "subject": "two long rows of hooded monks in undyed wool habits singing with lifted faces, each with a small burning candle before him, the rows running away from us towards one high dark arch",
+  "setting": "in the choir of a great stone church at night, the pillars golden with candlelight and the vault lost in shadow",
+  "mood": "All forty verses, and nobody hums. A river of small gold flames under black stone."
+ },
+ "card/r4_boy": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a thin stable boy of fifteen in a torn brown wool tunic with straw in his fair hair, gripping a tall wooden hay fork that stands upright before him, his chin up and his narrow eyes looking past us",
+  "setting": "in the open door of a timber stable, with grey morning fog behind him and the dark head of a horse at one side",
+  "mood": "He has never done this, and he does not step back. Grey fog, yellow straw."
+ },
+ "card/r4_corwen": {
+  "shot": "deed",
+  "who": "two",
+  "light": "storm",
+  "subject": "a very tall broad young man with straw-fair hair in a brown leather coat standing with his feet wide apart and a long iron hay fork held low in both hands, and five paces before him a man in a rust-red coat who has stopped running and leans back",
+  "setting": "on a bare hill road under a black storm sky with a band of cold yellow light along the horizon",
+  "mood": "The road ends where he stands. Black cloud, yellow light, one man who does not move."
+ },
+ "card/r4_awl": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a short shoemaker's awl with a round worn wooden grip and a thick dull iron point, stuck a finger deep in an old boot sole that shows two shallow dents beside it",
+  "setting": "on a scarred bench by an open workshop door, with a wet cobbled lane outside under a low grey sky",
+  "mood": "It goes in at the third try. Grey light on dull iron and old leather."
+ },
+ "card/r4_gorn": {
+  "shot": "pair",
+  "who": "two",
+  "light": "night",
+  "subject": "a small old shoemaker in a brown leather apron standing near us with a thin steel awl held low at his side, and farther back in the lane a big man in a grey coat sitting down slowly against a wall with a puzzled face",
+  "setting": "in a narrow town lane at night, with the warm light of one open door falling across the wet cobbles",
+  "mood": "Forty years of shoes have made him very quick. One warm door, and a dark lane."
+ },
+ "card/r4_cut": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a lean dark-haired woman in a sleeveless grey tunic sitting still and looking down at a long red cut on her own forearm, a small knife laid beside her on the stone",
+  "setting": "on a sunny well rim before a pale ochre farm wall, under a hard blue noon sky",
+  "mood": "She has decided not to bind it. Hard white noon, and one thin red line."
+ },
+ "card/r4_red": {
+  "shot": "back",
+  "who": "two",
+  "light": "snow",
+  "subject": "the bare scarred back of a lean dark-haired woman with a dark red sword held low at her side, one old scar running from her shoulder to her hip like a river, and beyond her a knight in dark plate armour stepping back",
+  "setting": "on a white field of fresh snow with black firs far off, under a heavy blue-grey sky",
+  "mood": "It never closed, and she has learned to use it. Red on white, and cold blue light."
+ },
+ "card/r4_blade": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a straight sword blade without a hilt, rough and grey with hammer scale from end to end, its edges thick and square, lying across the head of a black iron anvil",
+  "setting": "in a dark smithy, with the orange mouth of the forge glowing behind the anvil",
+  "mood": "Good steel, somebody said, and sold it quickly. Orange light on a grey rough skin."
+ },
+ "card/r4_ostrand": {
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a grey-bearded levy man in a rust-red hood seen from the ground with a long straight sword raised high in both hands above him, its dark grey steel ground smooth and keen from end to end",
+  "setting": "on a stubble field, against a wide clear blue morning sky with one thin white cloud",
+  "mood": "Eight blows to find the edge, and it was there all the time. Clean blue light on dark steel."
+ }
+}

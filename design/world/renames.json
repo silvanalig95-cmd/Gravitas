@@ -552,6 +552,10 @@
   { "kind": "person", "old": "Pravel", "new": "keep", "sound": "road-east", "reason": "a man of Sevar", "where": "a rival wanderer" },
   { "kind": "person", "old": "Hask", "new": "keep", "sound": "old", "reason": "fen people, one syllable", "where": "a rival wanderer" },
   { "kind": "person", "old": "Lamidor", "new": "keep", "sound": "road-east", "reason": "a man of the king’s cities", "where": "a rival wanderer" },
+  { "kind": "person", "old": "Skorvald", "new": "keep", "sound": "sea", "reason": "of the crews", "where": "a card" },
+  { "kind": "person", "old": "Philene", "new": "keep", "sound": "church", "reason": "a saint, out of the book", "where": "a card" },
+  { "kind": "thing", "old": "Halvel", "new": "keep", "sound": "road-east", "reason": "a bridge of the road-makers", "where": "a card" },
+  { "kind": "village", "old": "Polrethan", "new": "keep", "sound": "hill", "reason": "of the hills", "where": "a card" },
   { "kind": "person", "old": "Harka", "new": "keep", "sound": "north", "reason": "of the March", "where": "a pursuer" },
   { "kind": "person", "old": "Madoss", "new": "keep", "sound": "hill", "reason": "of the hills", "where": "a pursuer" },
   { "kind": "person", "old": "Bastane", "new": "keep", "sound": "road-west", "reason": "of the western road towns", "where": "a pursuer" },
@@ -578,6 +582,12 @@
   { "kind": "thing", "old": "the Famine", "new": "keep", "sound": "plain", "reason": "named for what it is" },
   { "kind": "thing", "old": "the King Under the Hill", "new": "keep", "sound": "plain", "reason": "a title: nobody names him" },
   { "kind": "thing", "old": "the Hierophant", "new": "keep", "sound": "plain", "reason": "a title he gave himself" },
-  { "kind": "thing", "old": "the Long Night", "new": "keep", "sound": "plain", "reason": "named for what it was" }
+  { "kind": "thing", "old": "the Long Night", "new": "keep", "sound": "plain", "reason": "named for what it was" },
+  { "kind": "person", "old": "Lagvar Half-Tide", "new": "keep", "sound": "north", "reason": "a sea-king of the Reaver Coast (expansion 4c)" },
+  { "kind": "person", "old": "Thold", "new": "keep", "sound": "plain", "reason": "the Old Folk, from the list of free names (expansion 4c)" },
+  { "kind": "thing", "old": "Ravensey", "new": "keep", "sound": "plain", "reason": "a drowned village (expansion 4c)" },
+  { "kind": "person", "old": "Arnvid", "new": "keep", "sound": "north", "reason": "a pilot (expansion 4c)" },
+  { "kind": "thing", "old": "the Widow’s Dowry", "new": "keep", "sound": "plain", "reason": "a ship (expansion 4c)" },
+  { "kind": "thing", "old": "Dahoune", "new": "keep", "sound": "plain", "reason": "a key with a name of its own (expansion 4c)" }
  ]
 }

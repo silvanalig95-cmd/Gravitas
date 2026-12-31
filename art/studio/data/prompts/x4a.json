@@ -1,0 +1,266 @@
+{
+  "_what": "The pictures of the eight Ordeals of expansion 4 (play/game/data/stories/), of the cards their ends give, of what Good-Deeds can do, and of the three who may come along.",
+  "event/ordeal-the-lot-has-fallen": {
+    "shot": "wide",
+    "subject": "a long scaled dragon with a pale belly crawling out of a green pond onto the bank, two white sheep standing tied to a post with an iron ring in front of it, and small empty shoes scattered in the mud",
+    "setting": "at the edge of a wide stagnant pond with dead reeds, the walls of a small town far off under a sickly yellow sky",
+    "mood": "Something here is fed every day. Yellow evening light on wet scales."
+  },
+  "event/ordeal-they-cannot-stop-dancing": {
+    "shot": "crowd",
+    "subject": "some thirty men and women in torn many-coloured clothes dancing in a long ring hand in hand over a wooden bridge, their heads thrown back and their feet bare",
+    "setting": "above a dark river between bare trees, with an old stone chapel on the far bank under a dull red dusk",
+    "mood": "Nobody among them is glad. Red light and black water."
+  },
+  "event/ordeal-the-piper-was-not-paid": {
+    "shot": "back",
+    "subject": "a tall thin man in a long coat of red and yellow patches playing a wooden pipe, and before him a long line of children walking away through an open gate towards a small round hill",
+    "setting": "outside the gate of a walled town at early morning, dew on the grass, under a pale green sky",
+    "mood": "It is a quiet morning, and no child looks back. Cool light from the left."
+  },
+  "event/ordeal-the-wall-that-falls": {
+    "shot": "wide",
+    "subject": "a young woman in a white kerchief and a red apron with a bread basket on her arm standing smiling before a half-built stone wall, and three bearded builders in dusty brown tunics looking at the ground behind her",
+    "setting": "on a bare hill above a river, with heaps of fallen stones and a wooden scaffold under a heavy storm-grey sky",
+    "mood": "She thinks that it is a joke. One break in the cloud lights her apron."
+  },
+  "event/ordeal-hold-him-fast": {
+    "shot": "pair",
+    "subject": "a woman in a green mantle standing in the middle of a road with both arms open, and a pale young man in a grey tunic on a milk-white horse riding slowly towards her, his eyes empty",
+    "setting": "at a crossroads beside a ford at midnight, more riders on black and brown horses dim in the fog behind him, under a night sky with a thin moon",
+    "mood": "She will only get one chance. Cold moonlight on the white horse."
+  },
+  "event/ordeal-death-has-sent-for-you": {
+    "shot": "wide",
+    "subject": "a tall pale man in a long white robe holding a white horse by the bridle beside an open grave, and an old barefoot woman in an undyed linen gown sitting on the heap of earth next to him, leaning on a crutch",
+    "setting": "in a small churchyard with crooked wooden crosses at dawn, a thick red book lying shut on the grass",
+    "mood": "He is polite, and he is early. Pale light, long blue shadows."
+  },
+  "event/ordeal-give-me-the-sword": {
+    "shot": "wide",
+    "subject": "a dead warrior in rusted mail standing in the open stone door of a grave mound with a long straight sword held level across his chest, small flames burning on the grass all around the mound",
+    "setting": "on a dark treeless island shore at night, black water and more burning mounds far behind, under a deep blue sky",
+    "mood": "He would rather keep it. Low orange fire against a cold night."
+  },
+  "event/ordeal-the-green-coat": {
+    "shot": "close",
+    "subject": "a tall smiling man in a long fine grass-green coat holding out a second green coat over his arm, one of his feet a black cloven hoof",
+    "setting": "under a ring of old oak trees on a wide brown heath, in the last low sun, dead leaves blowing past him",
+    "mood": "It is a very good coat. Warm light, and nothing warm in his face."
+  },
+  "card/q4-to-the-ground": {
+    "shot": "below",
+    "who": "one",
+    "light": "storm",
+    "subject": "a rider in a blue cloak on a rearing grey horse with a long spear lowered in one arm, seen from beneath the horse's raised hooves",
+    "setting": "on the muddy shore of a pond, dead reeds at one side, under a storm-dark sky with one yellow tear in the cloud",
+    "mood": "Everything comes down at once. Hard light behind the rider."
+  },
+  "card/q4-on-the-girdle": {
+    "shot": "close",
+    "who": "one",
+    "light": "clear",
+    "subject": "a narrow red cloth girdle tied round the scaled green neck of a crouching dragon with half-shut eyes, its other end held by a young woman in a white linen dress far behind it",
+    "setting": "on a sunny market place with shut houses and an empty stall, under a hard blue sky",
+    "mood": "It is tame as long as it is not hungry. Bright noon light on empty stones."
+  },
+  "card/q4-somebody-elses-lot": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a wrinkled hand holding up one small wooden tally stick with a notch in it over a brown clay bowl full of other sticks",
+    "setting": "on a dark table beside the flame of one tallow candle",
+    "mood": "It could have been any of them. Small yellow light in a dark room."
+  },
+  "card/q4-hand-in-hand": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "dusk",
+    "subject": "many barefoot men in torn red shirts and women in brown gowns dancing in a ring hand in hand, their heads thrown back",
+    "setting": "on a trodden meadow outside a village, bare trees around them, under a dull red dusk",
+    "mood": "None of them lets go. Red evening light, long shadows."
+  },
+  "card/q4-the-musicians": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "a tired bearded drummer in a yellow tunic with a small round drum held at his chest, one stick raised, a heap of small coins on the drum skin",
+    "setting": "in a low tavern room by daylight, a shuttered window half open behind his shoulder",
+    "mood": "He has been paid to go faster. Dusty daylight from one side."
+  },
+  "card/q4-his-pipe": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "night",
+    "subject": "a long thin hand in a sleeve of red and yellow patches holding a plain dark wooden pipe with six holes",
+    "setting": "before a dark river with the moon on the water",
+    "mood": "It has been quiet for a while. Cold moonlight on polished wood."
+  },
+  "card/q4-the-towns-purse": {
+    "shot": "pair",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a heavy leather purse on a long strap swung overhead by a broad man in a rust-red hood, coins flying out of it, and a man in a grey coat staggering back with an arm raised",
+    "setting": "on a stubble field before a town wall, under a low silver-grey sky",
+    "mood": "That was the town's money. Flat grey daylight."
+  },
+  "card/q4-a-little-window": {
+    "shot": "through",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a young woman in a white kerchief looking in through a small ragged gap between rough grey stones, a bright field and a small white house far behind her",
+    "setting": "seen from the dark inside of a thick stone wall, under a golden evening sky",
+    "mood": "It is just wide enough to see home. Low golden light in the gap."
+  },
+  "card/q4-what-the-wall-holds": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "a rough grey stone wall with one small dark opening low between the stones, and a thin trail of white milk that runs down from it",
+    "setting": "above wet grass on a bare hill, a red strip of dawn sky over the top of the wall",
+    "mood": "The wall stands well now. First red light on cold stone."
+  },
+  "card/q4-bread-in-the-basket": {
+    "shot": "person",
+    "who": "one",
+    "light": "clear",
+    "subject": "a young woman with a round face in a white kerchief and a red apron, holding out a round brown loaf with both hands, a wicker basket on her arm",
+    "setting": "before a sunlit whitewashed farm wall under a clear blue sky",
+    "mood": "There is still enough for two. Clean morning light."
+  },
+  "card/q4-another-shape": {
+    "shot": "deed",
+    "who": "one",
+    "light": "fog",
+    "subject": "a lean young man with pale hair in a torn grey tunic springing forward with one arm drawn back, and behind him in the fog the huge upright shape of a bear in the same stance",
+    "setting": "on a road beside a ford, wet stones underfoot, thick white fog with a cold blue morning in it",
+    "mood": "He remembers being something else. White fog and one dark shape."
+  },
+  "card/q4-fear-me-not": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "a strong woman in a wide green mantle kneeling on a road with her head bowed and both arms closed around a large bundle under the mantle, a long branching antler rising out of it",
+    "setting": "at a crossroads at midnight, a pale ford behind her, under a night sky with a thin moon",
+    "mood": "She has not let go, whatever it was. Thin silver moonlight."
+  },
+  "card/q4-every-seven-years": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "dusk",
+    "subject": "a long line of pale riders in grey cloaks on black, brown and white horses riding slowly past, none of them looking aside",
+    "setting": "along the foot of a round green hill with a dark open door in it, under a violet dusk",
+    "mood": "They pay on time. Cold violet light and no sound."
+  },
+  "card/q4-till-another-day": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a bony white hand laying a small wooden sandglass on its side, the sand still",
+    "setting": "on a dark oak table, close to the low flame of a candle",
+    "mood": "Not today. One small flame and much darkness."
+  },
+  "card/q4-tyrfing": {
+    "shot": "below",
+    "who": "one",
+    "light": "storm",
+    "subject": "a tall figure in a dark red cloak and a closed iron helmet raising one long straight sword of dark grey steel high above the head, thin smoke rising from the blade",
+    "setting": "on a rocky shore, seen from the ground, under a black storm sky with a strip of orange at the horizon",
+    "mood": "The arm would like to stop. Orange light from below."
+  },
+  "card/q4-between-life-and-death": {
+    "shot": "back",
+    "who": "one",
+    "light": "fire",
+    "subject": "a woman in a grey cloak standing upright with her arms at her sides before a round grave mound with an open stone door, low flames burning on the grass all around it",
+    "setting": "on a dark shore at night, the sea black behind the mound",
+    "mood": "She stood there until it was over. Red firelight, deep shadow."
+  },
+  "card/q4-both-edges": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a long straight sword of dark steel standing upright in the snow, green drops running down both of its edges, the snow around the point stained and melted",
+    "setting": "on a white winter field with a line of black firs far off, under a pale yellow sky",
+    "mood": "Nobody has touched it since. White snow, green poison."
+  },
+  "card/q4-half-a-ring": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "an old man's open palm with one half of a broken plain gold ring lying in it",
+    "setting": "before the worn front of a clean green wool coat, in the daylight of a small window",
+    "mood": "The other half is safe somewhere. Soft daylight on gold."
+  },
+  "card/q4-two-souls": {
+    "shot": "deed",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a tall man in a long grass-green coat striding away over the crest of a bare hill, holding up an empty red gown by the neck in each hand, the cloth hanging limp",
+    "setting": "on a brown heath with one dead oak, under a deep orange sky",
+    "mood": "He came for one, and he is in a good mood. Long low light, long shadows."
+  },
+  "card/q4-fear-not": {
+    "shot": "pair",
+    "who": "two",
+    "light": "fog",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, standing with her arms spread wide, and a man in a brown cloak crouching far behind her",
+    "setting": "on a churchyard path in thick grey fog, a crooked wooden cross at one side",
+    "mood": "She is not strong, and she does not move. Pale even light."
+  },
+  "card/q4-friend-at-need": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, stepping forward and swinging a wooden crutch in a wide arc with both arms",
+    "setting": "on a muddy road between bare hedges, under a low yellow-grey sky",
+    "mood": "Nobody expected it from her. Flat light, wet ground."
+  },
+  "card/q4-now-i-can-walk": {
+    "shot": "back",
+    "who": "one",
+    "light": "dawn",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, walking upright away down a road, a wooden crutch left leaning on a wooden fence behind her",
+    "setting": "between wet green fields, towards a wide pink dawn sky",
+    "mood": "She has not walked for years. First light in front of her."
+  },
+  "card/q4-whole-and-sound": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, holding a steaming wooden bowl at her chest with both hands and looking down at it",
+    "setting": "in a low whitewashed sickroom with a made bed behind her, daylight from a small window",
+    "mood": "It is hot, and it is for you. Gentle white daylight."
+  },
+  "card/q4-reckoning-clear": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, closing a thick smooth red book on her knees with one flat hand",
+    "setting": "on a stool beside a low hearth, the wall dark behind her",
+    "mood": "There is nothing more to add. Warm light from the embers."
+  },
+  "card/q4-bide-with-thee": {
+    "shot": "below",
+    "who": "one",
+    "light": "dusk",
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, kneeling at the edge of an open grave and reaching one arm down, seen from inside the grave",
+    "setting": "with dark earth on both sides and a deep violet evening sky above her",
+    "mood": "She was the only one who came this far. Last violet light."
+  },
+  "follower/q4-jelva": {
+    "subject": "a young woman of twenty with a round face, narrow brown eyes and a white kerchief over dark plaited hair, in a grey wool dress and a red apron, a wicker basket with one round loaf held at her chest, looking aside",
+    "setting": "before a green hillside with heaps of fallen grey stones, under a bright windy sky",
+    "mood": "She laughs less than she did. Clear light from the right."
+  },
+  "follower/q4-corrin": {
+    "subject": "a lean young man with a long narrow face, pale hair and grey eyes, in a torn grey tunic under a green mantle that is too large for him, one bare hand holding the mantle shut at his chest, looking past us",
+    "setting": "before bare willows dim in white fog, in a cold blue morning",
+    "mood": "He is trying to remember all of your names. Pale light, soft fog."
+  },
+  "follower/q4-good-deeds": {
+    "subject": "an old woman with a thin worn face and short white hair under a grey hood, in an undyed linen gown patched at both sleeves, a thick smooth red book held against her chest with both arms, looking calmly at us",
+    "setting": "before a small churchyard with crooked wooden crosses at dawn, under a pale yellow sky",
+    "mood": "She does not ask for anything. Quiet early light."
+  }
+}

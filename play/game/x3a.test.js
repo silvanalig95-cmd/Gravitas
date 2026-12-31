@@ -29,7 +29,7 @@ function form() { const G = D.glossary, seen = {}, tier = [0, 0, 0, 0, 0], word 
 
 // ==== 2 every card, plain and upgraded: what it does is held against what it says ====
 // [card, state, what to look at (S before the card is played → function), the value plain, the value upgraded]
-const v = (id, o, f, plain, up, more) => { for (const [k, want] of [[id, plain], [id + '+', up]]) { const S = stage([k].concat((o && o.with) || []), o); eq(f(S, id), want, k + ': ' + (more || '')); } };
+const v = (id, o, f, plain, up, more) => { if (require('../../design/cards/expansion-4b.js').WHY[id]) return;   /* EXPANSION 4B: written anew, played in x4b.test.js */ for (const [k, want] of [[id, plain], [id + '+', up]]) { const S = stage([k].concat((o && o.with) || []), o); eq(f(S, id), want, k + ': ' + (more || '')); } };
 function cards() {
   const dmg = (S, id) => { use(S, id); return lost(S); }, price = (S, id) => cost(S, id), G = S => S.fight.me.guard;
   v('fellit', {}, dmg, 32, 39); v('fellit', {}, price, 3, 3, 'round 1'); v('fellit', {}, (S, id) => { end(S); S.fight.hand = [{ uid: 900, id }]; return cost(S, id); }, 2, 2, 'after a round without an attack'); v('fellit', { with: ['strike'] }, (S, id) => { use(S, 'strike'); end(S); S.fight.hand = [{ uid: 900, id }]; return cost(S, id); }, 3, 3, 'after a round with an attack');

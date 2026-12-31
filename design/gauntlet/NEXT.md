@@ -178,4 +178,4 @@ The next step still comes by itself. What the designer likes is a choice of two 
 - *I divide, you choose*: from the third stretch on you see what the other one wants.
 - *The lord makes ready*: the lord begins with 15% less Health, so that three preparations, all carried out, are about what a lord is today, and undoing them is a gain.
 - *Six on the table*: under each card stands what it does in the lord's hand. Without that line nobody could tell which card would hurt.
-- *What the enemy showed you* does not hand over the card of the enemy, which has no words and no price for you, but the card of yours that does most nearly the same.
+- *What the enemy showed you* did not hand over the card of the enemy, which has no words and no price for you, but the card of yours that does most nearly the same. In play the pair could not be understood, so it is out.

@@ -136,14 +136,14 @@ The rule stands under the name of the stretch, on the sheet that begins it, and 
 you let go heals you by 8, every other win pays 2 coin less. *The Early*: 2 more cards in round 1, 1 less in round 2. *The Dreaded*: every enemy starts with 3 Fear and 4 Guard. *The Close Fist*: prices a quarter
 lower, 1 coin less for a win. *Twice Buried*: once in a stretch what would kill you leaves you with 1 Health, and your maximum Health falls by 4, once.
 
-### Three more ways to win a card
+### Two more ways to win a card
 
 Beside 1 of 3 cards, three sets, and three piles, with a weight of .9 each. No special way comes twice in a row.
 
 - **The dear card.** 1 card, a rarity better than you could expect, with a price you see: a Guilt, a Doubt, 4 or 5 maximum Health, or 2 cards of your own.
 - **Six on the table** (from stretch 2). You take 1 card, then the lord takes 1, until each has 2. Under each card stands what it does in the lord's hand. The lord takes the one that would hurt you most, and plays the two
   against you in the last fight, one of them every third round. The second card you take is a debt, as with sets.
-- **What the enemy showed you** (from stretch 2). For up to 3 cards the enemy played in this fight, the card of yours that does most nearly the same. The longer the fight, the more there is to choose from.
+- *What the enemy showed you* was built and taken out again: it laid a card of yours beside a card of the enemy that did nearly the same, and nobody could see what the two had to do with each other.
 
 ### Other kinds of pay, 7
 
@@ -225,7 +225,7 @@ Coin always, and then one of these, drawn for each fight when the stretch is dea
 ### The draft (`draft.js`, `data/kin.js`)
 
 - **Every school.** An offer draws from your own schools (1 each), the common cards (.6), and every other school (.12 before you hold a card of it, rising to 1 with the third card). At the start of a run about half of what is offered is of your own schools, 1 in 8 common, and a good third of others. So the
-  offers follow what you take. A card of two schools comes only if both are yours, or stand in your deck with 2 cards each.
+  offers follow what you take. A card of two schools comes most often if both are yours, or stand in your deck with 2 cards each, and now and then if one of them is yours.
 - **A card that needs something does not come alone.** `data/kin.js` names 21 things a deck can rest on (Bleed, Hex, Companions, Heavy cards, Litany, Oaths, Rites, and so on), which cards
   bring each of them, and which are worth nothing without it. Such a card of another school is offered alone only once your deck brings enough of what it needs. `node play/game/data/check-kin.js`
   checks that every card has been looked at; a new card is added there.
@@ -306,12 +306,37 @@ Health does not come back by itself.
 | **The Hangman** | He is paid by the head as well. He would rather you did this one. | slay, lord, penance | remove, coin |
 | **The Bell-Ringer** | When she rings, they come. She means to ring once more and go home. | hold, whole, crowd | heal, remove |
 
+<!-- EXPANSION 4F begin -->
+## THE RUN
+
+What lasts a whole run. The rules are in `play/game/x4f.js` (numbers: `RULES` at its top), the lists in `play/game/data/x4f.js`, the cards in
+`design/cards/expansion-4f.js`, the sheets in `play/game/ui/x4f-view.js` and `.css`, the checks in `play/game/x4f.test.js`. Everything drawn by chance
+is drawn from the seed of the run. A run saved before this part existed goes on without it.
+
+- **The rival.** One of nine for the whole run, met once or twice in place of an ordinary fight, and once as the lord of stretch 4 or 5. Sets out
+  with 1 card of a theme, has 1 more with each stretch, and takes 1 of the cards you leave in each stretch, after a wish of their own (told when you
+  hover over the rival). The cards stand in the rounds of the enemy's own plan. First meeting: over when the rival has a quarter of all Health left. Second:
+  the rival breaks at a quarter too, and can be slain. As a lord the rival does not break. Winning pays 1 of 3 cards out of that deck, upgraded at the end.
+- **Those who come back.** An enemy who broke may come back in a later stretch by name, 1 level higher, with the coin of the last fight and one
+  thing learned (Guard, not to break, or a card of yours). One you let go comes as an enemy or as a friend: a warning, a card, or a companion for the fight with the lord.
+- **The Year.** One of eight rules for the whole run, told on the first sheet. It turns into another when stretch 4 begins.
+- **The beginning.** Before the first step, 1 of 3: each puts 3 cards of one theme in the place of 3 Strikes and Guards. The first is of a school of your own.
+- **Things to carry.** In place of an ordinary fight, from stretch 2 on: 2 of 6 loads, of which you may take 1. It lies in the deck and pays after the next lord, or after the second.
+- **The bargain.** After about a third of the lords, 2 of 6. Its price is written beside it, and falls once. One at a time.
+- **Hardships.** From stretch 5 on 1 with each stretch, at most 3 at a time. Each names the deed that lifts it.
+- **Cards that are not finished.** 7 of them. After so many plays each becomes another card. An offer holds one now and then.
+- **The bet.** Before about half of the lords while the rival lives: the rival tells how the fight with the last lord went, you name what is counted.
+- **The one who came before.** The last character who died here after the first stretch, with the deck of that day, once, in place of an ordinary fight.
+
+No two of ten runs in a row have the same rival and the same Year. What takes a place inside a stretch (those who come back, the things to carry, the one who came before) is an entry of `GAUNTLET_EXTRAS`, and a stretch has at most one of those. The rival is no entry of that list: `placeRival` in `x4f.js` puts the rival beside it, in place of an ordinary fight that nothing else has taken.
+<!-- EXPANSION 4F end -->
+
 ## Not built yet
 
 What belongs to a whole run (parts 4 and 5 of `NEXT.md`), unless it is told elsewhere in this file.
 
 The nine rivals of the map (`design/world/living/WANDERERS.md`) may stand here as gatekeepers. Approved on 30 December, to be built once the designer has
-judged the mode as it is, so that one thing changes at a time.
+judged the mode as it is, so that one thing changes at a time. <!-- EXPANSION 4F --> Built with THE RUN, above: each of them can be the rival of a run.
 
 ## The end
 

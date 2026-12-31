@@ -1451,6 +1451,12 @@ EVENTS.push(...(typeof require === 'function' ? require('./x3a.js') : root.X3aDa
 // ==== EXPANSION 3C begin ====
 { const X3 = typeof require === 'function' ? require('./x3c.js') : root.X3c; if (X3) EVENTS.push(...X3.EVENTS); }   // The Old Things: ten events
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4B begin ====
+{ const X4 = typeof require === 'function' ? require('./x4b.js') : root.X4b; if (X4) EVENTS.push(...X4.EVENTS); }   // the one place where The Loom at Polrethan is found
+// ==== EXPANSION 4B end ====
+// ==== EXPANSION 4c begin ====
+{ const X4 = typeof require === 'function' ? require('./x4c.js') : root.X4cData; if (X4) EVENTS.push(...X4.EVENTS); }   // The Drowned Shore: ten events
+// ==== EXPANSION 4c end ====
 const api = { EVENTS, TERMS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameEvents = api;
 })(typeof self !== 'undefined' ? self : this);

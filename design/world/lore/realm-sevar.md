@@ -232,6 +232,6 @@ New, for whoever needs somebody in this country. `[true]`
 
 ## Names to use
 
-*Persons, all free:* men Hendel, Ennel, Kervan, Sunnard; women Morla, Besna, Lursa, Vensa, Hadra, Estla, Ruska. For more, the eastern sound in `NAMES.md`. *Clerks* are known by office: the Clerk of the Green Cloth, the Clerk of Damp. *Inns:* the Fourth Man at Tolmar, the Dry Cellar at Dorvel, the Two Heads at Lucor. *Ships:* the Widow’s Dowry `[known]`, the Second Son, the Nelra.
+*Persons, all free:* men Hendel, Ennel; women Morla, Besna, Lursa, Vensa, Hadra, Estla, Ruska. For more, the eastern sound in `NAMES.md`. *Clerks* are known by office: the Clerk of the Green Cloth, the Clerk of Damp. *Inns:* the Fourth Man at Tolmar, the Dry Cellar at Dorvel, the Two Heads at Lucor. *Ships:* the Widow’s Dowry `[known]`, the Second Son, the Nelra.
 
 Pattern: England under Edward II; the tax farmers of old France; the rolls of the English exchequer; the wedding of the sea at Venice.

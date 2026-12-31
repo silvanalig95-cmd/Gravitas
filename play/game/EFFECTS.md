@@ -210,7 +210,7 @@ The cards of `design/cards/expansion-2.js` (why each exists: `design/cards/next/
 | Blessed: `['bless', what, n]` | `what`: `choose`, `this`, `left` (the leftmost card), `hand`, `handGuard`. An attack card deals 3 more with its first attack for each blessing, any other card gives 3 Guard when played (`RULES.blessed`). It stays on that copy until the fight ends (`c.blest`) |
 | Trap: `trap: { on, fx, back }` | The card stays in play until the enemy plays what it waits for, and `fx` happens before that card takes effect. `on`: `attack`, `notAttack`, `second` (the second card of the round), `{ hits: n }` (an attack of n or more). `back`: it returns to the hand and does not go to the discard pile |
 | Pledge: `['pledge', what, n, fx]` | A promise about next round: `noAttack`, `noGuard`, `maxCards` (n). Kept: `fx` happens when you end that round. A card that breaks it costs 3 Health at once (`RULES.pledge`), and the Pledge is gone. The Oath is not broken by it |
-| `schools: [a, b]` | A card of two schools: offered only to a character who has both open, with weight 3 |
+| `schools: [a, b]` | A card of two schools: offered with weight 3 to a character who has both open, and with weight 0.8 to one who has only one of them (a card that does nothing without the other school only once the deck brings what it needs, `data/kin.js`) |
 | `token: true` | Never offered, only made by other cards (the Recruit) |
 | `onRite: fx` | On an Ally: happens when your Rite leaves the field |
 | `firm: true` | On a Rite: it is not broken by the Health you lose |
@@ -249,7 +249,7 @@ The enemy's cards use `['shakeOff']` (half of the Hex and the Bleed on the enemy
 <!-- EXPANSION 3O begin -->
 ### Added for the Ordeals
 
-Questions `poor`: you have less than 10 coin; `alone`: nobody follows you (a companion of an Ordeal does not count as a follower). Fight terms: `openDraw` (so many more cards in your hand when the fight begins), `friend` (somebody at your side with cards of their own: `{ id, name, of, l, plays, learns, rest }`; see `MAP.md`, "The Ordeal").
+Questions `poor`: you have less than 10 coin; `alone`: nobody follows you (a companion of an Ordeal does not count as a follower). Fight terms: `openDraw` (so many more cards in your hand when the fight begins), `friend` (somebody at your side with cards of their own: `{ id, name, of, l, plays, learns, rest }`; see `MAP.md`, "The Ordeal"). An Ordeal may also turn a fight around with `leaveAfter`: whoever you hold must live that long, or must be beaten before (`data/stories/README.md`, `hold` and `late`).
 <!-- EXPANSION 3O end -->
 
 ### What the page is told
@@ -444,3 +444,76 @@ to any fight, and hold for both sides unless it says otherwise.
 `run.js` asks `Run.ALSO` for what other files add: `fx` (an effect), `words` (what stands on an option for it), `fits` (which cards a sheet of your deck offers for its `why`), `sheets` (how a kind of sheet is answered), `stakes` (the coin of a win, at
 the end of the reckoning), `draw` (which cards are offered), `wake`.
 <!-- EXPANSION 4E end -->
+
+<!-- EXPANSION 4B begin -->
+## Expansion 4, part B: cards of two schools, cards without a school
+
+The cards of `design/cards/expansion-4b.js`. The rules live in one block of `fight.js` headed `EXPANSION 4B`. `x4b.test.js` plays every card in both forms.
+
+| Field of a card | Does |
+|---|---|
+| `pays: true` | On an Ally: while it stands, the Health your own cards cost you (`['pay', n]`) is lost by the Ally. It falls at 0, and what it could not pay is not charged. Such Health does not count in `ownBlood` |
+| `lasts: { gone: fx, goneMost: n }` | Happens each time a card of yours is set aside while this card is in play, n times a round at most. A card marked Once in a fight and a Recruit are set aside when they are played |
+
+| Effect | Does |
+|---|---|
+| `['power', 'philene', 1]` | For the fight: the first Litany card you play each round makes your Rite do at once what it does each round |
+| `['power', 'lastWinter', n]` | Your cards cost n Effort less, and each card you play is set aside (a Rite, an Ally or a Lasting card once it leaves the field). When a round begins with fewer than 5 cards in the draw pile and the discard pile together, these cards return to the discard pile, and the effect ends |
+| `['power', 'halvel', 1]` | For the fight: the first card you play each round that costs you 2 Effort or more takes effect twice. What counts is what you pay, not what is printed |
+
+New counter: `ownBlood`, the Health your own cards have cost you in this fight.
+<!-- EXPANSION 4B end -->
+
+<!-- EXPANSION 4F begin -->
+## The run of the Gauntlet (expansion 4, part F)
+
+The cards are in `design/cards/expansion-4f.js`, the rules of the run in `x4f.js` (`design/gauntlet/GAUNTLET.md`, THE RUN). What the fight itself has to know lives in one block of `fight.js` headed `EXPANSION 4F`. All of it are terms of the fight.
+
+| Term | What it does |
+|---|---|
+| `plan` `{ id, script }` | In this fight the enemy of that id follows this plan |
+| `quits` | The fight is over the moment the enemy breaks: the enemy gets away |
+| `breaksBy` n | The enemy breaks at this part of its Health, where its own point is lower |
+| `early` `{ effort, draw }` | So much more in round 1 |
+| `late` `{ from, pace }` | From that round on the enemy plays so many more cards each round |
+| `linger` n | Up to n Guard stay on both sides when a round ends |
+| `firstLess` n | Your first attack each round deals n less damage |
+| `firstDraw` n | So many cards more (or fewer) in round 1 |
+| `rush` `{ to, pace }` | The enemy plays so many more cards each round, up to that round |
+| `myHex` n | You start the fight with n Hex on you |
+
+A card with `turnsInto` `{ to, n }` is not finished: after n plays in a run it becomes the other card. `r4m_<id>` is a card of yours in the hand of a rival, where it has no enemy wording (`foeText`) of its own.
+<!-- EXPANSION 4F end -->
+
+<!-- EXPANSION 4c begin -->
+## Expansion 4, The Drowned Shore
+
+The enemies of `design/cards/expansion-4c.js` and the gear of `data/x4c.js`. The rules live in one block of `fight.js` headed `EXPANSION 4c`. `x4c.test.js` tries the rule of every enemy and every new effect.
+
+| Field of an enemy | Does |
+|---|---|
+| `lure: { find }` | In a round in which it shows two attacks or more, one of them is false (`k.lure`). Once it has lost `find` Health in the round (`foe.lureAt`), the false one is shown (`k.falseLight`) and is not played. Until then every forecast counts it as an attack |
+| `nets: { stay, each, most }` | At the end of each round the card with the highest cost in your hand goes into the net (`fight.net`) for `stay` rounds, then it comes back into your hand for 0 Effort. Each of its attacks deals `each` more damage for each card in the net. No Burden is caught |
+| `deep: { into, out }` | In a round in which you have played an attack card you are in the water: its attacks deal `into` more damage. In a round without one they deal `out` less |
+| `folk: { start, come, most }` | So many villagers are there (`fight.folk`), and `come` more each round. Each of its attacks deals 1 more damage for each. Each hit of yours that takes Health sends 1 away |
+| `breath: { full, back, hurt }` | Each card you play uses 1 breath (`fight.breath`); `back` comes back each round. Without breath each card costs you `hurt` Health |
+| `rope: { need, bite }` | At the end of each round the rope goes 1 step to the side with more Guard left (`fight.rope`, above 0 to them). `need` steps to them: you lose `bite` Health and draw 1 card fewer. `need` steps to you: they lose `bite` Health and play 1 card only in the next round |
+| `rolls: { per, most }` | Each of its attacks deals 1 more damage for each `per` Health it has lost this round |
+| `stakes: { c3, c2, c1, each, from, every }`, `odd: 'stakes'` | It can lose `c3` Health a round while three stakes are in, then `c2`, then `c1`, then there is no limit. Once a round you may pull one out (`offer`, `pickOffer(S, 'pull')`); from round `from` on one comes out by itself every `every` rounds. Each of its attacks deals `each` more damage for each stake that is out |
+| `wall: { wall, water }` | What Guard blocks, on either side, is taken off the wall (`fight.wall`). At the end of a round in which it stands at 0 both sides lose `water` Health, less the Guard they have left, and the wall is whole again |
+| `tide: { by, from, more }` | In odd rounds every attack, yours and its own, deals `by` less damage, in even rounds `by` more. From round `from` on `more` is added to `by` |
+
+| Effect | Does |
+|---|---|
+| `['falseOne']` | 1 attack of the enemy, chosen at random, is not played this round |
+| `['haul', n]` | You choose a card in your draw pile. In n rounds it comes into your hand and costs 0 Effort in that round (`fight.haul`) |
+| `['bothEdge', n]` | Until the round ends every attack deals n more damage, yours and the enemy's |
+| `['breach']` | Both sides lose all their Guard. `breached` counts how much that was |
+| `['foeStronger', n]` | The enemy's attacks deal n more damage for the rest of the fight |
+| `['power', 'stake', n]` `['power', 'ebbflood', n]` | For the fight: n more Effort each round; in even rounds your attacks deal n more damage, in odd rounds your Guard cards give n more Guard |
+| `['lureMore', n]` `['netMore', n]` `['folkMore', n]` `['breathTake', n]` `['mendWall', n]` `['tideMore', n]` | What the enemies above do to their own rule |
+
+Counts: `netted`, `folk`, `breathGone`, `tookCoin`, `guardOver` (how much more Guard you have), `lostThisRound` (Health the enemy has lost this round), `breached`. Questions: `inWater`, `noBreath`, `ropeTheirs`, `loose` (2 stakes out or more; also in plans), `wallLow`, `flood` (an even round), `guardAhead`, `drawNotEmpty`.
+
+Gear reads these keys of `kit`: `flood` and `ebb` (your attacks in even and in odd rounds), `dry` (so much Guard stays when a round begins), `tines` (each hit of an attack that hits more than once), `trap` (Guard for each card left in your hand), `leak` (Health lost for each card left in your hand), `gate` (every third round: so much Effort, and 2 cards).
+<!-- EXPANSION 4c end -->
