@@ -64,20 +64,74 @@ function Size-Of([double]$Bytes) {
 
 # ---------------------------------------------------------------- where ComfyUI lies
 
+# Whether this Python has torch, and so is the one ComfyUI works with, and whether it has pip.
+$Script:Probed = @{}
+function Probe([string]$Exe) {
+    if ($Script:Probed.ContainsKey($Exe)) { return $Script:Probed[$Exe] }
+    $answer = New-Object PSObject -Property @{ there = $false; pip = $false }
+    $ErrorActionPreference = 'Continue'
+    try { foreach ($line in @(& $Exe -s (Join-Path $Here 'look.py') torch 2>&1 | ForEach-Object { "$_" })) { if ($line.StartsWith('FOUND ')) { $answer = $line.Substring(6) | ConvertFrom-Json } } } catch { }
+    $Script:Probed[$Exe] = $answer
+    return $answer
+}
+
+# Every Python (or program named $Name) in these folders and a few levels below them. Folders that only hold packages, models, or pictures are left out.
+function Find-Below([string[]]$Tops, [string]$Name) {
+    $skip = @('site-packages', 'lib', 'libs', 'dlls', 'include', 'models', 'custom_nodes', 'node_modules', 'input', 'output', 'temp', 'user', 'web', 'web_extensions', '.git', 'comfy', 'comfy_extras', 'cache', 'tcl', 'doc', 'share')
+    $out = @(); $level = @($Tops | Where-Object { $_ -and (Test-Path -LiteralPath $_) }); $n = 0
+    for ($deep = 0; $deep -lt 6 -and $level.Count -and $n -lt 4000; $deep++) {
+        $next = @()
+        foreach ($d in $level) {
+            $n++
+            $full = Join-Path $d $Name
+            if (Test-Path -LiteralPath $full -PathType Leaf) { $out += [System.IO.Path]::GetFullPath($full) }
+            try { $next += @(Get-ChildItem -LiteralPath $d -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $skip -notcontains $_.Name.ToLowerInvariant() } | ForEach-Object { $_.FullName }) } catch { }
+        }
+        $level = $next
+    }
+    # one in a virtual environment (Scripts) comes before the bare one it was made from
+    return @(@($out | Where-Object { $_ -match '[\\/]Scripts[\\/]' }) + @($out | Where-Object { $_ -notmatch '[\\/]Scripts[\\/]' }))
+}
+
+# Where the programs of the ComfyUI in $Folder may lie: around it, and where Comfy Desktop keeps what is its own.
+function Around([string]$Folder) {
+    $tops = @($Folder); $up = Split-Path -Parent $Folder
+    if ($up -and (Split-Path -Parent $up)) { $tops += $up }
+    foreach ($base in @($env:LOCALAPPDATA, $env:APPDATA, $env:USERPROFILE)) {
+        if (-not $base -or -not (Test-Path -LiteralPath $base)) { continue }
+        $tops += @(Get-ChildItem -LiteralPath $base -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(Comfy|@comfyorg)' } | ForEach-Object { $_.FullName })
+    }
+    return @($tops | Select-Object -Unique)
+}
+
+# The Python of the ComfyUI in $Folder: the first that has torch. A program started from a virtual environment shows itself as two, itself and the bare Python
+# it was made from, so the one that seems to run ComfyUI is asked like all others.
+function Choose-Python([string[]]$First, [string]$Folder) {
+    $known = @($First | Where-Object { $_ })
+    foreach ($p in @('.venv/Scripts/python.exe', 'venv/Scripts/python.exe', '../python_embeded/python.exe', '../.venv/Scripts/python.exe', '../venv/Scripts/python.exe')) { $known += [System.IO.Path]::GetFullPath((Join-Path $Folder $p)) }
+    $some = ''
+    foreach ($exe in @($known | Select-Object -Unique)) {
+        if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { continue }
+        if (-not $some) { $some = $exe }
+        if ((Probe $exe).there) { return $exe }
+    }
+    foreach ($exe in (Find-Below (Around $Folder) 'python.exe')) {
+        if (-not $some) { $some = $exe }
+        if ((Probe $exe).there) { return $exe }
+    }
+    return $some
+}
+
 # A folder of ComfyUI: "root" holds custom_nodes and models, "code" holds main.py, "python" is the program that runs it.
-function Look-At([string]$Root, [string]$Code, [string]$Python) {
+function Look-At([string]$Root, [string]$Code, [string[]]$Python) {
     if (-not $Root) { return $null }
     foreach ($try in @($Root, (Join-Path $Root 'ComfyUI'))) {
         if (-not (Test-Path -LiteralPath (Join-Path $try 'custom_nodes'))) { continue }
         $own = $Code
         if (-not $own -and (Test-Path -LiteralPath (Join-Path $try 'main.py'))) { $own = $try }
-        $exe = $Python
-        if (-not $exe) {
-            foreach ($p in @('../python_embeded/python.exe', '.venv/Scripts/python.exe', 'venv/Scripts/python.exe', '../venv/Scripts/python.exe', '../.venv/Scripts/python.exe')) {
-                $full = [System.IO.Path]::GetFullPath((Join-Path $try $p))
-                if (Test-Path -LiteralPath $full) { $exe = $full; break }
-            }
-        }
+        $near = $try
+        if ($own) { $near = $own }
+        $exe = Choose-Python $Python $near
         return (New-Object PSObject -Property @{ root = (Resolve-Path -LiteralPath $try).ProviderPath; code = $own; python = $exe })
     }
     return $null
@@ -100,14 +154,19 @@ function Find-Running {
         if ($main -and (Test-Path -LiteralPath $main)) { $code = Split-Path -Parent $main }
         $root = $base
         if (-not $root) { $root = $code }
-        $found = Look-At $root $code $exe
+        # the program as it was called, its file, and the one that started it
+        $names = @()
+        if ($line -match '^\s*"([^"]+\.exe)"') { $names += $Matches[1] } elseif ($line -match '^\s*(\S+\.exe)') { $names += $Matches[1] }
+        foreach ($q in $all) { if ($q.ProcessId -eq $p.ParentProcessId -or $q.ParentProcessId -eq $p.ProcessId) { $names += "$($q.ExecutablePath)" } }
+        $names += $exe
+        $found = Look-At $root $code @($names | Where-Object { $_ -and [System.IO.Path]::IsPathRooted($_) })
         if ($found) { return $found }
     }
     return $null
 }
 
 function Find-Comfy {
-    if ($Comfy) { return (Look-At $Comfy '' '') }
+    if ($Comfy) { return (Look-At $Comfy '' @()) }
     $found = Find-Running
     if ($found) { return $found }
     $places = @()
@@ -122,7 +181,7 @@ function Find-Comfy {
     if ($env:USERPROFILE) { foreach ($n in @('', 'Documents', 'Desktop', 'Downloads', 'AI')) { $tops += (Join-Path $env:USERPROFILE $n) } }
     foreach ($t in $tops) { if (Test-Path -LiteralPath $t) { try { $places += @(Get-ChildItem -LiteralPath $t -Directory -Filter 'ComfyUI*' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }) } catch { } } }
     foreach ($place in $places) {
-        $found = Look-At $place '' ''
+        $found = Look-At $place '' @()
         if ($found) { return $found }
     }
     return $null
@@ -135,7 +194,7 @@ function Ask-Comfy {
     while ($true) {
         $path = Ask ' Folder' ''
         if (-not $path) { return $null }
-        $found = Look-At $path '' ''
+        $found = Look-At $path '' @()
         if ($found) {
             if (-not (Test-Path -LiteralPath $Own)) { New-Item -ItemType Directory -Force -Path $Own | Out-Null }
             [System.IO.File]::WriteAllText((Join-Path $Own 'comfyui.txt'), $found.root, $Utf8)
@@ -189,7 +248,8 @@ function Show-State($C, $S) {
     Say ' -----------------------------------' 'Cyan'
     Say "  ComfyUI         $($C.root)"
     if (-not $C.python) { Bad 'Its Python      not found. Start ComfyUI, then run this again: the running one is found by itself.' }
-    elseif ($S.python.fault) { Bad "Its Python      does not work: $($S.python.fault)" }
+    elseif ($S.python.fault) { Bad "Its Python      does not work: $($S.python.fault)"; Bad "                $($C.python)" }
+    else { Say "  Its Python      $($C.python)" }
     if ($S.python -and $S.python.card) {
         $gb = [double]$S.python.memory / 1GB
         $line = ('Graphics card   {0}, {1:0} GB of memory' -f $S.python.card, $gb)
@@ -254,7 +314,20 @@ function Install-Packages($C, $Found) {
     if (-not $missing.Count) { return $true }
     $keep = Join-Path ([System.IO.Path]::GetTempPath()) 'gravitas-voices-keep.txt'
     [System.IO.File]::WriteAllText($keep, ((@($Found.frozen) -join "`n") + "`n"), $Utf8)
+    $tool = $C.python
     $pip = @('-s', '-m', 'pip', 'install', '--disable-pip-version-check', '--no-warn-script-location')
+    if (-not (Probe $C.python).pip) {
+        # Comfy Desktop installs with uv and may leave pip out
+        $uv = @(Find-Below (Around $C.code) 'uv.exe') | Select-Object -First 1
+        if (-not $uv) { $known = Get-Command uv -ErrorAction SilentlyContinue; if ($known) { $uv = $known.Source } }
+        if ($uv) { $tool = $uv; $pip = @('pip', 'install', '--python', $C.python) }
+        else {
+            Say '  This Python has no pip. It is put there first.'
+            $ErrorActionPreference = 'Continue'
+            & $C.python -s -m ensurepip --upgrade | Out-Host
+            if ($LASTEXITCODE -ne 0) { return $false }
+        }
+    }
     $ErrorActionPreference = 'Continue'
     if ($missing -contains 'torchaudio') {
         # it belongs to the torch that is there: from 2.11 on one version fits all later ones, before that it has the same number and comes from the same place
@@ -268,19 +341,29 @@ function Install-Packages($C, $Found) {
             }
         }
         else { Bad 'The torch of this ComfyUI has no version that can be read.'; return $false }
-        & $C.python @pip --no-deps @words | Out-Host
+        & $tool @pip --no-deps @words | Out-Host
         if ($LASTEXITCODE -ne 0) { return $false }
         $missing = @($missing | Where-Object { $_ -ne 'torchaudio' })
     }
     if ($missing.Count) {
-        & $C.python @pip --constraint $keep @missing | Out-Host
+        & $tool @pip --constraint $keep @missing | Out-Host
         if ($LASTEXITCODE -ne 0) { return $false }
     }
     return $true
 }
 
 function Set-Up($C, $S) {
-    if (-not $C.python -or $S.python.fault) { Say ''; Bad 'Nothing was changed: without the Python of ComfyUI it cannot be done.'; return $false }
+    if (-not $C.python -or $S.python.fault) {
+        Say ''
+        Say ' Start ComfyUI, wait until it shows its page, and run this again: then its Python is found by itself.'
+        Say ' Or paste the path of the python.exe that ComfyUI uses (its black window often names it at the top). Enter alone goes back.'
+        $path = Ask ' python.exe' ''
+        if ($path -and (Test-Path -LiteralPath $path -PathType Container)) { $path = Join-Path $path 'python.exe' }
+        if (-not $path -or -not (Test-Path -LiteralPath $path -PathType Leaf) -or -not (Probe $path).there) { Bad 'Nothing was changed: without the Python of ComfyUI it cannot be done.'; if ($path) { Bad 'The one you named has no torch, so ComfyUI does not run with it.' }; return $false }
+        $C.python = $path
+        $S = Get-State $C
+        if ($S.python.fault) { Bad "Nothing was changed: $($S.python.fault)"; return $false }
+    }
     $need = (Sum-Of $S.files) + [double]$Want.spare_gb * 1e9
     if ($S.free -ge 0 -and $S.free -lt $need) { Say ''; Bad "Nothing was changed: $(Size-Of $need) of free space are needed on this drive, and there are $(Size-Of $S.free)."; return $false }
     if ($S.python.memory -and [double]$S.python.memory / 1GB -lt $Want.memory_gb - .3) { if ((Ask-Number ' The graphics card has little memory for this. Go on all the same? 1 yes, 2 no' 2 1 2) -ne 1) { return $false } }
