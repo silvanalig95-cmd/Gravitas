@@ -1,6 +1,7 @@
 // Gravitas: checks data/events.js against the world language in WORLD.md, and then against the run engine itself.
 //   node play/game/data/check-events.js               every check
 //   node play/game/data/check-events.js --no-engine   the data alone, without driving it through run.js
+//   node play/game/data/check-events.js --part 1/8     an eighth of what is played through the engine: the whole takes an hour, so run the parts side by side
 // It fails loudly: a list of problems and exit code 1.
 'use strict';
 const path = require('path');
@@ -204,6 +205,9 @@ if (wants.length > 6) err('coverage', `${wants.length} entries carry wants; keep
 
 // ---- the engine: every option of every event is taken once by a character who can, through run.js itself
 let engine = null;
+const PART = ((process.argv[process.argv.indexOf('--part') + 1] || '').match(/^(\d+)\/(\d+)$/) || [0, 1, 1]).slice(1).map(Number);
+if (process.argv.includes('--part') && !(PART[1] > 1 && PART[0] >= 1 && PART[0] <= PART[1])) { console.error('--part wants a number and how many parts there are, as in 1/8'); process.exit(2); }
+const mine = i => i % PART[1] === PART[0] - 1, said = t => { if (PART[1] > 1) console.error(`part ${PART.join('/')}: ${t}, ${Math.round(process.uptime())} s`); };
 if (!process.argv.includes('--no-engine')) engine = enginePass();
 function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s own data (data/index.js)';
   try { X = require('../fight.js'); R = require('../run.js'); sim = require('../sim.js'); try { world = require('./index.js'); } catch (e) { world = require('../test-world.js'); where = 'the stand-in world of test-world.js'; }
@@ -237,17 +241,19 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
         const m = S.me; if (!S.over && !(m.coin >= 0 && m.body > 0 && m.nerve >= 0 && m.deck.length > 0 && ATTR.every(a => m.attr[a] >= 0))) err(at, 'leaves the character in a state that cannot be');
       } catch (x) { err(at, `the engine throws: ${x.message.split('\n')[0]}`); return; } }
     (function picks(fx) { for (const x of fx || []) { if (x[0] === 'pick') take(e, x[1], at + ' > pick'); if (x[0] === 'chance') { picks(x[2]); picks(x[3]); } if (x[0] === 'test') { picks(x[3]); picks(x[4]); } } })(o.fx); }); }
-  for (const e of EVENTS) take(e, e.options, e.id);
-  for (const e of EVENTS) for (const r of e.recalls || []) take(e, r.options, `${e.id} (${r.how} ${r.who})`);   // EXPANSION 3A
+  EVENTS.forEach((e, i) => { if (mine(i)) { seed = 1 + i * 400; take(e, e.options, e.id);   // every event has dice of its own, so the parts find what the whole finds
+    for (const r of e.recalls || []) take(e, r.options, `${e.id} (${r.how} ${r.who})`); } });   // recalls: EXPANSION 3A
+  said('every option taken');
   // a beggar must still have a way through every event: no coin, no Nerve, 1 Body, nothing on the sheet, and sworn to do nothing foul
-  for (const e of PLAYED) { seed++; try { const S = stand(e, e.options, {}, false), m = S.me; m.traits.push('oathbound'); R.refresh(S); m.body = 1; m.nerve = 0; m.coin = 0;
+  for (const [i, e] of PLAYED.entries()) { if (!mine(i)) continue; seed = 100001 + i; try { const S = stand(e, e.options, {}, false), m = S.me; m.traits.push('oathbound'); R.refresh(S); m.body = 1; m.nerve = 0; m.coin = 0;
       const open = e.options.map((o, j) => j).filter(j => !R.lack(S, e.options[j])); if (!open.length) { err(e.id, 'a character with nothing has no option the engine allows'); continue; }
       const calm = open.filter(j => !JSON.stringify(e.options[j].fx).includes('"fight"')); if (!calm.length) continue;      // the only way on is a fight: allowed, and not played at 1 Body
       if (!calm.some(j => { const T = JSON.parse(JSON.stringify(S)); T.modal.options = e.options; R.choose(T, j); const r = rnd(); for (let n = 0; n < 400 && !T.over && T.modal && !T.fight; n++) sim.runStep(T, r, 'plain'); return !T.over; })) err(e.id, 'every way open to a character with nothing kills it');
     } catch (x) { err(e.id, `the engine throws for a character with nothing: ${x.message.split('\n')[0]}`); } }
   // whole runs, so that the events are met as the map deals them
   sim.onMap();
-  for (const h of heroes) for (let i = 1; i <= 6; i++) { try { const o = sim.playRun(i * 13 + 5, h, 'plain', 30000); stat.runs++; stat.moves += o.moves; } catch (x) { err(`run ${i} as ${h}`, `the engine throws: ${x.message.split('\n')[0]}`); } }
+  said('nobody with nothing is stuck');
+  for (const [k, h] of heroes.entries()) for (let i = 1; i <= 6; i++) { if (!mine(k * 6 + i - 1)) continue; try { const o = sim.playRun(i * 13 + 5, h, 'plain', 30000); stat.runs++; stat.moves += o.moves; if (o.stuck) err(`run ${i} as ${h}`, `goes on without end and without a fight, on day ${o.days}`); } catch (x) { err(`run ${i} as ${h}`, `the engine throws: ${x.message.split('\n')[0]}`); } said(`run ${i} as ${h} played`); }
   return { stat, world: where }; }
 
 // ---- report
@@ -270,6 +276,6 @@ if (!CAT) console.log('\nNote: the catalogue was not found, so `from` was not ch
 if (!ART) console.log('Note: art/manifest.json was not found, so `who` and `art` were not checked.');
 if (!engine) console.log('\nThe engine was not asked.');
 else if (engine.skipped) console.log(`\nThe engine could not be loaded, so nothing was driven through it: ${engine.skipped}`);
-else console.log(`\nThrough run.js, in ${engine.world}: ${engine.stat.taken} options taken, ${engine.stat.fights} fights fought, ${engine.stat.died} deaths; ${engine.stat.runs} whole runs on the map, ${engine.stat.moves} moves.`);
+else console.log(`\nThrough run.js, in ${engine.world}: ${engine.stat.taken} options taken, ${engine.stat.fights} fights fought, ${engine.stat.died} deaths; ${engine.stat.runs} whole runs on the map, ${engine.stat.moves} moves.${PART[1] > 1 ? ` Part ${PART.join(' of ')}.` : ''}`);
 if (errors.length) { console.error(`\nFAILED: ${errors.length} problem${errors.length > 1 ? 's' : ''}`); for (const e of errors) console.error('  ' + e); process.exit(1); }
 console.log('\nAll checks passed.');

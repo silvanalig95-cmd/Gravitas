@@ -258,6 +258,7 @@ const hale = S => S.me.body > S.me.max * .8;
 // When a bot makes camp: below this share of its Health, and for as many nights as the chance of an attack before the end stays under `risk` in 100 (1 night at least).
 const CAMPS = { below: .6, risk: 35 };
 // The grade of a land is seen on the map: a bot goes into a Deadly land only while it is hale and enemies have grown by WARY levels at least, so that its deck has grown too.
+// While nothing heals it until it has won a fight (carry.noHeal), the bot does not spare itself, or it would walk about for ever (hurtNow).
 const WARY = 4, hard = (S, id) => { const W = R.world(S), l = W.sites[id].land; return W.lands[l].grade === 3 && l !== W.sites[S.map.at].land && !(hale(S) && R.growth(S) >= WARY); };
 const nightsFor = S => { const L = R.campPlan(S).nights.filter(x => x.chance <= CAMPS.risk); return Math.max(1, L.length); };
 const rate = c => { const K = X.def(c); return K.tier * 2 + (K.type === 'power' ? 1 : 0) + (c.trophy ? 2 : 0) + (K.school === 'common' ? 0 : .5); };
@@ -282,9 +283,10 @@ function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m 
   if (!S.map) throw new Error('Nothing to do: there is no map. Call onMap() before the run is made.');
   if (hurt && !R.visitOff(S) && r() < .4) return R.visit(S); if (m.body < m.max * CAMPS.below && !R.campOff(S) && !S.carry.noHeal) return R.camp(S, nightsFor(S));
   const to = r() < .92 ? toward(S, id => hard(S, id) || (R.know(S, id) >= 2 && R.world(S).sites[id].kind === 'lord' && !hale(S))) : null; return R.travel(S, to != null ? to : one(R.ways(S)).site); }
-function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero), T = tallyNew(), by = {}; let last = null, seen = null;
-  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, land: R.standing(S).land.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
-  for (const t of Object.values(by)) tallyAdd(T, t); return { moves: S.map.moves, days: S.map.day, lords: S.map.lords, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
+function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero), T = tallyNew(), by = {}; let last = null, seen = null, fought = 0, stuck = false;
+  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight) fought = n; else if (n - fought > 4000) { stuck = true; break; }   // stuck: it has met no fight for 4000 steps
+    if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, land: R.standing(S).land.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
+  for (const t of Object.values(by)) tallyAdd(T, t); return { moves: S.map.moves, days: S.map.day, lords: S.map.lords, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, stuck, feel: T, feelBy: by }; }
 
 // ---- expansion 1 (added lines): which cards the bot takes ----
 // The bot takes the rarest card it is shown. That is blind to what a card needs, and many of the expansion's cards need something: a follower, gear, Burdens, cards of one kind.
@@ -369,7 +371,7 @@ const ROAD_TALLY = () => ROAD_SEEN; let ROADS = true, FOLLOW = false; const road
 // `ways(false)`: a bot that passes by all of it. `leads(false)`: one that does not walk to a lead. `drift(true)`: one that never uses a manner and never does anything about a pursuer.
 const WAYS_SEEN = {}; if ('waysHook' in R) R.waysHook = (k, id, n) => { const t = WAYS_SEEN[k] = WAYS_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n) x.by[n] = (x.by[n] || 0) + 1; };
 const WAYS_TALLY = () => WAYS_SEEN; let WAYSON = true, LEADSON = true, DRIFT = false; const waysOn = on => { WAYSON = !!on; }, leadsOn = on => { LEADSON = !!on; }, drift = on => { DRIFT = !!on; }, LEAD_MOVES = 9;
-{ const runStep4 = runStep, toward3 = toward, hurtNow = S => S.me.body < S.me.max * .55, tellHook = (k, id, n) => { if (R.waysHook) R.waysHook(k, id, n); };
+{ const runStep4 = runStep, toward3 = toward, hurtNow = S => S.me.body < S.me.max * .55 && !S.carry.noHeal, tellHook = (k, id, n) => { if (R.waysHook) R.waysHook(k, id, n); };
   // the manner for the way to a place, and why: null for the march
   const manner = (S, to) => { const l = R.manners(S, to), at = id => l.find(m => m.id === id && !m.off), m0 = at('march'), h = R.hunter(S), hurt = hurtNow(S), s = R.world(S).sites[to], f = at('forced'), n = at('night'), c = at('cart'); if (!m0) return at('off') ? ['off', 'far'] : null;
     const E = R.errands(S), day = S.map.day, due = E && E.held.some(e => e.to === to && e.last != null && day + m0.days === e.last + 1); if (due && f) return ['forced', 'errand'];
@@ -398,7 +400,7 @@ const WAYS_TALLY = () => WAYS_SEEN; let WAYSON = true, LEADSON = true, DRIFT = f
 // `realms(false)`: a bot that passes by all of it. `mind(true)`: a bot that sets its mind on the land it stands in after its third site, and does not leave it before it is at peace. `seat('rival')`: one answer always.
 const REALMS_SEEN = {}; if ('realmsHook' in R) R.realmsHook = (k, id, n) => { const t = REALMS_SEEN[k] = REALMS_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0 }; x.n++; if (typeof n === 'number') x.sum += n; };
 const REALMS_TALLY = () => REALMS_SEEN; let REALMSON = true, MIND = false, SEATS = null; const realmsOn = on => { REALMSON = !!on; }, mind = on => { MIND = !!on; }, seat = id => { SEATS = id || null; }, BOUNTY_MOVES = 5;
-{ const runStep5 = runStep, toward4 = toward, hurtNow = S => S.me.body < S.me.max * .55, SET = new WeakMap();
+{ const runStep5 = runStep, toward4 = toward, hurtNow = S => S.me.body < S.me.max * .55 && !S.carry.noHeal, SET = new WeakMap();
   const nearest = (S, ok, most, avoid) => { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at], steps = { [at]: 0 }; for (let i = 0; i < q.length; i++) { const id = q[i]; if (steps[id] > most) break; if (id !== at && ok(id) && !(avoid && avoid(id))) { let x = id; while (from.get(x) !== at) x = from.get(x); return avoid && avoid(x) ? null : x; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } } return null; };
   const camp = (S, id, land) => { const s = R.world(S).sites[id]; return s.land === land && ['fight', 'elite'].includes(s.kind) && !S.map.done[id]; };
   const goal = (S, avoid) => { if (hurtNow(S)) return null; const b = new Set(R.realmActs(S).filter(a => a.kind === 'bounty').map(a => a.site)); if (b.size) { const x = nearest(S, id => b.has(id), BOUNTY_MOVES, avoid); if (x != null) return x; }
@@ -428,7 +430,7 @@ const DEATHS_TALLY = () => DEATHS_SEEN; let DEATHSON = true; const deathsOn = on
 // `works(false)`: a bot that passes by all of it. `sends('never')`, `sends('always')`, `sends('scout')`: nobody, whoever can go each time, or one kind only, each time.
 const WORK_SEEN = {}; if ('workHook' in R) R.workHook = (k, id, n) => { const t = WORK_SEEN[k] = WORK_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (typeof n === 'string') x.by[n] = (x.by[n] || 0) + 1; else if (n && n.risk != null) x.sum += n.risk; };
 const WORK_TALLY = () => WORK_SEEN; let WORKSON = true, SENDS = null; const worksOn = on => { WORKSON = !!on; }, sends = how => { SENDS = !how || how === '1' || how === true ? null : String(how); }, WATCH_FROM = 15, RISK_MOST = 25;
-{ const runStep6 = runStep, toward5 = toward, hurtNow = S => S.me.body < S.me.max * .55, LOOKS = new WeakMap(), once = S => { const k = S.map.at + ':' + S.map.moves; if (LOOKS.get(S) === k) return false; LOOKS.set(S, k); return true; };
+{ const runStep6 = runStep, toward5 = toward, hurtNow = S => S.me.body < S.me.max * .55 && !S.carry.noHeal, LOOKS = new WeakMap(), once = S => { const k = S.map.at + ':' + S.map.moves; if (LOOKS.get(S) === k) return false; LOOKS.set(S, k); return true; };
   const evening = S => { const rows = R.campWork(S), P = R.campPlan(S); let watched = P.risk < WATCH_FROM; for (const r of rows) { const at = id => r.opts.find(o => o.id === id && !o.off), pick = !watched && at('watch') || at('forage') || at('mend') || r.opts.find(o => !o.off && o.id !== 'watch') || at('watch'); if (!pick) continue; if (pick.id === 'watch') watched = true; if (r.on !== pick.id) R.campSet(S, r.who, pick.id); } };
   const worth = (S, o) => { const s = R.world(S).sites[o.site], hurt = hurtNow(S), goes = R.wayTo(S, o.site), far = goes ? goes.days : 0;
     if (o.k === 'carry' || o.k === 'word') return o.good || far > 4 ? .5 : .25; if (o.k === 'delay') { const h = R.hunter(S); return h && h.days <= 4 && S.me.body < S.me.max * .8 ? .7 : 0; } if (o.k === 'ahead') return hurt && far >= 2 && far <= 5 && S.me.coin > 15 ? .5 : 0; if (o.k === 'in') return s.kind === 'lord' && hale(S) && R.growth(S) >= WARY && far >= 1 && far <= 5 ? .7 : 0; if (o.k === 'scout') return hale(S) && o.good ? .12 : 0; return 0; };
