@@ -84828,6 +84828,58 @@
       ],
       "saved": "png"
     },
+    "event/chests-under-the-ice": {
+      "seed": 3059638385,
+      "prompt": "dark_fantasy_illustration A still view of one object in the place where it was left: five iron-bound chests lying open on a river bed under clear green ice, gold coin spilled all round them, and at the edge of the ice a dark hole cut with an axe, on a wide frozen river between snowy banks, in pale winter daylight. The object is seen whole from a few steps away and stands in the middle of the image, with the place open to the left and to the right of it. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge. You could reach it if you did not mind the cold. Green light through thick ice. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "five iron-bound chests lying open on a river bed under clear green ice, gold coin spilled all round them, and at the edge of the ice a dark hole cut with an axe",
+      "setting": "on a wide frozen river between snowy banks, in pale winter daylight",
+      "mood": "You could reach it if you did not mind the cold. Green light through thick ice.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "thing",
+      "for": "event/chests-under-the-ice",
+      "painted": "2026-12-31T15:10:33Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/company-on-the-road": {
       "seed": 2024470662,
       "prompt": "dark_fantasy_illustration A wide view, from a few steps away, of three travellers waiting together, a thin dark-haired boy in a patched tunic too big for him holding up a burning torch, an old pilgrim with white stubble in a broad grey felt hat and one shoe, and a scarred grey-bearded man in a padded jack, his thumb in his sword belt, beside a rough standing stone where an old road runs into dark woods, under a deep blue dusk sky with a low red band. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler. Tired, mismatched, and hoping for company. One torch flame against the blue of evening. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
