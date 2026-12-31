@@ -55,6 +55,8 @@ function check(cast, D) {
     if (!known.has(s.id)) bad.push(`${s.id}: nobody of that name is in the game`);
     const id = s.voiceOf || s.id, said = Object.entries(out[id] || {}).filter(([o]) => !s.voiceOf || o.startsWith('meet/')).flatMap(([, l]) => l), lines = new Set([...said, ...(s.voiceOf ? [] : may[id] || [])]), v = String(s.voice || '');
     if (v) {
+      if (!/\b(wom[ae]n|m[ae]n|boy|girl|child|countrywoman|nobleman|gentleman|Yorkshireman|Englishman)\b/i.test(v.slice(0, 110)) && !['hero/deserter', 'hero/drover'].includes(s.id)) bad.push(`${s.id}: the description does not say at its beginning whether a man, a woman, or a child speaks (the model guesses otherwise)`);
+      if (s.sex != null && !['man', 'woman'].includes(s.sex)) bad.push(`${s.id}: sex is "man" or "woman", or is left out where a clip’s pitch says nothing`);
       const n = count(v); if (n < WORDS.voice[0] || n > WORDS.voice[1]) bad.push(`${s.id}: the description has ${n} words, not ${WORDS.voice.join(' to ')}`);
       const cap = [...v.matchAll(/(?<![.!?]\s|^)(?<=[\s"'(-])[A-Z][\w’'-]*/g)].map(m => m[0].replace(/[’']s$/, '')).filter(w => !PLACES.has(w)); if (cap.length) bad.push(`${s.id}: a name in the description: ${cap.join(', ')} (a place is added to PLACES in this check)`);
       const no = NEVER.exec(v); if (no) bad.push(`${s.id}: the description leans on somebody or something real: "${no[0]}"`);

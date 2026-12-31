@@ -8,7 +8,7 @@ namespace Gravitas.ArtStudio;
 
 /// <summary>
 /// The spoken lines of the game: who speaks, in which voice, what of it is recorded, and which recordings the game uses. ComfyUI makes them with
-/// VoxCPM2 (Voices.Making.cs). A voice is made from a description in words, four clips at a time; the chosen clip is the reference from then on. A
+/// VoxCPM2 (Voices.Making.cs). A voice is made from a description in words, one clip for each speaker; that clip is the reference from then on, until the designer sets another. A
 /// line is made from that clip, a direction (the manner), and its text.
 /// The files are the truth here as well:
 /// <code>
@@ -34,7 +34,7 @@ public sealed partial class Voices : IAsyncDisposable
         public double Seconds { get; } = WordsIn(Text) * .4 + .5;
     }
 
-    private sealed record Speaker(string Id, string Group, string Name, string Kind, string Pic, string Look, string Voice, string Sample, string Room, double Lower, IReadOnlyList<Line> Lines)
+    private sealed record Speaker(string Id, string Group, string Name, string Kind, string Pic, string Look, string Voice, string Sex, string Sample, string Room, double Lower, IReadOnlyList<Line> Lines)
     {
         public Dictionary<string, Line> ByMark { get; } = Lines.ToDictionary(l => l.Mark, StringComparer.Ordinal);
     }
@@ -163,7 +163,7 @@ public sealed partial class Voices : IAsyncDisposable
             foreach (JsonNode? l in s.At("lines") as JsonArray ?? [])
                 if (l is JsonArray { Count: >= 4 } row && J.AsText(row[0]) is { Length: > 0 } mark && lines.All(x => x.Mark != mark) && J.AsText(row[2]) is { Length: > 0 } text)
                     lines.Add(new Line(mark, J.AsText(row[1]) ?? "", text, J.AsText(row[3]) ?? "", row.Count > 4));
-            var speaker = new Speaker(id, s.Str("group") ?? "people", s.Str("name") ?? id, s.Str("kind") ?? "living", s.Str("pic") ?? "", s.Str("look") ?? "", s.Str("voice") ?? "", s.Str("sample") ?? "",
+            var speaker = new Speaker(id, s.Str("group") ?? "people", s.Str("name") ?? id, s.Str("kind") ?? "living", s.Str("pic") ?? "", s.Str("look") ?? "", s.Str("voice") ?? "", s.Str("sex") ?? "", s.Str("sample") ?? "",
                 s.Str("room") ?? "", s.Num("lower", 0), lines);
             speakers.Add(speaker);
             byId[id] = speaker;
@@ -270,6 +270,9 @@ public sealed partial class Voices : IAsyncDisposable
         return references[s.Id] = found;
     }
 
+    /// <summary>A voice the program made and nobody set, whose description has been changed since: it is made again with what is missing.</summary>
+    private bool Outdated(Speaker s, Reference? r) => r is { ByYou: false } && (r.Description, r.Sample) != WordsOf(s);
+
     /// <summary>What was heard in the reference: how fast and how high this voice speaks.</summary>
     private VoiceSound.Heard? HeardIn(Reference r)
     {
@@ -289,12 +292,16 @@ public sealed partial class Voices : IAsyncDisposable
         references.Remove(s.Id);
     }
 
-    /// <summary>The best of the clips by what can be measured (VoiceSound.Penalty), among those made with the words as they are now.</summary>
+    /// <summary>
+    /// The voice of a speaker for whom the designer has set none: it stays the clip it is. If there is none yet, or its words were changed, it is the best
+    /// by what can be measured (VoiceSound.Penalty) of those made with the words as they are now and not refused.
+    /// </summary>
     private void ChooseByMeasure(Speaker s)
     {
         Have h = HaveOf(s.Id);
         (string description, string sample) = WordsOf(s);
-        List<Take> of = h.Clips.Values.Where(c => c.Record.Str("voice") == description && c.Record.Str("sample") == sample).ToList();
+        List<Take> of = h.Clips.Values.Where(c => !c.No && c.Record.Str("voice") == description && c.Record.Str("sample") == sample).ToList();
+        if (J.AsWhole(h.Records.At("chosen")) is { } now && of.Any(c => c.N == now)) return;
         if (of.Count == 0) return;
         List<VoiceSound.Heard> all = of.Select(HeardOf).ToList();
         h.Records["chosen"] = of.Zip(all).MinBy(p => VoiceSound.Penalty(p.Second, all)).First.N;
@@ -346,10 +353,10 @@ public sealed partial class Voices : IAsyncDisposable
                 }
                 var one = new JsonObject
                 {
-                    ["id"] = s.Id, ["group"] = s.Group, ["name"] = s.Name, ["pic"] = PictureOf(s), ["voice"] = r is { ByYou: true } ? "you" : r != null ? "measure" : WordsOf(s).Description.Length > 0 ? "none" : "nowords",
+                    ["id"] = s.Id, ["group"] = s.Group, ["name"] = s.Name, ["pic"] = PictureOf(s), ["voice"] = r is { ByYou: true } ? "you" : Outdated(s, r) ? "old" : r != null ? "measure" : WordsOf(s).Description.Length > 0 ? "none" : "nowords",
                     ["lines"] = s.Lines.Count, ["kept"] = kept, ["hear"] = hear, ["doubt"] = doubt, ["lacks"] = lacks, ["seldom"] = seldom, ["seconds"] = Math.Round(secs), ["waits"] = waits[s.Id].Count(), ["clips"] = clips[s.Id].Count(),
                 };
-                if (r == null) one["clipSeconds"] = Math.Round(ClipsAtATime * (WordsIn(WordsOf(s).Sample) * .4 + .5));
+                if (r == null || Outdated(s, r)) one["clipSeconds"] = Math.Round(WordsIn(WordsOf(s).Sample) * .4 + .5);
                 if (line.Any(j => j.Id == s.Id && j.RunningSince != null)) one["now"] = true;
                 if (errors.TryGetValue(s.Id, out string? error)) one["error"] = error;
                 all.Put(one);
@@ -601,6 +608,7 @@ public sealed partial class Voices : IAsyncDisposable
             if (!byId.TryGetValue(id, out Speaker? s) || !HaveOf(id).Clips.ContainsKey(n) || !There(Path.Combine(TakesOf(id), $"voice-{n}.flac"))) return new Said(false, "That clip is no longer there.");
             string? before = ReferenceOf(s)?.Mark;
             Settle(s, n);
+            HaveOf(id).Clips[n].Record.Remove("no");
             HaveOf(id).Records["chosen"] = n;
             SaveTakes(id);
             Have h = HaveOf(id);
@@ -647,7 +655,7 @@ public sealed partial class Voices : IAsyncDisposable
             if (picked) ChooseByMeasure(s);
             if (gone < go.Count) return new Said(false, "A clip could not be deleted, because another program has it open. Try again in a moment.");
             return new Said(true, (others ? gone == 1 ? "The other clip was deleted." : $"The {gone} other clips were deleted." : $"Clip {n} was deleted.")
-                + (!picked ? "" : ReferenceOf(s) is { } now ? $" The program picked clip {now.N} instead." : " There is no voice now: make four new clips."));
+                + (!picked ? "" : ReferenceOf(s) is { } now ? $" The program picked clip {now.N} instead." : " There is no voice now: make a new one."));
         }
     }
 

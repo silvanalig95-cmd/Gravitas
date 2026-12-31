@@ -24,6 +24,8 @@ public sealed partial class Voices
         public required double Seconds { get; init; }
         /// <summary>The program asked for it because the take before was doubtful.</summary>
         public bool Second { get; init; }
+        /// <summary>One of several clips the designer asked for, to choose from.</summary>
+        public bool Asked { get; init; }
         public string? PromptId { get; set; }
         public DateTime Handed { get; set; }
         public DateTime? RunningSince { get; set; }
@@ -70,10 +72,11 @@ public sealed partial class Voices
     // ------------------------------------------------------------------ into the line
 
     /// <summary>
-    /// Puts what is missing into the line. What: "voices" (four clips for each speaker who has none), "lines", "seldom" (the lines that are seldom
+    /// Puts what is missing into the line. What: "voices" (one clip for each speaker who has none, which is the voice from then on), "lines", "seldom" (the lines that are seldom
     /// heard), "all" (voices and lines), or "trial" (the few lines of the trial, with the voices they need). For one speaker, a group, or everybody.
+    /// Mixed: everything that waits is put into a random order, the voices before the lines.
     /// </summary>
-    public Said Make(string what, string? group, string? id)
+    public Said Make(string what, string? group, string? id, bool mixed = false)
     {
         lock (gate)
         {
@@ -86,10 +89,13 @@ public sealed partial class Voices
                 Have h = HaveOf(s.Id);
                 Reference? r = ReferenceOf(s);
                 bool coming = waits.Contains(s.Id + "/");
+                // the work may have been stopped between a clip and the next: what was made is enough
+                if ((r == null || Outdated(s, r)) && !coming) { ChooseByMeasure(s); r = ReferenceOf(s); }
+                if (Outdated(s, r)) r = null;
                 if (r == null && !coming)
                 {
                     if (WordsOf(s).Description.Length == 0) { wordless++; continue; }
-                    if (what is "voices" or "all" or "trial") { clips += AddClips(s, first: false); coming = true; }
+                    if (what is "voices" or "all" or "trial") { clips += AddClips(s, first: false, 1); coming = true; }
                 }
                 if (what == "voices") continue;
                 if (r == null && !coming) { voiceless++; continue; }
@@ -97,10 +103,12 @@ public sealed partial class Voices
                     if ((only != null ? only[s.Id].Contains(l.Mark) : l.Seldom == (what == "seldom")) && Lacks(h, l, r) && !waits.Contains(s.Id + "/" + l.Mark)) { line.Add(NewJob(s, l)); lines++; }
             }
             string rest = (voiceless > 0 ? $" {People(voiceless)} {(voiceless == 1 ? "has" : "have")} no voice yet: make the voices first." : "") + (wordless > 0 ? $" {People(wordless)} {(wordless == 1 ? "has" : "have")} no description of a voice yet." : "");
+            int order = mixed ? Mix() : 0;
+            if (clips + lines == 0 && order > 1) { Begin(0); return new Said(true, $"Nothing new is missing. The {order:#,0} recordings that wait are in random order now, voices first." + rest); }
             if (clips + lines == 0) return new Said(rest.Length == 0, (waits.Count > 0 ? "What is missing waits to be made already." : what == "voices" ? "Everybody here has a voice." : "Nothing is missing here.") + rest);
             Begin(clips + lines);
-            string put = string.Join(" and ", new[] { clips > 0 ? $"{clips} clips for {(clips <= ClipsAtATime ? "a voice" : $"{clips / ClipsAtATime} voices")}" : "", lines > 0 ? Lines(lines) : "" }.Where(p => p.Length > 0));
-            return new Said(true, $"{put} will be made.{rest}");
+            string put = string.Join(" and ", new[] { clips > 0 ? clips == 1 ? "1 voice" : $"{clips} voices" : "", lines > 0 ? Lines(lines) : "" }.Where(p => p.Length > 0));
+            return new Said(true, $"{put} will be made{(mixed ? ", in random order, the voices first" : "")}.{rest}");
         }
     }
 
@@ -115,8 +123,27 @@ public sealed partial class Voices
             if (!byId.TryGetValue(id, out Speaker? s)) return new Said(false, "This speaker is not in the list.");
             if (WordsOf(s).Description.Length == 0) return new Said(false, "There is no description of this voice yet. Write one first.");
             if (line.Any(j => j.Id == id && j.Mark == null)) return new Said(false, "Clips of this voice wait to be made already.");
-            Begin(AddClips(s, first: true));
+            Begin(AddClips(s, first: true, ClipsAtATime));
             return new Said(true, $"{ClipsAtATime} clips of “{s.Name}” come next.");
+        }
+    }
+
+    /// <summary>The voice the program made is refused, and every other clip there is: one new clip comes next, and it is the voice from then on.</summary>
+    public Said Another(string id)
+    {
+        lock (gate)
+        {
+            Refresh();
+            if (!byId.TryGetValue(id, out Speaker? s)) return new Said(false, "This speaker is not in the list.");
+            if (ReferenceOf(s) is { ByYou: true }) return new Said(false, "This voice was set by you. Make four new clips, and set another.");
+            if (WordsOf(s).Description.Length == 0) return new Said(false, "There is no description of this voice yet. Write one first.");
+            if (line.Any(j => j.Id == id && j.Mark == null)) return new Said(false, "A new voice of this speaker waits to be made already.");
+            foreach (Take c in HaveOf(id).Clips.Values) c.Record["no"] = true;
+            HaveOf(id).Records.Remove("chosen");
+            references.Remove(id);
+            SaveTakes(id);
+            Begin(AddClips(s, first: true, 1));
+            return new Said(true, $"Another voice of “{s.Name}” comes next.");
         }
     }
 
@@ -135,11 +162,20 @@ public sealed partial class Voices
         }
     }
 
-    private int AddClips(Speaker s, bool first)
+    /// <summary>Everything that waits, in random order, but the voices before the lines. Returns how much waits.</summary>
+    private int Mix()
     {
-        int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), (int)HaveOf(s.Id).Records.Num("last", 0)), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(ClipsAtATime, MostTakes - top));
+        List<Job> wait = line.Where(j => j.PromptId == null).ToList();
+        line.RemoveAll(j => j.PromptId == null);
+        line.AddRange(wait.OrderBy(j => j.Mark == null ? 0 : 1).ThenBy(_ => Random.Shared.Next()));
+        return wait.Count;
+    }
+
+    private int AddClips(Speaker s, bool first, int count, bool second = false)
+    {
+        int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), (int)HaveOf(s.Id).Records.Num("last", 0)), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(count, MostTakes - top));
         double seconds = WordsIn(WordsOf(s).Sample) * .4 + .5;
-        line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds }));
+        line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds, Asked = count > 1, Second = second }));
         errors.Remove(s.Id);
         return n;
     }
@@ -208,7 +244,7 @@ public sealed partial class Voices
         unnoted = false;
         noted = DateTime.UtcNow;
         var all = new JsonArray();
-        foreach (Job j in line.Concat(resting)) all.Put(new JsonArray(j.Id, j.Mark, j.Take));
+        foreach (Job j in line.Concat(resting)) all.Put(j.Asked ? new JsonArray(j.Id, j.Mark, j.Take, 1) : new JsonArray(j.Id, j.Mark, j.Take));
         OwnFolder.Try(() => { if (all.Count > 0) J.WriteFile(LineNotes, J.Text(all)); else File.Delete(LineNotes); });
         OwnFolder.Try(() => J.WriteFile(TimeNotes, J.Text(new JsonObject { ["work"] = Math.Round(timed.Work, 2), ["speech"] = Math.Round(timed.Speech, 2), ["count"] = Math.Round(timed.Count, 1) })));
     }
@@ -220,9 +256,15 @@ public sealed partial class Voices
         if (J.ReadFile(LineNotes) is not JsonArray all) return;
         foreach (JsonNode? j in all)
         {
-            if (j is not JsonArray { Count: 3 } row || J.AsText(row[0]) is not { } id || !byId.TryGetValue(id, out Speaker? s) || J.AsWhole(row[2]) is not { } take) continue;
+            if (j is not JsonArray { Count: 3 or 4 } row || J.AsText(row[0]) is not { } id || !byId.TryGetValue(id, out Speaker? s) || J.AsWhole(row[2]) is not { } take) continue;
             string? mark = J.AsText(row[1]);
-            if (mark == null) { if (!HaveOf(id).Clips.ContainsKey((int)take)) resting.Add(new Job { Id = id, Mark = null, Take = (int)take, Seconds = WordsIn(WordsOf(s).Sample) * .4 + .5 }); }
+            if (mark == null)
+            {
+                // Up to 0.7.2 four clips were made for everybody. One is enough, unless the designer asked for several.
+                bool several = row.Count == 4;
+                if (HaveOf(id).Clips.ContainsKey((int)take) || (!several && (HaveOf(id).Clips.Values.Any(c => !c.No) || resting.Any(r => r.Id == id && r.Mark == null)))) continue;
+                resting.Add(new Job { Id = id, Mark = null, Take = (int)take, Seconds = WordsIn(WordsOf(s).Sample) * .4 + .5, Asked = several });
+            }
             else if (s.ByMark.TryGetValue(mark, out Line? l) && HaveOf(id).Takes.GetValueOrDefault(mark)?.ContainsKey((int)take) != true) resting.Add(new Job { Id = id, Mark = mark, Take = (int)take, Seconds = l.Seconds });
         }
     }
@@ -369,7 +411,9 @@ public sealed partial class Voices
             JsonObject record = job.Record;
             record["seconds"] = Math.Round((double)finished.Length / VoiceSound.Rate, 2);
             (record["pitch"], record["letters"], record["hiss"]) = (heard.Pitch, heard.Letters, heard.Hiss);
-            if (heard.Doubts.Count > 0) { var doubts = new JsonArray(); foreach (string d in heard.Doubts) doubts.Put(d); record["doubts"] = doubts; }
+            List<string> found = [.. heard.Doubts];
+            if (job.Mark == null && WrongSex(s, heard.Pitch) is { } wrong) found.Insert(0, wrong);
+            if (found.Count > 0) { var doubts = new JsonArray(); foreach (string d in found) doubts.Put(d); record["doubts"] = doubts; }
             if (job.Mark == null) record["clip"] = MarkOf(flac);
             string file = Path.Combine(TakesOf(job.Id), name + ".opus");
             J.WriteFile(Path.Combine(TakesOf(job.Id), name + ".flac"), flac);
@@ -377,7 +421,8 @@ public sealed partial class Voices
             h.Records[name] = record;
             Put(h, mark, new Take(job.Take, File.GetLastWriteTimeUtc(file).Ticks, record));
             SaveTakes(job.Id);
-            if (job.Mark == null) { if (!line.Any(j => j.Id == job.Id && j.Mark == null) && ReferenceOf(s) is not { ByYou: true }) ChooseByMeasure(s); }
+            if (job.Mark == null && found.Count > 0 && !job.Asked && !job.Second && ReferenceOf(s) is not { ByYou: true }) { AddClips(s, first: true, 1, second: true); madeAgain++; }   // a voice that came out wrong is made once more by itself
+            else if (job.Mark == null) { if (!line.Any(j => j.Id == job.Id && j.Mark == null) && ReferenceOf(s) is not { ByYou: true }) ChooseByMeasure(s); }
             else if (heard.Doubts.Count > 0 && !job.Second)
             {
                 // About one in ten comes out wrong. A doubtful one is made once more by itself; the better of the two is offered.
@@ -386,6 +431,12 @@ public sealed partial class Voices
             }
         }
     }
+
+    /// <summary>
+    /// A man's voice lies between 70 and 170 Hz and a woman's between 150 and 260, old ones closer together. Only what is far outside is called wrong. A
+    /// speaker for whom this says nothing (a child, a thing that was never human) has no sex in the list.
+    /// </summary>
+    private static string? WrongSex(Speaker s, double pitch) => pitch <= 0 ? null : s.Sex == "man" && pitch > 185 ? "Sounds like a woman or a child: the voice is very high." : s.Sex == "woman" && pitch < 125 ? "Sounds like a man: the voice is very low." : null;
 
     private void Fail(Job job, string why)
     {
@@ -415,7 +466,7 @@ public sealed partial class Voices
             if (line.Count(j => j.PromptId != null) >= AtOnce) return false;
             var clips = line.Where(j => j.Mark == null).Select(j => j.Id).ToHashSet(StringComparer.Ordinal);
             // A line whose voice is still being made waits for it, and does not hold up the rest.
-            job = line.FirstOrDefault(j => j.PromptId == null && (j.Mark == null || !clips.Contains(j.Id) || !byId.TryGetValue(j.Id, out Speaker? x) || ReferenceOf(x) != null));
+            job = line.FirstOrDefault(j => j.PromptId == null && (j.Mark == null || !clips.Contains(j.Id) || !byId.TryGetValue(j.Id, out Speaker? x) || (ReferenceOf(x) is { } have && !Outdated(x, have))));
             if (job == null) return false;
             if (!byId.TryGetValue(job.Id, out Speaker? s)) { line.Remove(job); return true; }
             job.Record = new JsonObject { ["seed"] = SeedOf(job), ["made"] = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture) };

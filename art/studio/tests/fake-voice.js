@@ -35,7 +35,7 @@ const RATE = 48000;
 
 // A hum for each word: the tones of a pitch, louder round two places that the word decides, as a mouth does it.
 function speech(graph, spoil) {
-  const { inputs } = boxOf(graph), said = inputs.text, clip = Object.values(graph).find(b => b.class_type === 'LoadAudio'), pitch = clip ? 95 + hash(clip.inputs.audio.split('-').slice(0, 3).join()) % 15 : 85 + hash(inputs.voice_description) % 60;
+  const { inputs } = boxOf(graph), said = inputs.text, clip = Object.values(graph).find(b => b.class_type === 'LoadAudio'), pitch = spoil === 'high' ? 290 : clip ? 95 + hash(clip.inputs.audio.split('-').slice(0, 3).join()) % 15 : 85 + hash(inputs.voice_description) % 60;
   let words = said.split(/\s+/).filter(Boolean); if (spoil === 'short') words = words.slice(0, 1); if (spoil === 'long') words = Array(3).fill(words).flat(); if (spoil === 'twice') words = [...words.map((w, i) => i === words.length - 1 ? w.replace(/[.,?!]*$/, '.') : w), ...words];
   const parts = [], gap = s => parts.push(new Float64Array(Math.round(s * RATE)));
   gap(.12);

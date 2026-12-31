@@ -56,14 +56,14 @@ async function thePage() {
   const cut = trial.find(t => t[0] === 'hero/sergeant'); await fake.set({ spoil: { [`gravitas-voices/hero-sergeant/${cut[1]}-1`]: 'cut' } });
   await page.click('#making button:has-text("Make the trial")'); await page.waitForFunction(() => /is making|about to begin/.test(document.querySelector('#making').innerText)); await shot('voices-1-making');
   let s = await idle(studio, 'the trial to be made'), g = await sent();
-  say(g.filter(tts).length === 8 && g.filter(clone).length === trial.length + 1, 'two voices of four clips each, every line of the trial, and one a second time because its end was cut off', { tts: g.filter(tts).length, clone: g.filter(clone).length });
+  say(g.filter(tts).length === 2 && g.filter(clone).length === trial.length + 1, 'one clip for each of the two voices, every line of the trial, and one a second time because its end was cut off', { tts: g.filter(tts).length, clone: g.filter(clone).length });
   const first = tts(g.find(tts)), a = clone(g.filter(clone).find(x => Object.values(x)[0].inputs.audio.includes('hero-executioner')));
   say(first.voice_description === CAST[0].voice && first.text === CAST[0].sample && first.normalize_text === false && first.device === 'cuda', 'a clip is made from the description and the sample of the cast', first);
   say(a && a.voice_description === CAST[0].moods.start && a.text === 'If you would kneel, it would be easier for both of us.' && a.prompt_text === '' && a.enable_asr === false && Array.isArray(a.reference_audio) && a.max_tokens >= 64 && a.max_tokens < 200, 'a line has its text, its direction, the clip, and an end to its length', a);
   say(new Set(g.map(x => (clone(x) || tts(x)).seed)).size === g.length, 'every recording has a seed of its own');
   const ups = (await fake.calls()).filter(c => c.path === '/upload/image').map(c => c.body); say(ups.length === 4 && ups.every(u => u.subfolder === 'gravitas-voices' && u.type === 'input' && u.size > 1000), 'the clip of each speaker is given to ComfyUI once', ups);
   let e = await one(studio, 'hero/executioner'), sg = (await one(studio, 'hero/sergeant')).lines.find(l => l.m === cut[1]);
-  say(e.ref && !e.ref.you && e.clips.length === 4 && e.clips.filter(c => c.use).length === 1, 'one of the four clips is chosen by measure, and the page knows that nobody has heard it', e.ref);
+  say(e.ref && !e.ref.you && e.clips.length === 1 && e.clips[0].use, 'the one clip is the voice, and the page knows that nobody has heard it', e.ref);
   say(sg.n === 2 && !sg.doubts && sg.made === 2, 'of the two recordings of the spoiled line the good one is offered', sg);
   say(Object.keys(manifest(repo)).length === 0 && fs.readdirSync(path.join(repo, 'sound', 'voices')).join() === 'manifest.js' && !there('design/voices/chosen/hero/executioner.flac') && there('sound/takes/voices/hero/executioner/voice-1.flac') && fs.readFileSync(path.join(T.repoRoot, 'sound', '.gitignore'), 'utf8').split('\n').some(l => /^\/?takes\/?/.test(l)), 'nothing of it is in the game or synced: it lies among the takes, which git leaves alone');
   say(!read('sound/takes/voices/hero/executioner/voice-1.flac').includes('a workflow'), 'what ComfyUI writes beside the sound is taken out of the file');
@@ -103,20 +103,22 @@ async function thePage() {
   let l = (await one(studio, kid)).lines.find(x => x.m === kmark); say(l.state === 'hear' && l.dir0 === CAST[0].moods.start && json('design/voices/changes.json').lines[kid][kmark] && manifest(repo)[kid][kmark], 'the new recording waits to be heard, the game keeps the earlier one, and the list is not changed', l);
   await page.locator(`.lin [data-act="keep"][data-m="${kmark}"]`).click(); await T.until(async () => (await one(studio, kid)).lines.find(x => x.m === kmark).state === 'kept', 'the new recording to be kept'); say(json(`sound/voices/${kid}/made.json`)[kmark].take === 2, 'keeping it replaces the earlier one');
   await page.locator(`.lin.kept [data-act="no"]`).first().click(); await T.until(async () => Object.keys(manifest(repo)[kid]).length === PER - 2, 'a line to be taken out of the game'); say(true, 'a line can be taken out of the game again');
-  await page.waitForSelector('.clip'); await has('.deft', 'Set by you'); const other = page.locator('.clip [data-act="choose"]').first(), on = await other.getAttribute('data-n'); await other.click(); await T.until(async () => (await one(studio, kid)).ref.n === +on, 'another clip to be chosen');
+  await has('.deft', 'Set by you'); say(await page.locator('.clip').count() === 0, 'the one voice stands by itself, with no others below it'); await press(page, '.voice [data-act="clips"]'); await T.until(async () => (await one(studio, kid)).clips.length === 5, 'four more clips, asked for'); await idle(studio, 'the four clips'); say((await one(studio, kid)).ref.n === 1, 'more clips do not change the voice by themselves'); await page.waitForSelector('.clip'); const other = page.locator('.clip [data-act="choose"]').first(), on = await other.getAttribute('data-n'); await other.click(); await T.until(async () => (await one(studio, kid)).ref.n === +on, 'another clip to be chosen');
   s = await voices(studio); say(s.speakers.find(x => x.id === kid).kept === 0 && Object.keys(manifest(repo)[kid]).length === PER - 2, 'with another clip all lines count as missing, and the game keeps what it has until they are made');
-  await page.click('.voice [data-act="editVoice"]'); await page.fill('#vIn', 'A huge man of sixty, low and slow'); await page.click('[data-act="wordsMake"]'); await T.until(async () => (await one(studio, kid)).clips.length === 8, 'four clips with another description'); e = await one(studio, kid);
-  say(e.clips.filter(c => c.before).length === 4 && e.ref.n === +on && e.voice0 === CAST[0].voice, 'four more clips with the new words; the chosen one stays until another is chosen', e.clips); await idle(studio, 'the clips'); await shot('voices-8-clips');
+  await page.click('.voice [data-act="editVoice"]'); await page.fill('#vIn', 'A huge man of sixty, low and slow'); await page.click('[data-act="wordsMake"]'); await T.until(async () => (await one(studio, kid)).clips.length === 9, 'four clips with another description'); e = await one(studio, kid);
+  say(e.clips.filter(c => c.before).length === 5 && e.ref.n === +on && e.voice0 === CAST[0].voice, 'four more clips with the new words; the chosen one stays until another is chosen', e.clips); await idle(studio, 'the clips'); await shot('voices-8-clips');
   // ------------ clips the designer does not like are deleted; the default voice stays, and no number is given out twice
-  await page.waitForFunction(() => document.querySelectorAll('.clip').length === 7);
-  say(/Clip \d/.test(await text('.deft b')) && await page.locator('.deft [data-act="drop"]').count() === 0 && await page.locator('.clip [data-act="drop"]').count() === 7, 'the default voice stands by itself and cannot be deleted; the seven others can');
-  await page.locator('.clip [data-act="drop"][data-n="8"]').click(); await T.until(async () => (await one(studio, kid)).clips.length === 7, 'a clip to be deleted'); say(!there(`sound/takes/voices/${kid}/voice-8.flac`) && !there(`sound/takes/voices/${kid}/voice-8.opus`), 'a deleted clip is gone from the disk');
+  await page.waitForFunction(() => document.querySelectorAll('.clip').length === 8);
+  say(/Clip \d/.test(await text('.deft b')) && await page.locator('.deft [data-act="drop"]').count() === 0 && await page.locator('.clip [data-act="drop"]').count() === 8, 'the default voice stands by itself and cannot be deleted; the eight others can');
+  await page.locator('.clip [data-act="drop"][data-n="9"]').click(); await T.until(async () => (await one(studio, kid)).clips.length === 8, 'a clip to be deleted'); say(!there(`sound/takes/voices/${kid}/voice-9.flac`) && !there(`sound/takes/voices/${kid}/voice-9.opus`), 'a deleted clip is gone from the disk');
   say(!(await studio.press('voice-drop', { id: kid, n: +on })).ok, 'the default voice is not deleted'); await page.click('[data-act="dropRest"]'); await T.until(async () => (await one(studio, kid)).clips.length === 1, 'the other clips to be deleted'); await shot('voices-8-one');
-  await page.click('.voice [data-act="clips"]'); await T.until(async () => (await one(studio, kid)).clips.length === 5, 'four more clips'); e = await one(studio, kid); say(Math.min(...e.clips.map(c => c.n).filter(n => n !== +on)) === 9 && e.ref.n === +on && e.ref.you, 'the new clips get new numbers, and the default voice stays', e.clips.map(c => c.n)); await idle(studio, 'the new clips');
+  await page.click('.voice [data-act="clips"]'); await T.until(async () => (await one(studio, kid)).clips.length === 5, 'four more clips'); e = await one(studio, kid); say(Math.min(...e.clips.map(c => c.n).filter(n => n !== +on)) === 10 && e.ref.n === +on && e.ref.you, 'the new clips get new numbers, and the default voice stays', e.clips.map(c => c.n)); await idle(studio, 'the new clips');
 
-  // ------------ a group: hearing the voices one after another
-  await page.click('.grp:has-text("Followers")'); await page.waitForSelector('.spk'); await shot('voices-9-group'); await page.click('.tools [data-act="voices"]'); await page.waitForSelector('.lbox .big2'); const c1 = await text('.lbox .occ'); await page.keyboard.press('n'); await page.waitForFunction(t => document.querySelector('.lbox .occ').innerText !== t, c1); await shot('voices-10-voices'); await page.keyboard.press('k'); await page.waitForSelector('.sum'); await page.click('.lbox [data-act="endlisten"]:has-text("Close")');
-  await T.until(async () => (await one(studio, 'follower/squire')).ref.you, 'the second clip to be chosen'); say(there('design/voices/chosen/follower/squire.flac'), 'N goes to the next clip of the same voice, and K keeps it');
+  // ------------ a group: hearing the voices; N has another made, which is the voice then, and K settles it
+  const squire = 'follower/squire', hear = async () => { await page.click('.grp:has-text("Followers")'); await page.waitForSelector('.spk'); await page.click('.tools [data-act="voices"]:not([disabled])'); await page.waitForSelector('.lbox .big2'); };
+  await hear(); await shot('voices-9-group'); await page.keyboard.press('n'); await page.waitForSelector('.sum'); await page.click('.lbox [data-act="endlisten"]:has-text("Close")'); await T.until(async () => { const x = await one(studio, squire); return x.clips.length === 2 && x.ref.n === 2; }, 'another voice to be made'); await idle(studio, 'the other voice');
+  e = await one(studio, squire); say(!e.ref.you && e.clips.length === 2 && !there('design/voices/chosen/follower/squire.flac'), 'N has another voice made, and that is the voice from then on', e.clips);
+  await hear(); await shot('voices-10-voices'); await page.keyboard.press('k'); await page.waitForSelector('.sum'); await page.click('.lbox [data-act="endlisten"]:has-text("Close")'); await T.until(async () => (await one(studio, squire)).ref.you, 'the voice to be settled'); say(there('design/voices/chosen/follower/squire.flac') && !(await studio.press('voice-another', { id: squire })).ok, 'K settles it, and what is settled is not replaced by itself');
 
   // ------------ everything; the program ends in the middle, and goes on; a fault halts it
   await fake.set({ ms: 400 }); await page.click('#making [data-what="lines"]'); await T.until(async () => (await voices(studio)).line.done >= 6, 'the first of all lines', 60); s = await voices(studio); say(s.pace > 0 && s.line.left > 0, `after the first recordings the time is measured: ${s.pace} seconds of work for a second of speech`, s.line); await has('#making', 'Time left: about'); await shot('voices-11-all');
@@ -135,8 +137,26 @@ async function thePage() {
   await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
 }
 
+// One voice for everybody, kept; random order, the voices first; the notes of 0.7.2; a description that was changed; a voice of the wrong sex.
+async function oneEach() {
+  const { repo } = makeRepo('one-each'), list = path.join(repo, 'design', 'voices', 'lines.json'), change = f => { const all = JSON.parse(fs.readFileSync(list, 'utf8')); f(id => all.speakers.find(x => x.id === id)); fs.writeFileSync(list, JSON.stringify(all)); };
+  change(of => { of('hero/executioner').sex = 'man'; });
+  const fake = await T.startFake('ok', 20), own = path.join(T.work, 'own-one-each'); const studio = await T.startStudio(repo, own, fake.address); await fake.set({ voices: ['addon', 'model'] }); await studio.press('voice-check', {});
+  const jobs = async () => (await fake.received()).map(j => Object.values(j.prompt).at(-1).inputs.filename_prefix), isVoice = n => /-voice-|\/voice-/.test(n);
+  await studio.press('voice-make', { what: 'all', mixed: true }); let s = await idle(studio, 'everything in random order'), n = await jobs(); const v = n.filter(isVoice), l = n.filter(x => !isVoice(x)), who = l.map(x => x.replace(/^.*gravitas-voices\//, '').split('/')[0]), turns = who.filter((x, i) => i && x !== who[i - 1]).length;
+  say(v.length === 2 && n.slice(0, 2).every(isVoice) && s.speakers.every(x => x.lacks === 0), 'one voice for each of the two who had none comes first, then every line', n.slice(0, 6)); say(turns > 6, `the lines come mixed: ${turns} changes of the speaker in ${l.length} lines`, who);
+  await studio.press('voice-make', { what: 'voices' }); s = await idle(studio, 'nothing'); say((await jobs()).length === n.length, 'whoever has a voice gets no other');
+  // a description changed by an update: a voice nobody has settled is made again, and with it the lines
+  change(of => { of('hero/executioner').voice = 'A gigantic man of fifty, very deep, rough, and frightening, a voice from the bottom of a well'; }); await T.until(async () => (await voices(studio)).speakers.find(x => x.id === 'hero/executioner').voice === 'old', 'the changed description to be seen');
+  await studio.press('voice-make', { what: 'all' }); s = await idle(studio, 'the voice with the new description'); let e = await one(studio, 'hero/executioner'); say(e.ref.n === 2 && !e.ref.differs && s.speakers.every(x => x.lacks === 0), 'a voice whose description was changed is made again, and then its lines', e.ref);
+  // a man with the voice of a child: made once more, and the better one is taken
+  await fake.set({ spoil: { 'hero-executioner/voice-3': 'high' } }); await studio.press('voice-another', { id: 'hero/executioner' }); await idle(studio, 'another voice'); e = await one(studio, 'hero/executioner'); say(e.ref.n === 4 && e.clips.find(c => c.n === 3).doubts?.join().includes('woman'), 'a man who sounds like a woman or a child is made once more, and the better one is the voice', e.clips); await fake.set({ spoil: {} });
+  await T.stop(studio.child); await T.stop(fake.child);
+}
+
 (async () => {
-  try { await thePage(); } catch (e) { bad++; console.log('BAD  ' + (e.stack || e)); }
+  try { if (!process.env.ONLY) await thePage(); } catch (e) { bad++; console.log('BAD  ' + (e.stack || e)); }
+  try { await oneEach(); } catch (e) { bad++; console.log('BAD  ' + (e.stack || e)); }
   await T.cleanUp();
   console.log(bad ? `${bad} wrong.` : 'All in order.');
   process.exit(bad ? 1 : 0);

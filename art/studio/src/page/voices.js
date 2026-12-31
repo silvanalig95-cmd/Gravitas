@@ -51,9 +51,11 @@ function drawComfy() {
   put($('#comfy'), '<h3>ComfyUI</h3>' + html);
 }
 
+// nobody has a voice yet, or the program made one and the description was changed since
+const noVoice = s => (s.voice === 'none' || s.voice === 'old') && !s.clips;
 const sum = (l, f) => l.reduce((a, s) => a + f(s), 0);
 function drawMaking() {
-  const l = S.line, all = S.speakers, voiceless = all.filter(s => s.voice === 'none' && !s.clips), lacks = sum(all, s => s.lacks), seldom = sum(all, s => s.seldom), t = S.trial, trialLacks = t.lines - t.kept - t.hear;
+  const l = S.line, all = S.speakers, voiceless = all.filter(noVoice), lacks = sum(all, s => s.lacks), seldom = sum(all, s => s.seldom), t = S.trial, trialLacks = t.lines - t.kept - t.hear;
   const say = l.now ? `ComfyUI is making ${esc(l.now)}` : !l.count ? 'Nothing is being made.' : S.comfy.state !== 'ready' ? 'The recordings wait until ComfyUI is ready.'
     : l.others === 'sounds' ? 'The voices begin when the sounds are made.' : l.others === 'picture' ? 'The voices begin when ComfyUI has finished its picture.' : 'ComfyUI is about to begin.';
   const notes = [];
@@ -62,13 +64,14 @@ function drawMaking() {
     notes.push(l.left != null ? `Time left: about ${spell(l.left)}, measured on the last ${num(Math.min(300, S.measured))} recordings.` : 'The time is shown after the first five recordings. The very first takes longest, because ComfyUI loads the model for it.');
   } else if (trialLacks > 0 && t.kept + t.hear > 0) notes.push(`${many(trialLacks, 'line of the trial is', 'lines of the trial are')} missing or turned down. Make the trial makes ${trialLacks === 1 ? 'it' : 'them'} again.`);
   else if (trialLacks > 0) notes.push(`Begin with the trial: ${t.lines} lines by ${t.speakers} speakers, loud and quiet, to hear whether the voices do what the directions say.`);
-  else if (voiceless.length) notes.push('Next the voices: four clips for each speaker. Hear them, choose, then make the lines.');
+  else if (voiceless.length) notes.push('Next the voices, one for each speaker, and then the lines. A voice that comes out badly can be made again at any time.');
   else if (lacks) notes.push('Every speaker has a voice. The lines can be made over a night; whatever is done stays done.');
   const next = trialLacks > 0 ? 'trial' : voiceless.length ? 'voices' : 'lines', vsec = sum(voiceless, s => s.clipSeconds || 0), lsec = sum(all, s => s.seconds), busy = n => n ? '' : 'disabled';
   put($('#making'), `<h3>Making voices</h3><div class="say"><span class="dot ${l.now ? 'busy' : l.count ? 'warn' : ''}"></span><span>${say}</span></div>${l.count ? `<div class="prog"><div class="bar"><i class="f" style="width:${100 * l.done / (l.done + l.count)}%"></i></div></div>` : ''}<div class="quiet">${notes.join(' ')}</div>
     <div class="row"><button class="btn ${next === 'trial' ? 'main' : ''}" data-act="make" data-what="trial" ${busy(trialLacks > 0 && !t.waits)}>Make the trial</button>
     <button class="btn ${next === 'voices' ? 'main' : ''}" data-act="make" data-what="voices" title="${many(voiceless.length, 'speaker has', 'speakers have')} no voice yet${about(vsec)}" ${busy(voiceless.length)}>Make the missing voices${voiceless.length ? ` (${voiceless.length})` : ''}</button>
-    ${lacks || !seldom ? `<button class="btn ${next === 'lines' && lacks ? 'main' : ''}" data-act="make" data-what="${voiceless.length ? 'all' : 'lines'}" title="${many(lacks, 'line is', 'lines are')} missing${about(lsec + vsec)}. This can run unattended over a night.${voiceless.length ? ' Voices nobody has heard yet are chosen by measure.' : ''}" ${busy(lacks)}>${voiceless.length ? 'Make everything' : 'Make the missing lines'}${lacks ? ` (${num(lacks)})` : ''}</button>`
+    ${lacks || !seldom ? `<button class="btn ${next === 'lines' && lacks ? 'main' : ''}" data-act="make" data-what="${voiceless.length ? 'all' : 'lines'}" title="${many(lacks, 'line is', 'lines are')} missing${about(lsec + vsec)}. This can run unattended over a night.${voiceless.length ? ' First the voices, then their lines.' : ''}" ${busy(lacks)}>${voiceless.length ? 'Make everything' : 'Make the missing lines'}${lacks ? ` (${num(lacks)})` : ''}</button>
+    <button class="btn" data-act="make" data-what="all" data-mixed="1" title="${voiceless.length ? 'First the missing voices, then all lines, both in random order' : 'All missing lines in random order'}, so that every speaker fills up bit by bit. What waits already is mixed as well." ${busy(lacks || l.count > 1)}>${voiceless.length ? 'Make everything in random order' : 'In random order'}</button>`
       : `<button class="btn" data-act="make" data-what="seldom" title="Lines that are heard only after many fights with the same enemy, or when one that ran is met again">Make the seldom heard lines (${num(seldom)})</button>`}
     <button class="btn" data-act="stop" ${busy(l.count)}>Stop</button></div>`);
   const bands = [];
@@ -89,17 +92,17 @@ function drawGroups() {
 }
 
 // ---------------------------------------------------------------- right: a group
-const passesS = (s, f) => f === 'all' || (f === 'voice' && s.voice === 'measure') || (f === 'hear' && s.hear) || (f === 'lacks' && (s.voice === 'none' || s.lacks));
+const passesS = (s, f) => f === 'all' || (f === 'voice' && s.voice === 'measure') || (f === 'hear' && s.hear) || (f === 'lacks' && (noVoice(s) || s.lacks));
 function drawGroup() {
-  const l = S.speakers.filter(s => s.group === at), name = GROUPS.find(g => g[0] === at)[1], unheard = l.filter(s => s.voice === 'measure').length, hear = sum(l, s => s.hear), none = l.filter(s => s.voice === 'none' && !s.clips), lacks = sum(l, s => s.lacks), f = SPEAKERS.some(x => x[0] === filter) ? filter : 'all';
+  const l = S.speakers.filter(s => s.group === at), name = GROUPS.find(g => g[0] === at)[1], unheard = l.filter(s => s.voice === 'measure').length, hear = sum(l, s => s.hear), none = l.filter(noVoice), lacks = sum(l, s => s.lacks), f = SPEAKERS.some(x => x[0] === filter) ? filter : 'all';
   put($('#head'), `<div class="head"><div><h2>${name}</h2><div class="counts">${many(l.length, 'speaker', 'speakers')}, ${num(sum(l, s => s.kept))} of ${num(sum(l, s => s.lines))} lines in the game${hear ? `, <span class="hear">${num(hear)} to hear</span>` : ''}</div></div>
     <div class="filters">${SPEAKERS.map(([id, t]) => `<button class="${f === id ? 'on' : ''}" data-act="filter" data-id="${id}">${t} (${l.filter(s => passesS(s, id)).length})</button>`).join('')}</div></div>
-    <div class="tools"><button class="btn small ${unheard ? 'main' : ''}" data-act="voices" ${unheard ? '' : 'disabled'} title="Plays the voices one after another: keep one, or hear the next clip of the same speaker">Hear the new voices${unheard ? ` (${unheard})` : ''}</button>
+    <div class="tools"><button class="btn small" data-act="voices" ${unheard ? '' : 'disabled'} title="Plays the voices one after another: keep it, or have another made. You need not: the lines are made in these voices as they are">Hear the new voices${unheard ? ` (${unheard})` : ''}</button>
     <button class="btn small" data-act="listen" ${hear ? '' : 'disabled'} title="Plays every line that waits, speaker after speaker">Listen through the lines${hear ? ` (${num(hear)})` : ''}</button><span class="grow"></span>
     <button class="btn small" data-act="make" data-what="voices" data-group="${at}" ${none.length ? '' : 'disabled'}>Make the missing voices${none.length ? ` (${none.length})` : ''}</button><button class="btn small" data-act="make" data-what="all" data-group="${at}" ${lacks ? '' : 'disabled'} title="${many(lacks, 'line', 'lines')}${about(sum(l, s => s.seconds))}">Make the missing lines${lacks ? ` (${num(lacks)})` : ''}</button></div>`);
   put($('#voice'), '');
   const rows = l.filter(s => passesS(s, f)).map(s => {
-    const v = s.clips ? ['', 'Clips of the voice wait to be made.'] : s.voice === 'you' ? ['', 'Default voice set by you.'] : s.voice === 'measure' ? ['warn', 'Default voice picked by the program, not confirmed.'] : s.voice === 'none' ? ['', 'No voice yet.'] : ['bad', 'No description of a voice yet.'];
+    const v = s.clips ? ['', 'The voice waits to be made.'] : s.voice === 'you' ? ['', 'Default voice set by you.'] : s.voice === 'measure' ? ['', 'Has a voice you have not heard yet.'] : s.voice === 'old' ? ['warn', 'The description was changed: the voice is made again with what is missing.'] : s.voice === 'none' ? ['', 'No voice yet.'] : ['bad', 'No description of a voice yet.'];
     return `<div class="spk" data-act="go" data-id="${s.id}" tabindex="0" role="button">${face(s.pic)}<span class="nm">${esc(s.name)}</span><span class="vs ${v[0]}">${s.error ? esc(s.error) : v[1]}</span><span class="ln">${s.kept} of ${s.lines} lines${s.waits ? `, ${s.waits} in the line` : ''}<span class="bar"><i class="f" style="width:${100 * s.kept / s.lines}%"></i><i class="w" style="width:${100 * s.hear / s.lines}%"></i></span></span><span class="stt ${s.hear ? 'hear' : ''}">${s.hear ? `${s.hear} to hear${s.doubt ? `, ${s.doubt} doubtful` : ''}` : ''}</span></div>`; });
   put($('#rows'), rows.join('') || '<div class="empty">Nobody here with this filter.</div>');
 }
@@ -116,7 +119,7 @@ function drawSpeaker() {
     <div class="tools"><button class="btn small ${hear ? 'main' : ''}" data-act="listen" ${hear ? '' : 'disabled'} title="Plays what waits, one after another. K keeps, N turns down, Space pauses, and the arrow keys go back and forward.">Listen through${hear ? ` (${hear})` : ''}</button>
     <button class="btn small yes" data-act="keepall" ${hear ? '' : 'disabled'} title="${good && good < hear ? 'Keeps those without a doubt. The doubtful ones stay to be heard.' : ''}">${good && good < hear ? `Keep all without a doubt (${good})` : 'Keep all'}</button><button class="btn small no" data-act="none" ${hear ? '' : 'disabled'}>None</button><span class="grow"></span>
     <button class="btn small" data-act="make" data-what="${what}" data-id="${trial ? '' : at}" ${count && !noWords ? '' : 'disabled'}>${label}${count ? ` (${count})` : ''}</button></div>`);
-  if (trial) put($('#voice'), `<div class="band" style="margin:0 0 14px">Listen for three things: does the voice do what its direction says, is it the same person in both lines, and does the voice fit the painting? If the directions do not come through, stop here and say so: the other lines are made in the same way.${V.voiceless ? ` ${many(V.voiceless, 'of these speakers has', 'of these speakers have')} no voice yet; four clips are made for each of them first.` : ''}</div>`);
+  if (trial) put($('#voice'), `<div class="band" style="margin:0 0 14px">Listen for three things: does the voice do what its direction says, is it the same person in both lines, and does the voice fit the painting? If the directions do not come through, stop here and say so: the other lines are made in the same way.${V.voiceless ? ` ${many(V.voiceless, 'of these speakers has', 'of these speakers have')} no voice yet; it is made first.` : ''}</div>`);
   else drawVoice();
   drawRows(inOrder(l).filter(x => passes(x, f) || editing === x.who + '/' + x.m), trial);
 }
@@ -129,8 +132,8 @@ function drawVoice() {
       <div class="row">${V.voice0 != null ? '<button class="linkbtn small" data-act="wordsBack">Back to the first description</button>' : ''}<span class="grow"></span><button class="btn small" data-act="editNo">Cancel</button><button class="btn small" data-act="words">Save</button><button class="btn small main" data-act="wordsMake">Save and make four clips</button></div></div>`
     : `<p class="desc">${esc(V.voice || 'Write in words who speaks and how the voice sounds.')}</p><p class="smp">“${esc(V.sample)}”</p>`;
   // the default voice stands alone and large; whatever else was made lies below it, each clip to be set as the default or deleted
-  const main = r ? `<div class="deft ${r.you ? 'set' : ''}">${playBtn(clipUrl(V.id, 0, r.t), 'Play the default voice')}<div><b>Default voice<i>${r.n ? `Clip ${r.n}` : ''}</i></b><span>${r.you ? 'Set by you. Every line of this speaker is made in this voice.' : 'Picked by the program, not confirmed by you. Every line is made in this voice.'}${r.differs ? ' It was made with an earlier description.' : ''}${!r.you && inUse?.doubts.length ? ` ${esc(inUse.doubts[0])}` : ''}</span></div>${r.you ? '<span class="stt good">Set</span>' : `<div class="ac"><button class="btn small main" data-act="choose" data-n="${r.n}">Confirm</button><button class="btn small no" data-act="drop" data-n="${r.n}">Delete</button></div>`}</div>`
-    : `<div class="deft none"><span></span><div><b>No default voice yet</b><span>${V.clipsWait ? 'Four clips are being made. Then you choose one of them.' : rest.length ? 'Set one of the clips below as the default.' : V.voice ? 'Make four clips, and choose one of them.' : 'Describe the voice first.'}</span></div></div>`;
+  const main = r ? `<div class="deft ${r.you ? 'set' : ''}">${playBtn(clipUrl(V.id, 0, r.t), 'Play the default voice')}<div><b>Default voice<i>${r.n ? `Clip ${r.n}` : ''}</i></b><span>${r.you ? 'Set by you. Every line of this speaker is made in this voice.' : 'Made by the program. Every line of this speaker is made in this voice until you change it.'}${r.differs ? r.you ? ' It was made with an earlier description.' : ' It was made with an earlier description: “Make another” makes it with the new one.' : ''}${!r.you && inUse?.doubts.length ? ` ${esc(inUse.doubts[0])}` : ''}</span></div>${r.you ? '<span class="stt good">Set</span>' : `<div class="ac"><button class="btn small main" data-act="choose" data-n="${r.n}">Confirm</button><button class="btn small" data-act="another" title="One new clip, which is the voice from then on. This one stays below, to go back to it." ${V.clipsWait ? 'disabled' : ''}>Make another</button></div>`}</div>`
+    : `<div class="deft none"><span></span><div><b>No default voice yet</b><span>${V.clipsWait ? V.clipsWait > 1 ? 'Several clips are being made. Then you choose one of them.' : 'It is being made.' : V.voice ? `It is made with the lines${rest.length ? ', or set one of the clips below' : ', or make four clips and choose one of them'}.` : 'Describe the voice first.'}</span></div></div>`;
   const clips = rest.map(c => `<div class="clip">${playBtn(clipUrl(V.id, c.n, c.t))}<span class="cn">Clip ${c.n}${sub(c)}</span><button class="btn small" data-act="choose" data-n="${c.n}">Set as default</button><button class="btn small no" data-act="drop" data-n="${c.n}">Delete</button></div>`).join('');
   put($('#voice'), `<div class="voice">${face(V.pic)}<div><h3>The voice <span class="stt ${status[0]}">${status[1]}</span></h3>${words}${V.error ? `<p class="note">${esc(V.error)}</p>` : ''}${main}
     ${clips ? `<h4>${many(rest.length, 'other clip', 'other clips')}</h4><div class="clips">${clips}</div>` : ''}<div class="now"><span class="links">${editing === 'voice' ? '' : '<button class="linkbtn small" data-act="editVoice">Change the description</button>'}${V.voice ? `<button class="linkbtn small" data-act="clips" ${V.clipsWait ? 'disabled' : ''}>Make four new clips</button>` : ''}</span>${r?.you && rest.length > 1 ? `<button class="linkbtn small del" data-act="dropRest">Delete all ${rest.length} other clips</button>` : ''}</div></div></div>`);
@@ -183,29 +186,29 @@ async function answer(yes) {
   const x = R?.items[R.i]; if (!x) return;
   if (x.l) { R.answers.set(keyOf(x), yes); quiet(yes ? 'keep' : 'no', { id: x.l.who, m: x.l.m, n: x.l.n }); return go(1); }
   if (yes) { R.answers.set(keyOf(x), true); quiet('choose', { id: x.v.id, n: x.clips[x.n].n }); return go(1); }
-  // another clip of the same voice; after the last of the four, four new ones are made
+  // another clip of the same voice; after the last one, a new one is made, which is the voice then
   if (x.n + 1 < x.clips.length) { x.n++; audio.pause(); return hear(); }
-  R.answers.set(keyOf(x), false); quiet('clips', { id: x.v.id }); toast(`Four new clips of “${x.v.name}” will be made.`); go(1);
+  R.answers.set(keyOf(x), false); quiet('another', { id: x.v.id }); toast(`Another voice of “${x.v.name}” will be made.`); go(1);
 }
-// the clip that is heard is deleted, and the next one of the same voice is played; after the last, four new ones are made
+// the clip that is heard is deleted, and the next one of the same voice is played; after the last, a new one is made
 function dropThis() {
   const x = R?.items[R.i]; if (!x?.v || !x.clips) return; const [c] = x.clips.splice(x.n, 1); audio.pause();
   quiet('drop', { id: x.v.id, n: c.n }); if (x.clips.length) { if (x.n >= x.clips.length) x.n = 0; return hear(); }
-  R.answers.set(keyOf(x), false); quiet('clips', { id: x.v.id }); toast(`Four new clips of “${x.v.name}” will be made.`); go(1);
+  R.answers.set(keyOf(x), false); quiet('another', { id: x.v.id }); toast(`Another voice of “${x.v.name}” will be made.`); go(1);
 }
 function paint() { const b = $('#lpause'); if (b) b.firstChild.textContent = audio.paused ? 'Play' : 'Pause'; }
 function drawListen() {
   const x = R.items[R.i], l = x.l, had = R.answers.get(keyOf(x)), key = (act, label, k, cls = '') => `<button class="btn ${cls}" data-act="${act}">${label}<kbd>${k}</kbd></button>`;
   const text = l ? l.text : V?.id === x.v.id ? V.sample : x.d?.sample || '', name = l ? l.name || R.name : x.v.name, pic = l ? l.pic || speaker(l.who)?.pic : x.v.pic;
-  put($('#listen'), `<div class="lbox" role="dialog" aria-label="Listen through">${face(pic)}<div class="lb"><div class="top1"><h2>${esc(name)}</h2><span class="of">${R.i + 1} of ${R.items.length}</span><button class="linkbtn" data-act="endlisten">Close</button></div><div class="occ">${esc(l ? l.occ : `Clip ${x.n + 1} of ${x.clips.length} for this voice`)}</div>
+  put($('#listen'), `<div class="lbox" role="dialog" aria-label="Listen through">${face(pic)}<div class="lb"><div class="top1"><h2>${esc(name)}</h2><span class="of">${R.i + 1} of ${R.items.length}</span><button class="linkbtn" data-act="endlisten">Close</button></div><div class="occ">${esc(l ? l.occ : x.clips.length > 1 ? `Clip ${x.n + 1} of ${x.clips.length} for this voice` : 'The voice')}</div>
     <div class="say2"><div class="big2 ${text.length > 90 ? 'long' : ''}">${esc(text)}</div><div class="dir2">${esc(l ? l.dir : x.d?.voice || '')}</div>${(l ? l.doubts : x.clips[x.n].doubts)?.length ? `<div class="dt">${(l ? l.doubts : x.clips[x.n].doubts).map(esc).join(' ')}</div>` : ''}</div>
-    <div class="bar"><i class="f" id="lbar" style="width:0"></i></div><div class="keys">${key('yes', l ? 'Keep' : 'Set as default voice', 'K', 'yes' + (had === true ? ' chosen' : ''))}${key('nay', l ? 'No' : x.n + 1 < x.clips.length ? 'Next clip' : 'None of the four', 'N', 'no' + (had === false ? ' chosen' : ''))}</div>
+    <div class="bar"><i class="f" id="lbar" style="width:0"></i></div><div class="keys">${key('yes', l ? 'Keep' : 'Set as default voice', 'K', 'yes' + (had === true ? ' chosen' : ''))}${key('nay', l ? 'No' : x.n + 1 < x.clips.length ? 'Next clip' : 'Make another', 'N', 'no' + (had === false ? ' chosen' : ''))}</div>
     <div class="keys2">${key('back', 'Back', '←')}<button class="btn" data-act="pause" id="lpause"><span>Pause</span><kbd>Space</kbd></button>${l ? '' : key('dropThis', 'Delete this clip', 'D', 'no')}${key('on', 'Forward', '→')}</div></div></div>`);
   paint();
 }
 async function finish() {
   const yes = [...R.answers.values()].filter(Boolean).length, no = R.answers.size - yes, left = R.items.filter(x => !R.answers.has(keyOf(x))), voices = !!R.items[0].v, next = R.then?.(); R.open = left; R.next = next;
-  put($('#listen'), `<div class="lbox" style="grid-template-columns:minmax(0,1fr);width:min(720px,94vw)"><div class="lb" style="min-height:0"><h2>${esc(R.name)}: heard</h2><div class="sum" style="margin-top:16px"><div><b>${yes}</b><span>${voices ? 'default voices set' : 'kept, now in the game'}</span></div><div><b>${no}</b><span>${voices ? 'get four new clips' : 'turned down'}</span></div><div><b>${left.length}</b><span>still open</span></div></div>
+  put($('#listen'), `<div class="lbox" style="grid-template-columns:minmax(0,1fr);width:min(720px,94vw)"><div class="lb" style="min-height:0"><h2>${esc(R.name)}: heard</h2><div class="sum" style="margin-top:16px"><div><b>${yes}</b><span>${voices ? 'voices confirmed' : 'kept, now in the game'}</span></div><div><b>${no}</b><span>${voices ? 'will be made again' : 'turned down'}</span></div><div><b>${left.length}</b><span>still open</span></div></div>
     ${no && !voices ? '<p class="quiet" style="margin-top:12px">What was turned down is missing again: “Make the missing ones” makes another recording of it.</p>' : ''}<div class="row" style="margin-top:16px">${left.length ? '<button class="btn" data-act="openones">Hear the open ones</button>' : ''}<span class="grow"></span>${next ? `<button class="btn main" data-act="nextone">Go on with ${esc(next.name)} (${next.hear})</button>` : ''}<button class="btn ${next ? '' : 'main'}" data-act="endlisten">Close</button></div></div></div>`);
 }
 async function close() { clearTimeout(step); audio.pause(); R = null; $('#listen').hidden = true; put($('#listen'), ''); await sending; read(); }
@@ -243,7 +246,7 @@ document.addEventListener('click', e => {
     case 'play': play(b.dataset.url); break;
     case 'check': send('check'); break;
     case 'setup': send('setup'); break;
-    case 'make': if (what === 'trial' && at !== 'trial') show('trial'); send('make', { what, group, id }); break;
+    case 'make': if (what === 'trial' && at !== 'trial') show('trial'); send('make', { what, group, id, mixed: !!b.dataset.mixed }); break;
     case 'stop': send('stop'); break;
     case 'goon': send('go-on'); break;
     case 'tidy': send('tidy'); break;
@@ -254,6 +257,7 @@ document.addEventListener('click', e => {
     case 'none': send('none', { id: at }); break;
     case 'choose': send('choose', { id: at, n }); break;
     case 'clips': send('clips', { id: at }); break;
+    case 'another': send('another', { id: at }); break;
     case 'drop': send('drop', { id: at, n }); break;
     case 'dropRest': send('drop', { id: at, others: true }); break;
     case 'editVoice': editing = 'voice'; draw(); $('#vIn')?.focus(); break;

@@ -14,7 +14,7 @@
 //   GET  /test/calls        every call that changes something: [{ method, path, body }]
 //   POST /test/set          { mode, ms, frame: 'pale'|'bars'|'', frameFor: 'part of a prefix', frameShare: 0.04,
 //                             failFor: 'part of a prefix', loras: [...], voices: ['addon', 'model'],
-//                             spoil: { 'part of a prefix': 'cut'|'twice'|'silent'|'short'|'long'|'loud' }: what comes out wrong in a voice,
+//                             spoil: { 'part of a prefix': 'cut'|'twice'|'silent'|'short'|'long'|'loud'|'high' }: what comes out wrong in a voice,
 //                             lateMs: every answer comes this much later while a job runs (ComfyUI is busy painting),
 //                             firstMs: the first job takes this long (ComfyUI loads the model for it),
 //                             silent: true: no question is answered and none is refused, until it is set to false }

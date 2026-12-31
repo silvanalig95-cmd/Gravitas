@@ -123,7 +123,7 @@ function make(D, folder = CAST) {
     const rows = s.lines.map(l => { const m = markOf(l.text), d = manner(cast, s, l); if (marks[m]) broken.push(`${s.id}: “${l.text}” and “${marks[m]}” have the same mark.`); marks[m] = l.text; if (!d.given) bare.add(l.occ); else if (!d.alone) plain.push([s.id, l.occ, l.text]); lines++; if (l.seldom) seldom++; occasions[l.occ] = title(l.occ, NAMES);
       for (const id of [s.id, 'pool/' + s.nature]) { used[id] = used[id] || new Set([]); for (const raw of l.raws) used[id].add(raw).add(l.text); } const row = [m, l.occ, l.text, d.text]; if (l.seldom) row.push(1); return row; });
     if (c.voice && bare.size) gaps.push(`${s.id}: no direction for ${[...bare].join(', ')}.`);
-    const o = { id: s.id, group: GROUPS[s.id.split('/')[0]] || 'people', name: c.name || s.name, kind: c.kind || s.nature, pic: s.pic, voice: c.voice || '', sample: c.sample || '' }; if (c.look) o.look = c.look; if (c.room) o.room = c.room; if (c.lower) o.lower = c.lower; o.lines = rows; return o; });
+    const o = { id: s.id, group: GROUPS[s.id.split('/')[0]] || 'people', name: c.name || s.name, kind: c.kind || s.nature, pic: s.pic, voice: c.voice || '', sample: c.sample || '' }; if (c.sex) o.sex = c.sex; if (c.look) o.look = c.look; if (c.room) o.room = c.room; if (c.lower) o.lower = c.lower; o.lines = rows; return o; });
   for (const c of Object.values(cast)) { const known = used[c.id]; if (!known) { if (!c.mute) early.push(c.id); continue; } for (const t of Object.keys(c.lines || {})) if (!known.has(t)) gaps.push(`${c.id}: a direction for “${t}”, which is not said.`); }
   return { list, occasions, gaps, broken, lines, seldom, plain, early, trial: trialOf(speakers), said: speakers };
 }

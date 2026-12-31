@@ -14,6 +14,7 @@ Each file is a list of speakers:
 | `kind` | `living`, `dead`, `uncanny`, `beast`, or `group` |
 | `look` | what the painting shows; `"unseen": true` when there is no painting yet and the look comes from the prompt |
 | `voice` | the description from which the voice is made: sex, age, build, pitch, texture, pace, accent, and bearing, in 15 to 45 words |
+| `sex` | `man` or `woman`: the Studio measures how high a new clip lies and makes it again when it cannot be right. Left out for children, for beings that are neither, and for voices meant to be unusually high or low |
 | `sample` | two or three sentences in character, about eight seconds: the first take, and the reference for all others |
 | `room`, `lower` | `""`, `"stone"`, or `"far"`; semitones down afterwards, 0 for the living |
 | `moods` | one direction for each occasion on which the speaker has lines |
@@ -27,6 +28,7 @@ Each file is a list of speakers:
 **The text of a line** is the key exactly as it stands in the game, with a leading condition such as `{he} ` or `{hound} `. The condition is cut off before the line is spoken. A line that is only a gesture between asterisks, and a line with `{name}`, are never spoken and get no direction. **What has no mouth has no voice:** a tree, a stone, a storm, and an animal only have such gestures. A being that is no human and does speak must not sound like a man in a costume: give it a voice of its own kind, and use `lower` (up to 12) and `room`.
 
 ## How to write
+- **The description begins with the person:** "An old man of seventy-five, gaunt, ...". Never only a trade ("a ferryman"): the model then takes any voice. Great age has to be heard in words as well: frail, cracked, trembling, short of air. A sentence spoken in the clip that suits the person helps too.
 - **The painting decides the voice.** Two speakers of the same age and sex differ in at least three of these: build, pitch, texture, pace, region, bearing. Never name a real person, a film, or a game.
 - **A direction says how, not only what:** "short, through clenched teeth, holding it back", not "angry". Mood, then loudness or pace, then what lies beneath it. The state of the body on an occasion (dying, just struck, badly wounded) is put before the mood by `lines.js` where the direction does not speak of it. Dying is quiet, dry humour is spoken entirely straight, and a shout is only a shout if the moment is one. A line out of an old book is never recited.
 - No brackets, colons, or asterisks: the model reads them as signs.
