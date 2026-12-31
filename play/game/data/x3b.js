@@ -150,7 +150,7 @@ const EVENTS = [
   { id: 'one-body-too-many', group: 'door', name: 'One Body Too Many', fits: ['town', 'war', 'hold'], depth: 'any', tier: 1, who: 'camp-follower', art: null,
     line: 'Women are washing the dead. They have counted one more than they were given.', hint: 'Help for a Wound, a follower, or a fight.',
     behind: 'Help them wash: pay 3 coin, and 1 Wound leaves your deck. Or pay 14 coin: The Washer of the Dead joins you. Or pull the sheet off the last one: fight an enemy for 10 coin more.',
-    text: 'They ask you to look at the last one.',
+    text: 'Women are washing the dead. They have counted one more than they were given, and ask you to look at the last one.',
     options: [
       { label: 'Help them wash the others', hint: '**Wound** in your deck [-1!]\n**Coin** [-3]', need: { burden: 'wound', coin: 3 }, fx: [['coin', -3], ['mend', 'wound', 1]], text: 'One of them sees to your arm as well.' },
       { label: 'Ask one of them to come with you', hint: '**Coin** [-14]\n**The Washer of the Dead** joins you', need: { coin: 14, room: true }, fx: [['coin', -14], ['follower', 'washer-of-the-dead']], text: 'She brings her own bucket.' },

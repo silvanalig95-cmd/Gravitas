@@ -57,9 +57,9 @@ const DOORS_ANY = [
     line: 'He ran from the gate. Now a boy brings his offer.',
     hint: 'Coin that may cost you Health, a follower for hire, or a harder fight for a reward.',
     behind: 'Take the purse: 65 in 100 for 14 coin, otherwise 4 coin and you lose 3 Health. With Presence 2, pay 10 coin and The Hired Blade joins you. Or fight an enemy 1 level stronger for 12 coin more and a choice of 3 cards.',
-    text: 'The boy holds the purse out at arm’s length and keeps his weight on his back foot.',
+    text: 'The man who ran from you at the gate has sent a boy with a purse. The boy holds it out at arm’s length, ready to run.',
     options: [
-      { label: 'Take the purse and let him be', hint: '_65 in 100:_ **Coin** [+14]\n_Otherwise:_ **Coin** [+4] and **Health** [-3]', fx: [['chance', 0.65, [['coin', 14]], [['coin', 4], ['body', -3], ['say', 'Mostly washers. The boy had a knife, and a brother.']]]], text: 'You count it in the road.' },
+      { label: 'Take the purse and let him be', hint: '_65 in 100:_ **Coin** [+14]\n_Otherwise:_ **Coin** [+4] and **Health** [-3]', fx: [['chance', 0.65, [['coin', 14]], [['coin', 4], ['body', -3], ['say', 'Mostly lead. The boy had a knife, and a brother.']]]], text: 'You count it in the road.' },
       { label: 'Send the boy back with your answer', hint: 'Needs **Presence** [2]\n**Coin** [-10]\nThe Hired Blade joins you', need: { attr: ['presence', 2], coin: 10, room: true }, fx: [['coin', -10], ['follower', 'hired-blade']], text: 'He comes over by dusk, for a first wage and no questions.' },
       { label: 'Follow the boy', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+12] more, and you choose 1 of 3 cards', fx: [['fight', 'local', { of: ['deserter', 'footpad', 'cutpurses', 'reavers', 'beggars'], lvl: 1, win: [['coin', 12], ['cards', { n: 3, tier: [0, 2] }]] }]], text: 'He ran to somebody. You meet them both.' },
       { label: 'Send the boy home', fx: [], text: 'He runs the whole way.' },
@@ -321,7 +321,7 @@ const DOORS_HOLY_WAR = [
     line: 'He asks what you would rather not know how to do.',
     hint: 'Remove cards of your choice from your deck. Each card costs Health.',
     behind: 'Lose 3 Health to remove 1 card of your choice, 6 Health to remove 2 cards, or 10 Health to remove 3 cards. A Burden cannot be removed here.',
-    text: 'A cell, a water jug, no bread. He fasts with you and looks better on it than you do.',
+    text: 'A hermit’s cell, a water jug, no bread. He says that whoever fasts here can forget what he does not want to know.',
     options: [
       { label: 'Put down one', hint: '**Health** [-3]\nRemoves 1 card of your choice', fx: [['body', -3], ['remove', { n: 1, burden: false }]], text: 'One day without bread. You do not miss what you left.' },
       { label: 'Put down two', hint: '**Health** [-6]\nRemoves 2 cards of your choice', fx: [['body', -6], ['remove', { n: 2, burden: false }]], text: 'Three days. Your hands have forgotten two things, and are steadier.' },
@@ -434,7 +434,7 @@ const DOORS_RUIN_UNDER = [
     behind: 'Lose 5 Health to gain 12 coin, or lose only 2 Health with Finesse 3. Or lose 8 Health to gain 26 coin and add 1 Dread to your deck.',
     text: 'A face a room wide, looking up. One eye is already gone.',
     options: [
-      { label: 'Pry up three', hint: '**Health** [-5]\n**Coin** [+12]', fx: [['body', -5], ['coin', 12]], text: 'They come up with the mortar, and some of you.' },
+      { label: 'Pry up three', hint: '**Health** [-5]\n**Coin** [+12]', fx: [['body', -5], ['coin', 12]], text: 'They come up with the mortar, and with some skin off your fingers.' },
       { label: 'Lift three with careful hands', hint: 'Needs **Finesse** [3]\n**Health** [-2]\n**Coin** [+12]', need: { attr: ['finesse', 3] }, fx: [['body', -2], ['coin', 12]], text: 'A knife point, a slow twist. The old masons set them to come out that way.' },
       { label: 'Take the rest of the face', hint: '**Health** [-8]\n**Coin** [+26]\n**Dread** in your deck [+1!]', fx: [['body', -8], ['coin', 26], ['burden', 'dread', 1]], text: 'The picture is past mending now. Whatever it was a picture of has noticed.' },
       { label: 'Leave the floor', fx: [], text: 'The one eye watches you to the door.' },
@@ -522,7 +522,7 @@ const DOORS_RUIN_UNDER = [
     text: 'No ripple, no far side. A stone dropped in makes no sound you can wait for.',
     options: [
       { label: 'Drown it', hint: 'Needs a **Debt**\nRemoves every **Debt** from your deck\n_50 in 100:_ fight an enemy [1] level stronger', need: { burden: 'debt' }, fx: [['mend', 'debt', 'all'], ['chance', 0.5, [['say', 'Nobody saw. Paper does not float.']], [['say', 'A man with a tally stick is waiting at the top.'], ['fight', 'local', { of: ['drowned', 'lampreys', 'weirthing'], lvl: 1 }]]]], text: 'It goes down white and is gone.' },
-      { label: 'Drown it, and go out by the old adit', hint: 'Needs **Finesse** [3]\nNeeds a **Debt**\nRemoves every **Debt** from your deck', need: { burden: 'debt', attr: ['finesse', 3] }, fx: [['mend', 'debt', 'all']], text: 'Nobody sees you go in. Nobody sees you come out.' },
+      { label: 'Drown it, and go out by the old side tunnel', hint: 'Needs **Finesse** [3]\nNeeds a **Debt**\nRemoves every **Debt** from your deck', need: { burden: 'debt', attr: ['finesse', 3] }, fx: [['mend', 'debt', 'all']], text: 'Nobody sees you go in. Nobody sees you come out.' },
       { label: 'Throw in a coin for whoever is down there', hint: '**Coin** [-3]\n**Nerve** [+1]', need: { coin: 3 }, fx: [['coin', -3], ['nerve', 1]], text: 'You do not hear it land. You feel better anyway.' },
       { label: 'Step back from the edge', fx: [], text: 'The water does not mind either way.' },
     ], from: 'drown-the-paper' },
@@ -662,7 +662,7 @@ const DOORS_WILD_WATER_UNCANNY = [
     line: 'A lantern on a pole, swung where the harbour light should be.',
     hint: 'Much coin and a Guilt by a Foul choice, or a fight for coin and Nerve.',
     behind: 'Join the wreckers (Foul): gain 22 coin and add 1 Guilt, and 34 in 100 that 1 Dread is added as well. Or fight now. If you win, gain 12 coin more and regain 1 Nerve.',
-    text: 'Men on the shingle with hooks and sacks, looking out at a sail.',
+    text: 'Men stand on the shingle with hooks and sacks, and swing a lantern on a pole. They are looking out at a sail.',
     options: [
       { label: 'Take a turn at the pole', hint: '**Foul**\n**Coin** [+22]\n**Guilt** in your deck [+1!]\n_34 in 100:_ **Dread** in your deck [+1!] as well', foul: true, fx: [['coin', 22], ['burden', 'guilt', 1], ['chance', 0.34, [['burden', 'dread', 1], ['say', 'One of the drowned comes in with the casks, and looks at you.']], [['say', 'Casks, bolt cloth, a sea-chest. No faces.']]]], text: 'She strikes a little before midnight.' },
       { label: 'Put the light out', hint: 'A fight\n> _If you win:_ **Coin** [+12] more and **Nerve** [+1]', fx: [['fight', 'local', { of: ['reavers', 'footpad', 'cutpurses'], lvl: 0, win: [['coin', 12], ['nerve', 1]] }]], text: 'You kick the pole down. The men round it had been counting on that ship.' },
@@ -919,7 +919,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
     line: 'A sergeant with a list, and a quota he has not met.',
     hint: 'Soldiers want you. A Wound, coin, Presence, or a follower gets you out. Or lose Health for coin, or fight.',
     behind: 'With a Wound, or with Presence 2: nothing happens. Or pay 7 coin. Or give up a follower of your choice for 4 coin (Foul). Or lose 4 Health and gain 4 coin. Or refuse: a fight against an enemy with 8 more Health.',
-    text: 'A sergeant with a list, and a quota he has not met. He looks at your shoulders, then at his list, and licks his pencil.',
+    text: 'A sergeant with a list, and a quota he has not met. He looks at your shoulders, then at his list, and dips his pen.',
     options: [
       { label: 'Show them the Wound', hint: 'Needs a **Wound**\nNo fight, and nothing else happens', need: { burden: 'wound' }, fx: [], text: 'Unfit. He spits and waves you on.' },
       { label: 'Buy yourself off the list', hint: '**Coin** [-7]\nNo fight', need: { coin: 7 }, fx: [['coin', -7]], text: 'Your name was never on it.' },
@@ -1067,7 +1067,7 @@ const UNKNOWNS_RUIN_UNDER_UNCANNY = [
     options: [
       { label: 'Have a light struck', hint: 'Needs The Torchbearer\n_Your next fight:_ the enemy plays no card in round 1', need: { follower: 'torchbearer' }, fx: [['carry', 'gateIdle', true]], text: 'It is gone before the flame is steady. You saw enough to know where it stands.' },
       { label: 'Stand still until it has finished looking', hint: '**Nerve** [-1]\n**Coin** [+12]', need: { nerve: 1 }, fx: [['nerve', -1], ['coin', 12]], text: 'It moves off, knocking as it goes. It is showing you where the seam runs.' },
-      { label: 'Go on by the wall', hint: 'Tests **Finesse** [3]\n> _Fail:_ **Health** [-3]', fx: [['test', 'finesse', 3, [['say', 'One hand on the rock, and every step tried before it is trusted.']], [['body', -3], ['say', 'You find the winze by stepping into it.']]]], text: 'Forward, in the black.' },
+      { label: 'Go on by the wall', hint: 'Tests **Finesse** [3]\n> _Fail:_ **Health** [-3]', fx: [['test', 'finesse', 3, [['say', 'One hand on the rock, and every step tried before it is trusted.']], [['body', -3], ['say', 'You find the next shaft by stepping into it.']]]], text: 'Forward, in the black.' },
       { label: 'Sit down and wait to be let go', hint: 'You cannot be healed until you have won your next fight', fx: [['carry', 'noHeal', true]], text: 'In time the wick takes a spark again. You could not say how much time.' },
     ], from: 'the-lamp-goes-out' },
 

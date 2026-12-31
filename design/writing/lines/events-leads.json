@@ -1392,5 +1392,631 @@
 "text": "The balefire devours it, greediest of spirits.",
 "original": "Balefire devoured, greediest spirit",
 "source": "981"
+},
+{
+"at": "events/one-body-too-many/options/2/text",
+"text": "It struggles a little to get its head out from among the dead bodies, and raises itself up.",
+"original": "struggled a little to get his head out from among the dead bodies, when, raising himself up in the cart",
+"source": "376"
+},
+{
+"at": "events/the-saints-tree/text",
+"text": "Pilgrims lay down their loads under a bare tree. In the place where Saint Edran died, sick men and cattle are healed to this day, they say, and many have taken up the very dust, until a hole was made there as deep as the height of a man.",
+"original": "in the place where he was killed by the pagans, fighting for his country, sick men and cattle are frequently healed to this day. … many took up the very dust of the place where his body fell … a hole was made as deep as the height of a man.",
+"source": "38326"
+},
+{
+"at": "events/the-furrier/line",
+"text": "The foxes’ skins are wonderfully warm to make cuffs and furs, but they stink evermore if they are not well tanned.",
+"original": "The foxes' skins be wonderfully warm to make cuffs and furs, but they stink evermore if they are not well tawed.",
+"source": "43452"
+},
+{
+"at": "events/the-furrier/text",
+"text": "A furrier has set up his table by the road. For winter there are two gowns, one with the fur inward to the skin, and another with the fur outward, to defend you from wind and snow. The poorer sort have their upper gown of dogs’ or goats’ skins.",
+"original": "against winter they make themselues two gownes, one with the fur inward to their skin, and another with the furre outward, to defend them from wind and snow … The poorer sort make their vpper gowne of dogs or of goats skins.",
+"source": "7466"
+},
+{
+"at": "events/the-bier-at-the-gate/text",
+"text": "A family has brought a dead man to the gate. A rich man can for a fee be buried in the church, the priest says. The poor man, that can pay nothing, must be buried in a corner outside.",
+"original": "so many a rich man can for a fee be buried in the church … while yet the poor man … that can pay naught, must be buried in a corner without",
+"source": "33858"
+},
+{
+"at": "events/the-bier-at-the-gate/line",
+"text": "“You must go and help to bury my son,” an honest poor man says at the gate. “He has lain dead these two days.”",
+"original": "an honest poor man came and said: “You must go and help to bury my son; he has lain dead these two days",
+"source": "72262"
+},
+{
+"at": "events/the-stray-herd/text",
+"text": "The oxen, and the very dog, so faithful to mankind, have been driven out, and go straying at their pleasure. There are forty cattle on the road, and the dog, without any herdsman.",
+"original": "the oxen, the asses, the sheep, the goats, the swine, the fowls, nay, the very dogs, so faithful to mankind, being driven forth of their own houses, went straying at their pleasure about the fields … without the constraint of any herdsman",
+"source": "23700"
+},
+{
+"at": "events/hollow-kings-seat/text",
+"text": "The king had a great quantity of meat and drink brought into the mound, and went into it himself, and ordered the mound to be covered up. Here is the throne upon which he seated himself. The crown lies on it.",
+"original": "King Herlaug had a great quantity of meat and drink brought into the mound, and went into it himself, with eleven companions, and ordered the mound to be covered up. … a throne to be erected, upon which he seated himself.",
+"source": "598"
+},
+{
+"at": "events/the-unfinished-office/text",
+"text": "In the choir two Brothers are singing the vigil out of one book. Both are already dead: they died four years before this time. A third voice is missing. They stop and look at you.",
+"original": "the Brothers were singing the Vigil in the choir … amongst these were seen two Lay Brothers who were already dead … (now they had died four years before this time)",
+"source": "16759",
+"instead": true
+},
+{
+"at": "events/your-reflection-is-late/text",
+"text": "You look at the reflection of your face on the surface of the water. And as you bend down more and more, trying to look straight into its eyes, it puts up its hand from underneath, and waits for yours.",
+"original": "he looked at the reflection of his face on the surface of the water. And as he still bent down more and more while he was doing so, and trying to look straight into the eyes",
+"source": "2591"
+},
+{
+"at": "events/a-hand-in-your-purse/text",
+"text": "There are some who burrow under the soldiers’ tents at night, and steal away their purses from under their very heads. This one has a hand at your belt already.",
+"original": "night I would burrow under the soldiers' tents and steal away their purses from under their very heads.",
+"source": "33858"
+},
+{
+"at": "events/a-bottle-going-round/options/1/text",
+"text": "You are drunk, you are over-drunk. The only comfort is that a man’s wits, wandering through drink, come home again.",
+"original": "I was drunk, I was over-drunk … The only comfort is that a man’s wits (wandering through drink) come home again.",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "events/a-sled-in-the-snow/text",
+"text": "In the night so much fresh snow fell that nobody can see the way, and there are snowdrifts directly you leave the track. A sled is stuck in one of them. Its driver is digging out her dogs.",
+"original": "it happened one night that so much fresh snow fell that they could not see the way. On the morrow they traveled slowly, because there were snowdrifts directly one left the track.",
+"source": "egil"
+},
+{
+"at": "events/a-sled-in-the-snow/line",
+"text": "There is deep snow, and all the roads are effaced. Somebody has sledged this far, and is digging.",
+"original": "There was then deep snow, and all the roads were effaced. They betook them to their journey when they were ready, and sledged up the land",
+"source": "egil"
+},
+{
+"at": "events/the-journeymans-fire/options/1/text",
+"text": "He takes a blue whetstone from under his arm, polishes one half of the blade, and puts it in your hand. “Will this please you?” he asks.",
+"original": "Kai took a blue whetstone from under his arm … Then Kai polished one half of the blade and put it in his hand. “Will this please thee?” asked he.",
+"source": "5160"
+},
+{
+"at": "events/grinders-wheel/text",
+"text": "The grinder has offered to whet the reapers’ scythes, an offer which they gladly accept, for the whetstone he makes use of gives them an extraordinary sharpness. Then he holds your blade to the light.",
+"original": "offered to whet their scythes, an offer which they gladly accepted, and finding that the whetstone he made use of had given the scythes an extraordinary sharpness",
+"source": "14726"
+},
+{
+"at": "events/food-for-the-beast/text",
+"text": "The beast has a den near the village, and they have given it every day two carcasses and two sheep. Today these are not given to it: nobody wants to carry them out.",
+"original": "in the den there were seven lions, and they had given them every day two carcases, and two sheep: which then were not given to them",
+"source": "124"
+},
+{
+"at": "events/a-new-grave/text",
+"text": "There is a new grave by the road. At midnight, they say, the body was borne here silently, without torches or lights. No name is on it.",
+"original": "At midnight the body was borne silently, without torches or lights … Then the grave was covered again with the turf, that had been skilfully taken off",
+"source": "2760"
+},
+{
+"at": "events/a-room-at-fallow-furlongs/options/0/text",
+"text": "The ghost comes and knocks at the door. Once he raps so loudly that all the neighbours open their windows.",
+"original": "every night her ghost came and knocked at her husband’s door. One night she rapped so loudly that all the neighbours opened their windows",
+"source": "52834"
+},
+{
+"at": "events/unlearning/text",
+"text": "A hermit asks what you would rather not know. He prolongs his fast till the evening, and then takes no other sustenance than a small piece of bread, one hen’s egg, and a little milk and water. This, he says, is the custom of those of whom he learned.",
+"original": "he prolonged his fast till the evening, according to custom, and then took no other sustenance than a small piece of bread, one hen’s egg, and a little milk and water. This, he said, was the custom of those of whom he had learned",
+"source": "38326"
+},
+{
+"at": "events/the-old-dam/text",
+"text": "Here at the head of the river they made a dam of timber and turf, and dammed in the lake, so that it stands very high. Nobody is left below.",
+"original": "There at the riverhead they made a dam of timber and turf, and dammed in the lake. … so that the lake waxed very high.",
+"source": "598"
+},
+{
+"at": "events/the-old-dam/options/0/text",
+"text": "You break up the dam. The water comes rushing over you like a waterfall, carrying huge trees.",
+"original": "King Olaf broke up the dam, and let the river take its course. … the water came rushing over them like a waterfall, carrying huge trees",
+"source": "598"
+},
+{
+"at": "events/no-morning-today/text",
+"text": "It should be day, and it is exceedingly dark, to the terror of many. The country people have loosed their ploughs, and think it is the last day of all. The birds have dropped to the ground. Some people stand in the road with lamps.",
+"original": "exceedingly fearful and dark, to the terror of many … The country people, tilling, loosed their ploughs, and thought it had been the latter day.... The birds clapped to the ground.",
+"source": "73695"
+},
+{
+"at": "events/the-dead-bride/options/0/text",
+"text": "“Embrace me, since you wedded me today,” she says.",
+"original": "“Embrace me, since you wedded me to-day; I am Venus, on whose finger you put the ring",
+"source": "50778"
+},
+{
+"at": "events/the-woman-who-takes-rings/text",
+"text": "A woman at the roadside holds up a ring. A dwarf laid a curse on it, she says, and said it should be every man’s bane who owned it. She buys such things, and sells them again.",
+"original": "Then the dwarf laid a curse on the ring, and said it should be every man’s bane who owned it.",
+"source": "8933"
+},
+{
+"at": "events/the-last-log/text",
+"text": "They burned the bedsteads, tables, chairs, and benches here, whoever they were, though there lay many cords of dry wood in the yard. Now the hut is empty, and there is one log left.",
+"original": "Bedsteads, tables, chairs, and benches they burned, though there lay many cords of dry wood in the yard",
+"source": "33858"
+},
+{
+"at": "events/a-man-without-his-bear/text",
+"text": "A man loosed the band from the mouth of his bear. As soon as they saw it, the dogs began to bark, and the animal is back in the wood. All the folk are in great fear. The man holds a pole and a broken chain.",
+"original": "he loosed the band from the paws and from the mouth of the bear that he had bound to his saddle. So soon as they saw the bear, the dogs began to bark. The animal tried to win back to the wood, and all the folk fell in great fear.",
+"source": "3636"
+},
+{
+"at": "events/hollow-wall/text",
+"text": "Tapping the wall with your scabbard, you detect a hollow sound: there is some unsuspected cavity behind it. With picks and bars it could be broken open. The mortar is newer than the stones, and has a crack in it.",
+"original": "tapping the walls, to make sure nothing had been overlooked, they detected a hollow sound that indicated the presence of some unsuspected cavity. With picks and bars they broke the wall open",
+"source": "2760",
+"instead": true
+},
+{
+"at": "events/hollow-wall/line",
+"text": "Soft finger knocks are heard against the wall, as of someone shut up behind it and seeking release.",
+"original": "soft finger knocks are heard against the walls of one of the rooms, as of some one shut up in the room and seeking release",
+"source": "52834"
+},
+{
+"at": "events/knockers-share/options/1/text",
+"text": "They lead you to the ore by knocking in its direction, and when the lode is reached the knocking ceases.",
+"original": "they lead the men to the ore by knocking in its direction, and when the lode is reached the knocking ceases",
+"source": "20096"
+},
+{
+"at": "events/knockers-share/text",
+"text": "A row of crusts on a ledge, for the Knockers. They are a harmless people, the miners say, who mean well. Three or four miners together hear them sometimes; but if the miners stop to take notice of them, the Knockers also stop.",
+"original": "are a harmless people who mean well. Three or four miners together shall hear them sometimes, but if the miners stop to take notice of them, the Knockers will also stop",
+"source": "20096"
+},
+{
+"at": "events/the-abbey-wall/text",
+"text": "The abbey wall is by no means high enough to prove an obstacle to a nimble climber. A novice drops off it, a girl, and asks for the road.",
+"original": "A wall divided the gardens. It was, however, by no means high enough to prove an obstacle to a nimble climber.",
+"source": "33891"
+},
+{
+"at": "events/the-candle-cart/line",
+"text": "He sells tallow and candles secretly, out of a cart.",
+"original": "he sells tallow and candles secretly",
+"source": "norwich-leet"
+},
+{
+"at": "events/a-stall-of-saints/text",
+"text": "A man sells relics out of a box. Several pieces of bone are lying in it, amongst silk cotton, tied with a red thread, and written upon each of them is the saint it belonged to.",
+"original": "a box of relics, ‘wherein were lying, amongst silk-cotton, several pieces of bone, tied with a red thread, having written upon them the saint they belonged to",
+"source": "73695"
+},
+{
+"at": "leads/LEADS/bell/hear/inn",
+"text": "There is a village buried under the mere, a drunk says into your ear, and from its church a bell may be heard on a calm day, a faint and muffled chime, far down in the depths.",
+"original": "an ancient city is said to lie buried, from whose cathedral bells on a calm day may be heard a faint and muffled chime, pealing solemnly far down in the sepial depths.",
+"source": "34704"
+},
+{
+"at": "leads/LEADS/bell/hear/road",
+"text": "When storms are coming, and only then, you are told, a bell is heard here with a dull, muffled sound from beneath the water.",
+"original": "When storms are coming, and only then, the bells of Forrabury, with their dull, muffled sound, are heard from beneath the heaving sea",
+"source": "59033"
+},
+{
+"at": "leads/LEADS/bell/opts/ring/did",
+"text": "There is such a tremendous noise in the belfry that the villages along the whole shore are thrown into consternation.",
+"original": "there was such a tremendous noise heard in the belfry that the whole village was thrown into consternation",
+"source": "34704"
+},
+{
+"at": "leads/LEADS/college/line",
+"text": "Nothing but old walls and wild woods, and a stair that goes down.",
+"original": "he found there nothing but old walls, and wild woods",
+"source": "657"
+},
+{
+"at": "leads/LEADS/college/hear/healer",
+"text": "In the old walls of the college, you are told, hidden writings were found at length, which a master had formerly written.",
+"original": "In the old walls at length he found hid writings which Abbot Hedda had formerly written",
+"source": "657"
+},
+{
+"at": "leads/LEADS/barrow/line",
+"text": "No man dares to graze his flock on the long hill. If the birds sit down on it, they fall down dead.",
+"original": "if the birds sat down on Thorolfs heap they fell down dead. It came to such a pitch that no man dared to graze his flock up the dale.",
+"source": "origines-islandicae"
+},
+{
+"at": "leads/LEADS/patrol/hear/town",
+"text": "“When shall you return?” she asked her husband, when the patrol went out. “If not in seven years, marry,” he said. She has waited seven years, and he has not come.",
+"original": "\"When shall you return?\" asked his wife. \"If not in seven years, marry.\" She waited seven years, but Moran did not come.",
+"source": "44969"
+},
+{
+"at": "leads/LEADS/spring/line",
+"text": "A basin in the rock. Each patient tied a string or rag above it before leaving.",
+"original": "Each patient tied a string or rag to one of the trees that overhung it before leaving.",
+"source": "59033"
+},
+{
+"at": "leads/LEADS/spring/opts/wash/did",
+"text": "The bushes are covered with shreds of clothing. One is yours.",
+"original": "the bushes were so covered with shreds of clothing that the spring went by the name of the Rag Well",
+"source": "56034"
+},
+{
+"at": "leads/LEADS/spring/steps/0/line",
+"text": "“At first I saw men as trees, walking,” she says. Now she sees every man clearly.",
+"original": "I see men as trees, walking. 8:25 After that he put his hands again upon his eyes, and made him look up: and he was restored, and saw every man clearly.",
+"source": "10"
+},
+{
+"at": "leads/LEADS/stone/hear/road",
+"text": "If a man and a woman elope, you are told, and join hands through the hole in the stone before they are overtaken by their kinsfolk, they are free from further pursuit.",
+"original": "if a man and woman eloped, and were able to join hands through this hole before being overtaken by their kinsfolk they were free from further pursuit",
+"source": "56034"
+},
+{
+"at": "leads/LEADS/stone/hear/dying",
+"text": "“They call it the black stone,” he says, and holds up his hand, and looks at it. “It is grey. It is called black from the effects of a false oath sworn by it.”",
+"original": "the black stones of Iona were specially famous … were called black, not from their colour--for they were grey--but from the effects of perjury in the event of a false oath being sworn by them",
+"source": "56034"
+},
+{
+"at": "leads/LEADS/stone/opts/free/line",
+"text": "A hole is bored through the centre. Through this you may pour your pains and tortures, wretched feelings, thoughts of evil.",
+"original": "With a hole bored through the centre, Through this pour these pains and tortures, Wretched feelings, thoughts of evil",
+"source": "5186"
+},
+{
+"at": "leads/LEADS/stair/hear/road",
+"text": "You are told of certain bridle paths along the fields, and of orders that no man is to pass over them by night. They all converge at a cliff.",
+"original": "Over certain bridle-paths along the fields he exercised exclusive control, and issued orders that no man was to pass over them by night. … all converged at a cliff",
+"source": "45856"
+},
+{
+"at": "leads/LEADS/stair/opts/learn/line",
+"text": "A cleft stick, stuck at the side of the road, close by the hedge, with a little arm in the cleft pointing down the road.",
+"original": "it is a cleft stick stuck at the side of the road, close by the hedge, with a little arm in the cleft pointing down the road",
+"source": "565"
+},
+{
+"at": "leads/TRAITS/old-paths/line",
+"text": "By following these trails they never lost each other, though wandering amidst horrid wildernesses and dreary defiles.",
+"original": "By following these patterans, or trails, the first Gypsies on their way to Europe never lost each other, though wandering amidst horrid wildernesses and dreary defiles.",
+"source": "565"
+},
+{
+"at": "leads/LEADS/hermit/hear/shrine",
+"text": "“For years past I have received daily half a loaf.” So it is written in the book for the man on the rock.",
+"original": "For … years past I have received daily half a loaf",
+"source": "8733"
+},
+{
+"at": "leads/LEADS/hermit/opts/listen/did",
+"text": "“If you can be injured and insulted, and hear and be silent,” he says, “that is a great thing, and above all the others.”",
+"original": "“If thou canst be injured and insulted, and hear and be silent, that is a great thing, and above all the other commandments.”",
+"source": "8733"
+},
+{
+"at": "leads/LEADS/hermit/opts/listen/did",
+"text": "“Whatever a man shrinks from,” he says, “let him not do to another.” That is all.",
+"original": "“Whatever a man shrinks from let him not do to another.",
+"source": "8733"
+},
+{
+"at": "leads/LEADS/sisters/line",
+"text": "The sisters are deaf from their birth. Only by means of eyesight and signs and nods do they live with one another.",
+"original": "was deaf and dumb from his birth … Only by means of eyesight and signs and nods he lived with the others",
+"source": "lanercost"
+},
+{
+"at": "events/the-dead-road/line",
+"text": "The poor are carried this way to the church by their friends, three on each side, with the coffin slung between them.",
+"original": "the poor were carried by their friends, three on each side, bearing the coffin slung between them. Care was always taken that the corpse was carried to the church by the way",
+"source": "52834"
+},
+{
+"at": "events/voice-from-the-shaft/line",
+"text": "Somebody has heard you passing near the pit, and cries out most dolefully: “Help, help! Draw me out of this!”",
+"original": "he heard some one passing near the pit, and then raising his voice he cried out with the most dolorous accent: “Help, help! draw me out of this",
+"source": "58655"
+},
+{
+"at": "events/washed-out-ford/line",
+"text": "The ford cannot be found after the violent rains and floods.",
+"original": "the fords of that river experience a change by every monthly tide, and cannot be found after violent rains and floods",
+"source": "1148"
+},
+{
+"at": "events/body-in-the-weir/line",
+"text": "“Oh father,” the miller’s daughter calls from the mill door, “there swims a swan, or else a dead body.”",
+"original": "The miller's daughter sat at the mill-door … 'Oh father, oh father, there swims a swan, Or else the body of a dead woman.'",
+"source": "44969"
+},
+{
+"at": "events/the-keepers-seal/text",
+"text": "“Every cart going forth, laden with victuals or with wares for sale, one penny; every horse, one farthing.” So it stands over the bar. The keeper is alone here, with a strongbox and Flaven’s seal, and would like to go forth himself.",
+"original": "every cart going forth, laden with victuals or with “ wares for sale, one penny ; and every horse that brings victuals “ or wares for sale, one farthing",
+"source": "memorials-london"
+},
+{
+"at": "events/hang-it-on-the-oak/line",
+"text": "Here the custom of hanging shreds of rags on trees as offerings still obtains. Somebody has hung up a sword.",
+"original": "The custom of hanging shreds of rags on trees as votive offerings still obtains in Ireland.",
+"source": "56034"
+},
+{
+"at": "events/false-beacon/line",
+"text": "A lantern on a pole, swung near the cliff. From its motion it will be taken for a vessel’s stern light.",
+"original": "near the cliff, and the lantern, from its motion, would be taken for a vessel's stern-light",
+"source": "41761"
+},
+{
+"at": "events/the-ice-standard/text",
+"text": "In the night so thick a fall of snow came down that it completely covered up the arms and the men lying down. That was nineteen years ago. Only the banner still stands upright, stiff with frost.",
+"original": "during the night down came so thick a fall of snow that it completely covered up the stacks of arms and the men themselves lying down",
+"source": "1170"
+},
+{
+"at": "events/the-thirteenth-stone/text",
+"text": "From one point of view the last stone looks not unlike the figure of a man. The number of stones in the circle cannot be correctly counted by a mortal, they say. There are twelve on every map. You have counted thirteen, twice.",
+"original": "From one point of view it looks not unlike the figure of a humpbacked man … the number of stones in the circle cannot be correctly counted by a mortal",
+"source": "34704"
+},
+{
+"at": "events/the-thirteenth-stone/line",
+"text": "Several stones are to be seen here, standing on one end. Some say that they were men, by enchantment turned into stones.",
+"original": "Several other stones are to be seen here in remote places, and some of them standing on one end. Some of the ignorant vulgar say that they were men by enchantment turned into stones.",
+"source": "56034"
+},
+{
+"at": "events/the-tiltyard/text",
+"text": "An upright post stands in the tiltyard, with a cross piece that turns freely, and a sandbag at one end. A knight in an old surcoat tilts at it with his lance, and passes without being hit. The innkeeper is waiting for him with the bill.",
+"original": "It was an upright post, upon which a cross-piece turned freely, at one end of which hung a sand-bag, the other end presenting a flat side. At this the rider tilted with his lance, his aim being to pass without being hit in the rear by the sand-bag.",
+"source": "34704"
+},
+{
+"at": "events/what-he-left/line",
+"text": "A woman at the gate searches a dead man’s pockets, undaunted, and strips off his clothes.",
+"original": "the bearers attending the dead-cart would take them up and carry them away. Nor did those undaunted creatures who performed these offices fail to search their pockets, and sometimes strip off their clothes",
+"source": "376"
+},
+{
+"at": "events/the-woman-from-the-fen/line",
+"text": "A woman is seen in this lonely place at times, beside the pool, washing the linen of those soon to die.",
+"original": "At times the Fairy woman (Bean shìth) is seen in lonely places, beside a pool or stream, washing the linen of those soon to die",
+"source": "61730"
+},
+{
+"at": "events/the-woman-from-the-fen/text",
+"text": "A woman stands in the reeds, quite dry, and has the day of your birth right. If a person catches her, she tells him all that will befall him in his life. She answers all questions, but you must answer hers.",
+"original": "If a person caught her she told all that would befall him in after life. She answered all his questions, but he must answer hers.",
+"source": "61730"
+},
+{
+"at": "events/the-old-well/text",
+"text": "Nobody uses this well any more. A woman brought her sick child to be bathed in it, and saw a strange creature, with glaring eyes, leap into it as she approached. The rope is wet, and something moves at the bottom.",
+"original": "a woman brought her sick child to be bathed in the well, but was surprised and not a little terrified to see a strange creature, with glaring eyes, leap into it as she approached.",
+"source": "56034"
+},
+{
+"at": "events/the-dead-bride/line",
+"text": "“Cold are my lips in death, sweetheart,” says the bride at the crossroads. “My breath smells strong of earth.”",
+"original": "“Cold are my lips in death, sweetheart, My breath is earthy strong, If you do touch my clay-cold lips",
+"source": "52024"
+},
+{
+"at": "events/two-open-graves/text",
+"text": "Two graves were opened in the night beside the road. The sexton could not remove the rings, and cut a finger. Then he fled panic-stricken, and left the rest.",
+"original": "At night the sexton opened her grave, and, because he could not remove the rings, cut her finger. … The sexton fled panic-stricken.",
+"source": "52024"
+},
+{
+"at": "events/a-room-at-fallow-furlongs/line",
+"text": "“Give me a spade and a shovel,” a dead man says at a widow’s door, “and I will make a grave, and lie down in it.”",
+"original": "“Give me a spade and a shovel, and depart from the house for seven days, and I will make a grave, and lie down in it, and shall trouble you no more.”",
+"source": "73695"
+},
+{
+"at": "events/the-dead-man-at-the-milestone/options/0/text",
+"text": "“Thanks be to you, brother,” the dead man says, and walks with you.",
+"original": "the dead man arose, and said: \"Thanks be to thee, brother, that thou hast fulfilled thy promise.",
+"source": "22373"
+},
+{
+"at": "events/the-bier-at-the-gate/options/0/text",
+"text": "The priest counts it, states the amount, and pockets it. Then he reads the burial service in the church.",
+"original": "After having read the burial service in the church, the parson stands behind a table while a psalm is being sung … The parson counts it, states the amount, and pockets it.",
+"source": "34704"
+},
+{
+"at": "events/knockers-share/options/2/text",
+"text": "A voice sings out, from some fathoms back in the level: “Leave some of your loaf for us, or bad luck to you!”",
+"original": "sing out, from away some fathoms back in the level,-- \"Tom Trevorrow! Tom Trevorrow! Leave some of thy fuggan for Bucca, Or bad luck to thee, to-morrow!\"",
+"source": "41761"
+},
+{
+"at": "leads/LEADS/stair/hear/road",
+"text": "You are told of a clergyman who was met and stopped by some mysterious horsemen, late at night, on his way home. A long and silent company filed past, each man with his led horse, laden. There was no road where they went.",
+"original": "as the clergyman was returning, late at night, to his comfortable parsonage at Warehorne, he was met and stopped by some mysterious horsemen; but when he mentioned his name he was invariably allowed to proceed, and, as he did so, a long and silent company of mounted smugglers defiled past, each man with his led horse laden with tubs.",
+"source": "45856"
+},
+{
+"at": "leads/LEADS/wreck/line",
+"text": "The flood drove the ship a long way upon the land. No tide has risen since to that height, and she can never be got off.",
+"original": "it drove several Vessels a long way upon the Land; from whence, no succeeding Tide rising to near that height, they can never be gotten off",
+"source": "42234"
+},
+{
+"at": "leads/LEADS/letter/hear/inn",
+"text": "An old steward was in the room, he says, when the bishop entered. The old lord leaped from his bed, fastened a rough cord round his neck, threw himself on the floor, and with incessant lamentation confessed himself a traitor. A man wrote it all down, and nobody has ever asked the steward about it.",
+"original": "When the bishop entered the room where the earl lay, with no other clothing than his trousers, the latter leaped from his bed in front of the bishop … and fastening a rough cord round his neck, he threw himself on the floor, and with incessant lamentation confessed himself a traitor",
+"source": "wendover-2"
+},
+{
+"at": "leads/LEADS/smith/steps/0/says",
+"text": "“His forge is placed in the heart of some mountain abounding in wood,” he says. “He fells a tree with his own axe, and prepares his own charcoal.” He tells you where it smokes.",
+"original": "The forge was generally placed in the heart of some mountain abounding in wood; the gaunt smiths felled a tree, perhaps with the very axes which their own sturdy hands had hammered at a former period; with the wood thus procured they prepared the charcoal which their labour demanded.",
+"source": "565"
+},
+{
+"at": "leads/LEADS/smith/line",
+"text": "A cave, with uneven roof, blackened by charcoal. He plies the hammer and forge in the bowels of the earth.",
+"original": "who ply the hammer and forge in the bowels of the earth … while the cave, with its flinty sides and uneven roof, blackened by the charcoal vapours",
+"source": "565"
+},
+{
+"at": "events/king-under-the-hill-lends/text",
+"text": "In a dream a king came to you. “You have told my history,” he said. “I will reward you for it. Seek treasure in my mound, and you shall find.” You sought, and there is much treasure here, heaped up. He sits beside it, and looks at you.",
+"original": "he dreamed that king Watn-here came to him and spoke to him : ' Thou hast told my history ; I will reward thee therefore; seek thou treasure in my howe and thou shalt find.' He sought and found there much treasure.",
+"source": "origines-islandicae"
+},
+{
+"at": "events/a-new-grave/options/0/text",
+"text": "You dig. The body is standing almost upright, with his hands covering his eyes. You take what is there.",
+"original": "the body of Galley was found “standing almost upright, with his hands covering his eyes.”",
+"source": "45856"
+},
+{
+"at": "events/the-child-at-the-gate/text",
+"text": "A child sits at the abbey gate with a bowl. It eats such a quantity of food that people suspect it cannot be canny.",
+"original": "A child, in Skye, ate such a quantity of food, people suspected it could not be ‘canny.’",
+"source": "61730"
+},
+{
+"at": "events/witch-bottle/line",
+"text": "A bottle of your own water, corked very tight and buried mouth downwards. Then the witch will suffer.",
+"original": "if a bottle of urine from the diseased beast or person was obtained, then corked very tight and buried mouth downwards, that the witch would be afflicted with strangury, and in her suffering confess her crime and beg forgiveness.",
+"source": "59033"
+},
+{
+"at": "events/wear-the-chain/line",
+"text": "A load of iron chains and rings such that a strong man, they say, could not stand under the weight.",
+"original": "with such a load of iron chains and rings that a strong man, he says, could not have stood under the weight",
+"source": "8733"
+},
+{
+"at": "leads/LEADS/mare/opts/walk/line",
+"text": "The best precept in dealing with a horse is never to approach her angrily.",
+"original": "The one best precept--the golden rule--in dealing with a horse is never to approach him angrily.",
+"source": "1176"
+},
+{
+"at": "events/sing-the-office/line",
+"text": "Before it is light the matins ring, to waken the sisters to sing matins and praise. You are to rise with them.",
+"original": "the matins ring at that hour to waken the monks to sing matins and praise to God, and not because I mean that you, dear sister, nor married women, should rise at thishour",
+"source": "goodman-of-paris"
+},
+{
+"at": "events/debtors-stone/text",
+"text": "A worn block at the market cross. A tailor is brought to it, and his oath is read out: he is not worth five coins, he is a bare man. The officer cuts the tailor’s belt in three pieces in the presence of all the people. The clerk looks up for the next name.",
+"original": "sworn in judgment that he was not worth five ...., sworn in judgment, divour and bare man. … he was brought to the Cross … the said aith was published by Bartilmo Uchiltree, officer, wha cut the said Patrick’s belt in three pieces in presence of the haill people.",
+"source": "73694"
+},
+{
+"at": "events/a-hand-in-the-reeds/options/0/text",
+"text": "You draw it from the finger and set it on your own. It stays on.",
+"original": "he drew it from the archbishop's finger and set it on his own",
+"source": "23700"
+},
+{
+"at": "events/the-coffin-maker/text",
+"text": "A coffin-maker from Kerrock has one elm board left, up in the garret. About noon he heard a great noise overhead, as if the top of the house was coming down. He ran up to see, and there was nothing amiss. He wants to be rid of the board.",
+"original": "I heard a great noise overhead, as if the top of the house was coming down. I ran out to see the garret, and there was nothing amiss.",
+"source": "34704"
+},
+{
+"at": "leads/LEADS/spring/hear/shrine",
+"text": "In the parish book two women are asked if they were at the saint’s water last Sabbath. They answered that they drank thereof, and that each of them left a pin there. They were each fined six shillings. You ask which way it is.",
+"original": "if they were at the well in the bank of Huntingtower the last Sabbath, if they drank thereof, and what they left at it, answered, that they drank thereof, and that each of them left a prin [pin] thereat; which was found to be a point of idolatry, in putting the well in God’s room.’--P. K. S. R. They were each fined six shillings",
+"source": "73694"
+},
+{
+"at": "leads/LEADS/stair/line",
+"text": "Down into a hollow goes a flight of well-worn steps, hewn out of the solid rock. No road goes near them.",
+"original": "Descending into a hollow by a flight of twenty well-worn steps, most of them also hewn out of the solid rock",
+"source": "56034"
+},
+{
+"at": "leads/LEADS/stone/hear/town",
+"text": "There is a stone here with a hole bored in it, and they tell you that hands were wont to be passed through it to prove their virtue. If they stuck, they were held to be dishonest.",
+"original": "is a hole bored in the natural rock, and girls were wont to be passed through it to prove their virtue. If they stuck in the eye of the needle they were held to be dishonest.",
+"source": "52024"
+},
+{
+"at": "events/the-pedlars-cart/line",
+"text": "The axle-tree has broken in two, in the midst of the hill, and he is forced to sit there, on a boisterous day.",
+"original": "the axle-tree of my fore-wheels broke in two, in the midst of the hill, betwixt Drummond and the bridge of Erdoch, and we were forced to sit in the hill, with a boisterous day",
+"source": "72262"
+},
+{
+"at": "events/they-have-heard-of-you/options/1/text",
+"text": "“You are a young man, and there are points to be known in a battle,” you say. He goes with you, to learn them.",
+"original": "Thou art a young man, and Httle tried, and there are points to be known in the wager of battle",
+"source": "origines-islandicae"
+},
+{
+"at": "events/the-old-dam/options/1/text",
+"text": "The doors stand open, and the windows shatter with the wind in the empty houses, for want of people to shut them. You find coin under a floor.",
+"original": "doors were left open, windows stood shattering with the wind in empty houses for want of people to shut them",
+"source": "376"
+},
+{
+"at": "events/men-without-a-lord/line",
+"text": "Armed men stand on the road. They want victuals, and some of them have had no bread in three days.",
+"original": "the Englishmen wanted victual before, for some in three days had no bread before",
+"source": "13674"
+},
+{
+"at": "events/dog-that-growls/text",
+"text": "A witchfinder stops you in the road, and his dog will not look away. “If a pin is thrust into the flesh,” the man reads from his book, “with the result that neither blood comes, nor pain is felt, the spot so punctured is the mark. This shows, without doubt, that the accused is guilty of the crime.”",
+"original": "if a pin was thrust into the flesh with the result that neither blood came, nor pain was felt, the spot so punctured was the mark in question. This showed, without doubt, that the accused was guilty of the heinous crime laid to her charge.",
+"source": "56034"
+},
+{
+"at": "events/sutlers-wagon/options/1/text",
+"text": "She writes it down. She is not in a capacity to lose that small sum, she says, having nothing to live by but selling on trust.",
+"original": "not in a capacity to want that small sum, having nothing to live by but the trust of selling a tree of ale",
+"source": "72262"
+},
+{
+"at": "events/ice-on-the-mere/options/1/text",
+"text": "He lays his ear to the ice, to see if it is frozen to the bottom, or if he can hear the murmuring of the water. Then he walks in front.",
+"original": "lay his ear to the ice, to see if it be frozen to the bottom, or if he hear the murmuring and current of the water",
+"source": "73695"
+},
+{
+"at": "events/a-grave-with-your-name/text",
+"text": "There is an open grave here, and your name is on the stone. The gravedigger’s spade stands in the earth beside it. If he but shakes it at anyone, they say, it is a matter of but short time before he is called upon to dig the grave of that person.",
+"original": "if the gravedigger would but shake his spade at anyone, it was a matter of but short time ere the sexton would be called upon to dig the grave of that person",
+"source": "34704"
+},
+{
+"at": "events/corner-of-your-eye/options/0/text",
+"text": "It creeps upon you from behind. You turn round, slowly, and look in its face a moment.",
+"original": "A shadow crept upon me from behind, and when I turned round … I looked in its face a moment",
+"source": "34704"
+},
+{
+"at": "events/the-mule-at-the-mill/line",
+"text": "“The mill is of no value,” the jury declared upon oath, “since the miller is dead.” His mule stands in the yard.",
+"original": "declared upon oath that the mill was of no value, since the miller was dead",
+"source": "45815"
+},
+{
+"at": "leads/LEADS/smith/hear/trader",
+"text": "“I will not sell it,” says the trader. It is only a knife. “I will give you goods for it,” you say, “as much as you need.” “I will not sell it a whit more for that,” he says. He had it up in the hills, from somebody who did not speak.",
+"original": "\"I will not sell it,\" says Kol. … I will give thee sheep and cattle and goods as much as thou needest.\" \"I will not sell it a whit more for that,\" says Kol.",
+"source": "gisli"
 }
 ]
