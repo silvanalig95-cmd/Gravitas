@@ -47,9 +47,18 @@
 .fF.ed-oil .ed-l { mix-blend-mode: overlay; } .fF.ed-oil .ed-a::before { inset: -14% -16%; transform: none; background: linear-gradient(118deg, rgba(203, 208, 106, .5), rgba(207, 138, 62, .5) 18%, rgba(200, 64, 52, .5) 34%, rgba(160, 80, 180, .55) 52%, rgba(70, 150, 140, .55) 68%, rgba(203, 208, 106, .5) 84%, rgba(207, 138, 62, .5)); animation: ed-sway 12s ease-in-out var(--et, 0s) infinite alternate; }
 .fF.ed-oil .ed-b { mix-blend-mode: color-dodge; } .fF.ed-oil .ed-b::before { background: linear-gradient(112deg, transparent 40%, rgba(160, 210, 170, .3) 46%, rgba(240, 220, 180, .42) 50%, rgba(200, 140, 210, .3) 54%, transparent 60%); }
 
-/* the painting covers the whole card. It drifts, very slowly */
-.fF.ed-full { --gold: #d9b871; } .fF.ed-full .c-art { position: absolute; inset: 0; margin-bottom: 0; flex: none; } .fF.ed-full .c-art::after { background: none; }
-.fF.ed-full .c-panel { margin-top: auto; background: linear-gradient(transparent, rgba(8, 9, 12, .62) 42%, rgba(8, 9, 12, .84)); } .fF.ed-full .c-name { text-shadow: 0 1px 0 #000, 0 0 7px #000, 0 0 14px #000; }
+/* The painting covers the whole card, out to its edge, and a briar in old gold takes the place of the border. It drifts, very slowly.
+   Behind the words two layers lie over the painting: the first takes only what is brighter than itself down to its own tone, so that a white painting is darkened much and a dark one hardly; the second is a plain shade. So the words can be read on every painting. */
+.fF.ed-full { --gold: #d9b468; background: #0a0b0d; box-shadow: 0 0 0 1px #050608, 0 0 0 2px #57451f; } .fF.ed-full .c-in { inset: 1px; overflow: hidden; isolation: isolate; } .fF.ed-full .c-in::after { display: none; }
+.fF.ed-full .c-art { position: absolute; left: 0; right: 0; top: 0; height: var(--fh, 302px); margin-bottom: 0; flex: none; } .fF.ed-full .c-win .kit-pix.final { object-position: var(--at, 50%) 0; }
+.fF.ed-full .c-art::after { background: linear-gradient(rgba(11, 13, 17, 0) calc(100% - var(--fe, 0px)), rgba(11, 13, 17, .5) calc(100% - var(--fe, 0px) * .55), #0b0d11 calc(100% - min(var(--fe, 0px), 5px))); }
+.fF.ed-full .c-panel { z-index: auto; margin-top: auto; min-height: 0; padding: 34px 16px 26px; background: none; } .fF.ed-full .c-panel > * { position: relative; z-index: 1; }
+.fF.ed-full .c-panel::before { content: ''; position: absolute; inset: 0; mix-blend-mode: darken; background: linear-gradient(rgba(108, 104, 101, 0), rgba(108, 104, 101, .6) 22px, rgb(108, 104, 101) 46px); }
+.fF.ed-full .c-panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(8, 9, 12, 0), rgba(8, 9, 12, .34) 22px, rgba(8, 9, 12, .57) 46px, rgba(8, 9, 12, .6)); }
+.fF.ed-full .c-name { text-shadow: 0 1px 0 #000, 0 0 7px #000, 0 0 14px #000; } .fF.ed-full.r4 .c-name { text-shadow: none; } .fF.ed-full .c-text { text-shadow: 0 1px 1px #000, 0 0 3px #000, 0 0 7px rgba(0, 0, 0, .95); }
+.fF.ed-full .c-frame { background: none; } .fF.ed-full .b-u { stroke: #050608; stroke-width: 4.4; stroke-opacity: .9; } .fF.ed-full .b-u2 { stroke: #050608; stroke-width: 3.1; stroke-opacity: .85; } .fF.ed-full .c-frame .b-uf { fill: #050608; stroke: #050608; stroke-width: 1.8; stroke-linejoin: round; }
+.fF.ed-full .b-g2 { stroke: #8f6f35; stroke-width: 1.1; } .fF.ed-full .b-g { stroke: #b98f47; stroke-width: 2.1; } .fF.ed-full .b-h { stroke: #f7e2a6; stroke-width: .6; stroke-opacity: .85; } .fF.ed-full .c-frame .b-t { fill: #d9b468; } .fF.ed-full .c-frame .b-l { fill: #a9853f; stroke: #f0d694; stroke-width: .35; }
+.cw.lit .fF.ed-full .b-g { stroke: #ff9a2a; }
 .fF.ed-full .c-win > .kit-pix.final { animation: ed-drift 26s ease-in-out var(--et, 0s) infinite alternate; }
 
 .fF.ed-drowned { --gold: #6fa58f; --stone: #0f1b18; --em: linear-gradient(150deg, #9ad8bd, #2f6a58 30%, #b0713a 50%, #3f8a72 70%, #173b32); } .fF.ed-drowned .c-name { color: #a9dcc4; }

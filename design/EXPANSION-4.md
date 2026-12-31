@@ -32,6 +32,14 @@ The sea takes the land back, one village at a time. 10 enemies of the coast, the
 
 Every content update adds to the Gauntlet as well (the designer, 31 December). This time: the decisions that wait in `gauntlet/NEXT.md` part 9, rules that hold for one stretch, stretches in an order of their own, things that happen without being announced, and other rewards. At most one of these in a stretch, so that it stays quick to read, and nothing that adds to what a stretch pays on average.
 
+## Part 4F: The Gauntlet as a whole run
+
+What reaches past one stretch: how you begin, what you leave behind, what you take from the dead, a stand that stays open, and rivals who stand at the gate of a later stretch and remember how you met before. Everything still waiting in `gauntlet/NEXT.md` belongs to 4E or 4F.
+
+## After this round: a new school each time
+
+The schools hold between 33 and 50 cards. Past about 50, each further card makes it harder to find the ones a deck needs. So from now on old schools get repairs and cards that join two of them, and each content update brings one new school at full size: about 40 cards, 8 of two schools, a character, enemies, gear, a follower, events, an Ordeal, and its share in the Gauntlet. The order: **The Wolfskin** (every card has a human side and a wolf side; changing your form turns them all), then **The Still-Room** (brewing from ingredients), then **The Bones** (throwing knucklebones).
+
 ## Repairs at the root
 
 - Enemies are dealt so that a run of 30 fights shows at least 26 different ones, still fitting to the land and to the strength of the run.
