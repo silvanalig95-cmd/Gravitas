@@ -1,0 +1,51 @@
+[
+ {
+  "at": "cards/y_churned/flavour",
+  "text": "With confusion and blood, treading and trampling.",
+  "original": "With confusion and blood, treading and trampling.",
+  "source": "ancient-books-of-wales",
+  "instead": true
+ },
+ {
+  "at": "cards/y_lowsun/flavour",
+  "text": "The low sun flamed blood-red.",
+  "original": "the low sun flamed blood-red.",
+  "source": "67090",
+  "instead": true
+ },
+ {
+  "at": "cards/y_driveback/flavour",
+  "text": "Twice or thrice they beat back their assailants.",
+  "original": "Twice or thrice they beat back their assailants.",
+  "source": "7142",
+  "instead": true
+ },
+ {
+  "at": "cards/y_graveair/flavour",
+  "text": "A corpse shall not be buried before it is cold.",
+  "original": "A corpse shall not be buried before it is cold.",
+  "source": "origines-islandicae",
+  "instead": true
+ },
+ {
+  "at": "cards/y_leaves/flavour",
+  "text": "The wind raises the dust.",
+  "original": "The wind raises the dust.",
+  "source": "59033",
+  "instead": true
+ },
+ {
+  "at": "cards/y_stand/flavour",
+  "text": "Hold. Stand where you are.",
+  "original": "Hold! Stand where thou art!",
+  "source": "964",
+  "instead": true
+ },
+ {
+  "at": "cards/y_sick/flavour",
+  "text": "He died this morning, having been but two days sick.",
+  "original": "who died this morning, having been but two days sick",
+  "source": "4200",
+  "instead": true
+ }
+]

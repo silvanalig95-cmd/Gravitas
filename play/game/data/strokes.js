@@ -269,6 +269,9 @@
     guard: 'wf_coils wf_grewsullen t_wf_bythembers', stand: 'wf_liesonthem t_wf_boldasdeath wf_heavierbeam wf_stoneontop wf_ninenights wf_liesacross', dodge: 'wf_roundthehouse wf_past', bark: 'wf_hide', irons: 'wf_ironjaw',
     stronger: 'wf_hairout t_wf_whilethefit wf_bothgreat wf_skinon wf_wolfshirts wf_bydaybynight', breath: 'wf_hairin wf_skinoff wf_undresses wf_sitsdown', heal: 't_wf_leaves wf_licksclean', mend: 'wf_meat t_wf_ownlasse', feint: 'wf_warns wf_eyesclose wf_honey wf_bothfaces', measure: 'wf_feathers', horn: 'wf_callsthem', rope: 'wf_snare wf_straps', dread: 's_wf_whilethefit s_wf_closesround', ready: 't_wf_closesround', hex: 'wf_hairgrows wf_hair wf_sweettoeye', fire: 'wf_burntheskin' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== WOLFSKIN B end ====
+  // ==== The small cards of the opponents begin ==== (design/cards/foes-tempo.js)
+  for (const [k, ids] of Object.entries({ dust: 'y_churned y_leaves', light: 'y_lowsun', bash: 'y_driveback', cold: 'y_graveair', stand: 'y_stand', poison: 'y_sick' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== The small cards of the opponents end ====
   const BY_ID = {}, TWICE = [], HIT_BY_ID = {}; for (const k in HITS) for (const id of HITS[k].split(' ')) HIT_BY_ID[id] = k; const TOOL = {}; for (const k in WITH) for (const id of WITH[k].trim().split(/\s+/)) TOOL[id] = k; for (const k in TABLE) for (const id of TABLE[k].trim().split(/\s+/)) { if (BY_ID[id]) TWICE.push(id); BY_ID[id] = k; }
 
   // ---- a card that is not in the table: by its name, then by its school and its data -------------------------------------------------------------

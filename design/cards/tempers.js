@@ -17,17 +17,17 @@ const T = {}, t = (id, temper, spare, rows) => { T[id] = { temper, spare, rows }
 
 // ---- behind their Guard ----
 t('tollmen', 'coward', 'lead', ['guard e_jostle', 'e_closeranks e_cudgel', 'e_bristle e_jostle']);            // "Leave the box! Run!"
-t('bailiffs', 'coward', 'favour', ['parry e_clapirons', 'e_closeranks e_fine', 'parry e_cudgel']);
+t('bailiffs', 'coward', 'favour', ['e_bristle e_clapirons', 'e_closeranks e_fine', 'y_stand e_cudgel']);
 t('resurrection', 'coward', 'lead', ['brace e_net', 'e_dirt e_net', 'brace e_cudgel']);
 t('relic-thief', 'coward', 'lead', ['brace e_slip', 'e_fade e_dirt', 'e_slip e_lift']);
-t('greysister', 'coward', 'rest', ['guard e_dirt', 'brace e_knit', 'guard e_coated']);                        // she nursed once
+t('greysister', 'coward', 'rest', ['guard y_sick', 'brace e_knit', 'guard e_coated']);                        // she nursed once
 t('plaguecart', 'coward', 'lead', ['guard e_cudgel', 'brace e_foulbreath', 'guard s_quicklime']);
-t('crossbowmen', 'coward', 'lead', ['parry e_strew', 'e_closeranks e_snapshot', 'parry e_dirt']);
-t('fletcher', 'coward', 'gear', ['parry e_strew', 'guard e_snapshot', 'parry e_coated']);                      // he does not work near
+t('crossbowmen', 'coward', 'lead', ['e_closeranks e_strew', 'brace e_snapshot', 'e_closeranks y_driveback']);
+t('fletcher', 'coward', 'gear', ['guard e_strew', 'brace e_snapshot', 'guard e_coated']);                      // he does not work near
 t('fingerkeeper', 'coward', 'gear', ['guard e_jostle', 's_countshort inandout', 'guard e_hardquestion']);      // "Take the box."
-t('ceolwulf', 'coward', 'tale', ['parry e_fade', 'shieldarm strike', 'e_bristle inandout']);                   // he has left a field before
+t('ceolwulf', 'coward', 'tale', ['brace e_fade', 'shieldarm strike', 'e_bristle inandout']);                   // he has left a field before
 // ---- in order ----
-t('sergeant', 'order', 'favour', ['guard strike', 'parry s_shieldrush', 'brace strike']);
+t('sergeant', 'order', 'favour', ['guard strike', 'brace s_shieldrush', 'guard y_driveback']);
 t('men-at-arms', 'order', 'favour', ['e_closeranks strike', 'e_closeranks s_closegap', 'e_dressranks e_swarm']);
 t('halberdiers', 'order', 'favour', ['e_closeranks strike', 'e_closeranks e_allatonce', 'e_setspears e_hook']);
 t('captain', 'order', 'favour', ['e_closeranks strike', 'e_stiffen strike', 'e_setspears s_pushpike']);
@@ -42,7 +42,7 @@ t('h-madoss', 'order', 'favour', ['e_closeranks e_latch', 'brace e_bite', 'e_hac
 // ---- they bolt ----
 t('cutpurses', 'bolts', 'lead', ['e_lift strike', 'e_snatch e_shiv']);
 t('beggars', 'bolts', 'lead', ['e_snatch e_swarm', 'e_rifle s_smallhands']);
-t('knifeman', 'bolts', 'lead', ['nick e_shiv', 'gash e_shiv']);
+t('knifeman', 'bolts', 'lead', ['nick e_shiv', 'j4_woundopen e_shiv']);
 t('footpad', 'bolts', 'lead', ['e_shiv e_snatch', 's_cutandrun e_shiv']);
 t('deserter', 'bolts', 'lead', ['wf_eatsit e_snatch', 's_flail e_snatch']);   /* WOLFSKIN B: wf_eatsit */
 t('levy', 'bolts', 'favour', ['e_swarm e_cudgel']);                                                           // a field to cut
@@ -53,17 +53,17 @@ t('r-torga', 'bolts', 'lead', ['leftright e_snapshot', 'needlework e_strew']);  
 // ---- they bargain ----
 t('taxfarmer', 'bargains', 'gear', ['e_fine e_cudgel', 'e_closeranks e_lien', 'e_rifle e_fine']);              // "I can pay you to stop."
 t('champion', 'bargains', 'gear', ['brace knee', 'e_clinch e_dirt', 'brace e_wildswing']);
-t('hedgeknight', 'bargains', 'gear', ['parry strike', 'e_visor e_dirt', 'brace inandout']);
+t('hedgeknight', 'bargains', 'gear', ['parry strike', 'e_visor y_lowsun', 'brace inandout']);
 t('drunkknight', 'bargains', 'gear', ['e_dirt inandout', 'brace e_jostle', 'brace e_harder']);
 t('summoner', 'bargains', 'lead', ['guard e_fine', 'e_hardquestion strike', 'guard e_clapirons']);
 t('confessor', 'bargains', 'lead', ['guard e_goinpeace', 'e_hardquestion strike', 'guard e_sap']);
 t('sineater', 'bargains', 'rest', ['guard e_corpsebread', 'e_nameyourdead brace', 'guard e_wishill']);         // he takes it on him
 t('falsepilgrim', 'bargains', 'lead', ['e_alms e_pilgrimstaff', 'guard e_jostle', 'brace e_shiv']);
-t('wallcaptain', 'bargains', 'gear', ['e_closeranks e_cudgel', 'brace strike', 'e_setspears e_dirt']);         // "I kept a chest back."
-t('ploughcaptain', 'bargains', 'gear', ['brace strike', 'e_bristle e_dirt', 'brace gash']);
+t('wallcaptain', 'bargains', 'gear', ['e_closeranks e_cudgel', 'brace strike', 'e_setspears y_driveback']);         // "I kept a chest back."
+t('ploughcaptain', 'bargains', 'gear', ['brace strike', 'e_bristle y_driveback', 'brace gash']);
 t('chaincaptain', 'bargains', 'gear', ['e_closeranks e_snatch', 'brace strike', 'e_net e_swarm']);
 t('r-yrsa', 'bargains', 'gear', ['brace nick', 'e_slip gash', 'brace e_cornered']);
-t('r-gwinoss', 'bargains', 'lead', ['wardsign vein', 'brace tally', 'wardsign e_wishill']);
+t('r-gwinoss', 'bargains', 'lead', ['wardsign vein', 'brace tally', 'wardsign s_everyknot']);
 t('r-lamidor', 'bargains', 'lead', ['inandout e_strew', 'somebodyelse knee', 'e_slip e_dirt']);
 t('h-bastane', 'bargains', 'gear', ['brace strike', 'e_net e_clapirons', 'parry e_hemmed']);
 t('h-tervesse', 'bargains', 'lead', ['e_fade e_wishill', 'brace e_coated', 'e_hardquestion e_shiv']);

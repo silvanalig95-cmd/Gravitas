@@ -1,0 +1,59 @@
+{
+ "_thread": "Seven small cards that several opponents share. Each does what Dirt in Your Face does, in a way of its own: the ground, the sun, a shield wall, a grave, the wind, a word, an illness. Everyday things that cost you a round, never a great deed.",
+ "card/y_churned": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a man in a rust-red coat struggling to stay on his feet in deep black mud, both arms thrown wide, his boots sunk to the shins, the wet field all round him torn up by hooves into ruts and pools",
+  "setting": "on a wide trampled field, bare hedges far behind, under a low grey sky with bars of cloud",
+  "mood": "There is no firm place left to stand on. Dull wet daylight on black earth."
+ },
+ "card/y_lowsun": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a tall swordsman in a long cloak standing straight before a huge low sun, almost a black shape with a thin red rim, his sword arm half lost in the glare",
+  "setting": "on the bare back of a hill, long grass burning red at his feet, under a deep orange evening sky",
+  "mood": "He chose where to stand. Low red sun straight in the eyes."
+ },
+ "card/y_driveback": {
+  "shot": "pair",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a broad man in a yellow and black coat striding forward behind a tall wooden shield, and four paces before him a man in a grey coat sliding backwards on his heels, leaving two long furrows in the mud",
+  "setting": "on a sunken road between dark banks, under a heavy storm-grey sky",
+  "mood": "One step, and then the next one, and all of them yours. Flat grey daylight on mud and wood."
+ },
+ "card/y_graveair": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fog",
+  "subject": "an old gravedigger in a brown hood stepping back with his sleeve pressed over his mouth, and before him thick yellow-grey air rolling slowly out of an open grave",
+  "setting": "in a churchyard of leaning wooden crosses, a low church wall dim behind them, in cold morning mist",
+  "mood": "It has lain down there a long time. Pale light in heavy mist."
+ },
+ "card/y_leaves": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a man in a dark green coat turning his head aside with one arm held across his eyes, brown leaves and pale dust driving past him in a thick stream",
+  "setting": "on an open road between tossing bare beeches, under a dull yellow storm sky",
+  "mood": "Whatever he was about to look at is gone. Dirty yellow light full of dust."
+ },
+ "card/y_stand": {
+  "shot": "back",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a tall man in a long black robe seen from behind with one open hand raised at the height of his shoulder, and ten paces before him a man in a blue coat who has stopped in the middle of a step",
+  "setting": "on an empty stone bridge over a dark river, under a pale yellow dawn sky",
+  "mood": "He has not raised his voice. Thin early light on wet stone."
+ },
+ "card/y_sick": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a thin man with a grey sunken face sitting on the edge of a straw bed, a brown wool blanket round his shoulders, looking down at nothing",
+  "setting": "in a low bare room with clay walls, pale daylight falling in at a small window behind him",
+  "mood": "He was well when he lay down. Cold daylight from one small window."
+ }
+}

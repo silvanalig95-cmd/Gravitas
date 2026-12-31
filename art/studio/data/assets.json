@@ -463,7 +463,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Open You Up and Gash put Bleed on you. While you have Bleed, you lose Health each time you play an attack card.",
+    "habit": "Open You Up and Hold the Wound Open put Bleed on you. Open It Again puts 1 Bleed on you for each attack you have made in that round. While you have Bleed, you lose Health each time you play an attack card.",
     "where": [
      "inside Market town",
      "inside Pilgrim road",
@@ -611,7 +611,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened. From round 7 of the fight on, the enemy plays other cards than before.",
+    "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened. After Stand Where You Are, your first attack card in the next round also costs 1 Nerve. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -922,7 +922,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "Shared Penance takes 6 Health from the enemy and 6 Health from you. Guard does not block your loss.",
+    "habit": "Shared Penance takes 6 Health from the enemy and 6 Health from you. Guard does not block your loss. Both Names in the Wax costs the enemy 2 Health and puts Hex on you, and more of it the more Health your own cards have cost you.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -1317,7 +1317,7 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "A band of 5 with a shared Health bar. While 3 or more members stand, Five Candles puts 1 Hex on you each time the enemy plays it.",
+    "habit": "A band of 5 with a shared Health bar. While 3 or more members stand, Five Candles puts 1 Hex on you each time the enemy plays it. At Both Ends costs the enemy 3 Health, and you lose 1 Health for each Hex on you. If you have none, it puts Hex on you instead.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones"
@@ -1488,7 +1488,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you. From round 7 of the fight on, the enemy plays other cards than before.",
+    "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken and At Both Ends take more from you for each Hex on you. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1537,7 +1537,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight. From round 8 of the fight on, the enemy plays other cards than before.",
+    "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew and Shriek add Ill-Wished and Dread to your deck for this fight. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1627,7 +1627,7 @@
     "cards": [
      "Cudgel",
      "Brace",
-     "Dirt in Your Face"
+     "Dust and Leaves"
     ]
    }
   },
@@ -1814,7 +1814,7 @@
     ],
     "cards": [
      "Cudgel",
-     "Dirt in Your Face",
+     "Drive You Back",
      "Brace",
      "Bark an Order"
     ]
@@ -1855,7 +1855,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing. When the wolf-shirts get up, each attack of the enemy deals 3 more damage until they lay the skins down again. From round 8 of the fight on, the enemy plays 1 more card each round.",
+    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing. Open It Again gives you 1 Bleed for each attack you have made in that round. When the wolf-shirts get up, each attack of the enemy deals 3 more damage until they lay the skins down again. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -3052,7 +3052,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "The enemy strikes one heavy blow a round. No Sleep Till Then deals 2 more damage for each Burden in your deck. Footsore from forced marches counts as well. From round 7 of the fight on, the enemy plays other cards than before.",
+    "habit": "The enemy strikes one heavy blow a round. A Rested Arm deals 14 damage instead of 8 if you made no attack in the round before. No Sleep Till Then deals 2 more damage for each Burden in your deck. Footsore from forced marches counts as well. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -23609,9 +23609,7 @@
     "does": "The enemy gains 2 Guard. You are Winded (next round you have 1 less Effort).",
     "playedBy": [
      "enemy/knifeman",
-     "enemy/resurrection",
-     "enemy/charcoal-burner",
-     "enemy/siege-wright"
+     "enemy/resurrection"
     ],
     "placeholderMotif": "smoke"
    }
@@ -33001,6 +32999,115 @@
     "does": "Reads you. The enemy gains 5 Guard. If you played 2 or more attack cards this round, you are Winded (next round you have 1 less Effort).",
     "playedBy": [],
     "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/y_churned",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Churned Ground",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. Next round, your first attack deals 4 less damage.",
+    "flavour": "With confusion and blood, treading and trampling.",
+    "playedBy": [],
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/y_lowsun",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Low Sun",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. Next round, 1 more card of the enemy is hidden from you.",
+    "flavour": "The low sun flamed blood-red.",
+    "playedBy": [],
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/y_driveback",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Drive You Back",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 4. Next round, the first card you play costs 1 Effort more.",
+    "flavour": "Twice or thrice they beat back their assailants.",
+    "playedBy": [
+     "enemy/siege-wright"
+    ],
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/y_graveair",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Grave Air",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. You are Weakened next round.",
+    "flavour": "A corpse shall not be buried before it is cold.",
+    "playedBy": [],
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/y_leaves",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Dust and Leaves",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 5 Guard. Next round, 1 card in your hand is covered until the round ends. You can play a covered card, but you see only what it costs.",
+    "flavour": "The wind raises the dust.",
+    "playedBy": [
+     "enemy/charcoal-burner"
+    ],
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/y_stand",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Stand Where You Are",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. Next round, the first attack card you play also costs 1 Nerve.",
+    "flavour": "Hold. Stand where you are.",
+    "playedBy": [],
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/y_sick",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Sick by Morning",
+   "facts": {
+    "type": "curse",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. At the end of next round, you lose 3 Health. Guard does not block this loss.",
+    "flavour": "He died this morning, having been but two days sick.",
+    "playedBy": [],
+    "placeholderMotif": "blight"
    }
   },
   {

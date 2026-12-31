@@ -342,11 +342,11 @@ function foes(api) { const { cards, foes } = api, put = k => { if (cards[k.id]) 
 // ================================================================ their plans ================================================================
 function scripts(api) { const { s } = api;
   s('spademan', { turn: ['s_digyourplace e_jostle', 'o_clay o_tampdown', 's_digyourplace brace', 'o_clay o_tampdown'], more: 'e_cudgel brace' });
-  s('tenant', { turn: ['s_takenforrent o_outstanding', 's_takenforrent e_cudgel o_yearsbehind', 's_takenforrent o_outstanding e_dirt', 's_takenforrent o_yearsbehind o_outstanding'], more: 'e_cudgel brace' });
-  s('bier', { turn: ['o_bearers e_jostle', 'o_shiftweight e_wishill', 'o_bearers e_dirt', 'o_shiftweight e_jostle'], late: { from: 5, rows: ['s_fifthman o_shiftweight', 'o_coldwelcome e_cudgel', 'e_through o_coldwelcome', 'o_coldwelcome o_shiftweight'] }, more: 'e_wishill brace' });
+  s('tenant', { turn: ['s_takenforrent o_outstanding', 's_takenforrent e_cudgel o_yearsbehind', 's_takenforrent o_outstanding y_graveair', 's_takenforrent o_yearsbehind o_outstanding'], more: 'e_cudgel brace' });   /* DECKS */
+  s('bier', { turn: ['o_bearers e_jostle', 'o_shiftweight e_wishill', 'o_bearers y_graveair', 'o_shiftweight e_jostle'], late: { from: 5, rows: ['s_fifthman o_shiftweight', 'o_coldwelcome e_cudgel', 'e_through o_coldwelcome', 'o_coldwelcome o_shiftweight'] }, more: 'e_wishill brace' });   /* DECKS */
   s('unabsolved', { turn: ['s_hearitout e_cudgel', 'o_everyoneofthem o_nopriest', 's_hearitout o_everyoneofthem', 'o_nopriest e_chill +s_hearitout'], more: 's_hearitout brace' });
   s('shroudweaver', { turn: ['s_shroud o_needle', 's_shroud o_sewnshut', 's_shroud o_measureyou o_needle', 's_shroud o_sewnshut +brace'], more: 'e_coated brace' });
-  s('twiceburied', { turn: ['s_byyourownhand brace', 'o_undercrossroads o_gravestiff', 's_byyourownhand e_dirt', 'o_undercrossroads o_gravestiff'], hurt: ['o_learnt o_gravestiff', 'o_learnt e_cudgel', 'o_learnt s_byyourownhand brace', 'o_learnt o_gravestiff'], rise: 8, more: 'e_cudgel brace' });
+  s('twiceburied', { turn: ['s_byyourownhand brace', 'o_undercrossroads o_gravestiff', 's_byyourownhand y_graveair', 'o_undercrossroads o_gravestiff'], hurt: ['o_learnt o_gravestiff', 'o_learnt e_cudgel', 'o_learnt s_byyourownhand brace', 'o_learnt o_gravestiff'], rise: 8, more: 'e_cudgel brace' });   /* DECKS */
   s('emptychoir', { turn: ['s_lowvoice v_mid', 'v_high s_lowvoice', 'v_mid v_high s_lowvoice'], rise: 8, more: 'e_chant e_chill' });
   s('barrowsteward', { turn: ['o_keysatbelt e_wishill', 'o_householdrises s_account', 'o_keysatbelt e_chill', 's_seatkept o_keysatbelt'], hurt: ['o_householdrises s_account', 'o_keysatbelt e_court', 'e_through s_seatkept', 'o_keysatbelt s_account'], rise: 9, more: 'e_chill e_court e_wishill' });
 }
