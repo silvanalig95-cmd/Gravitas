@@ -1,6 +1,8 @@
 # The Gauntlet: what comes next
 
-**Round 1 is built** (30 December): cards of every school, three sets, three piles, kinds of stretch, two ways on, and raise the stake. How each of them works now stands in `GAUNTLET.md`; where it differs from the text below, `GAUNTLET.md` is right. Rounds 2 and 3 (part 5) and the further decisions (part 9) are proposals.
+**Round 1 is built** (30 December): cards of every school, three sets, three piles, kinds of stretch, two ways on, and raise the stake. How each of them works now stands in `GAUNTLET.md`; where it differs from the text below, `GAUNTLET.md` is right. 
+
+**Built after it** (31 December): the three ways to win a card that were left in 2.2 (*Six on the table*, *The dear card*, *What he showed you*), *The lord makes ready* (3.4), and all decisions of part 9 except *The bet with the rival*. With them came rules for one stretch, six more shapes, small things on the way, and other kinds of pay. They stand in `GAUNTLET.md`, *What is new in a stretch*. What belongs to a whole run (part 4, *The beginning*, *The unfinished card*, the bet) is a work of its own.
 
 How to make a run more varied, more exciting, and harder to foresee. It rests on two rounds of reading (about 30 games) and on a count of the game's own cards. Pictures of the main ideas, drawn with the game's own styles, lie in `next/`. `GAUNTLET.md` describes the mode as it is today.
 
@@ -103,7 +105,7 @@ You see what the lord prepares while you are on the road: Guard at the start, mo
 | Round | What | Why then |
 |---|---|---|
 | **1** (built) | cards of every school; Three sets; Three piles; Kinds of stretch; Two ways on; Raise the stake | changes every run from the first stretch, and needs little that is new |
-| **2** | Six on the table; The dear card; What he showed you; The lord makes ready; those you let go return; the rival; The Year; The beginning | needs the escape rework, and enemy wording for more cards: 40 of the 615 have it today |
+| **2** (the first four built) | Six on the table; The dear card; What he showed you; The lord makes ready; those you let go return; the rival; The Year; The beginning | needs the escape rework, and enemy wording for more cards: 40 of the 615 have it today |
 | **3** | Things to carry; the bargain; late hardships; the unfinished card; the one who came before | matters in long runs. In the bots' runs the middle one ends around the third stretch, so most runs would not reach these yet |
 
 Rules for all of it:
@@ -132,7 +134,7 @@ The second stretch is a Hunt. The lord stands before you at the third step, you 
 
 ## 9. More decisions with a few choices each
 
-The next step still comes by itself. What the designer likes is a choice of two or three once it is there (30 December): each choice understood at a glance, each with a price, none of them right every time. So every idea here names its choices, what they cost, and what it takes the place of. None of them is built.
+The next step still comes by itself. What the designer likes is a choice of two or three once it is there (30 December): each choice understood at a glance, each with a price, none of them right every time. So every idea here names its choices, what they cost, and what it takes the place of. All of them are built but the last, *The bet with the rival*. What was changed on the way stands below.
 
 **Around a fight**
 
@@ -164,3 +166,16 @@ The next step still comes by itself. What the designer likes is a choice of two 
 **What to build first.** *What you take from the dead*, *One stand stays open*, and *How you begin*. They need no new kind of screen (the side by side of "Two ways on" carries them), they give nothing on top of what a stretch pays today, and each of them can be read in a few seconds. *Where you stand* is the most interesting one in a fight, and needs the most testing. 
 
 **Limits.** At most one of these in a stretch, beside "Two ways on" and the stake. No choice is offered whose better side is plain from your deck: a healer against a smith is a question at half Health, and none at full Health, so the game looks at your state before it asks.
+
+**What was changed when they were built** (31 December). The numbers in use stand in `GAUNTLET.md`.
+
+- *How you begin*: from behind there is no coin either, and 1 card less to choose from. Without that price it was the better side for every hale deck.
+- *Where you stand*: six grounds instead of three. The slope counts the first attack of a round and not attacks for 2 Effort, since many decks have no such card.
+- *One stand stays open*: you see all three stands and their prices, and the first thing you buy decides who stays.
+- *The wounded man*: he takes Health from the lord only while you have half of yours, so that the salve is not simply good.
+- *What you leave behind*: 3 maximum Health and not 4. For the characters with 20 to 24 Health 4 was out of the question.
+- *What they call you*: a name takes the place of the lord's gear. It comes after any lord from the second stretch on, three times a run at most.
+- *I divide, you choose*: from the third stretch on you see what the other one wants.
+- *The lord makes ready*: the lord begins with 15% less Health, so that three preparations, all carried out, are about what a lord is today, and undoing them is a gain.
+- *Six on the table*: under each card stands what it does in the lord's hand. Without that line nobody could tell which card would hurt.
+- *What the enemy showed you* does not hand over the card of the enemy, which has no words and no price for you, but the card of yours that does most nearly the same.

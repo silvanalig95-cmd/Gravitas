@@ -45,7 +45,7 @@ const QUOTES = {
 };
 const LINES = { droversalt: 'They come for the salt. The stone does not mind.', roundfire: 'There is always room for one more.', nobodycrosses: 'It is only chalk.', samebook: 'They had the same teacher.', halfabeat: 'He was there a moment ago.', vowatrail: 'Only the priest heard it.',
   letthemlook: 'She did not move. He did.', pinsinhem: 'He wore that coat all winter.', ateverycut: 'She never raises her voice.', skalmmidwife: 'She brought most of them into the world.', briarlesson: 'He still corrects your feet.', ormbrookfair: 'The pies were sold out by noon.',
-  elmboard: 'He had measured everybody in Kerrock, and this one was left over.', edranload: 'He never picked it up again.', nohalfmeasures: 'Both hands, please.', keepitwarm: 'Put them back where you found them.', waitbell: 'He slept until it rang.', makeitquick: 'We know what the rest says.',
+  elmboard: 'He had measured everybody in Kerrock, and this one was left over.', edranload: 'He never picked it up again.', nohalfmeasures: 'Both hands, please.', keepitwarm: 'What you have just done, you will want to do again.', waitbell: 'He slept until it rang.', makeitquick: 'He was about to say more. Everybody knew what.',
   dryround: 'Nobody had the strength to win.', notricks: 'Empty your sleeves.', to_render: 'It burns longer than most.', to_ring: 'It fits everybody.', to_price: 'He always pays at once.' };
 const said = id => (QUOTES[id] || {}).text || LINES[id] || null;
 
@@ -162,7 +162,7 @@ function cards(api) { const { c, ORIGINS, ENGINE } = api; for (const k of ['thri
   // ==== THE DROVER ====
   { const P = { each: ['deal [2] damage, and [1] more for each Companion card you have played in this fight (up to [5] more)', [['fieldHit', [2, 'companionsAll', 1, 5]]]], released: ['gain [6] Guard', [['fieldGuard', 6]]], ripe: ['deal [12] damage', [['fieldHit', 12], ['backNext']], ', and this card comes back into your hand at the start of next round'], at: 2 },
       U = Object.assign({}, P, { each: ['deal [3] damage, and [1] more for each Companion card you have played in this fight (up to [6] more)', [['fieldHit', [3, 'companionsAll', 1, 6]]]], ripe: ['deal [16] damage', [['fieldHit', 16], ['backNext']], P.ripe[2]] });
-    c('bound', 'tr_herd', 'The Same Herd', 'rite', 1, 1, riteText(P), riteFx(P), [riteText(U), null, riteFields(U)], Object.assign({ bound: { trait: 'The Same Road' }, f: 'Forty-one head. He sells them in every town, and there are forty-one.', art: 'hound' }, ONE_RITE, riteFields(P)));
+    c('bound', 'tr_herd', 'The Same Herd', 'rite', 1, 1, riteText(P), riteFx(P), [riteText(U), null, riteFields(U)], Object.assign({ bound: { trait: 'The Same Road' }, f: 'Forty-one cattle. He sells every one of them in every town, and walks on with forty-one.', art: 'hound' }, ONE_RITE, riteFields(P)));
     PIC.tr_herd = 'Forty red cattle standing in a circle in the mist, all facing outward, the drover in the middle counting on his fingers.'; }
   ORIGINS.drover = { name: 'The Drover', fig: 'charcoal-burner', line: 'He has driven the same herd down the same road for longer than he can explain.', from: 'the drove road above Kelvern', body: 24, coin: 8,
     attr: { might: 2, finesse: 2, wits: 1, will: 1, presence: 4 }, schools: ['rite', 'company'], own: 'tr_herd', trait: 'The Same Road',

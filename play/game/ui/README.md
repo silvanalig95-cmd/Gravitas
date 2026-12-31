@@ -138,6 +138,21 @@ a lead, a pursuer, the empty seat, a keeper, a stranger.
   and is left out only where even that is too much (`.none`).
 - `windows.test.js` opens every event with its result and measures all of this at three sizes.
 
+#### A stretch of the Gauntlet begins (gauntlet-view.js, `startSheet`)
+
+The window belongs to the land: its painting in the corner, its name, what is particular about the stretch. The lord at the far end stands at the foot with a small picture and the words *Waits at the end*.
+Only the window of the next fight (`.gfight`) has a large framed enemy at the left: the two must never look alike, or a new player takes the lord for the next fight (the designer, 31 December).
+
+#### One painting for a whole run (`Kit.lookAt`)
+
+Where several paintings of one thing exist, `Kit.lookAt(S)` tells the kit which run is on the table, and every picture is chosen by the run's fixed mark (`S.map.run`, `S.g.seed`), never by `S.seed`, which
+changes with every roll of the dice. So the enemy announced is the enemy fought. `looks.test.js` guards it.
+
+#### A card in the hand must be chosen (fight-view.js, `askHtml`)
+
+While the rules wait for a card of the hand (discard it, upgrade it, put it back ...), the rest of the table goes dark (`.gv-hush`), the cards that may be chosen are lit, and a bar in the middle says what to
+choose and holds the button (`.gv-ask`, also Space). A chosen card stands higher and says what happens to it.
+
 #### What happens on the road: a window in the middle (run-view.js, `modal`)
 
 An event on the map, and what comes of a choice, open in the middle of the screen over a darkened map, so that it is plain that something waits for an answer. Only the page of the Ordeal stands beside
@@ -358,6 +373,9 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   is dimmed, and the sheet closes with the last choice (`S.modal.took` keeps what is needed to draw it). Under the mouse a card of a set is a quarter larger. After a pile of unseen cards the card is shown before the road goes on (`ui.gheld`).
 - `run-view.js` draws the result of every other fight (`.joined`). `modal()` here takes over only where the sheet holds sets or piles.
 - The strip names the shape of the stretch beside its number, with its rule on hover. A short rest is a smaller, dashed mark; a choice of two enemies is a double mark.
+- **What is new in a stretch** (`x4e-view.js`, `x4e-view.css`; `GauntletNew.lay(v, H)`, called from `gauntlet-view.js` as `N4`). A decision is one sheet with its choices side by side (`turn`; `.gturn`, `.g4c`): sign and name, one effect a line with green or red at its left, the cards or the coin, one button each.
+  A toll sets them one under the other (`.g4way`). How you begin and where you stand are columns on the sheet of the fight itself (`picks`). What you take from the dead, a name, the dear card, and what the enemy showed you stand under the result of the fight in the place of the draft (`part`), the six cards on the table too (`.g4table`,
+  with what each does in the lord's hand under it). Their height stays the same after a click. The rule of a stretch stands beside its number in the strip, on the first sheet, and on the sheet of each fight; the names they call you are signs in the strip.
 
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
@@ -498,6 +516,9 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **What a rectangle lists** comes from `HAS` (one line per thing a service sells: its symbol and the keyword in bold) and, where a keeper takes something that is not coin, one line from the keeper's `wants` with the symbol from `WANT`.
 - **A keeper's sheet** is the service sheet with the keeper's name, the picture `figure/keeper-<id>` once it is painted (until then the figure in `stand`), and one line: the temper (a term with its explanation), the want with its symbol, and "Knows you."
 - **The temper** (EXPANSION 3K): after the word stands its one line of rules, then what it does to you now (`R.temperNow`, `.know`, green or red), then the want where it is not plain coin. `offer.way` is a second, smaller button under the usual one (`.kway`, `data-do="kway:<n>"`); `offer.mark` is a red line under the price (`.kmark`).
+- **What a keeper remembers** (EXPANSION 4D): `R.memoryNow(S, keeper)` is a second flag with one line of rules under the temper (`.kmem`; `.bad` red, `.used` dimmed once it has done what it does), and what the keeper says of it stands in the place of the usual line, so the sheet does not grow. `X.told4` on a town's sheet holds what happened as you came in (half a price paid, a wish fulfilled), one `.favline.told4` each.
+- **A stranger with more than one option** (EXPANSION 4D): `R.townOffers(S, 'stranger')` gives all of them, `data-do="ktake:stranger:<n>"` takes one. They stand in one rectangle (`.tshop.opts > .topt`), and after the choice the others stay in their places with "You chose otherwise."
+- **A wish** (EXPANSION 4D): on the side strip the tile of the follower says *Wish* as long as it is open (`.wmark`); on the sheet of the character `R.wishShort(S, id)` stands under the name (`.wish`). The whole rule and how far it is are on the pointer.
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.

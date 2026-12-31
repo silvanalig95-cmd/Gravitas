@@ -34,7 +34,7 @@ const CARDS = {
   // The poisoned lord
   tr_smallsip: { id: 'tr_smallsip', name: 'A Small Sip', type: 'trick', cost: 0, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'nick',
     text: '**Once in a fight**. You lose [1] Health. Draw [2] cards.', kw: ['once'], fx: [['lose', 1], ['draw', 2]], up: { text: '**Once in a fight**. You lose [1] Health. Draw [3] cards.', fx: [['lose', 1], ['draw', 3]] },
-    flavour: 'If you can still count to a hundred, he may eat.', how: 'The end of an Ordeal.' },
+    flavour: 'You taste it first. If you can still count to a hundred, your lord may eat.', how: 'The end of an Ordeal.' },
   tr_whatheleft: { id: 'tr_whatheleft', name: 'What He Left You', type: 'attack', cost: 1, tier: 2, school: 'bound', pool: 'bound', bound: true, art: 'cleave',
     text: 'Deal {a8}, and [1] more for each 2 Health you are missing (up to [12] more).', fx: [['hit', [8, 'missing', 0.5, 12]]], up: { text: 'Deal {a11}, and [1] more for each 2 Health you are missing (up to [16] more).', fx: [['hit', [11, 'missing', 0.5, 16]]] },
     flavour: 'To his brother the houses, to his sister the silver.', how: 'The end of an Ordeal.' },

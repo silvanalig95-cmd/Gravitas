@@ -294,7 +294,8 @@ const KEEP_TALLY = () => KEEP_SEEN;
   const bleeds = (S, o) => { const n = (o.fx || []).reduce((t, e) => t + (e[0] === 'body' && e[1] < 0 ? -e[1] : 0), 0); return (n > 0 && S.me.body - n < S.me.max * .55) || (o.fx || []).some(e => e[0] === 'fight' && S.me.body < S.me.max * .55); };
   runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || !R.townOffer || (M.kind !== 'town' && M.kind !== 'shop')) return runStep1(S, r, bot);
     const m = S.me, hurt = m.body < m.max * .55;
-    if (M.kind === 'town') { for (const what of ['day', 'stranger']) { const o = R.townOffer(S, what); if (!o || o.off || o.taken || blind(o) || bleeds(S, o)) continue; if (r() < .5 && R.townDo(S, what)) return true; }
+    if (M.kind === 'town') { for (const what of ['day', 'stranger']) { let key = what, o = R.townOffer(S, what); { const l = what === 'stranger' && R.townOffers ? R.townOffers(S, what) : []; if (l.length > 1) { const ok = l.map((x, i) => i).filter(i => !l[i].off && !l[i].taken && !blind(l[i]) && !bleeds(S, l[i])), i = l.some(x => x.taken) || !ok.length ? -1 : ok[Math.floor(r() * ok.length)]; o = l[i]; key = what + (i > 0 ? ':' + i : ''); } } /* EXPANSION 4D (added words): a stranger with whom more than one thing can be done: one of them, by luck */
+      if (!o || o.off || o.taken || blind(o) || bleeds(S, o)) continue; if (r() < .5 && R.townDo(S, key)) return true; }
       return runStep1(S, r, bot); }
     if (!M.keeper) return runStep1(S, r, bot);
     const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare && !blind(M.offers[i]) && !bleeds(S, M.offers[i])), heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal);
@@ -433,6 +434,13 @@ const ORDEAL_TALLY = () => ORDEAL_SEEN; let ORDEALS = false, ORDEAL_AS = null; c
     return runStep7(S, r, bot); };
   toward = function (S, avoid) { const V = ORDEALS && S.map && R.ordealNow ? R.ordealNow(S) : null, g = V && V.where.find(g => g.site !== S.map.at), w = g && R.wayTo(S, g.site); return w && w.moves ? w.sites[1] : toward7(S, avoid); }; }
 // ==== EXPANSION 3O end ====
+// ==== EXPANSION 4E begin: the bot and the sheets of the Gauntlet that are new in a stretch (x4e.js) ====
+// G.botPick knows them (it takes what is worth most by a plain sense for Health, coin and cards). At the table it takes the card worth most, and it leaves the table if none is worth it.
+{ const runStep4 = runStep; runStep = function (S, r, bot) { const M = S.modal, G = globalThis.GAUNTLET_API; if (S.fight || !M || !S.g || !G) return runStep4(S, r, bot);
+    if (M.kind === 'table') { const l = M.cards.map((c, i) => i).filter(i => !M.cards[i].by), b = l.reduce((a, i) => rate(M.cards[i]) > rate(M.cards[a]) ? i : a, l[0]); return R.ALSO.sheets.table(S, !M.mine.length && (S.me.deck.length > 24 || rate(M.cards[b]) < 4) ? null : b); }
+    const i = G.botPick(S, r, 'worth'); if (i == null) { if (M.kind === 'g4') return R.ALSO.sheets.g4(S, null); return runStep4(S, r, bot); }
+    return M.kind === 'g4' ? R.ALSO.sheets.g4(S, M.dec === 'g4-dear' && S.me.deck.length > 24 ? null : i) : R.choose(S, i); }; }
+// ==== EXPANSION 4E end ====
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)

@@ -408,3 +408,39 @@ The cards and enemies of `design/cards/expansion-3b.js`, the gear, followers and
 
 Gear reads these keys of `kit`: `eff`, `draw` (each round), `firstDraw` (round 1), `drain` (Health lost at the end of each round), `thirst` (Health lost in a round without an attack card), `noHeal`, `ownHex`, `litany` (at the start), `shuffleGuard`, `burdenGuard`, `allyBody`, `unbind` (at a shrine).
 <!-- EXPANSION 3B end -->
+
+<!-- EXPANSION 4E begin -->
+## Expansion 4: the Gauntlet
+
+What is new in a stretch of the Gauntlet (`design/gauntlet/GAUNTLET.md`): the rules in `x4e.js`, the words and numbers in `data/x4e.js`. The terms of a fight stand in one block of `fight.js` headed `EXPANSION 4E`. They may be given
+to any fight, and hold for both sides unless it says otherwise.
+
+| Term of a fight | Does |
+|---|---|
+| `blood: n` | The side that first takes Health with an attack deals n more with each attack from then on |
+| `firstHit: n` `foeFirst: n` | The first attack of each side in a round deals n more; the second one is for the enemy alone |
+| `later: n` | Every attack of a side after its first in a round deals n less |
+| `still: n` | In the first n rounds no attack deals damage |
+| `guardMore: n` | Every card that gives Guard gives n more |
+| `foeMax: n` | The enemy lays down no more than n cards a round (beside `maxPlays`, which is yours) |
+| `lessAt: [[from, to, n], ..]` | In these rounds the enemy plays n cards less, below 0: more |
+| `breath: n` | A side that made no attack in a round deals n more with each attack in the next |
+| `stands: true` | Each side keeps half of the Guard it has left when a round ends |
+| `ashes: true` | The first card you play each round is set aside until the fight ends |
+| `drawMore: n` `opens: [a, b]` | n more cards each round; a more in round 1 and b less in round 2 |
+| `tide: n` | n more Effort in odd rounds, n less in even ones |
+| `level: [low, high]` | No card of yours costs less or more |
+| `patient: true` | The first card left in your hand stays there, and costs 1 less in the next round |
+| `unburied: true` | Once, what would kill you leaves you with 1 Health (`fight.unburied`) |
+| `woundPart: p` | The enemy starts without this part of its Health, never below 30% and never at the point where it breaks |
+| `light: [ids]` | These cards cost 1 less the first time they are played |
+
+| On a card of a run | Is |
+|---|---|
+| `mark: 'first'`, `mark: 'light'` | In your hand at the start of every fight; 1 Effort less the first time in a fight. (The third mark is `hold`, as elsewhere.) |
+| `lent: n` | It goes back when the lord of stretch n is beaten |
+| id `g4-f:<a>:<b>` | One card made of two (`+` after an id: that one was upgraded). It is made when it is first asked for, and again when a saved run is opened (`Run.ALSO.wake`) |
+
+`run.js` asks `Run.ALSO` for what other files add: `fx` (an effect), `words` (what stands on an option for it), `fits` (which cards a sheet of your deck offers for its `why`), `sheets` (how a kind of sheet is answered), `stakes` (the coin of a win, at
+the end of the reckoning), `draw` (which cards are offered), `wake`.
+<!-- EXPANSION 4E end -->

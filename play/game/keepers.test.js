@@ -39,7 +39,7 @@ function toKeeper(S, site, sid) { let M = toSheet(S, site); if (!M) return null;
 // a traveller who can pay anything: `hale` for what costs Health or Nerve or asks for Guilt, and hurt for what heals
 function ready(S, hale) { const m = S.me; for (const id of ['load_grain', 'load_physic', 'load_arms']) if (!m.deck.some(c => c.id === id)) m.deck.push({ id });   // a keeper may ask a load (deeds.js)
   m.coin = 400; m.max = Math.max(m.max, 40); m.body = hale ? m.max - 4 : 6; m.nerveMax = Math.max(m.nerveMax, 3); m.nerve = hale ? m.nerveMax : 0; m.deck = m.deck.filter(c => c.id !== 'guilt');
-  for (const l of TROPHY) m.deck.push({ id: l[0] }, { id: l[1] }); m.deck.push({ id: 'wound' }, { id: 'wound' }, { id: 'dread' }, { id: 'doubt' }); if (hale) m.deck.push({ id: 'guilt' }, { id: 'debt' });
+  for (const l of TROPHY) m.deck.push({ id: l[0] }, { id: l[1] }); m.deck.push({ id: 'wound' }, { id: 'wound' }, { id: 'dread' }, { id: 'doubt' }); if (hale) m.deck.push({ id: 'guilt' }, { id: 'debt' }); S.stats.bosses = Math.max(1, S.stats.bosses || 0); S.stats.slain = Math.max(1, S.stats.slain || 0); if (!m.deck.some(c => c.up)) { const c = m.deck.find(c => R.upgradable(c)); if (c) c.up = true; }   // a lord beaten, somebody slain, a card upgraded: EXPANSION 4D asks for them
   R.townSet(S, S.map.at, null, null); S.map.keep.news = { from: null, day: S.map.day }; S.map.errands = []; return S; }
 const copy = S => JSON.parse(JSON.stringify(S)), lab = o => o.label || o.ware + ':' + (o.pay ? o.pay.k : '') + (o.cut || '');
 const readable = l => Array.isArray(l) && l.every(it => it && it.k !== 'unknown' && KINDS.includes(it.k) && typeof it.text === 'string' && (it.text || it.k === 'law') && !/\bBody\b/.test(it.text));

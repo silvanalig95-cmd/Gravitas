@@ -42,7 +42,7 @@ for (const [id, at] of Object.entries(people)) add('figure', id, 'person', 'peop
 for (const k of (DATA.keepers || {}).KEEPERS || []) add('figure', k.pic, 'person', 'keepers', 'The ' + k.title, { line: k.line, trade: ((DATA.keepers.TRADES[k.sort] || {}).name) || k.sort, is: k.sex === 'w' ? 'a woman' : 'a man', twist: plain(k.twist), wants: plain(k.wants), standIn: k.stand ? 'figure/' + k.stand : undefined });
 // the people who hand out jobs in the Gauntlet (play/game/data/road.js)
 for (const a of (DATA.road || {}).ASKERS || []) add('figure', a.pic, 'person', 'keepers', 'The ' + a.title, { line: a.line, trade: 'Hands out a job by the road, in the Gauntlet', is: a.sex === 'w' ? 'a woman' : 'a man', standIn: a.stand ? 'figure/' + a.stand : undefined });
-for (const s of (DATA.strangers || {}).STRANGERS || []) add('figure', s.pic, 'person', 'strangers', 'The ' + s.title, { line: s.line, met: ['a stranger in a town, met by luck'], is: s.sex === 'w' ? 'a woman' : 'a man', offers: s.offer.label + ': ' + plain(s.offer.text).replace(/\n/g, ' / '), standIn: s.stand ? 'figure/' + s.stand : undefined });
+for (const s of (DATA.strangers || {}).STRANGERS || []) if (!s.back || s.kin) /* EXPANSION 4D: a second meeting has the picture of the first */ add('figure', s.pic, 'person', 'strangers', 'The ' + s.title, { line: s.line, met: ['a stranger in a town, met by luck'], is: s.sex === 'w' ? 'a woman' : 'a man', offers: s.offer.label + ': ' + plain(s.offer.text).replace(/\n/g, ' / '), standIn: s.stand ? 'figure/' + s.stand : undefined });
 // ---- THE LEDGER (added line): the rulers of the realms, shown in the ledger (play/game/data/ledger.js). The Barrow King is an enemy and has his picture there.
 for (const r of require('../../../play/game/data/ledger.js').REALMS) if (r.ruler.pic) add('figure', r.ruler.pic, 'person', 'rulers', r.ruler.name, { line: r.ruler.line, realm: r.name, is: r.ruler.what, known: r.ruler.know.map(k => (k[0] ? k[0] + ' years ago: ' : '') + k[1]), standIn: r.ruler.stand ? 'figure/' + r.ruler.stand : undefined });
 // ---- THE ROAD (added block): the people on the road (play/game/data/wanderers.js). The rivals are enemies and have their pictures there, in the groups "rivals" and "cards-rivals".
@@ -60,6 +60,9 @@ for (const e of Object.values(DATA.events)) add('event', e.id, 'scene', 'events'
 // ==== EXPANSION 3O begin: a picture for each Ordeal (play/game/data/stories/). The panel shows it small, or does without ====
 for (const X of Object.values(DATA.stories || {})) if (X.art) add('event', X.art.split('|')[0], 'scene', 'ordeals', X.title, { asks: X.asks, first: X.steps[X.first].goal });
 // ==== EXPANSION 3O end ====
+// ==== EXPANSION 4E begin: what happens on the way in the Gauntlet (play/game/data/x4e.js). Without a picture the sheet is drawn without one ====
+for (const [id, name, text, choices] of require('../../../play/game/data/x4e.js').PICTURES) add('event', id, 'scene', 'gauntlet', name, { text, choices });
+// ==== EXPANSION 4E end ====
 // ---- the kinds of sites on the map (the signs of ui/map-view.js), and the full screens ----
 const SITES = { village: ['A village', 'A few roofs and a well.'], town: ['A town', 'A market, an inn, and people who talk.'], city: ['A city', 'Walls, guilds, and everything for sale.'], healer: ['A healer', 'Health is restored here, at a price.'], rest: ['A place to rest', 'A roof and a fire.'],
   smith: ['A smith', 'Gear is made and mended here.'], trader: ['A trader', 'Wares are bought and sold here.'], trainer: ['A trainer', 'Cards are taught and bettered here.'], shrine: ['A shrine', 'A holy place by the way.'], cache: ['A cache', 'Something was left here.'], bridge: ['A bridge', 'The river is crossed here by a bridge.'],

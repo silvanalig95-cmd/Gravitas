@@ -1,0 +1,184 @@
+{
+ "_thread": {
+  "school": "Expansion 4, people who remember (play/game/data/x4d.js): ten keepers, the strangers with a choice, the five followers who want something, and the six cards that come with them",
+  "people": "a follower and the card that comes with them are described with the same words for their clothes and their look"
+ },
+ "figure/keeper-p4-scar-wife": {
+  "subject": "a scar-wife, a broad woman of sixty with a brown weathered face, a pale scar across one cheek and iron-grey braids, in a dark red wool gown with the sleeves rolled above her elbows, threading a long bone needle held up before her face",
+  "setting": "in a low room hung with strips of clean linen, with a black kettle steaming on a hearth behind her shoulder, in warm firelight",
+  "mood": "She has seen worse, and says so. Warm firelight on old skin and white linen."
+ },
+ "figure/keeper-p4-horse-doctor": {
+  "subject": "a horse-doctor, a heavy man of fifty with a red bull neck, a broken nose and short sandy hair, in a stained leather apron over a brown wool shirt, a wide wooden bowl of dark salve held against his chest in one thick arm",
+  "setting": "in a stable with the long grey head of a horse dim behind his shoulder, in dusty light from a high opening",
+  "mood": "Rough, quick, and usually right. Dusty yellow light on leather and straw."
+ },
+ "figure/keeper-p4-cookshop-keeper": {
+  "subject": "the keeper of a cookshop, a stout woman of forty-five with a round flushed face, sleepy eyes and dark hair under a yellow kerchief, in a mustard wool gown and a greasy linen apron, holding a long wooden ladle upright before her shoulder",
+  "setting": "behind a wide iron cauldron in a crowded low room, with hanging onions and dim faces of eaters behind her, lit by a cooking fire",
+  "mood": "In no hurry, and never empty. Orange firelight through steam."
+ },
+ "figure/keeper-p4-gaolers-wife": {
+  "subject": "a gaoler's wife, a gaunt woman of fifty-five with a long sallow face, heavy eyelids and ash-grey hair under a dark hood, in a slate-blue wool gown, a large iron ring of keys held at her breast in one bony hand",
+  "setting": "in a stone passage with a heavy cell door standing open behind her and straw on a low bed inside, lit by one candle on the wall",
+  "mood": "Tired, civil, and hard to surprise. One small candle on cold stone."
+ },
+ "figure/keeper-p4-cutler": {
+  "subject": "a cutler, a spare man of sixty with a narrow clean-shaven face, white eyebrows and a dark blue cloth cap, in a grey wool coat with leather sleeves, holding a short bright knife level before his eyes and looking along its edge",
+  "setting": "in a workshop with a tall round grindstone behind his shoulder and rows of small blades on the wall, in cool light from a side window",
+  "mood": "He sees the fault before he sees you. Cool window light on bright steel."
+ },
+ "figure/keeper-p4-old-clothes-man": {
+  "subject": "an old-clothes man, a bent man of sixty with a hooked nose, wet clever eyes and a thin grey beard, wearing three coats one over the other in brown, green and faded violet, a worn pair of leather gloves held up between two fingers",
+  "setting": "in a narrow stall crowded with hanging cloaks and old belts, with a strip of grey street light at one side",
+  "mood": "Everything has been somebody's. Dull grey light on worn cloth."
+ },
+ "figure/keeper-p4-hiring-clerk": {
+  "subject": "a hiring clerk, a straight-backed woman of forty with a pale square face and black hair drawn tight under a white cap, in a high-collared black wool gown, a grey goose quill held ready beside her cheek and a smooth red book at her chest",
+  "setting": "in a bare hall with a bench of waiting men and women dim behind her shoulders, in flat light from tall windows",
+  "mood": "She remembers who came back. Flat cold daylight on black wool."
+ },
+ "figure/keeper-p4-one-legged-master": {
+  "subject": "an old fencing master, a lean man of sixty-five with a long scarred face, cropped white hair and a white moustache, in a worn quilted black jacket, one shoulder on a wooden crutch, a wooden practice sword laid across the other shoulder",
+  "setting": "in an empty practice hall with scuffed boards and a row of straw figures dim behind him, in pale morning light from one side",
+  "mood": "He stands still, and you are the one who is late. Pale morning light on worn black cloth."
+ },
+ "figure/keeper-p4-drummer": {
+  "subject": "a drummer, a sinewy woman of thirty-five with a sunburnt face, a flattened nose and short copper hair, in a faded blue wool coat with one torn sleeve, two wooden drumsticks crossed before her chest over the rim of a scratched red drum",
+  "setting": "in a trampled camp with tents and thin smoke dim behind her shoulders, under a dull orange evening sky",
+  "mood": "She counts under her breath, and never says what. Dull orange dusk on red wood."
+ },
+ "figure/keeper-p4-bedesman": {
+  "subject": "a bedesman, a small thin old man of seventy with a bald freckled head, sunken cheeks and very clear eyes, in a coarse grey gown with a black patch on the shoulder, one long pale candle held upright before his chest in both hands",
+  "setting": "in a side chapel with a stone tomb and a row of smaller candles dim behind his shoulders, in soft golden light",
+  "mood": "Paid to pray, and he means it all the same. Soft gold candlelight on grey wool."
+ },
+ "figure/stranger-p4-sealed-box": {
+  "subject": "a tired carrier, a long-armed man of forty with a stubbled hollow face and rain in his brown hair, in a wet dark green cloak, hugging a small iron-bound wooden box with a red wax seal against his chest with both arms",
+  "setting": "under the dripping eaves of an inn, with a dark wet street dim behind his shoulders, in blue evening light",
+  "mood": "He would give a great deal to put it down. Cold blue rain light, one spot of red wax."
+ },
+ "figure/stranger-p4-door-carrier": {
+  "subject": "a man with a door on his back, a sooty broad man of thirty-five with singed eyebrows and a patient face, in a scorched brown smock, leaning forward under a tall old plank door tied to his shoulders with rope",
+  "setting": "on a bare road with a black burnt gable far behind him, under a low smoky grey sky",
+  "mood": "It is all there is left, so he carries it. Grey smoky daylight."
+ },
+ "figure/stranger-p4-star-reader": {
+  "subject": "a star-reader, a long-faced woman of fifty with grey eyes and loose silver-black hair, in a midnight-blue wool cloak with a tarnished clasp, holding a round brass disc with a pointer up beside her face and looking over it straight at us",
+  "setting": "on a flat roof at night, with dim chimneys and many small stars behind her shoulders, a covered lantern lighting her chin",
+  "mood": "She has put money on the answer. Lantern light from below, a deep blue night."
+ },
+ "figure/stranger-p4-hunted-man": {
+  "subject": "a hunted man, a wiry man of thirty with a dirty narrow face, a split lip and a torn black beard, in a ragged rust-brown hooded coat, pressed sideways against a wall, looking back over his shoulder",
+  "setting": "in a narrow alley with a torch moving far off behind him, in wet dark blue night light",
+  "mood": "He has stopped to breathe, not to rest. Wet stone, and one torch too near."
+ },
+ "figure/stranger-p4-hunted-man-3": {
+  "subject": "the brother of a hanged man, a very tall heavy man of forty with a broad pale face, a thick black beard and red-rimmed eyes, in a muddy dark grey cloak, a frayed end of rope wound round his fist and held at his chest",
+  "setting": "at the open gate of a town with a long empty road behind his shoulders, under a cold white-grey morning sky with low cloud",
+  "mood": "He has walked a long way, and he is not shouting. Cold early light on a wet cloak."
+ },
+ "figure/stranger-p4-substitute": {
+  "subject": "a man who serves the sentences of others, a mild round-shouldered man of fifty with thin fair hair and an old purple mark round his neck, in an undyed wool shirt, both wrists held out before him side by side in broad iron rings",
+  "setting": "before the wooden steps of an empty scaffold, under a pale yellow evening sky",
+  "mood": "It is steady work, and he has a family. Pale yellow evening light."
+ },
+ "figure/stranger-p4-needle-man": {
+  "subject": "a needle-man, a thick bald man of forty-five whose neck and forearms are covered with dark blue beasts and leaves under the skin, in a leather jerkin, a long bone needle in one raised hand and a small bowl of black soot in the other",
+  "setting": "in a low tent of red cloth with one hanging oil lamp behind his shoulder",
+  "mood": "A steady hand, and he does not ask twice. Red lamplight on dark blue skin marks."
+ },
+ "figure/stranger-p4-buyer-of-years": {
+  "subject": "a woman who buys years, a smooth pale woman of thirty with colourless eyes and black hair under a pearl net, in an old high-necked green velvet gown, holding out one open gloved hand with a row of coins on the palm",
+  "setting": "in the corner of an inn parlour, with a dead fireplace dim behind her shoulder, in still grey window light",
+  "mood": "She is polite, and in no hurry at all. Still grey light on old green velvet."
+ },
+ "figure/stranger-p4-executor": {
+  "subject": "a man who reads out wills, a stiff man of sixty with a long upper lip and square grey hair, in a black wool gown with fur collar, a heavy silver ring held up between two fingers and a small key in the other",
+  "setting": "in the doorway of a shuttered house, with a dim hall and covered chairs behind his shoulders, in thin morning light",
+  "mood": "He is sorry for your loss, whoever you are. Thin cold morning light on black wool."
+ },
+ "figure/stranger-p4-fight-book": {
+  "subject": "a writer of fight-books, a sharp-faced woman of thirty-five with short brown hair, a smudge of soot on her chin and one closed eye, in a buff leather jacket over a white shirt, holding a stick of charcoal out at arm's length to measure us with it",
+  "setting": "in a yard with two dim men circling each other behind her shoulders, under a bright windy blue sky with white clouds",
+  "mood": "She likes a clean death, on paper. Bright windy daylight on buff leather."
+ },
+ "figure/stranger-p4-lazar": {
+  "subject": "a lazar, a lean man wrapped to the eyes in grey linen bands, with calm brown eyes and a wide straw hat, in a patched dun cloak, a small wooden clapper held up in one bandaged hand and a wooden bowl in the other",
+  "setting": "at the edge of a village green with people keeping far off behind his shoulders, in soft hazy afternoon light",
+  "mood": "He says good day first, so that you need not. Soft hazy gold on grey linen."
+ },
+ "follower/p4-goose-girl": {
+  "subject": "a goose-girl, a tall freckled girl of fifteen with a long thin face, narrow eyes and straw-blond hair under a red kerchief, in a patched brown wool dress, a long hazel switch over her shoulder",
+  "setting": "with the necks of three white geese raised beside her and a flat green meadow dim behind, under a wide pale blue morning sky",
+  "mood": "She is looking at something past us, and it is only a mill. Clear morning light."
+ },
+ "follower/p4-unpaid-crossbowman": {
+  "subject": "an unpaid crossbowman, a sour lean man of forty with sunken cheeks, a grey-stubbled chin and a dented iron cap, in a faded yellow quilted coat with a notched leather belt, a small flat empty leather purse held out in one hand",
+  "setting": "before a grey tent wall with a stacked wagon dim behind his shoulder, under a dull yellow dawn sky",
+  "mood": "He has the sum in his head, and it grows. Dull yellow early light."
+ },
+ "follower/p4-barefoot-friar": {
+  "subject": "a barefoot friar, a big gentle man of forty-five with a shaggy brown beard and a sunburnt bald crown, in a coarse grey-brown habit tied with rope, a small brown bird sitting on the back of his raised hand",
+  "setting": "among dark tree trunks with ferns dim behind his shoulders, in green light that falls through leaves",
+  "mood": "He lowers his voice for the bird. Soft green forest light."
+ },
+ "follower/p4-younger-son": {
+  "subject": "a younger son, a narrow-shouldered young man of twenty with a long pale face, lank fair hair and a tight mouth, in a good blue wool doublet, much mended, an old sword with a chipped guard held upright before his chest in both hands",
+  "setting": "in a cold hall with a row of old shields dim behind his shoulders, in grey light from one high window",
+  "mood": "He was taught to carry it for somebody else. Cold grey light on blue wool."
+ },
+ "follower/p4-yngva": {
+  "subject": "a huge old woman of seventy with a broad lined face, one clouded eye and two long white braids, in a rusted mail shirt with a bearskin over one shoulder, a battered round iron shield held before her chest",
+  "setting": "on a bare windy hill with ragged clouds behind her shoulders, under a dark red evening sky",
+  "mood": "She is not tired of fighting. She is tired of coming back. Dark red evening light on rust and white hair."
+ },
+ "card/p4-old-scar": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a bare-armed woman with short dark hair sitting on a stool and pressing one palm to a long pale healed scar on her shoulder, her head turned towards the weather outside",
+  "setting": "beside an open shutter with dark rain clouds over hills beyond, in dull overcast light",
+  "mood": "It aches, and she reaches for her coat. Dull overcast light before rain."
+ },
+ "card/f-p4-every-goose": {
+  "shot": "deed",
+  "who": "many",
+  "light": "clear",
+  "subject": "five white geese with wings spread wide and necks stretched low, running straight at a man in a dark coat who stumbles back with both arms raised, a freckled girl in a red kerchief standing far behind them",
+  "setting": "on a wet green meadow, under a bright windy sky with white clouds, in clear daylight",
+  "mood": "None of them has ever lost. Clear bright daylight on white wings."
+ },
+ "card/f-p4-on-account": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean man in a dented iron cap and a faded yellow quilted coat, seen from the side, looking along a level crossbow whose curved steel bow is spread wide like a pair of horns, one eye closed",
+  "setting": "behind a low stone wall, with a dim field beyond it, under a dull yellow dawn sky",
+  "mood": "This one is owed to him as well. Dull yellow early light."
+ },
+ "card/f-p4-he-speaks-first": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a big friar with a shaggy brown beard in a coarse grey-brown habit kneeling with one open hand held out low, and three paces before him a grey wolf standing still with its ears up",
+  "setting": "in a clearing among dark trunks, in soft green light through leaves, on an overcast day",
+  "mood": "Neither of them has moved yet. Soft overcast green light."
+ },
+ "card/f-p4-his-fathers-sword": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a pale young man with lank fair hair in a mended blue wool doublet stepping forward with an old sword raised over his shoulder in both hands, and far before him a dim man in brown giving way",
+  "setting": "in a stone courtyard, under a low amber evening sun",
+  "mood": "It is heavier than he was told. Low amber sun along an old blade."
+ },
+ "card/f-p4-yngvas-shield": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a huge old woman with two long white braids and a bearskin over rusted mail, crouched low behind a battered round iron shield covered in dents, only her one clear eye showing over its rim",
+  "setting": "on a bare hill with arrows standing in the grass around her, under a dark red evening sky, in low sun",
+  "mood": "It has kept nine captains alive, for a while. Low red sun on dented iron."
+ }
+}

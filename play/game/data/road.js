@@ -78,6 +78,8 @@ const ASKERS = [
 
 // ---- EXPANSION 3K (added line): what is different on the road about the people of data/x3k.js ----
 { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) Object.assign(ROAD, X3.ROAD); }
+// ==== EXPANSION 4D (added line): the same for the people of data/x4d.js ====
+{ const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData; if (X4) Object.assign(ROAD, X4.ROAD); }
 const api = { ROAD, ASKERS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RoadData = api;
 })(typeof self !== 'undefined' ? self : this);

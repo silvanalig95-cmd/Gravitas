@@ -52,7 +52,7 @@ for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) nam
 const KEEP = { keepers: require('./keepers.js'), days: require('./days.js'), strangers: require('./strangers.js'), road: require('./road.js') };
 { const all = fx => { walk(fx); for (const e of fx || []) if (Array.isArray(e) && e[0] === 'law' && e[2] && e[2].fx) walk(e[2].fx); }, offer = o => { if (o && !o.ware) all(o.fx); if (o && o.risk) all(o.risk); };
   for (const t of Object.values(KEEP.keepers.TRADES)) Object.values(t.offers).forEach(offer); for (const k of KEEP.keepers.KEEPERS) (k.menu || []).concat([k.own]).forEach(offer);
-  for (const d of KEEP.days.DAYS) offer(d.offer); for (const x of KEEP.strangers.STRANGERS) offer(x.offer); for (const x of Object.values(KEEP.road.ROAD)) (x.menu || []).concat(x.add || [], x.own || []).forEach(offer); }
+  for (const d of KEEP.days.DAYS) offer(d.offer); for (const x of KEEP.strangers.STRANGERS) { offer(x.offer); (x.also || []).forEach(offer); /* also: EXPANSION 4D */ } for (const x of Object.values(KEEP.road.ROAD)) (x.menu || []).concat(x.add || [], x.own || []).forEach(offer); }
 // ---- end of KEEPERS ----
 
 // ---- THE HAND (added block): the deeds, the loads and the ties (data/deeds.js, design/cards/hand.js). Its cards are put in with the rest; what its rules name is checked here ----
@@ -75,6 +75,8 @@ const ORDEALS = { stories: Object.fromEntries(fs.readdirSync(path.join(__dirname
 const X3O = Object.assign({}, require('./x3o.js'), require('../../../design/cards/expansion-3o.js')); for (const t of X3O.TRAITS) traits[t.id] = t; for (const f of X3O.FOLLOWERS) followers[f.id] = f; Object.assign(HANDS.work.WHO, X3O.WORK);
 ORDEALS.held = { as: X3O.AS_FOE, other: X3O.ELSE };
 // ==== EXPANSION 3O end ====
+// ==== EXPANSION 4D (added line): the 5 followers who want something (data/x4d.js; what they do in camp and away from you is taken in by data/work.js) ====
+const X4D = require('./x4d.js'); for (const f of X4D.FOLLOWERS) { if (followers[f.id]) broken.push('Follower twice: ' + f.id); followers[f.id] = f; }
 
 // ---- enemies ----
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
@@ -138,6 +140,7 @@ for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || 
 if (waiting) notes.push(`${waiting} cards of these schools wait on rules and are left out.`);
 for (const k of Object.values(HC.CARDS)) put(k);                                             // THE HAND (added line): loads, ties, and the Burden of a broken tie
 for (const k of Object.values(require('../../../design/cards/hunters.js').CARDS)) put(k);      // THE WAYS (added line): the Burden of a forced march
+for (const k of X4D.CARDS) put(k);   // EXPANSION 4D (added line): the cards of those five, and the one the Scar-Wife makes of a Wound
 for (const k of Object.values(X3O.CARDS)) put(k);   // EXPANSION 3O (added line): the cards that an end of a story gives
 for (const k of Object.values(require('../../../design/cards/expansion-3b.js').CARDS)) put(k);  // EXPANSION 3B (added line): the Burden and the gift that only a fight hands out
 for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring

@@ -415,6 +415,12 @@
 .rv .kline .kwant { display: inline-block; } .rv-sheet .kline .kwant > .ic:first-child { margin-left: 0; } .rv .buy .kwrap { display: grid; } .rv .buy .btn.kway:disabled { pointer-events: none; } .rv .buy .btn.kway { font-size: 10px; letter-spacing: .03em; padding: 6px 4px 5px; line-height: 1.25; border-color: #3b4350; box-shadow: none; color: var(--text); } .rv .buy .btn.kway:hover:not(:disabled) { border-color: var(--accd); } .rv .buy .kmark { font-size: 14px; line-height: 1.25; color: var(--bad); } .rv .buy .kmark .ic { font-size: 14px; margin-right: 5px; vertical-align: -.14em; }
 .rv .gstand .offer .buy .kwrap { grid-column: 1 / -1; justify-self: end; min-width: 112px; } .rv .gstand .offer .buy .btn.kway { padding: 6px 8px 5px; } .rv .gstand .offer .buy .kmark { grid-column: 1 / -1; order: 3; }
 /* EXPANSION 3K end */
+/* EXPANSION 4D begin: what a keeper remembers (a flag under the temper), what a follower wants, and a stranger with more than one option */
+.rv .rv-sheet .kline .kmem { display: block; margin-top: 4px; color: var(--text); } .rv .rv-sheet .kline .kmem > b { color: var(--good); } .rv .rv-sheet .kline .kmem.bad > b { color: var(--bad); } .rv .rv-sheet .kline .kmem.used { color: var(--dim); } .rv .rv-sheet .kline .kmem.used b { color: var(--muted); }
+.fslot .wmark { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: 2px 0; text-align: center; font: 500 9px/1.1 'Cinzel', serif; letter-spacing: .12em; text-indent: .12em; text-transform: uppercase; color: var(--title); background: rgba(12, 14, 18, .86); }
+.rv-char .cfols .named:has(> .wish) { width: 162px; gap: 2px; } /* wide enough for name and wish on one line each: the sheet stays as tall as it was */ .rv-char .named > .wish { font: italic 400 12.5px/1.25 'Spectral', serif; color: var(--muted); } .rv-char .named > .wish.made { color: var(--good); }
+.rv .tshop.opts .topt { display: grid; } .rv .tshop.opts .tnote { color: var(--muted); font-style: italic; }
+/* EXPANSION 4D end */
 /* the day of the week, beside the day */
 .rvm-day .rvm-wd { color: var(--title); font-weight: 600; }
 /* a town's sheet that goes on below says so beside Leave, until its end is in view (run-view.js sets `more`) */
@@ -428,7 +434,7 @@
 /* ==== THE PAINTING OF AN EVENT ====
    Over a door it fills the upper part and runs out softly behind the name. In a window it is the picture of the window (below). */
 .evart { position: absolute; pointer-events: none; overflow: hidden; } .evart .kit-pix { display: block; }
-.door.painted { position: relative; min-height: 548px; padding-top: 196px; } .door.painted .evart { left: 1px; right: 1px; top: 1px; height: 250px; -webkit-mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); }
+.door.painted { position: relative; min-height: 548px; padding-top: 196px; } .door.painted .evart { left: 1px; right: 1px; top: 1px; height: 250px; -webkit-mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .door.painted > :not(.evart) { position: relative; } .door.painted .top { min-height: 104px; } .door.painted h4 { font-size: 21px; margin-top: 0; text-shadow: 0 1px 2px #0c0e12, 0 0 12px #14171c, 0 0 22px #14171c; } .door.painted .fl { text-shadow: 0 0 8px #14171c, 0 0 14px #14171c; } .door.painted .hold { margin-top: 8px; } .door.painted.shut .evart { opacity: .45; filter: saturate(.35); }
 /* ==== THE PICTURE OF A WINDOW ====
    One look for every window (Kit.scene): it stands at the top right. Somebody stands there whole, in the golden frame (.who). A place or an event lies larger, reaches into the
@@ -437,7 +443,7 @@
 .rv-sheet:has(> .k-scene) { --sh: 285px; --wh: 330px; } .rv-sheet.none > .k-scene.wide { display: none; }
 .k-scene { position: absolute; pointer-events: none; overflow: hidden; } .k-scene > .kit-pix { width: 100% !important; height: 100% !important; margin: 0 !important; }
 .k-scene.who { right: 30px; top: 26px; box-sizing: border-box; height: var(--sh); width: calc((var(--sh) - 2px) * var(--r) + 2px); border: 1px solid var(--acc); outline: 1px solid rgba(201, 162, 79, .3); outline-offset: 3px; }
-.k-scene.wide { right: 0; top: 0; width: min(700px, 58%); height: var(--wh); -webkit-mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.k-scene.wide { right: 0; top: 0; width: min(700px, 58%); height: var(--wh); clip-path: inset(0 0 2px 2px); -webkit-mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 99%), linear-gradient(#000 56%, rgba(0, 0, 0, .5) 80%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .rv-sheet:has(> .k-scene) { position: relative; } .rv-sheet:has(> .k-scene) > :not(.k-scene, .foot) { position: relative; }
 .rv-sheet:has(> .k-scene.who) > :is(.ehead, .wv-head) { min-height: calc(var(--sh) + 8px); padding-right: calc(var(--sh) * .723 + 30px); } .rv-sheet:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: calc(var(--wh) - 62px); padding-right: min(640px, 53%); }
 .rv-sheet.flat:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: 0; } .rv-sheet.none:has(> .k-scene.wide) > :is(.ehead, .wv-head) { min-height: 0; padding-right: 0; }
@@ -467,7 +473,7 @@
 .rv.beside .rv-sheet:first-child > .ehead h3 { grid-column: 2; margin: 6px 0 0; font-size: 22px; line-height: 1.18; letter-spacing: .04em; text-transform: none; }
 .rv.beside .rv-sheet:first-child > .ehead:not(:has(> .kit-plate)) { grid-template-columns: minmax(0, 1fr); } .rv.beside .rv-sheet:first-child > .ehead:not(:has(> .kit-plate)) :is(.t-label, h3) { grid-column: 1; }
 .rv.beside .rv-sheet:first-child > .ehead > div:first-of-type > :not(.t-label, h3) { grid-column: 1 / -1; } .rv.beside .rv-sheet:first-child > .ehead .text { margin-top: 18px; font-size: 17.5px; line-height: 1.42; }
-.rv.beside .rv-sheet.painted:first-child > .evart { left: 0; right: 0; top: 0; width: auto; height: 252px; -webkit-mask-image: linear-gradient(#000 52%, rgba(0, 0, 0, .55) 74%, transparent 97%); mask-image: linear-gradient(#000 52%, rgba(0, 0, 0, .55) 74%, transparent 97%); -webkit-mask-composite: source-over; mask-composite: add; }
+.rv.beside .rv-sheet.painted:first-child > .evart { left: 0; right: 0; top: 0; width: auto; height: 252px; -webkit-mask-image: linear-gradient(#000 52%, rgba(0, 0, 0, .55) 74%, transparent 97%); mask-image: linear-gradient(#000 52%, rgba(0, 0, 0, .55) 74%, transparent 97%); -webkit-mask-composite: source-over; mask-composite: add; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .rv.beside .rv-sheet.painted:first-child > .ehead { padding: 196px 0 0; } .rv.beside .rv-sheet.painted:first-child > .ehead :is(.t-label, h3) { text-shadow: 0 1px 2px #0d0f13, 0 0 9px #0d0f13, 0 0 20px #0d0f13; }
 .rv.beside .rv-sheet.painted.low:first-child > .evart { height: 178px; } .rv.beside .rv-sheet.painted.low:first-child > .evart .kit-pix { width: 400px !important; height: 274px !important; margin-top: -46px !important; } .rv.beside .rv-sheet.painted.low:first-child > .ehead { padding-top: 122px; }
 .rv.beside .rv-sheet.painted.none:first-child > .ehead { padding-top: 60px; }

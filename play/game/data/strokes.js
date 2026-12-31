@@ -232,6 +232,9 @@
     armour: 't_shroud', measure: 'o_measureyou', shout: 's_lowvoice t_lowvoice v_low2 v_high2', heavy: 't_account', bell: 'o_accountread' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   for (const [k, ids] of [['dust', 'o_tampdown'], ['fist', 's_fifthman'], ['shout', 'o_accountread']]) HITS[k] = ((HITS[k] || '') + ' ' + ids).trim();
   // ==== EXPANSION 3B end ====
+  // ==== EXPANSION 4D begin ==== people who remember (play/game/data/x4d.js)
+  for (const [k, ids] of Object.entries({ mob: 'f-p4-every-goose', bolt: 'f-p4-on-account', light: 'f-p4-he-speaks-first', cut: 'f-p4-his-fathers-sword', wall: 'f-p4-yngvas-shield', stand: 'p4-old-scar' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== EXPANSION 4D end ====
   const BY_ID = {}, TWICE = [], HIT_BY_ID = {}; for (const k in HITS) for (const id of HITS[k].split(' ')) HIT_BY_ID[id] = k; const TOOL = {}; for (const k in WITH) for (const id of WITH[k].trim().split(/\s+/)) TOOL[id] = k; for (const k in TABLE) for (const id of TABLE[k].trim().split(/\s+/)) { if (BY_ID[id]) TWICE.push(id); BY_ID[id] = k; }
 
   // ---- a card that is not in the table: by its name, then by its school and its data -------------------------------------------------------------

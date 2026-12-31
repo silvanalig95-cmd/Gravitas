@@ -13,7 +13,7 @@ bot in `play/game/gauntlet.test.js`.
 
 - A run is an endless chain of **stretches**. A stretch is set in one kind of place, which gives its picture, its enemies, its lord, and the
   events that fit it. It has 7 to 9 steps and ends with the fight against its lord.
-- The first stretch of a run is always a common one. From the second on, about half of them have a **shape** of their own (below).
+- The first stretch of a run is always a common one. From the second on, about a third of them have a **shape** of their own (below), and nearly all the others something else that is new (*What is new in a stretch*).
 - A common stretch: step 1 is a fight, the last step is the lord, and the step before the lord is a camp. Between them stand 3 or 4 more fights, exactly one of
   them against a stronger enemy (not before step 3), and 2 or 3 steps of what the road brings.
 - Never three fights in a row, and never two steps in a row without a fight; only the camp may follow one. 31 orders of a common stretch keep these rules. One is
@@ -57,6 +57,130 @@ At 4 in 10 of the fights (from the fourth step of the run on, never at a choice 
   1 of 3 cards, Uncommon or better; from the fourth on gear, 1 of 3 cards, Rare or better, 4 maximum Health, or a removal and an upgrade.
 - If you fight without raising it, or do not win, the row begins anew.
 
+## What is new in a stretch
+
+Every stretch is dealt as described above. On top of that `gauntlet.js` deals **at most one new thing for the whole stretch**, in the place of something that would have
+been there: a shape, a rule, or a decision. One place decides it, the list `GAUNTLET_EXTRAS` (`EXTRAS` in `gauntlet.js`). The rules of everything in this chapter are in `play/game/x4e.js`,
+its words and numbers in `play/game/data/x4e.js`, its sheets in `play/game/ui/x4e-view.js`, its test is `play/game/x4e.test.js`.
+
+- In the first stretch of a run more than half have nothing new, and what is new there never lies on the first two fights or the first three steps.
+- Later about 1 in 8 has nothing new, more than a third has a shape, a fifth a rule, a third a decision. Never the same thing twice in a row, and what you have met in this run comes more seldom.
+- What is dealt follows the seed and the number of the stretch, never your deck. A decision looks at your deck and your Health only when you get there. If one side of it is plainly better or
+  worthless, the step is what it would have been without it.
+- Two smaller things do not count as the new thing, and never lie on the same step as it: another kind of pay (4 in 10 stretches) and something that happens on the way (half of them).
+
+### How a file adds to it
+
+`GAUNTLET_EXTRAS.push({ id, from, weight, fits(S), takes, deal(S, stretch) })`
+
+| Field | What it is |
+|---|---|
+| `from` | the first stretch it may lie in |
+| `weight` | how often it comes, against the weights of the others and of nothing (`RULES.extra`) |
+| `fits(S)` | whether it may come now. It reads `S.g` alone, so the same seed deals the same run for every character |
+| `takes` | the kind of step whose place it takes (`fight`, `elite`, `market`, `stall`, `job`, `doors`, `event`, `lord`), or null. A stretch without such a step does not get it |
+| `deal(S, stretch)` | puts it there. `stretch` is `{ n, steps, step, dice }`, `step` the one it takes. `false`: it does not fit after all, and the next one is drawn. If it leaves `step` as it was and changes another one, that one counts as taken |
+| `shape`, `order`, `fork` | not asked for, and only for shapes: the shape it is, two letters that must stand side by side in the order, and whether *Which land* may offer it |
+
+`HOOK` in `gauntlet.js` lists the places where another file can lay something over the mode (before a step, the terms of a fight, its pay, its sheet, the camp, the market). A step with `new` belongs to
+what was dealt, and nothing else is laid over it.
+
+### Shapes, 6 more
+
+| Shape | From | Rule |
+|---|---|---|
+| **The Wounded Lord** | 2 | The lord starts the last fight with 40% less Health. No camp. You may rest twice on the way (heal a fifth, or upgrade a card once), and each rest gives the lord 13% back |
+| **Two Markets** | 2 | No camp, and two markets. At the second somebody sells Health, and one of the fights is sure to pay a salve |
+| **The Worst First** | 2 | The stronger enemy stands at the beginning, or right after what the road brings. The ordinary ones are 1 level lower |
+| **Three at the Gate** | 2 | Three enemies in a row, each with 45% less Health. Only the last one pays: the coin of three, 1 of 4 cards, and a salve |
+| **The Fog** | 2 | You see neither the steps nor the lord. In round 1 of every fight you draw 1 more card |
+| The lord on the road | 2 | Nobody tells you. In the middle of a common stretch you meet its lord. *Here and now*: the lord has 20% less Health, and you skip the steps that are left with their pay and their camp. *Not today*: the lord has 7 to 13 more Guard at the end |
+
+None of them is longer without a chance to heal than the Night March and the Siege already are.
+
+### Rules of a stretch, 10
+
+The rule stands under the name of the stretch, on the sheet that begins it, and on the sheet of each fight.
+
+| Rule | |
+|---|---|
+| **The First to Bleed** | The first side to take Health with an attack deals 2 more with each attack for the rest of the fight |
+| **Ashes** | The first card you play each round is set aside until the fight ends. You draw 1 more card each round |
+| **Slow to Wake** | In rounds 1 and 2 the enemy plays 1 card less, from round 5 on 1 card more |
+| **Ebb and Flood** | In rounds 1, 3, 5 you have 1 Effort more, in the rounds between them 1 less |
+| **One Price for All** | No card costs less than 1 Effort, and none more than 2 |
+| **Nothing Falls at Once** | When a round ends, each side keeps half of the Guard it has left |
+| **Held Breath** | A side that makes no attack in a round deals 3 more with each attack in the next |
+| **Nobody You Know** | Every card you are offered comes from a school that is not yours. Rare cards come more often |
+| **Few and Finished** | 1 card fewer to choose from after a win, and every one of them upgraded |
+| **Paid in Scars** | Before the lord a fight pays no coin of its own, but 1 coin for each Health it cost you, up to 20, 26, or 32 |
+
+### Decisions, 12
+
+| Decision | From | Takes the place of | The choices |
+|---|---|---|---|
+| **What you take from the dead** | 1 | the pay of a stronger enemy | its trophy · its gear · its purse (20, 28, or 36 coin). If the enemy was not slain: 1 of 3 cards |
+| **How you begin** | 1 | the sheet of a fight that pays cards | *Call the enemy out*: 8 to 14 more coin, the enemy starts with 7 to 13 Guard · *Come from behind*: the enemy plays 1 card less in rounds 1 and 2, no coin, no trophy, 1 card less to choose from · *Walk up* |
+| **Where you stand** | 2 | a condition | 2 of 6 grounds, each for both sides. The Bridge: 3 cards a round at most. The Slope: the first attack of a round deals 4 more. The Reeds: no attack deals damage in round 1. The Doorway: every attack after the first deals 2 less. The Stair: the enemy plays 1 card less and you draw 1 less, each round. The Low Wall: a card that gives Guard gives 3 more |
+| **Who goes first** | 2 | two ordinary fights in a row | which of the two you fight first. The second begins at once, with 6 to 12 Guard |
+| **One stand stays open** | 1 | a market | Three keepers, and low prices. Once you buy from one, the others are gone. Asked only if you can use and pay for something at two of them |
+| **The guide** | 1 | a job | *The short way*: 1 fight fewer, the next enemy is a stronger one · *The long way*: 1 more thing on the road, the lord has 5 to 11 more Guard · *Alone* |
+| **Two heaps** (I divide, you choose) | 1 | three doors | a card and a salve · a card and coin. From stretch 3 on there are four things, you see which one the other one wants, and you make the heaps |
+| **The wounded man** | 1 | an event | your salve (15% of your Health): he takes 2 to 4 Health from the lord each round while you have half your Health · his purse: 14 to 24 coin and a Guilt · walk on |
+| **Two roads** (Which land) | 2 | the sheet that begins a stretch, twice a run at most | two lands, each with its lord, its shape, and its number of fights |
+| **What they call you** | 2 | the gear of a lord, three times a run at most | one of two names, a small rule for the rest of the run (below), beside the cards and the trophy |
+| **What you leave behind** | 3 | the first fight | a card, Uncommon or better · 3 maximum Health · all your coin (20 at least) · or the gatekeeper, for the pay of a fight |
+| **The lord makes ready** | 2 | nothing: three enemies of the stretch carry out an order each | The lord begins with 15% less Health, and has 3 of 5 preparations: Guard, more Health, 1 more card in round 1, a stronger first attack each round, 1 card less for you in round 1. Each is undone if you slay the enemy who carries it out. One you let go, or who gets away, has done it |
+
+**The names.** *The Patient*: the first card left in your hand stays there and costs 1 less in the next round. *The Butcher*: an enemy you slay heals you by 4, one that gets away pays no coin. *The Open Hand*: an enemy
+you let go heals you by 8, every other win pays 2 coin less. *The Early*: 2 more cards in round 1, 1 less in round 2. *The Dreaded*: every enemy starts with 3 Fear and 4 Guard. *The Close Fist*: prices a quarter
+lower, 1 coin less for a win. *Twice Buried*: once in a stretch what would kill you leaves you with 1 Health, and your maximum Health falls by 4, once.
+
+### Three more ways to win a card
+
+Beside 1 of 3 cards, three sets, and three piles, with a weight of .9 each. No special way comes twice in a row.
+
+- **The dear card.** 1 card, a rarity better than you could expect, with a price you see: a Guilt, a Doubt, 4 or 5 maximum Health, or 2 cards of your own.
+- **Six on the table** (from stretch 2). You take 1 card, then the lord takes 1, until each has 2. Under each card stands what it does in the lord's hand. The lord takes the one that would hurt you most, and plays the two
+  against you in the last fight, one of them every third round. The second card you take is a debt, as with sets.
+- **What the enemy showed you** (from stretch 2). For up to 3 cards the enemy played in this fight, the card of yours that does most nearly the same. The longer the fight, the more there is to choose from.
+
+### Other kinds of pay, 7
+
+In 4 of 10 stretches one fight pays one of these in the place of cards, coin, gear, a lesson, or a salve. The sheet of the fight says which.
+
+| | |
+|---|---|
+| **Two of your cards become one** | 2 cards, Common or Uncommon, become 1 that does what both do and costs what the dearer one costs |
+| **A card becomes another** | 1 card becomes another of the same rarity, by chance, and is upgraded |
+| **A mark on a card** | one of three, for the rest of the run. *First*: in your hand at the start of every fight. *Light*: 1 Effort less the first time in a fight. *Held*: it stays in your hand until you play it |
+| **A card lent to you** | 1 of 3, Rare or better and upgraded. It goes back when the lord is beaten |
+| **A card of the lord's own** | the trophy of the lord of this stretch, now. The lord then leaves none |
+| **A card a second time** | a second one like a card of yours, Rare at most |
+| **A card, but later** | 1 of 3 cards. It comes upgraded, after 2 more wins |
+
+The names (above) and the coin for scars are two more.
+
+### What happens on the way, 13
+
+Before one step of every second stretch, unannounced. Five of them come from something you did in this run, and come more often than the others once you did it.
+
+| | Remembers | The choices |
+|---|---|---|
+| **Something of yours** | a card you removed | take it back, upgraded · pay the child · 1 Nerve less |
+| **Word has gone ahead** | a keeper by the road from whom you bought nothing | coin · Health |
+| **The heir** | the last lord you slew | coin · your next enemy is 1 level higher |
+| **A debt remembered** | a job you kept | heal · coin |
+| **A debt remembered** | a job you lost | Health · coin |
+| **The bridge is down** | | Health · your next enemy starts with Guard |
+| **An open grave** | | coin and a Guilt · 1 Nerve |
+| **A cart without a driver** | | heal · coin |
+| **Fever** | | Health · 1 card less each round in your next fight |
+| **The pack is wet** | | one of two of your cards is lost · keep both for Health |
+| **An old soldier** | | one of two of your cards is upgraded, for Health · go on |
+| **A dry barn** | | sleep now and not at the camp · go on |
+| **Two of theirs** | | pay: your next enemy has a fifth less Health · take their purse: your next enemy has Guard · let them pass |
+
 ## Enemies
 
 - They come from the pools of the place, as on the map. No enemy stands in a stretch twice, and an event of the stretch never leads to one of
@@ -90,7 +214,7 @@ Coin always, and then one of these, drawn for each fight when the stretch is dea
 
 | | Cards | A full purse | Gear (1 of 2) | A lesson (a random card is upgraded) | A salve (a quarter of your Health) |
 |---|---|---|---|---|---|
-| A fight, of 9.8 | 4 | 2.4 | .8 | 1 | 1.6 |
+| A fight, of 9.6 | 4 | 2.4 | .95 | .65 | 1.6 |
 
 - A stronger enemy pays cards (3.5), gear (4), or both (1.2). A lord pays cards, gear, coin, and a trophy.
 - Two fights in a row may go without a card, a third may not.
@@ -106,7 +230,7 @@ Coin always, and then one of these, drawn for each fight when the stretch is dea
   bring each of them, and which are worth nothing without it. Such a card of another school is offered alone only once your deck brings enough of what it needs. `node play/game/data/check-kin.js`
   checks that every card has been looked at; a new card is added there.
 - **Oath and Foul never meet**, here and on the map: whoever has an Oath in the deck, or the Sworn Sword as a school, is offered no Foul card or school, and the reverse (`clashes` in `run.js`).
-- **Three ways to lay out cards**, shown before the fight. The special ones never come twice in a row, and not with the first cards of a run or at a lord.
+- **Ways to lay out cards**, shown before the fight: these three, and three more (*What is new in a stretch*). The special ones never come twice in a row, and not with the first cards of a run or at a lord.
 
 | Way | How often | What happens |
 |---|---|---|
@@ -184,7 +308,7 @@ Health does not come back by itself.
 
 ## Not built yet
 
-Rounds 2 and 3 of `NEXT.md`, and the further decisions listed there.
+What belongs to a whole run (parts 4 and 5 of `NEXT.md`), unless it is told elsewhere in this file.
 
 The nine rivals of the map (`design/world/living/WANDERERS.md`) may stand here as gatekeepers. Approved on 30 December, to be built once the designer has
 judged the mode as it is, so that one thing changes at a time.
@@ -272,3 +396,46 @@ At the markets of a run: healing 0.6, a removal 0.5, an upgrade 0.4, a gear 0.4,
 ```
 
 The row of The Relic-Carver was measured later than the others, with the enemies, cards, and gear of The Unburied in the game (40 runs, `--hero reliccarver`). He is not in the row "all".
+
+### What is new in a stretch (31 December)
+
+It was to change what a stretch is like, not what it pays. So the ordinary lesson is dealt more seldom (.65 against 1) and gear a little oftener (.95 against .8), because three of the new kinds of pay
+and two of the things on the way bring upgrades. The five older shapes have a higher weight than the new ones, because there are more things beside them now, and a stretch without a market has to stay as common as it was.
+
+What a stretch pays, over 960 runs of five stretches each before and after, 80 for each of the twelve characters, every run with a seed of its own (the fights are won with a drawn loss of Health, so that every run gets as far):
+
+| A stretch | Before | Now | |
+|---|---|---|---|
+| Cards | 3.99 | 4.07 | +2% |
+| Upgrades | .91 | .93 | +2% |
+| Removals | .37 | .39 | +4% |
+| Coin earned | 76.4 | 76.6 | 0% |
+| Health healed | 23.1 | 23.3 | +1% |
+| Gear | 1.65 | 1.61 | -3% |
+| Coin spent | 29.4 | 32.9 | +12% |
+| Burdens | .12 | .15 | +27% |
+
+One standard error is .5 for cards, coin and healing, 3 for upgrades and removals. More is spent because some of the new things cost coin.
+
+How far runs come, with real fights (the plain bot, seeds 1 to 25 for each character, 300 runs before and after):
+
+| | Before | Now |
+|---|---|---|
+| Mean stretch a run ends in | 3.08 | 3.03 |
+| Past stretch 1, 2, 4 | 83%, 61%, 15% | 81%, 60%, 14% |
+| Score | 119 | 116 |
+| Fights a stretch, Health lost in them | 5.11, 16.6 | 5.13, 16.7 |
+
+```
+mean stretch   before  now              before  now               before  now
+sworn          2.8     2.2   executioner  3.6     3.4   boundswalker  3.8     3.9
+sellsword      3.6     3.5   crone        2.5     3.1   stonekeeper   2.8     2.4
+penitent       2.3     2.1   sergeant     3.7     3.6   drover        4.0     4.1
+huntsman       2.7     2.5   deserter     3.0     3.2   reliccarver   2.3     2.3
+```
+
+With 25 runs for each character a difference below .8 is chance.
+
+How often each thing comes, in 100 stretches after the first: nothing new 13. The Night March 5.7, The Siege 4.6, The Hunt 4.4, The Empty Land 3.4, Two Lords 3.0. The Fog 2.8, The Wounded Lord 2.7, the lord on the road 2.7,
+Three at the Gate 2.6, The Worst First 2.5, Two Markets 2.0. The ten rules .9 (Few and Finished, which gives many upgrades) to 2.6 each, 20 together. The decisions 1.1 to 4.8 each, 31 together.
+Something happens on the way in 54 of 100 stretches, another kind of pay lies in 36 (4.0 to 5.5 for each kind).

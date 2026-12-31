@@ -179,6 +179,23 @@ require('./expansion-3b.js').scripts({ s, cards });
 // ==== EXPANSION 3C begin ====
 require('./expansion-3c.js').scripts({ s });   // The Old Things: the plans of the eight
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 4E begin ====
+// cards of yours that a lord can take from the table of the Gauntlet (Six on the table), and had no words of their own for an enemy yet
+Object.assign(cards, {
+  hold: 'The enemy gains {g20} Guard.',
+  bullthrough: 'Deals {a17}. Guard does not block this attack.',
+  hex: 'You gain {h4} **Hex**.',
+  deepcut: 'Deals {a12}. You gain [6] **Bleed**.',
+    bootknife: 'Deals {a5}.',
+  elbowknee: 'Deals {a5} [2] times.',
+  campfollower: 'The enemy gains {c4} Guard.',
+  acrosstheice: 'Deals {a4} [4] times.',
+  newgravedirt: 'You gain {h3} **Hex**. A Grave-Rot is added to your discard pile for this fight.',
+  sametracks: 'Deals {a8}.',
+  backswing: 'Deals {a16}.',
+  stillness: 'The enemy gains {g8} Guard.',
+  flick: 'Deals {a4}.' });
+// ==== EXPANSION 4E end ====
 // a row as the game reads it: a card is its id, 'a|b' a list, 'a?q:b' an object, and what grows the list of what stands there each time round
 const entry = x => { const plus = /^\++/.exec(x), l = (plus ? x.slice(plus[0].length) : x).split('>').map(one); return plus || l.length > 1 ? { grow: Array(plus ? plus[0].length : 0).fill(null).concat(l) } : l[0]; };
 const one = x => { if (x.includes('|')) return x.split('|'); const m = /^(\w[\w-]*)\?(!?\w+)(?::([\w-]+))?$/.exec(x); return m ? Object.assign({ if: m[2], then: m[1] }, m[3] ? { else: m[3] } : {}) : x; };

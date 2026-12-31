@@ -25,6 +25,13 @@
 .gs.s-done { opacity: .36; } .gs.s-done .ic { filter: grayscale(1); } .gs.s-now { width: 44px; height: 44px; border-color: var(--acc2); background: #262a31; box-shadow: 0 0 16px rgba(230, 200, 135, .42); } .gs.s-now .ic { font-size: 24px; }
 .gs.lord { width: 44px; height: 44px; border-color: var(--accd); } .gs.lord .ic { font-size: 25px; }
 
+/* ---------- a stretch begins: the land with its painting, and small at the foot the lord at its far end ---------- */
+.rv-sheet.gstart { width: 980px; --wh: 250px; } .rv-sheet.gstart > .gterm { margin-top: 14px; } .rv-sheet.gstart .ehead h3 { font-size: 32px; } .rv-sheet.gstart .ehead .fl { font-size: 17.5px; }
+.gfar { display: flex; gap: 18px; padding: 14px 18px 14px 14px; background: var(--well); border: 1px solid var(--line); min-width: 0; } .rv-sheet.gstart > .gfar, .rv-sheet.gstart > .gtwo { margin-top: 16px; }
+.gfar > .gface { flex: none; } .gfar > .gface .g4fog { width: 118px; height: 150px; font-size: 44px; } .gfar > .gsay { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.gfar .t-label .ic { font-size: 15px; margin: -4px 7px -2px 0; vertical-align: -.2em; } .gfar .gname { font: 600 20px/1.2 'Cinzel', serif; letter-spacing: .05em; color: var(--title); } .gfar .gsay p:not(.gname) { font-size: 16.5px; line-height: 1.4; }
+.gfar .foot .btn { min-width: 0; }
+
 /* ---------- a fight announced, and a stretch begun ---------- */
 .rv-sheet.event.gfight { width: 980px; flex-direction: row; gap: 32px; align-items: stretch; padding: 30px 34px; } .rv-sheet.gfight.r-lord { box-shadow: 0 0 0 1px var(--acc), 0 24px 60px #000d, 0 0 44px rgba(230, 200, 135, .16); }
 .rv-sheet.gfight > .gface { flex: none; } .rv-sheet.gfight > .gsay:last-child { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; min-height: 340px; }

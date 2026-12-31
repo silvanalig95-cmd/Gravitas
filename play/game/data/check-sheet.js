@@ -284,7 +284,7 @@ for (const V of Object.values(SERVICES)) { const at = `service ${V.id}`, g = giv
       if (o.ware === 'gear') { if (o.type || o.school) bad(where, 'a gear ware has a slot, not a type or a school'); if (o.slot && !SLOTS.has(o.slot)) bad(where, `unknown slot '${o.slot}'`); if (o.tier[1] > 2) bad(where, 'legendary gear is not sold');
         if (!working.some(x => x.tier >= o.tier[0] && x.tier <= o.tier[1] && (!o.slot || x.slot === o.slot))) bad(where, 'no piece of gear fits it'); g.gear = true; }
       else { if (o.slot) bad(where, 'a card ware has no slot'); if (o.type && !TYPES.has(o.type)) bad(where, `unknown card type '${o.type}'`); if (o.tier[1] > 3) bad(where, 'no mythic cards in the first build'); g.card = true; } return; }
-    for (const k in o) if (!['label', 'text', 'price', 'need', 'fx', 'once', 'foul', 'hint'].includes(k)) bad(where, `an offer does not know '${k}'`);
+    for (const k in o) if (!['label', 'text', 'price', 'need', 'fx', 'once', 'foul', 'hint', 'some'].includes(k)) bad(where, `an offer does not know '${k}'`);
     if (!str(o.label)) bad(where, 'no label'); else { if (labels[o.label]) bad(where, 'the same label twice in one service'); labels[o.label] = true; } if (!str(o.text)) bad(where, 'no text'); if (!isInt(o.price) || o.price < 0) bad(where, `price ${o.price}`);
     if (o.once !== undefined && typeof o.once !== 'boolean') bad(where, 'once is true or left out'); need(where, o.need); const found = []; if (!Array.isArray(o.fx) || !o.fx.length) return bad(where, 'no fx'); worldFx(where, o.fx, found);
     const of = k => found.filter(e => e[0] === k), N = o.need || {}, body = of('body').filter(e => e[1] < 0).reduce((n, e) => n - e[1], 0), top = o.fx.map(e => e[0]);

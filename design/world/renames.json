@@ -559,6 +559,7 @@
   { "kind": "person", "old": "Tervesse", "new": "keep", "sound": "road-west", "reason": "of Valosse", "where": "a pursuer" },
   { "kind": "person", "old": "Ulden", "new": "keep", "sound": "road-east", "reason": "a man of Sevar", "where": "a pursuer" },
   { "kind": "person", "old": "Uthe", "new": "keep", "sound": "old", "reason": "of the Old Folk, one breath", "where": "a pursuer" },
+  { "kind": "person", "old": "Yngva", "new": "keep", "sound": "north", "reason": "a woman of the March", "where": "a follower (EXPANSION 4D)" },
   { "kind": "person", "old": "Cynewulf", "new": "keep", "sound": "high", "reason": "of Aldricmark", "where": "a pursuer" },
   { "kind": "person", "old": "Samarene", "new": "keep", "sound": "church", "reason": "a saint with a name out of the book", "where": "a lead: Saint Samarene’s Water" },
   { "kind": "thing", "old": "the House of the Stag", "new": "keep", "sound": "plain", "reason": "a badge is a picture, and stays English" },

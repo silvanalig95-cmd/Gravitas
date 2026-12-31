@@ -644,7 +644,7 @@ function mount(el, S, opts) {
     // a card whose condition holds right now is lit, whether or not you can pay for it
     let lit = false; try { lit = !F.done && !!X.lit && X.lit(c, S); } catch (e) { lit = false; }
     if (X.covered && X.covered(S, c)) return coveredHtml(c, i, H, asking, why, cost);   // EXPANSION 3B (added line)
-    return `<div class="slot${st.sel.includes(c.uid) ? ' sel' : ''}" data-uid="${c.uid}" style="left:${H.xs[i]}px;top:${L.hand.y}px;z-index:${i + 1}">${K.card(c, S, { cls: (asking ? mayPick(c.uid) ? '' : 'dim' : why ? 'dim' + (costly ? ' costly' : '') : 'playable') + (lit ? ' lit' : '') + (st.fresh[c.uid] ? ' offered' : ''), tag: tags })}</div>`; }
+    return `<div class="slot${st.sel.includes(c.uid) ? ' sel' : ''}" data-uid="${c.uid}" style="left:${H.xs[i]}px;top:${L.hand.y}px;z-index:${i + 1}">${K.card(c, S, { cls: (asking ? mayPick(c.uid) ? '' : 'dim' : why ? 'dim' + (costly ? ' costly' : '') : 'playable') + (lit && !asking ? ' lit' : '') + (st.fresh[c.uid] ? ' offered' : ''), tag: tags })}</div>`; }
   // EXPANSION 3B (added function): a card the Shroud-Weaver has covered. It lies face down, and only what it costs can be read
   function coveredHtml(c, i, H, asking, why, cost) { return `<div class="slot${st.sel.includes(c.uid) ? ' sel' : ''}" data-uid="${c.uid}" style="left:${H.xs[i]}px;top:${L.hand.y}px;z-index:${i + 1}"><div class="cw covered ${asking ? mayPick(c.uid) ? '' : 'dim' : why ? 'dim' : 'playable'}"${K.tip({ h: 'A covered card', i: 'hidden', t: ['This card is covered until the round ends. You can play it. You see only what it costs.', why && why.trim() && !asking ? 'You cannot play it now.' : null].filter(Boolean) })}><span class="tag">Covered</span><div class="card fF" style="position:relative;width:216px;height:304px">${K.back()}<div class="c-cost"><b>${cost == null ? '–' : cost}</b></div></div></div></div>`; }
   const handVars = H => `--part:${H.part}px;--partl:${H.partl}px;--nudge:${H.nudge}px;--hs:${H.s};--hz:${L.hand.hz}`;
@@ -661,8 +661,12 @@ function mount(el, S, opts) {
   // a question a card asks (F.ask, do: 'pick') has answers in words, cards of your hand, or cards of a pile: buttons, the hand itself, or a sheet of cards
   const mayPick = uid => { const A = S.fight.ask; return !A || A.do !== 'pick' || A.opts.some(o => o.hand && o.uid === uid); }, sheetAsk = () => { const A = S.fight.ask; return !!A && A.do === 'pick' && !!A.opts[0].id; };
   function askHtml() { const A = S.fight.ask; if (!A || S.fight.done || sheetAsk()) return ''; const k = st.sel.length;
-    if (A.do === 'pick') return `<div class="gv-ask" style="left:50%;transform:translateX(-50%);top:${L.htop - 102}px"><b>${K.esc(A.opts[0].hand ? A.say : X.def(A.card).name)}</b>${A.opts[0].hand ? K.btn(A.button || 'Choose', { attrs: 'data-do="choose"', off: k !== 1 }) : A.opts.map(o => K.btn(K.esc(o.label), { attrs: `data-do="pick:${o.uid}"` })).join('')}</div>`;
-    return `<div class="gv-ask" style="left:${Math.round(L.W / 2 - 190)}px;top:${L.htop - 102}px"><b>Choose ${plural(A.n, 'card')} to discard</b><span class="t-label">${k} of ${A.n}</span>${K.btn('Discard', { attrs: 'data-do="choose"', off: k !== A.n })}</div>`; }
+    // Nothing else can be done until it is answered, and the screen says so: the field lies under a veil, the cards that can be chosen stand in gold, and the
+    // question stands large between the two, in the ground under the round's sum. One mark for each card asked for: hollow, then filled. A chosen card says what becomes of it.
+    const inHand = A.do !== 'pick' || !!A.opts[0].hand, y0 = L.sum.y + (L.tight ? 62 : 70) + 8, y1 = (inHand ? L.effort.y : L.htop) - 8, box = (t, more) => `<div class="gv-hush${inHand ? '' : ' all'}" style="height:${inHand ? L.htop : L.H}px"></div><div class="gv-ask" style="top:${Math.round((y0 + y1) / 2)}px"><b>${K.esc(t)}</b>${more}</div>`;
+    if (!inHand) return box(A.say && A.say !== 'Choose one' ? A.say : X.def(A.card).name, A.opts.map(o => K.btn(K.esc(String(o.label).replace(/\[(\d+)\]/g, '$1')), { attrs: `data-do="pick:${o.uid}"` })).join(''));
+    return box(A.do === 'pick' ? A.say : `Choose ${plural(A.n, 'card')} to discard`, `<span class="cnt">${Array.from({ length: A.n }, (_, i) => `<i${i < k ? ' class="on"' : ''}></i>`).join('')}</span>${K.btn(`${A.do === 'pick' ? A.button || 'Choose' : 'Discard'}<small class="key">Space</small>`, { attrs: 'data-do="choose"', off: k !== A.n })}`); }
+  const askWord = () => { const A = S.fight.ask; return !A ? '' : A.do === 'pick' ? A.button || 'Chosen' : 'Discard'; };
 
   // ------------------------------------------------------------------------------------------------ sheets over the fight
   const grouped = list => { const m = new Map(); for (const c of list) { const k = c.id + (c.up ? '+' : '') + (c.ed || ''); if (!m.has(k)) m.set(k, { c: { id: c.id, up: c.up, ed: c.ed }, n: 0 }); m.get(k).n++; }
@@ -687,7 +691,7 @@ function mount(el, S, opts) {
   // ------------------------------------------------------------------------------------------------ drawing the screen
   // With no argument the screen is the state. During an action it is given the numbers to show instead.
   function render(pre) { const F = S.fight; if (st.drag) endDrag(false, true); st.hov = null; st.lift = 0; V = pre || snap(); st.peak.n = st.peak.round === V.round ? st.peak.n : 0; L = layout(); st.P = F.done ? null : X.preview(S); if (!F.ask) st.sel = [];
-    gv.style.width = L.W + 'px'; gv.style.height = L.H + 'px'; gv.style.transform = L.z === 1 ? '' : `scale(${L.z})`; gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask);
+    gv.style.width = L.W + 'px'; gv.style.height = L.H + 'px'; gv.style.transform = L.z === 1 ? '' : `scale(${L.z})`; gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask); gv.classList.toggle('askhand', !!F.ask && !sheetAsk() && (F.ask.do !== 'pick' || !!F.ask.opts[0].hand)); gv.style.setProperty('--chosen', JSON.stringify(askWord()));
     drop.style.cssText = `left:12px;top:50px;width:${L.W - 24}px;height:${L.htop - 58}px`;
     const bh = bgHtml(); if (st.bg !== bh) back.innerHTML = st.bg = bh;   // the ground is kept from one render to the next
     main.innerHTML = topHtml() + meHtml() + foeHtml() + fdeckHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
@@ -704,7 +708,8 @@ function mount(el, S, opts) {
     const tk = q(GRD(a)), n = tk && tk.querySelector('b > .n'); if (n) { const g = Math.max(0, v.guard); tk.classList.toggle('quiet', !(g || (a === 'me' && stanceGuard()))); if (a === 'foe') tk.classList.toggle('up', g > 0); n.innerHTML = g + (a === 'me' ? stancePlus() : ''); } }
   const swap = (sel, html) => { const n = q(sel); if (n) n.outerHTML = html; else if (html) main.insertAdjacentHTML('beforeend', html); if (sel === '.gv-sum') fitFx(); };
   // The plates of the round end above the row of your Effort: where they are many they are drawn lower, and then as a sign and a number, without the word
-  function fitFx() { for (const b of qa('.gv-sum .fxs')) for (const c of ['low', 'bare']) if (L.sum.y + b.offsetTop + b.offsetHeight > L.effort.y - 20) b.classList.add(c); }
+  // The plates of the round's effects: where one is wider than its column it is set closer, then its words run over two lines; where they are taller than their room they are set lower, then only numbers and signs stand there.
+  function fitFx() { for (const b of qa('.gv-sum .fxs')) { for (const c of ['slim', 'fold']) if ([...b.children].some(e => e.offsetWidth > b.clientWidth + 1)) b.classList.add(c); for (const c of ['low', 'bare']) if (L.sum.y + b.offsetTop + b.offsetHeight > L.effort.y - 20) b.classList.add(c); } }
   const updPiles = () => { for (const n of qa('.gv-draw, .gv-disc, .gv-deckn')) n.remove(); main.insertAdjacentHTML('beforeend', pilesHtml()); };
   function bump(sel, n) { const el = q(sel), fig = sel.includes('gv-fig'); if (!el || !lets(fig ? 'shake' : 'pulse')) return; el.classList.remove('bump', 'hurt');
     if (fig) el.style.setProperty('--amp', clamp(4 + (n || 4) * .9, 5, 17).toFixed(1) + 'px');   // a blow jolts the picture in its frame by more, the more Health it costs
@@ -790,9 +795,9 @@ function mount(el, S, opts) {
       if (W < d.offsetWidth) { d.style.width = W + 'px'; if (d.offsetHeight !== h) d.style.width = ''; } };
     // what it must not lie on. `now`: never. `soft`: only when there is no free spot beside the picture: first the enemy's pile, then the small cards of next round
     const all = sel => [...gv.querySelectorAll(sel)].filter(x => !x.children.length || x.matches('.tk, .war')).map(rect).filter(r => r.w > 1 && r.h > 1), t = L.cards.top - 26, tall = k => CH * k + 34;
-    const row = sheet ? [] : R.items.map(it => ({ x: it.x, y: t, w: it.w, h: tall(R.fs) })), now = sheet ? [rect(sheet)] : [...all('.gv-side *'), ...all('.gv-sum *'), ...all('.gv-top *'), ...(plates ? [rect(plates)] : [])];
-    const pile = sheet ? [] : all('.gv-fdeck *'), next = sheet ? [] : [...R.preps.map(it => ({ x: it.px, y: t, w: it.bw, h: tall(it.pw / CW) })), ...all('.gv-foecards .spoil'), ...all('.gv-foecards .spoil *'), ...(Ah ? [{ x: Ah.x, y: t, w: Ah.w, h: Ah.h + 34 }] : [])];
-    const edge = me ? Math.round(Math.max(fig.x + fig.w, fig.field.x + fig.field.w)) + 16 : Math.round(Math.min(fig.x, fig.field.x)) - 16, froms = [edge], pr = plates && rect(plates); if (pr && pr.w > 1) froms.push(Math.round(pr.x + pr.w) + 14);
+    const row = sheet ? [] : R.items.map(it => ({ x: it.x, y: t, w: it.w, h: tall(R.fs) })), now = sheet ? [rect(sheet)] : [...all('.gv-side *'), ...all('.gv-sum *'), ...all('.gv-top *')];
+    const pile = sheet ? [] : all('.gv-fdeck *'), next = sheet ? [] : [...R.preps.map(it => ({ x: it.px, y: t, w: it.bw, h: tall(it.pw / CW) })), ...all('.gv-foecards .spoil'), ...all('.gv-foecards .spoil *'), ...(Ah ? [{ x: Ah.x, y: t, w: Ah.w, h: Ah.h + 34 }] : []), ...(plates ? all('.gv-plates .btn.rel') : [])];
+    const edge = me ? Math.round(Math.max(fig.x + fig.w, fig.field.x + fig.field.w)) + 16 : Math.round(Math.min(fig.x, fig.field.x)) - 16, froms = [edge];   // always at your own picture, for the moment it stands also over the plates of your Rite and your Ally: beside the plates it would seem to be the Ally who speaks
     const sizes = []; for (const w of SAY.widths) { const d = put(w); snug(d); const z = { m: w, w: Math.ceil(rect(d).w) + 1, h: d.offsetHeight }; if (!sizes.some(o => o.w === z.w)) sizes.push(z); }
     const y0 = Math.max(6, Math.min(fig.y + 24, L.cards.top + 4)), y1 = L.feet, gap = 8; let best = null;
     for (const bars of [[now, row, pile, next], [now, row, next], [now, row], [now]]) { const no = bars.flat(), low = !bars.includes(row) && !sheet; for (const z of sizes) froms.forEach((x, k) => { const l = me ? x : x - z.w; for (let y = y0; y + z.h <= y1; y += SAY.step) { if (l < 6 || l + z.w > L.W - 6 || no.some(r => r.x < l + z.w + gap && l < r.x + r.w + gap && r.y < y + z.h + gap && y < r.y + r.h + gap)) continue; const cost = (low ? y0 - y : y - y0) + .4 * z.h + 60 * k; if (!best || cost < best.cost) best = { cost, z, l, y }; if (!low) break; } }); if (best) break; }
@@ -819,6 +824,7 @@ function mount(el, S, opts) {
         else if (LOSE_STROKE[w]) stroke(LOSE_STROKE[w], e.who, { ms: 60 });
         bump('.gv-fig-' + e.who, e.n); updSide(e.who); await wait(c.more ? 80 : 150); break; }
       case 'spared': V.me.body = 1; updSide('me'); await wait(160); break;
+      case 'stead': V.me.body = e.n; updSide('me'); await wait(420); break;   // EXPANSION 4D (added line): somebody has died in your place
       case 'guard': V[e.who].guard += e.n; updSide(e.who); bump(GRD(e.who)); await wait(130); break;
       case 'broken': V[e.who].guard = Math.max(0, V[e.who].guard - e.n); updSide(e.who); await wait(130); break;
       case 'heal': V[e.who].body = Math.min(V[e.who].max, V[e.who].body + e.n); updSide(e.who); if (e.n) aside(c, 'heal', e.who, { tier: rank(c) }); await wait(140); break;
@@ -886,7 +892,7 @@ function mount(el, S, opts) {
     return { x: Math.round(clamp(R.left - CW * s - 36, L.zone.l, L.XC - CW * s / 2)), y: L.cards.top + 14, s }; }
   // pal: { i, c, slot }, a card of the one who walks with you (F.friend): it begins at their plate, costs no Effort, and goes back to them
   function playCard(uid, pal) { const F = S.fight; if (st.busy || F.done || st.over || st.paused) return; const c = pal ? pal.c : F.hand.find(k => k.uid === uid); if (!c) return;
-    if (F.ask) { if (pal) return; if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
+    if (F.ask) { if (pal) return; if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); qa('.gv-hush').forEach(n => n.remove()); swap('.gv-ask', askHtml()); return; }
     const slot = pal ? pal.slot : slotOf(uid); if (!pal && X.refusal(S, c)) return refuse(uid);
     const Kd = X.def(c), cost = pal ? 0 : X.cost(S, c), cw = slot && slot.firstElementChild, r0 = cw ? rect(cw) : null, V0 = snap(), cut0 = F.turn.cut || 0, ncut0 = F.nx.cut || 0, shown0 = foeNow(), hid = hidden();
     wouldOff(); if (pal) X.friendPlay(S, pal.i); else X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up, ed: c.ed }); note(ev);
@@ -951,9 +957,9 @@ function mount(el, S, opts) {
   // an answer to a card's question: what it does is shown as the card's own effects are
   function pick(uid) { const F = S.fight; if (st.busy || !F.ask || F.ask.do !== 'pick') return; const V0 = snap(), cut0 = F.turn.cut || 0, Kd = X.def(F.ask.card), shown0 = foeNow(), hid = hidden(); if (!X.choose(S, [uid])) return; st.sel = []; st.over = null; const ev = S.fight.ev.slice(); note(ev);
     if (!S.fight.done && (S.fight.turn.cut || 0) > cut0) st.cuts.push({ name: Kd.name, n: S.fight.turn.cut - cut0 }); if (st.fast) return render();
-    flow(async R => { V = V0; const a = q('.gv-ask'); if (a) a.remove(); renderOver(); layHand(); const c = { R, actor: 'me', card: null, hint: styleOf(Kd) }; let ended = null; const cutAt = byCard() ? ev.findIndex(e => e.t === 'foeplay') : -1; for (const e of cutAt < 0 ? ev : ev.slice(0, cutAt)) { if (e.t === 'end') { ended = e.how; break; } await step(e, c); } updSide('me'); updSide('foe'); await R.wait(c.drew ? 100 : 50); if (!ended && cutAt >= 0) { ended = (await foeActs(R, ev.slice(cutAt), shown0, hid)).ended; updSide('me'); updSide('foe'); } if (ended) await fall(R, ended); }); }
+    flow(async R => { V = V0; qa('.gv-ask, .gv-hush').forEach(n => n.remove()); gv.classList.remove('askhand'); renderOver(); layHand(); const c = { R, actor: 'me', card: null, hint: styleOf(Kd) }; let ended = null; const cutAt = byCard() ? ev.findIndex(e => e.t === 'foeplay') : -1; for (const e of cutAt < 0 ? ev : ev.slice(0, cutAt)) { if (e.t === 'end') { ended = e.how; break; } await step(e, c); } updSide('me'); updSide('foe'); await R.wait(c.drew ? 100 : 50); if (!ended && cutAt >= 0) { ended = (await foeActs(R, ev.slice(cutAt), shown0, hid)).ended; updSide('me'); updSide('foe'); } if (ended) await fall(R, ended); }); }
   function choose() { const F = S.fight; if (st.busy || !F.ask || st.sel.length !== F.ask.n) return; if (F.ask.do === 'pick') return pick(st.sel[0]); const uids = st.sel.slice(); if (!X.choose(S, uids)) return; st.sel = []; if (st.fast) return render();
-    flow(async R => { const to = pileSpot('.gv-disc', .25); const ask = q('.gv-ask'); if (ask) ask.remove();
+    flow(async R => { const to = pileSpot('.gv-disc', .25); qa('.gv-ask, .gv-hush').forEach(n => n.remove()); gv.classList.remove('askhand');
       uids.forEach((u, i) => { const s = slotOf(u), cw = s && s.firstElementChild; if (!cw) return; const r0 = rect(cw), from = { x: r0.x, y: r0.y, s: r0.w / CW }, g = carrier(cw, from); s.remove(); R.anim(g, [{ transform: tf(from), opacity: 1 }, { transform: tf(to), opacity: .2 }], { duration: 240, delay: i * 30, easing: 'ease-in', fill: 'both' }).then(() => g.remove()); });
       layHand(); await R.wait(260 + uids.length * 30); }); }
   function giveUp() { if (st.busy || !X.yieldNow(S)) { st.over = null; return renderOver(); } st.over = null; render(); }
@@ -1008,7 +1014,7 @@ function mount(el, S, opts) {
     if (st.busy) { const skip = e.key === ' ' || e.key === 'Enter' || e.key === 'Escape', c = own() && /^[1-9]$/.test(e.key) && S.fight.hand[+e.key - 1]; if (!st.run || !(skip || c)) return; e.preventDefault(); if (e.repeat) return;
       st.next = c ? () => playCard(c.uid) : e.key === ' ' && own() ? endRound : null; st.run.stop(); return; }
     if (st.over) { if ((e.key === 'Escape' || (st.over === 'foedeck' && (e.key === 'e' || e.key === 'E'))) && st.over !== 'end') { st.over = null; renderOver(); } return; }
-    if (/^[1-9]$/.test(e.key)) { const c = S.fight.hand[+e.key - 1]; if (c) playCard(c.uid); } else if (e.key === ' ' && !e.repeat) { e.preventDefault(); endRound(); } else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); act('foedeck'); } else if (e.key === 'n' || e.key === 'N') nerve(); else if (e.key === 'b' || e.key === 'B') blockWay(); else if ((e.key === 'c' || e.key === 'C') && o.onCharacter) { e.preventDefault(); character(); } };
+    if (/^[1-9]$/.test(e.key)) { const c = S.fight.hand[+e.key - 1]; if (c) playCard(c.uid); } else if (S.fight.ask && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) choose(); } else if (e.key === ' ' && !e.repeat) { e.preventDefault(); endRound(); } else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); act('foedeck'); } else if (e.key === 'n' || e.key === 'N') nerve(); else if (e.key === 'b' || e.key === 'B') blockWay(); else if ((e.key === 'c' || e.key === 'C') && o.onCharacter) { e.preventDefault(); character(); } };
   let sizing = 0; const onSize = () => { clearTimeout(sizing); sizing = setTimeout(() => { if (!gv.isConnected) return; if (st.busy && st.run) st.run.stop(); else render(); }, 90); };
   // What the pointer is on lights what belongs to it: a Wind-up card and the card it prepares light each other, and a plate beside the sum
   // lights the card it comes from. A card of the hand that rises under the Effort lifts the Effort above itself (and above its note).
@@ -1043,7 +1049,8 @@ function mount(el, S, opts) {
   // carries the Health or the rounds left, and the meter under the card of next round says what ends it.
   const fieldOf = () => { try { return X.field ? X.field(S) : null; } catch (e) { return null; } };
   const sayFx = t => K.rich(String(t || ''), { tips: false }), fieldDef = k => X.def({ id: k.id, up: k.up });
-  const plateGeo = Lg => { const x = Math.round(Math.max(Lg.me.x + Lg.me.w, Lg.me.field.x + Lg.me.field.w)) + 14, w = Lg.W < 1700 ? 262 : 286; return { x, y: Lg.cards.top, w, h: Lg.sum.y - 12 - Lg.cards.top }; };
+  const plateGeo = Lg => { const x = Math.round(Math.max(Lg.me.x + Lg.me.w, Lg.me.field.x + Lg.me.field.w)) + 14, w = Lg.W < 1700 ? 262 : 286; const free = Lg.XC - 187 >= x + w + 14, low = Math.max(Lg.sum.y - 12, free ? Lg.nameY + 15 : 0);   // down to your Health bar, where the round's sum leaves that ground free
+    return { x, y: Lg.cards.top, w, h: low - Lg.cards.top }; };
   { const layout0 = layout; layout = function () { const Lg = layout0(), Fd = fieldOf(); Lg.plates = null; if (Fd && (Fd.rite || Fd.ally || S.fight.friend)) { Lg.plates = plateGeo(Lg); Lg.cards.limit = Math.max(Lg.cards.limit, Lg.plates.x + Lg.plates.w + 14); } return Lg; }; }
   const plateRow = (k, t, cls) => t ? `<div class="row${cls ? ' ' + cls : ''}"><span class="t-label k">${k}</span><span class="v">${sayFx(t)}</span></div>` : '';
   // live: the plates stand as the round stands, with what the round would do to them. While something plays they are drawn without that.
@@ -1067,16 +1074,19 @@ function mount(el, S, opts) {
     const say = f.rest ? 'plays no card in this fight' : !f.l.length ? null : left ? `may play ${num(left)} ${left === 1 ? 'card' : 'cards'}` : 'has played';
     return `<div class="gv-friend law${left && f.l.length && !f.rest ? '' : ' spent'}"><div class="head"><span class="t-label what">${K.icon('companion')}${K.esc(f.name)}</span>${say ? `<span class="t-label state">${say}</span>` : ''}</div>${f.l.length ? `<div class="palcs">${f.l.map(row).join('')}</div>` : `<div class="row"><span class="v">${K.esc(f.name)} has learned no card yet.</span></div>`}${f.learns ? `<div class="row also"><span class="v">${f.got ? `Learned in this fight: ${K.esc(X.def(f.got).name)}.` : `${K.esc(f.name)} learns the first new ${sayFx('**' + f.of.charAt(0).toUpperCase() + f.of.slice(1) + '**')} card you play.`}</span></div>` : ''}</div>`; }
   const platesHtml = live => { const Fd = fieldOf(); if (!Fd || !(Fd.rite || Fd.ally || S.fight.friend) || !L) return ''; const P = L.plates = L.plates || plateGeo(L); return `<div class="gv-plates${P.w < 280 ? ' narrow' : ''}" style="left:${P.x}px;top:${P.y}px;width:${P.w}px">${Fd.rite ? ritePlate(Fd, live) : ''}${Fd.ally ? allyPlate(Fd, live) : ''}${S.fight.friend ? friendPlate(S.fight.friend) : ''}</div>`; };
-  // where the plates are taller than the room above the round's sum, they are set closer, and then smaller
+  // Where the plates are taller than their room they are set closer, then their words run on behind their headings, then what is said of an Ally
+  // shortens. What your Rite does each round, and what releasing it does, always stands there: a picture never takes the room of words.
   // Returns whether the enemy's row has to make room for them anew.
   function swapPlates(live) { const old = q('.gv-plates'), html = platesHtml(live); if (old) old.remove(); if (!html) return false; main.insertAdjacentHTML('beforeend', html); const box = q('.gv-plates'), P = L.plates; let moved = false;
     if (L.cards.limit < P.x + P.w + 14) { L.cards.limit = P.x + P.w + 14; moved = true; }
-    for (const cls of ['tight', 'tiny', 'least']) if (box.offsetHeight > P.h) box.classList.add(cls); fieldPics(box, P); return moved; }
+    for (const cls of ['tight', 'flow', 'tiny', 'least']) if (box.offsetHeight > P.h) box.classList.add(cls); fieldPics(box, P);
+    if (box.offsetTop + box.offsetHeight > L.sum.y - 8 && L.zone.l < P.x + P.w + 14) { L.zone.l = P.x + P.w + 14; swap('.gv-sum', sumHtml()); fitFx(); }   // the plates of the round's effects keep to the right of them
+    return moved; }
   // Your Ally and your Rite stand there with their picture, as large as the room beside the enemy's cards allows: over the plate, or small beside its words. The picture is the first thing to go where the room is short.
   function fieldPics(box, P) { for (const at of [...box.querySelectorAll('.gv-ally .pic'), ...box.querySelectorAll('.gv-rite .pic')]) { const id = at.dataset.of, A = at.parentNode, w = A.clientWidth - 14, free = P.h - box.offsetHeight - 10;
     const put = (cls, W, H) => { A.classList.add(cls); at.innerHTML = K.plate('card', id, W, H); if (at.querySelector('.kit-plate.none') || box.offsetHeight > P.h + 1) { A.classList.remove(cls); at.innerHTML = ''; return false; } K.paint(at); return true; };
     if (A.classList.contains('gv-rite')) { const F = A.querySelector('.fate, .relw'), h = Math.max(74, Math.min(94, F.offsetTop - at.nextElementSibling.offsetTop - 2)); if (!box.classList.contains('tiny')) put('side', Math.round(h * .8), h); }   // under its head, beside its name and what it does
-    else if (!(free >= 104 && put('over', w, Math.min(free, Math.round(w * .92)))) && !box.classList.contains('tiny')) put('side', 78, 98); } }
+    else if (!(free >= 104 && !box.classList.contains('tiny') && put('over', w, Math.min(free, Math.round(w * .92)))) && !box.classList.contains('tiny')) put('side', 78, 98); } }
   { const render0 = render; render = function (pre) { if (!S.fight) return; render0(pre); if (swapPlates(!st.busy)) swap('.gv-foecards', foeCardsHtml(V.noFoe)); voiceBox(); }; }
   // with an Ally at your side, an attack that takes none of your Health may still have taken the Ally's: the round's sum says so
   // The Guard that your Rite and your Ally give when the round ends stands on your Guard token as "+n", as the Guard of a Stance does: without it the

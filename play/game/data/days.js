@@ -123,6 +123,8 @@ const DAYS = [
 
 // ---- EXPANSION 3K (added line): 10 more, from data/x3k.js ----
 { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) DAYS.push(...X3.DAYS); }
+// ==== EXPANSION 4D (added line): more, from data/x4d.js. Runs begun before them never meet them (`since`) ====
+{ const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData; if (X4) DAYS.push(...X4.DAYS); }
 const api = { WEEK, LUCK, DAYS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DayData = api;
 })(typeof self !== 'undefined' ? self : this);

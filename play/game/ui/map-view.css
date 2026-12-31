@@ -136,7 +136,7 @@
 .mv-banner { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--mv-pic-o, 1);
   -webkit-mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 64%, rgba(0, 0, 0, .5) 86%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
   mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 64%, rgba(0, 0, 0, .5) 86%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
-  -webkit-mask-composite: source-in; mask-composite: intersect; }
+  -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .mv-banner .kit-plate { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; padding: 0; border: 0; background: none; box-shadow: none; }
 .mv-banner .kit-plate::before, .mv-banner .kit-plate::after, .mv-banner .kit-plate .ov { display: none; }
 .mv-banner .kit-plate .win { position: absolute; inset: 0; width: auto; height: auto; } .mv-banner .kit-plate .kit-pix { width: 100% !important; height: 100% !important; }

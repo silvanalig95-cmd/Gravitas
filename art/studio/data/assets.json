@@ -3666,6 +3666,61 @@
    }
   },
   {
+   "id": "follower/p4-goose-girl",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Goose-Girl",
+   "facts": {
+    "line": "She has never seen a house with stairs.",
+    "does": "Adds Every Goose at Once to your deck\nWish: to see a city\n_You enter a city with her:_ her card is upgraded, and your maximum Nerve [+1]\n_You fight a lord before that:_ she goes home after the fight",
+    "card": "Every Goose at Once: Deal 2 4 times."
+   }
+  },
+  {
+   "id": "follower/p4-unpaid-crossbowman",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Unpaid Crossbowman",
+   "facts": {
+    "line": "He that pays last never pays twice. He has heard that one.",
+    "does": "Adds On Account to your deck\nWish: the 24 coin he is owed. You can pay him wherever there is a place to rest\n_You pay him:_ his card is upgraded, and the damage of each of your attacks [+1]\n_You win a fight and carry 60 coin or more before that:_ he takes 24 coin and leaves you",
+    "card": "On Account: Deal 12. This attack ignores Armour."
+   }
+  },
+  {
+   "id": "follower/p4-barefoot-friar",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Barefoot Friar",
+   "facts": {
+    "line": "He preached to a wolf once. It heard him out.",
+    "does": "Adds He Speaks to It First to your deck\nWish: that you slay no beast\n_2 beasts got away or were let go:_ his card is upgraded, and Maximum Health [+4]\n_You slay a beast before that:_ he leaves you, Guilt in your deck [+1!]",
+    "card": "He Speaks to It First: The enemy deals 5 less damage this round. Draw 1 card."
+   }
+  },
+  {
+   "id": "follower/p4-younger-son",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Younger Son",
+   "facts": {
+    "line": "Many a dog will die before he inherits.",
+    "does": "Adds His Father’s Sword to your deck\nWish: a Rare piece of your gear or better. You can give it to him at a smith’s or a trader’s\n_You give it to him:_ his card is upgraded, and Guard at the start of every round [+3]\n_You carry 3 such pieces after a won fight, and he has none:_ he leaves you with 1 of them",
+    "card": "His Father’s Sword: Deal 8. Gain 5 Guard."
+   }
+  },
+  {
+   "id": "follower/p4-yngva",
+   "class": "follower",
+   "group": "followers",
+   "name": "Yngva",
+   "facts": {
+    "line": "She has outlived nine captains, two husbands, and every song about her.",
+    "does": "Adds Yngva’s Shield to your deck\nWish: to die in a fight with a lord\n_Your Health would fall to 0 in such a fight:_ she dies in your place, and your Health is 15\n_You yield in any fight:_ she leaves you, Shame in your deck [+1!]",
+    "card": "Yngva’s Shield: Held. Gain 15 Guard. Your Guard is not removed when the next round begins."
+   }
+  },
+  {
    "id": "gear/arming-sword",
    "class": "item",
    "group": "gear",
@@ -3817,7 +3872,7 @@
    "facts": {
     "slot": "off",
     "rarity": 0,
-    "line": "Lime-wood and a boss. It asks only to be between you and it.",
+    "line": "Lime-wood and an iron boss. It asks only to be held in front of you.",
     "does": "Guard at the start of every round [+2]"
    }
   },
@@ -4525,7 +4580,7 @@
    "facts": {
     "slot": "body",
     "rarity": 3,
-    "line": "The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.",
+    "line": "The Flayed Prior of Grim Priory wore it on his bare back, straight after the whip.",
     "does": "_Each fight you begin with a Wound in your deck:_ damage of each of your attacks [+3]\nMaximum Nerve [+1]\nMaximum Health [-5]"
    }
   },
@@ -6120,7 +6175,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Gain 9 Guard. Next round you have 1 less Effort.",
-    "flavour": "A loan, at the usual rate.",
+    "flavour": "You lend him one step, and you will want it back.",
     "placeholderMotif": "brace"
    }
   },
@@ -6866,7 +6921,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Gain 5 Guard. Next round, your first attack deals 10 more damage.",
-    "flavour": "The pit men at Dravar swing like this, for the back rows.",
+    "flavour": "The pit fighters at Dravar swing like this, so that the back rows see it too.",
     "placeholderMotif": "goad"
    }
   },
@@ -8589,7 +8644,7 @@
     "rarity": 1,
     "school": "The Penitent",
     "does": "Litany. Lose 2 Health. This card counts as 3 Litany cards played. Draw 1 card.",
-    "flavour": "Three strokes and count them aloud, which Prior Thelan no longer does.",
+    "flavour": "Three strokes, counted aloud. Prior Thelan no longer counts his.",
     "placeholderMotif": "feint"
    }
   },
@@ -9762,7 +9817,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Gain 7 Guard. If the enemy has Bleed, gain 11 instead.",
-    "flavour": "What the guard at Marvane is paid for, from the land side only.",
+    "flavour": "The guard at Marvane is paid to do this to everyone who comes by land.",
     "placeholderMotif": "brace"
    }
   },
@@ -9984,7 +10039,7 @@
     "rarity": 3,
     "school": "The Bleeder",
     "does": "Once in a fight. The enemy gains 5 Bleed. For the rest of the fight, when the enemy attacks, the enemy’s Bleed goes down by 3 at most.",
-    "flavour": "Four hundred from Morvar alone, as it was read out after Sable Lea.",
+    "flavour": "Four hundred dead from Morvar alone, when the names were read out after Sable Lea.",
     "placeholderMotif": "poison"
    }
   },
@@ -11257,7 +11312,7 @@
     "rarity": 1,
     "school": "The Sworn Sword",
     "does": "Oath. Gain 6 Guard, and 2 more for each round of this fight in which you lost no Health (up to 10 more).",
-    "flavour": "Count them. He is.",
+    "flavour": "He looks for a wound on you, and finds none.",
     "placeholderMotif": "guard"
    }
   },
@@ -12410,7 +12465,7 @@
     "rarity": 3,
     "school": "The Fencing Loft",
     "does": "Gain 14 Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.",
-    "flavour": "Tesra of Ormbrook teaches forty. This is the one she keeps.",
+    "flavour": "Tesra of Ormbrook teaches forty guards. This one she keeps to herself.",
     "placeholderMotif": "bide"
    }
   },
@@ -12469,7 +12524,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. Discard your hand and draw 5 cards. Gain 3 Effort. Your maximum Health is 1 lower for the rest of the run.",
-    "flavour": "The bell at Candlestow struck it in the Long Night. People got dressed.",
+    "flavour": "The bell at Candlestow struck thirteen. People got up and dressed.",
     "placeholderMotif": "quick"
    }
   },
@@ -12513,7 +12568,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that got away or that you let go in this run counts as 1 fewer.",
-    "flavour": "From the yard at Dorvel, where they had to turn it over last year.",
+    "flavour": "From Dorvel. One side was worn out, so they turned it over.",
     "placeholderMotif": "hew"
    }
   },
@@ -12528,7 +12583,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Lasting. This card begins every fight in play. At the start of each round, gain 1 Effort. While this card is in your deck, no enemy breaks and you cannot yield.",
-    "flavour": "He lends gold at Chalk Barrow. This he did not lend.",
+    "flavour": "He lends his gold to anyone. The crown he never lent.",
     "placeholderMotif": "snare"
    }
   },
@@ -13571,7 +13626,7 @@
     "rarity": 3,
     "school": "Cold Nerve",
     "does": "Once in a fight. For the rest of the fight, at the end of each round you keep the leftmost card in your hand, except Burdens. Each card you keep costs 1 Effort less, and for each you draw 1 more card next round.",
-    "flavour": "Thrand’s eleven ships are still in it. The crews walked home.",
+    "flavour": "Thrand’s eleven ships are still in it. Some of the crews walked home.",
     "placeholderMotif": "pact"
    }
   },
@@ -14741,7 +14796,7 @@
     "rarity": 3,
     "school": "The Company",
     "does": "Deal 5 3 times. Unmarked: also gain 5 Guard 3 times.",
-    "flavour": "Of sixty he brought back three. Nobody will march with anyone else.",
+    "flavour": "Pravel led sixty men out and brought three back. The three will march with nobody else.",
     "placeholderMotif": "hired"
    }
   },
@@ -16705,7 +16760,7 @@
     "rarity": 1,
     "school": "common",
     "does": "When this round ends, the cards you have played after this one go on top of your draw pile. You draw them next round.",
-    "flavour": "Put them back where you found them.",
+    "flavour": "What you have just done, you will want to do again.",
     "placeholderMotif": "spoil"
    }
   },
@@ -16810,7 +16865,7 @@
     "rarity": 2,
     "school": "common",
     "does": "Can only be played as the first card of a round. The last card the enemy shows is not played. You can play only 2 more cards this round.",
-    "flavour": "We know what the rest says.",
+    "flavour": "He was about to say more. Everybody knew what.",
     "placeholderMotif": "held"
    }
   },
@@ -16978,6 +17033,101 @@
    }
   },
   {
+   "id": "card/p4-old-scar",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Old Scar",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Draw 1 card. If you are at half Health or less, gain 7 Guard.",
+    "flavour": "It aches before rain, and it has not been wrong yet.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/f-p4-every-goose",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Every Goose at Once",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Deal 2 4 times.",
+    "flavour": "They have never lost to anybody.",
+    "belongsTo": "follower/p4-goose-girl",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/f-p4-on-account",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "On Account",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 12. This attack ignores Armour.",
+    "flavour": "He notches the stock for each bolt he is owed.",
+    "belongsTo": "follower/p4-unpaid-crossbowman",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/f-p4-he-speaks-first",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "He Speaks to It First",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "The enemy deals 5 less damage this round. Draw 1 card.",
+    "flavour": "It is short, and it is about grass.",
+    "belongsTo": "follower/p4-barefoot-friar",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-p4-his-fathers-sword",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "His Father’s Sword",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 8. Gain 5 Guard.",
+    "flavour": "It was meant for the elder brother.",
+    "belongsTo": "follower/p4-younger-son",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-p4-yngvas-shield",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Yngva’s Shield",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 3,
+    "school": "bound",
+    "does": "Held. Gain 15 Guard. Your Guard is not removed when the next round begins.",
+    "flavour": "There is a dent in it for each of the captains.",
+    "belongsTo": "follower/p4-yngva",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
    "id": "card/tr_owednothing",
    "class": "card",
    "group": "cards-bound",
@@ -17115,7 +17265,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Once in a fight. You lose 1 Health. Draw 2 cards.",
-    "flavour": "If you can still count to a hundred, he may eat.",
+    "flavour": "You taste it first. If you can still count to a hundred, your lord may eat.",
     "belongsTo": "the trait \"Taster\"",
     "placeholderMotif": "held"
    }
@@ -18853,7 +19003,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "Each round: deal 2 damage, and 1 more for each Companion card you have played in this fight (up to 5 more). Released: gain 6 Guard. Ripe after 2 rounds: deal 12 damage instead, and this card comes back into your hand at the start of next round.",
-    "flavour": "Forty-one head. He sells them in every town, and there are forty-one.",
+    "flavour": "Forty-one cattle. He sells every one of them in every town, and walks on with forty-one.",
     "belongsTo": "the trait \"The Same Road\"",
     "placeholderMotif": "hound"
    }
@@ -18869,7 +19019,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "Litany. Gain 3 Guard. A copy of this card is added to your discard pile for this fight, if there are fewer than 11 of it in the fight.",
-    "flavour": "Saint Velian had ten.",
+    "flavour": "Saint Velian had ten fingers. The abbeys have eleven.",
     "belongsTo": "gear/the-bone-box",
     "placeholderMotif": "bones"
    }
@@ -24607,7 +24757,7 @@
     "type": "guard",
     "school": "Enemies, signatures of the gatekeepers",
     "does": "The enemy gains 7 Guard. Next round, the first Attack card you play also costs 1 Nerve.",
-    "flavour": "Nine. He counts again. Nine. He looks at your hands.",
+    "flavour": "He counts the saint’s ten fingers and gets nine. He counts again. Then he looks at your hands.",
     "playedBy": [
      "enemy/fingerkeeper"
     ],
@@ -24640,7 +24790,7 @@
     "type": "attack",
     "school": "Enemies, signatures of the gatekeepers",
     "does": "Reads you. Deals 6. If your attacks take Health from the enemy this round, the enemy gains 4 Fear. If not, the Fear on the enemy goes down by 4.",
-    "flavour": "Six hundred stayed. He has the whole count by heart, less one.",
+    "flavour": "Six hundred knights stayed on that field. He knows all their names but one.",
     "playedBy": [
      "enemy/ceolwulf"
     ],
@@ -25059,7 +25209,7 @@
     "type": "attack",
     "school": "Rivals, their signatures",
     "does": "Deals 14. If you have half your Health or less, the enemy deals nothing with this card. You lose 1 Nerve instead, and the enemy heals 5 Health.",
-    "flavour": "She would rather you did. She has carried enough of them.",
+    "flavour": "She would rather you put the sword down. She has carried enough dead men.",
     "playedBy": [
      "enemy/r-basilene"
     ],
@@ -25110,7 +25260,7 @@
     "type": "attack",
     "school": "Rivals, their signatures",
     "does": "If the enemy has more than half its Health, the enemy loses 5 Health and deals 9. If it has half its Health or less, the enemy deals 16.",
-    "flavour": "They dug it for him and he climbed out. He pays it back by the hour.",
+    "flavour": "They dug him a grave, and he climbed out of it. He pays it back by the hour.",
     "playedBy": [
      "enemy/r-hask"
     ],
@@ -25178,7 +25328,7 @@
     "type": "attack",
     "school": "Pursuers, their signatures",
     "does": "Deals 12. If you have half your Health or less, the enemy deals 5 instead, and 2 Irons are added to your discard pile for this fight.",
-    "flavour": "Dead is eighty. Breathing is a hundred and ten.",
+    "flavour": "Eighty coin for you dead. A hundred and ten if you still breathe.",
     "playedBy": [
      "enemy/h-bastane"
     ],
@@ -25313,7 +25463,7 @@
     "rarity": null,
     "school": "Enemies, the common stock",
     "does": "Reads you. The enemy gains 6 Guard, and 3 more each time you play an attack card this round.",
-    "flavour": "They righted their shields, and took new spears and set them on their thighs, and stood still like a clump of wood.",
+    "flavour": "They set new spears on their thighs, and stood still like a clump of wood.",
     "playedBy": [],
     "placeholderMotif": "bulwark"
    }
@@ -28582,6 +28732,146 @@
    }
   },
   {
+   "id": "figure/keeper-p4-scar-wife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Scar-Wife",
+   "facts": {
+    "line": "A bad wound may heal. A bad name will kill you.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "She does not take a Wound away. She makes something of it.",
+    "wants": "Takes coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-horse-doctor",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Horse-Doctor",
+   "facts": {
+    "line": "A short horse is soon rubbed down. He makes no other difference between patients.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "He heals by the size of the hole. The worse you look, the more you get.",
+    "wants": "Takes coin.",
+    "standIn": "figure/executioner"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-cookshop-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Cookshop-Keeper",
+   "facts": {
+    "line": "Hungry men think the cook lazy. She lets them think it.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "She cooks by the pot. It pays to bring people.",
+    "wants": "Takes coin.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-gaolers-wife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Gaoler’s Wife",
+   "facts": {
+    "line": "Slow to bed, slow out of it. She lets the empty cells, and leaves the door open.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "Her cheapest bed is paid for in days.",
+    "wants": "Takes coin.",
+    "standIn": "figure/gaoler"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-cutler",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Cutler",
+   "facts": {
+    "line": "He asks what it is used for. Then he asks to keep it a while.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Leave a card with him. It comes back better than it went.",
+    "wants": "Takes coin.",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-old-clothes-man",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old-Clothes Man",
+   "facts": {
+    "line": "A new pair of breeches shames an old coat. He buys the coat.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Give him a piece, and take another for the same place on you.",
+    "wants": "Takes coin, and your old gear.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-hiring-clerk",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hiring Clerk",
+   "facts": {
+    "line": "Everybody in the book can be had. She writes down who comes back.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "One of yours stays, and one of hers goes with you.",
+    "wants": "Takes coin, and a follower in exchange.",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-one-legged-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The One-Legged Master",
+   "facts": {
+    "line": "He lost the leg to a beginner. He teaches beginners.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "He takes a habit apart and gives you a better one back.",
+    "wants": "Takes coin.",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-drummer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Drummer",
+   "facts": {
+    "line": "She beat the retreat once. Nobody has asked her about it a second time.",
+    "trade": "A trainer",
+    "is": "a woman",
+    "twist": "She teaches you to begin the same way every time.",
+    "wants": "Takes coin.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-p4-bedesman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bedesman",
+   "facts": {
+    "line": "He is paid to pray for the dead. For lords he takes a longer candle.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "The more lords you have beaten, the more his prayers do for you.",
+    "wants": "Takes coin.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
    "id": "figure/asker-carter",
    "class": "person",
    "group": "keepers",
@@ -29416,6 +29706,171 @@
     "is": "a man",
     "offers": "Tell him how it is at home: You may take 1 of 2 pieces of gear for the Charm slot, Uncommon or Rare",
     "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-sealed-box",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Man With a Box",
+   "facts": {
+    "line": "He has been told not to open it, and not to put it down. His arms are tired.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Keep it for him: Coin [+5] / Nerve [-1] / > He may come back for it",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-door-carrier",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Man With a Door",
+   "facts": {
+    "line": "The house has burned down. He has the door on his back, and has not found a place for it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Money for a wall: Your Favour with this realm [+1] / > He may remember it",
+    "standIn": "figure/charcoal-burner"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-star-reader",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Star-Reader",
+   "facts": {
+    "line": "We can cut a person’s coat, she says, but not their fate. She has taken bets on yours.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Bet against her: _If you meet her again:_ Coin [+26]",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-hunted-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Hunted Man",
+   "facts": {
+    "line": "Hanging goes by luck, he says. He asks which of the gates is not watched.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Show him the gate: Your Favour with this realm [-1] / > He may remember it",
+    "standIn": "figure/outlaw-chief"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-substitute",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Substitute",
+   "facts": {
+    "line": "He serves other people’s sentences. He has been hanged for a grocer, though not completely.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "He carries it for you: Guilt in your deck [-1!]",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-needle-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Needle-Man",
+   "facts": {
+    "line": "He draws under the skin, with soot and a bone needle. None of it comes off.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A bear on the shoulder: Might [+1] / Maximum Health [-4]",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-buyer-of-years",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Buyer of Years",
+   "facts": {
+    "line": "She pays for years. She has been thirty for as long as the innkeeper can remember.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Sell her some: Maximum Health [-4] / Coin [+18]",
+    "standIn": "figure/grave-bride"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-executor",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Executor",
+   "facts": {
+    "line": "Death and marriage make settling day. He reads out the will of a man you killed, and you are in it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Take what he left you: You may take 1 of 2 Uncommon pieces of gear / Guilt in your deck [+1!]",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-fight-book",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Fight-Book Writer",
+   "facts": {
+    "line": "She draws how people kill each other, with notes in the margin. She has room for one more page.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Show her yours: 1 upgraded card of your choice loses its upgrade / Coin [+14]",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-lazar",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Lazar",
+   "facts": {
+    "line": "He rings before he speaks. It is eleven years since anybody shook his hand.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Shake his hand: Health [-4] / Nerve [+2]",
+    "standIn": "figure/leper"
+   }
+  },
+  {
+   "id": "figure/stranger-p4-hunted-man-3",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Brother of the Hanged",
+   "facts": {
+    "line": "You showed his brother to the watch. He has walked a long way to look at you.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Pay him what a brother costs: Guilt in your deck [-1!], if you have one",
+    "standIn": "figure/bruiser"
    }
   },
   {
@@ -33474,6 +33929,98 @@
    "facts": {
     "asks": "You turn into a wolf. Without your clothes you can never turn back. Find them.",
     "first": "You hid your clothes under a hollow stone near {chapel}. Go there and look."
+   }
+  },
+  {
+   "id": "event/g4-cart",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "A cart without a driver",
+   "facts": {
+    "text": "The horse has walked home many times, and will do it again as soon as you stand aside.",
+    "choices": [
+     "Eat what is in the basket",
+     "Take the strongbox"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-fever",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "Fever",
+   "facts": {
+    "text": "It came with the rain. By noon the road has two edges, and you walk on both of them.",
+    "choices": [
+     "Sweat it out",
+     "Walk on with it"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-wet",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "The pack is wet",
+   "facts": {
+    "text": "Two things lie at the bottom of it, in a hand’s breadth of water. You can dry one.",
+    "choices": [
+     "Save one of two cards",
+     "Dry both under your shirt"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-soldier",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "An old soldier",
+   "facts": {
+    "text": "He watches you practise, and shakes his head. “Again,” he says, and picks up a stick.",
+    "choices": [
+     "Practise one of two cards",
+     "Thank him, and go"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-barn",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "A dry barn",
+   "facts": {
+    "text": "There is hay, and nobody to ask. If you sleep now, you will not sleep again before the lord.",
+    "choices": [
+     "Sleep here",
+     "Go on"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-deserters",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "Two of theirs",
+   "facts": {
+    "text": "Two men stand up out of the ditch with their hands open. They are done with it, they say, if somebody pays for the way home.",
+    "choices": [
+     "Pay for the way home",
+     "Take their purse",
+     "Let them pass"
+    ]
+   }
+  },
+  {
+   "id": "event/g4-divide",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "Two heaps",
+   "facts": {
+    "text": "A stranger held the rope when you crossed, lays everything out in two heaps on a stone, and lets you choose first.",
+    "choices": [
+     "Take the left heap",
+     "Take the right heap"
+    ]
    }
   },
   {

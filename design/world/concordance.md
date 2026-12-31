@@ -184,7 +184,7 @@ Three sources, never mixed:
 - card Miserere, flavour: “Hendreth has sung it for eight years to a bishop who is not listening.”
 - card Rebuke, flavour: “The Bishop gave one to a king, and Hendreth has had no priest since.”
 - card Dirge, flavour: “In Hendreth it is sung at night, by men no bishop ordained.”
-- card Penance, flavour: “Three strokes and count them aloud, which Prior Thelan no longer does.”
+- card Penance, flavour: “Three strokes, counted aloud. Prior Thelan no longer counts his.”
 - card Lay On Hands, flavour: “The Grey Sisters of Thessane do it daily and call it nursing.”
 - card The New Words, flavour: “The old hymns, with new words. The Deacon of Kiteminster sang them.”
 - card Wear Him Down, flavour: “How the League fought the Bishop: it let him pay his army a second summer.”
@@ -258,7 +258,7 @@ Three sources, never mixed:
 - gear Palmer’s Sandals, later: “You pass for a pilgrim”
 - gear Sexton’s Shovel, line: “It has put more men in the ground than any sword here.”
 - gear Pilgrim’s Weeds, line: “Grey wool and a tin shell. Stops nothing but questions.”
-- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
+- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it on his bare back, straight after the whip.”
 - gear Penitent’s Scourge, line: “Knotted by its owner, for its owner.”
 - follower The Pilgrim, line: “He has been to the far shrine twice. Nothing has happened yet.”
 - follower The Pilgrim, later: “_While this follower is with you:_ you count as a pilgrim in events”
@@ -287,7 +287,7 @@ Three sources, never mixed:
 - card Blood Tithe, flavour: “The See takes a tenth of everything. This is the other kind.”
 - card Psalm, flavour: “The one for travellers. Saint Orran is said to have walked the land on it.”
 - card Sermon, flavour: “Short, by Thessane’s standards: it ends before anyone is burned.”
-- card Penance, flavour: “Three strokes and count them aloud, which Prior Thelan no longer does.”
+- card Penance, flavour: “Three strokes, counted aloud. Prior Thelan no longer counts his.”
 - card Amen, flavour: “So be it. The oldest word they know.”
 - card Martyr’s Share, flavour: “They charge a penny at Ostrel to see the tree Saint Edran was tied to.”
 - card Bless the Blade, flavour: “Water, a word, and the edge means it.”
@@ -321,7 +321,7 @@ Three sources, never mixed:
 - enemy card The Light Still Follows (The Fallen Paladin), flavour: “It followed the last of the Vigil home from Hoar Field, and it is still warm.”
 - enemy card Alms for the Road, flavour: “His hand is in your purse before the blessing is done.”
 - enemy card Altar Candlestick, flavour: “Latten, a yard long, and the candle still in it.”
-- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts them every feast. A count can come out right if it must.”
+- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts the saint’s fingers every feast. A count can come out right if it must.”
 - enemy The Relic-Thief, line: “He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.”
 - enemy The Relic-Thief, spoils, slain: “The relic, to keep or to carry back, and coin.”
 - enemy The Relic-Thief, spoils, broken: “The relic, and he swears it was for a sick child.”
@@ -391,7 +391,7 @@ Three sources, never mixed:
 - gear Rosary of Knots, line: “One knot for each time you did not run.”
 - gear Hand of Glory, later: “_While you carry it:_ shrines are closed to you”
 - gear Sword of the Order, line: “The Vigil ended at Hoar Field. The sword has not been told.”
-- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
+- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it on his bare back, straight after the whip.”
 - gear The Restless Boots, line: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
 - gear Marking Staff, line: “A notch for every parish he has walked.”
 - follower The Pilgrim, line: “He has been to the far shrine twice. Nothing has happened yet.”
@@ -426,7 +426,7 @@ Three sources, never mixed:
 
 - card Bide Your Time, flavour: “The King Under the Hill has never called a debt in early.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
-- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
+- card The Crown Under the Hill, flavour: “He lends his gold to anyone. The crown he never lent.”
 - enemy card Tribute (The Barrow-King), flavour: “He still expects it.”
 - enemy card Waltheof’s Order (The Last Lord), flavour: “Earl Waltheof has nine men and a county of ash, and they still salute.”
 - enemy card Foreclose (The Creditor), flavour: “Sent from Chalk Barrow by the King Under the Hill.”
@@ -480,7 +480,7 @@ Three sources, never mixed:
 - card What the Dead Remember, flavour: “They were afraid once. It can be brought back.”
 - card Vengeance, flavour: “Sworn by the Countess over a coffin that was a head short.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
-- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
+- card The Crown Under the Hill, flavour: “He lends his gold to anyone. The crown he never lent.”
 - enemy card Grave-Cold (The Barrow-Wight), flavour: “The cold of the Cold Graves, which were farms once.”
 - enemy card Verse (The Deacon and His Choir), flavour: “From the New Words: the dead who walk are the ones who were promised.”
 - enemy card Overhand of the Dead (The Revenant Knight), flavour: “Two hundred years at one door, and it has not changed.”
@@ -492,7 +492,7 @@ Three sources, never mixed:
 - enemy card The Sword You Carried (Your Own Dead), flavour: “The last one to walk this road was not buried, and neither was this.”
 - enemy card You Know the Walk (Your Own Dead), flavour: “The dead go on with what they were doing. This one was going where you are.”
 - enemy card Foreclose (The Creditor), flavour: “Sent from Chalk Barrow by the King Under the Hill.”
-- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
+- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth made it to the earl’s son. He had her door walled up himself.”
 - enemy card Corpse-Bread, flavour: “He offers you the crust. It has been on a dead man’s chest.”
 - enemy card Elm Board (The Wych Elm of Kerrock), flavour: “Coffin wood. It has waited for somebody before.”
 - enemy The Revenant Knight, line: “King Ormund set a knight at each of his three doors, and died without relieving them.”
@@ -646,7 +646,7 @@ Three sources, never mixed:
 
 **In the game**
 
-- card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
+- card The Thirteenth Hour, flavour: “The bell at Candlestow struck thirteen. People got up and dressed.”
 - card Ravens on the Stones, flavour: “They count the stones too. Their number is higher.”
 - card Stand Inside, flavour: “Count the stones from inside. It comes out one more.”
 - enemy card Throw Down the Gauntlet (The Lord’s Champion), flavour: “It lies on the stones until somebody answers it.”
@@ -809,7 +809,7 @@ Three sources, never mixed:
 - enemy card Waltheof’s Order (The Last Lord), flavour: “Earl Waltheof has nine men and a county of ash, and they still salute.”
 - enemy card No Toll on This Side (The Toll-Breaker), flavour: “The king’s toll ends in the middle of Coldwater Bridge. Penda’s begins there.”
 - enemy card What the Keys Are For (The Gaoler), flavour: “One of them is for the room at Bascor where the Countess’s boy sleeps.”
-- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
+- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth made it to the earl’s son. He had her door walled up himself.”
 - enemy card Antlers, flavour: “Fourteen points, and none of them shed since the old king’s day.”
 - enemy card Lay the Stone (The Captain of the Wall), flavour: “Marrowall is higher every year. Nobody has paid a mason since the old king.”
 - enemy card The King’s Hart (The Year King), flavour: “Twelve points. Somebody has hung holly on them.”
@@ -963,7 +963,7 @@ Three sources, never mixed:
 - enemy card Break Guard (The Oath-Breaker), flavour: “He kept the gate at Meldar shut, as sworn. That was the oath he kept.”
 - enemy card The Oath-Breaker’s Answer (The Oath-Breaker), flavour: “Valgar gave it at Meldar, when they asked him for the key.”
 - enemy card The Brand (The Witchfinder), flavour: “He keeps it hot between questions.”
-- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
+- enemy card The Vow (The Grave-Bride), flavour: “Eadgyth made it to the earl’s son. He had her door walled up himself.”
 - enemy The Bailiff’s Men, line: “They have a warrant from a court that sells them. One of them can nearly read it.”
 - enemy The Bailiff’s Men, spoils, slain: “Coin. A price on your head, and the Thief-Taker sets out.”
 - enemy The Bailiff’s Men, ending, slain: “The Bailiff’s Men are dead. The warrant is still good.”
@@ -1237,8 +1237,8 @@ Three sources, never mixed:
 - enemy card The Cinder Banner (The Last Lord), flavour: “Nobody had carried it for thirty years, until it went up at Iron Ring in the spring.”
 - enemy card Stone Hand (The Weeping Saint), flavour: “It held out a stone hand in the porch for thirty years while the abbey sold grain.”
 - enemy card Lifts the Veil (The Grave-Bride), flavour: “She has worn it since the famine winter, behind a wall.”
-- enemy card The Old Trade (The Captain Who Ploughs), flavour: “Forty years at one trade, one spring at the other.”
-- enemy card Hoar Field (Ceolwulf), flavour: “Six hundred stayed. He has the whole count by heart, less one.”
+- enemy card The Old Trade (The Captain Who Ploughs), flavour: “Forty years a reaver, and one spring a farmer.”
+- enemy card Hoar Field (Ceolwulf), flavour: “Six hundred knights stayed on that field. He knows all their names but one.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
 - enemy The Sergeant-at-Arms, line: “Twenty years of other men’s mistakes, the first of them at Hoar Field.”
 - enemy The Fallen Paladin, line: “Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him.”
@@ -1316,7 +1316,7 @@ Three sources, never mixed:
 - card Martyr’s Share, flavour: “They charge a penny at Ostrel to see the tree Saint Edran was tied to.”
 - card Bide Your Time, flavour: “The King Under the Hill has never called a debt in early.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
-- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
+- card The Crown Under the Hill, flavour: “He lends his gold to anyone. The crown he never lent.”
 - enemy card Push of Pike (The Free Company’s Captain), flavour: “The Free Company learned it guarding silver carts out of Hendreth.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “You are worth more whole.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “Ketil’s price on the quay at Ormness, for anyone nobody has ransomed.”
@@ -1406,10 +1406,10 @@ Three sources, never mixed:
 
 - card The Standard Still Stands, flavour: “The Vigil’s banner still stands on Hoar Field, frozen upright.”
 - card I Know How This Ends, flavour: “Jorent said so in the first year of the war, and lent to all three kings.”
-- card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
+- card The Thirteenth Hour, flavour: “The bell at Candlestow struck thirteen. People got up and dressed.”
 - enemy card Lifts the Veil (The Grave-Bride), flavour: “She has worn it since the famine winter, behind a wall.”
 - enemy card Frozen Grip, flavour: “The hand does not close. It does not need to.”
-- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts them every feast. A count can come out right if it must.”
+- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts the saint’s fingers every feast. A count can come out right if it must.”
 - enemy The Flagellants, line: “Somebody’s sins spoiled the harvest. They have begun with their own and want company.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
 - enemy The Bull at the Stones, line: “Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.”
@@ -1619,7 +1619,7 @@ _For each **Wound** it stops:_ **Maximum Health** for the rest of the run [-1]
 - gear Traveller’s Cloak: “Wool, grease, and the smell of every inn since.”
 - gear Pilgrim’s Weeds: “Grey wool and a tin shell. Stops nothing but questions.”
 - gear Drowned Man’s Mail: “It has never dried. It will not start now.”
-- gear Thelan’s Shirt: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
+- gear Thelan’s Shirt: “The Flayed Prior of Grim Priory wore it on his bare back, straight after the whip.”
 - gear The Restless Boots: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
 - gear Saint’s Finger: “There are eleven of Saint Velian’s fingers in the See alone. All genuine.”
 - gear The Lender’s Coin: “From the mound at Chalk Barrow. The debt does not end when the borrower does.”

@@ -354,6 +354,10 @@ const KEPT = { leech: 'healer', hospice: 'healer', rest: 'rest', smith: 'smith',
 // ---- EXPANSION 3K begin ---- the tempers that do more than move a price, whom they suit, and 14 more keepers (data/x3k.js)
 { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) { for (const id in X3.TEMPERS) TEMPERS[id] = X3.TEMPERS[id]; for (const k of KEEPERS) if (X3.MOODS[k.id]) k.moods = X3.MOODS[k.id]; KEEPERS.push(...X3.KEEPERS); } }
 // ---- EXPANSION 3K end ----
-const api = { TEMPERS, KNOWN, TRADES, KEEPERS, KEPT };
+// ==== EXPANSION 4D begin ==== 12 tempers more, whom they suit (moods4: only in runs that know them), what keepers remember, and 10 keepers (data/x4d.js)
+const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData, MEMORIES = X4 ? X4.MEMORIES : {}, HIRES4 = X4 ? X4.HIRES : [];
+if (X4) { Object.assign(TEMPERS, X4.TEMPERS); for (const k of KEEPERS) if (X4.MOODS[k.id]) k.moods4 = X4.MOODS[k.id]; KEEPERS.push(...X4.KEEPERS); }
+// ==== EXPANSION 4D end ====
+const api = { TEMPERS, KNOWN, TRADES, KEEPERS, KEPT, MEMORIES, HIRES4 };   // the last two: EXPANSION 4D
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KeeperData = api;
 })(typeof self !== 'undefined' ? self : this);

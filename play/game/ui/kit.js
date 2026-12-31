@@ -387,8 +387,8 @@ const IMGS = new Map(), KEPT = 200; let ZOOM = 1;   // the pictures loaded last,
 //      Where nothing says which, the placeholder stays: a wrong finished picture is worse than a placeholder.
 //   A caller that shows a placeholder for something else (a person of an event, who has no finished picture) says of: false.
 // A thing may have several finished pictures (the list names the others under "more"); a card always has exactly one. The rule is
-// one look per thing for a whole run: the page hands the kit the run's seed when a run starts or is loaded, Kit.look(seed), and final()
-// picks among the main picture and the others by a hash of that seed and the thing's name. So an enemy, a follower or a piece of gear
+// one look per thing for a whole run: the screens tell the kit which run it is, Kit.lookAt(S), and final()
+// picks among the main picture and the others by a hash of the run's fixed mark and the thing's name. So an enemy, a follower or a piece of gear
 // looks the same from the start of a run to its end, and may look different in the next run. With no seed (the title screen, the
 // development pages) the main picture is shown. A caller may give its own key in place of the run's seed, for two of the same thing
 // that should differ (a site of the map): Kit.figure(fig, mul, { of, look: key }), Kit.pic(..., key), Kit.final(name, key).
@@ -398,6 +398,9 @@ const FIN = { base: '', pics: {}, n: 0 }; let THINGS = null, LOOK = null;
 function finals(list, base) { FIN.pics = (list && list.pictures) || {}; if (base != null) FIN.base = base; FIN.n = Object.keys(FIN.pics).length; THINGS = null;
   if (doc) doc.querySelectorAll('canvas.kit-pix').forEach(draw); return api; }
 function look(seed) { const v = seed == null || seed === '' ? null : String(seed); if (v === LOOK) return api; LOOK = v; if (doc && FIN.n) doc.querySelectorAll('canvas.kit-pix').forEach(draw); return api; }
+// The look of a run: its fixed mark, set when it began. S.seed is no mark: it is the dice, and changes with each roll. Every drawing of a screen says it anew, so a picture never changes between two sheets.
+const lookOf = S => !S ? null : S.g ? 'g' + S.g.seed : S.map && S.map.run != null ? S.map.run : null;
+function lookAt(S) { const v = lookOf(S); return v == null ? api : look(v); }
 const mixed = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; return (h ^ (h >>> 16)) >>> 0; };
 const OTHER_NAME = { enemy: 'foe', foe: 'enemy' };
 // A rival or a pursuer whose own picture is not painted yet has a painted stand-in, the same one on a sheet, in the ledger, and in the fight (data/wanderers.js, data/ways.js: look, stand).
@@ -697,6 +700,9 @@ if (typeof document !== 'undefined' && root.addEventListener) root.addEventListe
 // everything a card shows, worked out once: used by the card and by what stands beside it
 // The words are the rules' own (Fight.text): numbers as they stand now, marked where they stand higher or lower than usual. Nothing is reckoned here.
 const NOW = /\s*Now: ((?:\[-?\d+[+\-]?\])(?: and \[-?\d+[+\-]?\])*)\.\s*$/, TOKEN = /\{[aghcf]\d+\}|\[-?\d+[+\-!^]*\]/g, BRACKET = /\[-?\d+[+\-!^]*\]/g;
+// ==== EXPANSION 4E begin: what one card of yours carries beside its words: a mark, or that it was only lent to you (x4e.js; data/x4e.js, MARKS) ====
+function marks4(c, has) { const M = ((typeof X4E !== 'undefined' && X4E) || {}).MARKS || {}, W = M[c.mark]; return [c.hold && !has.includes('Held') && 'Held', W && { label: W.name, tip: { h: W.name, t: W.rule } }, c.lent && { label: 'Lent', tip: { h: 'Lent', t: 'It goes back when the lord of this stretch is beaten.' } }].filter(Boolean); }
+// ==== EXPANSION 4E end ====
 function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'string' ? { id: ref } : ref, bare = !!(c.name && c.type), K = bare ? c : F.def(c), foe = o.side === 'foe', who = foe ? 'foe' : 'me', fight = S && S.fight && S.fight.turn ? S.fight : null, own = o.text == null && !bare;
   const T = TYPE[K.type] || TYPE.trick, burden = K.type === 'burden', tier = burden || K.tier == null ? null : Math.max(0, Math.min(4, K.tier));
   // A trait has its line above the words. Where the words name it again as a sentence of its own ("**Oath**. Deal 10."), that sentence is left out.
@@ -738,7 +744,7 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
       cost.tip = { h: 'Cost', i: 'effort', t: `This card costs ${cost.n} Effort to play${K.costAll ? ': all the Effort you have' : base != null && cost.n !== base ? `. ${base} is printed on it` : ''}.` }; } }
   // the trait line: the card's own traits, and what the caller adds (a string, or { label, tip, word })
   // a trait the words carry with its number ("**Litany** 2.") stays in the words and is not said twice
-  const traits = traitsOwn.filter(w => !new RegExp('\\*\\*' + w + '\\*\\*\\s*\\[', 'i').test(text)).concat(o.traits || []), words = traitsOwn.concat((o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean));
+  const traits = traitsOwn.filter(w => !new RegExp('\\*\\*' + w + '\\*\\*\\s*\\[', 'i').test(text)).concat(o.traits || [], own && !foe ? marks4(c, traitsOwn) : []), words = traitsOwn.concat((o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean));
   (text.match(/\*\*(.+?)\*\*/g) || []).forEach(w => words.push(w.slice(2, -2)));
   const seen = {}, list = words.map(w => side(norm(w), foe)).filter(w => gloss(w) && !seen[(gloss(w) || {}).name] && (seen[gloss(w).name] = 1));
   const kind = foe ? `${T[0]} · the enemy’s card` : burden ? 'Burden · cannot be played' : `${T[0]}${tier != null ? ' · ' + RARITY[tier] : ''}${K.upgraded ? ' · upgraded' : ''}`;
@@ -850,7 +856,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
   const z = cw >= o.w && ch >= o.h ? Math.max(1, Math.floor(Math.min(cw / o.w, ch / o.h) * 2) / 2) : Math.min(1, cw / mw, ch / mh);
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
+const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, lookAt, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { kept: IMGS.size, pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place

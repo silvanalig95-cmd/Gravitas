@@ -1,0 +1,45 @@
+{
+  "_thread": "Small things on the way in the Gauntlet. The words of the sheet stand to the left of the picture and over its left third: what matters stands in the middle or right of it.",
+  "event/g4-cart": {
+    "shot": "wide",
+    "subject": "a brown farm horse with a grey muzzle standing patiently in the shafts of a small two-wheeled wooden cart, its reins hanging slack over the empty driver's board, a covered wicker basket and a small iron-bound chest on the boards behind",
+    "setting": "on a wet lane between low hedges, with bare fields behind it under a low ochre evening sky",
+    "mood": "It knows the way and is in no hurry. Dull ochre light on wet mud."
+  },
+  "event/g4-fever": {
+    "shot": "place",
+    "subject": "a flooded country road between two rows of leaning bare willows, every trunk doubled in the still water, so that a second road seems to run upside down beneath the first",
+    "setting": "in thin rain across flat meadows, under a sick yellow-green sky with a pale smeared sun",
+    "mood": "Nothing holds still. Sick yellow-green light and long wavering reflections."
+  },
+  "event/g4-wet": {
+    "shot": "thing",
+    "subject": "a worn brown leather travelling pack standing open on a flat stone, its flap thrown back, water running from its seams into a wide dark puddle, a sodden bundle of folded cloth half out of its mouth",
+    "setting": "beside a small smoking fire of wet twigs under a rock ledge, with grey rain falling behind",
+    "mood": "Everything in it was dry this morning. Weak orange firelight on wet leather."
+  },
+  "event/g4-soldier": {
+    "shot": "person",
+    "subject": "an old soldier with a short white beard, a broken nose and narrow eyes, in a faded blue padded coat with mended shoulders, holding a long straight ash stick level across his chest in both fists",
+    "setting": "in a trampled farmyard with a post wrapped in straw rope behind him, under a cold orange morning sky",
+    "mood": "He has seen it done worse, but not often. Hard low morning light from the side."
+  },
+  "event/g4-barn": {
+    "shot": "through",
+    "subject": "the inside of a small timber barn with a deep bed of yellow hay, a ladder to the loft and a folded blanket left on the hay",
+    "setting": "seen from the dark rain outside through its open double door, with one small horn lantern burning on a beam within",
+    "mood": "Dry, and nobody has asked who is there. Warm yellow light inside a blue-black evening."
+  },
+  "event/g4-deserters": {
+    "shot": "pair",
+    "subject": "two unshaven soldiers in torn rust-brown coats standing up to their knees in a roadside ditch, their empty hands held out open at their sides, one older and one hardly grown",
+    "setting": "beside a muddy road across an empty heath, with a thin line of smoke far off under a cold green dusk",
+    "mood": "They want to go home, and are too tired to be ashamed. Cold green light, long shadows."
+  },
+  "event/g4-divide": {
+    "shot": "wide",
+    "subject": "a broad flat stone with two small heaps laid out on it well apart from each other, each with a few coins, a small clay jar and a folded cloth, and behind the stone a stranger in a deep grey hood, kneeling, hands on knees and face in shadow",
+    "setting": "on the bank of a slow brown river with a flat rope ferry tied behind, under a heavy violet evening sky",
+    "mood": "Fair, as far as anyone can see. The last light lies on the two heaps."
+  }
+}

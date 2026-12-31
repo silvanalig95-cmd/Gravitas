@@ -80,6 +80,7 @@ function start(el, opts) {
     const sign = (sym, cap, cls, tag) => box(`i${cls ? ' ' + cls : ''}${it.bad ? ' bad' : ''}`, ic(sym), esc(cap), { h: cap, t: it.text }, tag);
     switch (it.k) {
       case 'coin': return val('coin', 'k-coin', sg(n), 'Coin', 'coin');
+      case 'oneup': return cardTile(it.id, true, { tag: 'Upgraded' }); case 'onelost': return cardTile(it.id, it.up, { tag: 'Lost', bad: true });   // EXPANSION 4E (added line): one card of yours, by its name
       case 'body': return val('body', 'k-body', sg(n), 'Health', 'health');
       case 'max': return val('max', 'k-body', sg(n), 'Maximum Health', 'health');
       case 'nerve': return val('nerve', 'k-nerve', it.full ? 'All' : sg(n), 'Nerve', 'nerve');
@@ -185,8 +186,10 @@ function start(el, opts) {
     return named ? `<span class="named${G ? ` r${G.tier || 0}` : ' none'}">${sq}<b>${G ? esc(G.name) : 'Nothing'}</b><i>${esc(R.SLOTS[s])}</i></span>` : sq; }
   function followerSlot(f, size, named) { const G = f && D.followers[f], z = size || 58, st = size ? ` style="width:${z}px;height:${z}px"` : '';
     const sq = !G ? `<span class="fslot empty"${st}${K.tip({ h: 'Room for a follower', k: 'Follower', t: 'You can lead 1 follower, and 1 more for every 2 points of Presence.' })}>${ic('companion')}</span>`
-      : `<span class="fslot full"${st}${K.tip(Object.assign({ rvFollower: f }, cardsOf(G)[0] ? { card: cardsOf(G)[0] } : null))}>${K.tile('follower', f, { size: z })}</span>`;
-    return named ? `<span class="named${G ? '' : ' none'}">${sq}<b>${G ? esc(G.name) : 'Nobody'}</b></span>` : sq; }
+      : `<span class="fslot full"${st}${K.tip(Object.assign({ rvFollower: f }, cardsOf(G)[0] ? { card: cardsOf(G)[0] } : null))}>${K.tile('follower', f, { size: z })}${G.wish && !named && !wishMade(f) ? '<em class="wmark">Wish</em>' : '' /* EXPANSION 4D */}</span>`;
+    return named ? `<span class="named${G ? '' : ' none'}">${sq}<b>${G ? esc(G.name) : 'Nobody'}</b>${G && G.wish ? `<em class="wish${wishMade(f) ? ' made' : ''}">${esc(R.wishShort(S, f))}</em>` : '' /* EXPANSION 4D */}</span>` : sq; }
+  // EXPANSION 4D (added line): a wish. In the side strip the tile says that there is one, as long as it is open; under the name on the sheet of the character stands which
+  const wishMade = f => !!((S.me.co || {})[f] || {}).wish;
   const healthRow = m => `<div class="health"><div class="hl"><span class="t-label"${K.tip(gl('health'))}>Health</span><span class="barnum">${K.val('body', `${Math.max(0, m.body)} / ${m.max}`, { tip: gl('health') })}</span></div>${K.bar(Math.max(0, m.body), m.max, { me: 1 })}</div>`;
   const nerveRow = m => `<div class="row">${ic('nerve', 'k-nerve')}<span class="term"${K.tip(gl('nerve'))}>Nerve</span>${K.pips(m.nerve, m.nerveMax)}</div>`;
   const statsRow = (m, b, deck) => `<div class="stats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}.${deck ? ' Select this to see every card.' : ''}` }, deck ? 'deck' : null)}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>`;
@@ -666,7 +669,7 @@ function start(el, opts) {
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   const workSheets = {};   // THE WORK (added line): the sheets the player opens for a follower: 'send' and 'held' (work-view.js)
-  function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
+  function render() { if (K.lookAt) K.lookAt(S); if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
     // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
     const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : workSheets[ui.sheet] && onMap() ? workSheets[ui.sheet]() : ui.sheet === 'menu' ? menuSheet() : ui.sheet === 'works' ? worksSheet() : ui.sheet === 'sounds' ? soundsSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
@@ -773,7 +776,7 @@ function start(el, opts) {
       describe = s => { const out = told(s); return S && S.map && onMap() ? LV.describe(R, S, s, out) : out; };
       showMap = () => { shown(); if (mapView && !mapView.ink) { mapView.ink = env => { if (S && S.map) LV.ink(R, S, env); }; mapView.legendMore = () => LV.legend(); mapView.landNow = s => { const v = S && S.map && R.know(S, s.id) >= 1 ? R.sight(S, s.id) : null; return v && v.land && v.land.usual ? { grade: v.land.grade, usual: v.land.usual } : null; }; mapView.refresh(); } }; } }
   // gauntlet: the mode without a map lays its own screens and steps over these functions (ui/gauntlet-view.js). A run on the map is left as it is
-  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), artFit, keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
+  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), gearCard: (id, foot) => gearCard(id, foot) /* 4E */, artFit, keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
     ({ front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } = root.GauntletView.lay(g)); }   // gauntlet:
   render();
   // ==================================================================================================================================================
@@ -817,28 +820,37 @@ function start(el, opts) {
     const doTile = (what, kind, label, name, flavour, o) => { if (!o) return ''; const rows = String(o.text || '').split('\n').map(t => `<span>${K.rich(t.replace(/^> /, ''))}</span>`).join('');
       const price = o.cost ? costHtml(o.cost) : `<span class="price">${o.price ? `${ic('coin', 'k-coin')} <b>${o.price}</b> coin` : 'No cost'}</span>`;
       return `<div class="tshop tdo${o.foul ? ' foul' : ''}${o.taken ? ' taken' : ''}"><span class="tbody"><span class="t-label">${K.kind(kind)} ${esc(label)}</span><b>${esc(name)}</b><i>${esc(flavour || '')}</i></span><span class="thas"><span class="tlabel"><b>${esc(o.label || '')}</b></span>${rows}${o.foul ? `<span class="tfoul">${ic('s-foul')}Foul</span>` : ''}</span><span class="tbuy">${price}${K.btn(o.taken ? 'Taken' : 'Take it', { quiet: true, off: !!o.off, attrs: `data-do="ktake:${what}"` })}${o.off && !o.taken ? `<em>${esc(o.off)}</em>` : ''}</span></div>`; };
+    // ==== EXPANSION 4D begin ==== a stranger with whom more than one thing can be done: the same rectangle, with one part for each option. Once one is chosen, the others stay in their places, closed
+    const optTile = (kind, label, name, flavour, l) => { const one = (o, i) => { const rows = String(o.text || '').split('\n').map(t => `<span${/^> /.test(t) ? ' class="tnote"' : ''}>${K.rich(t.replace(/^> /, ''))}</span>`).join(''), price = o.cost ? costHtml(o.cost) : `<span class="price">${o.price ? `${ic('coin', 'k-coin')} <b>${o.price}</b> coin` : 'No cost'}</span>`;
+        return `<span class="topt${o.foul ? ' foul' : ''}${o.taken ? ' taken' : l.some(x => x.taken) ? ' past' : ''}"><span class="thas"><span class="tlabel"><b>${esc(o.label || '')}</b></span>${rows}${o.foul ? `<span class="tfoul">${ic('s-foul')}Foul</span>` : ''}</span><span class="tbuy">${price}${K.btn(o.taken ? 'Taken' : 'Take it', { quiet: true, off: !!o.off, attrs: `data-do="ktake:stranger${i ? ':' + i : ''}"` })}<em>${o.off && !o.taken ? esc(o.off) : ''}</em></span></span>`; };
+      return `<div class="tshop tdo opts"><span class="tbody"><span class="t-label">${K.kind(kind)} ${esc(label)}</span><b>${esc(name)}</b><i>${esc(flavour || '')}</i></span>${l.map(one).join('')}</div>`; };
+    const toldRows = M => (M.told4 || []).map(t => `<p class="favline told4">${ic(/\bcoin\b/.test(t) ? 'coin' : 'companion')}<span>${esc(t)}</span></p>`).join('');
+    // ==== EXPANSION 4D end ====
     { const townSheet0 = townSheet; townSheet = M => { let h = townSheet0(M); if (!S.map || !M.week) return h; const a = h.indexOf('<div class="tshops">'), z = h.lastIndexOf('<div class="foot">'); if (a < 0 || z < a) return h;
         const B = R.boardOf(S, M.site), kinds = B ? [...new Map(B.offers.map(v => [v.kind, v.name])).entries()] : [], l = [];
         if (B) l.push(`<button type="button" class="tshop board" data-do="board"><span class="tbody"><span class="t-label">The board of the town</span><b>${B.offers.length ? plural(B.offers.length, 'errand') : 'No errand now'}</b><i>What the town asks of a traveller, and what it pays.</i></span><span class="thas">${kinds.map(([k, n]) => line(K.icons['e-' + k] ? 'e-' + k : 'promise', `**${n}**`)).join('')}${B.low ? line('coin', 'Without pay') : ''}</span><span class="tgo">Read</span></button>`);
         M.shops.forEach((s, j) => l.push(`<button type="button" class="tshop" data-do="shop:${j}"><span class="tbody">${(SORT[s.sort] || '').toLowerCase() === String(s.name).toLowerCase() ? '' : `<span class="t-label">${esc(SORT[s.sort] || 'A service')}</span>`}<b>${esc(s.name)}</b><i>${esc(s.line || '')}</i></span><span class="thas">${hasList(s)}</span><span class="tgo">Enter</span></button>`));
         if (M.day && M.day.offer) l.push(doTile('day', 'today', 'Today', M.day.name, M.day.line, R.townOffer(S, 'day')));
-        if (M.stranger) l.push(doTile('stranger', 'stranger', 'A stranger', M.stranger.name, M.stranger.line, R.townOffer(S, 'stranger')));
+        { const many = M.stranger && R.townOffers ? R.townOffers(S, 'stranger', M) : []; if (many.length > 1) l.push(optTile('stranger', 'A stranger', M.stranger.name, M.stranger.line, many)); else /* EXPANSION 4D (added words) */ if (M.stranger) l.push(doTile('stranger', 'stranger', 'A stranger', M.stranger.name, M.stranger.line, R.townOffer(S, 'stranger'))); }
         const cells = l.filter(Boolean), two = cells.length === 2 || cells.length === 4, got = S.last && S.last.sheet === 'town' && S.last.took && S.note && S.note.length;
         // what can be done here comes first; the tidings (living-view.js, at the mark) and what the town knows follow below it
         const kn = h.indexOf('<div class="tknows">'), knows = kn >= 0 && kn < a ? h.slice(kn, a) : '', top = knows ? h.slice(0, kn) : h.slice(0, a);
         h = top + `<div class="tshops">${cells.join('') || '<p class="nil">Nobody here offers anything.</p>'}</div>\n      <!--tidings-->${knows}` + h.slice(z);
         if (got) h = h.replace(/<div class="foot">(?![\s\S]*<div class="foot">)/, () => `<div class="foot with"><div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>`);
         h = h.replace('<div class="rv-sheet town">', () => `<div class="rv-sheet town kt${two ? ' two' : ''}">`);
-        return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + weekLine(M)); }; }
+        return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + weekLine(M)).replace('<div class="tshops">', all => toldRows(M) /* EXPANSION 4D */ + all); }; }
     // ---- the sheet of a keeper: who, of which temper, and what they take. The picture is the keeper's own once it is painted ----
     { const modal0 = modal; modal = () => { const M = S && S.modal, kp = M && M.kind === 'shop' ? M.keeper : null; if (!kp) return modal0(); const who = M.who; M.who = painted(kp) || who; let h; try { h = modal0(); } finally { M.who = who; } if (!h) return h;
         const line2 = keeperLine(kp);
+        { const m4 = R.memoryNow && R.memoryNow(S, kp); if (m4) return h.replace(/(<div class="ehead">.*?<p class="text">)([^<]*)(<\/p>)/, (all, a, was, z) => a + esc('“' + m4.say + '”') + z + line2); }   // EXPANSION 4D (added line): what the keeper remembers is said in place of the usual line
         return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + line2); }; }
     // EXPANSION 3K (added line): the rule of the temper, and what it does to you now
     const temperLine = kp => { if (R.law(S).fare) return ''; const n = R.temperNow ? R.temperNow(S, kp) : null; return ` ${K.rich(kp.temperText, { sym: false })}${n ? ` <span class="know${n.pct < 0 ? ' good' : n.pct > 0 ? ' bad' : ''}">${K.rich(n.text, { sym: false })}</span>` : ''}`; };
     keeperLine = kp => { if (!kp) return '';
         const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>${temperLine(kp)}`;
-        return `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : kp.wants === 'Takes coin.' ? '' : `<span class="kwant">${ic(WANT[kp.want] || 'coin')}${bold(kp.wants || '')}</span>`}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`; };
+        return `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : kp.wants === 'Takes coin.' ? '' : `<span class="kwant">${ic(WANT[kp.want] || 'coin')}${bold(kp.wants || '')}</span>`}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}${memFlag(kp)}</p>`; };
+    // EXPANSION 4D (added line): what this keeper remembers of you, as a flag under the temper: one word or three, and one rule. Once it has done what it does it stays, dimmed, until you leave
+    const memFlag = kp => { const m = R.memoryNow ? R.memoryNow(S, kp) : null; return m ? `<span class="kmem${m.used ? ' used' : m.bad ? ' bad' : ''}"><b class="term"${K.tip({ h: m.name, k: 'What this keeper remembers', t: [m.text].concat(m.used ? ['It has had its effect.'] : []) })}>${esc(m.name)}.</b> ${K.rich(m.text, { sym: false })}</span>` : ''; };
     // ---- the day of the week beside the day, and the market day of a town in what the map says of it ----
     { const status0 = status; status = () => { const h = status0(), w = S && S.map && R.weekOf ? R.weekOf(S) : null; return w ? h.replace(/<b>Day (\d+)\.<\/b>/, (all, n) => `<b>Day ${n}.</b> <b class="term rvm-wd"${K.tip({ h: 'The week', t: [w.text, `Today is ${w.name}.${w.holy ? ' It is the holy day.' : ''}`], words: gl('week') ? ['week'] : undefined })}>${esc(w.name)}.</b>`) : h; }; }
     { const told0 = describe; describe = s => { const out = told0(s), v = S && S.map && s && s.kind === 'town' && R.weekOf && R.know(S, s.id) >= 2 ? R.weekOf(S, s.id) : null;

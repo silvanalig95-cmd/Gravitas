@@ -192,7 +192,7 @@ function cards(api) { const { c, ORIGINS, ENGINE } = api; for (const k of FIELDS
   // ==== the card The Relic-Carver brings, and the character ====
   n('bound', 'rc_finger', 'One More Finger', 'trick', 1, 0, 'Litany. Gain {g3} Guard. A copy of this card is added to your discard pile for this fight, if there are fewer than [11] of it in the fight.', [['guard', 3], ['copyDown', 11]],
     ['Litany. Gain {g5} Guard. A copy of this card is added to your discard pile for this fight, if there are fewer than [11] of it in the fight.', [['guard', 5], ['copyDown', 11]]],
-    { bound: { gear: 'The Bone Box' }, art: 'bones', f: 'Saint Velian had ten.' });
+    { bound: { gear: 'The Bone Box' }, art: 'bones', f: 'Saint Velian had ten fingers. The abbeys have eleven.' });
   ORIGINS.reliccarver = { name: 'The Relic-Carver', fig: 'relic-thief', line: 'The See holds eleven fingers of Saint Velian. He carved all of them.', from: 'Kiteminster, in the See of Thessane', body: 24, coin: 12,
     attr: { might: 1, finesse: 2, wits: 3, will: 3, presence: 1 }, schools: ['faith', 'foul'], own: 'rc_finger', gear: 'The Bone Box',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'rebuke', 'lowblow', 'rc_finger'],

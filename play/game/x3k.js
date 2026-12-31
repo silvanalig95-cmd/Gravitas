@@ -109,16 +109,20 @@ function attach(E) {
 
   // ---- which temper: `offers` is the whole menu of the person ----
   const fitsHere = (id, offers, o) => { const t = TU(id), n = t.needs || {}, coin = offers.filter(x => !x.staple && !x.pay && (x.price > 0 || x.ware)); if (!t.name) return false;
+    if ((n.goods && coin.filter(x => !E.heals(x.fx) && !(x.fx || []).some(e => e[0] === 'mend' && e[1] === 'wound')).length < n.goods) || (n.work && coin.filter(x => workOne(x)).length < n.work)) return false;   // EXPANSION 4D (added line): keepers.js
     return !(n.coin && coin.length < n.coin) && !(n.ware && offers.filter(x => x.ware && !x.pay).length < n.ware) && !(n.kinds && offers.filter(x => !x.staple).length < n.kinds) && !(n.two && !o.two) && !(n.realm && !o.realm) && !(n.traps && coin.filter(x => trap(x) || x.ware).length < n.traps) && !(n.cold && !coin.some(x => !E.heals(x.fx))); };
+  // EXPANSION 4D (added lines): one plain piece of work on your cards, which a thorough keeper does twice; and whether this run knows the tempers of data/x4d.js
+  const workOne = x => !x.ware && (x.fx || []).some(e => (e[0] === 'upgrade' || e[0] === 'remove') && (e[1] || {}).n === 1 && !(e[1] || {}).then && (e[1] || {}).burden !== 'only') && /\b1 (random )?(\*\*\w+\*\* |\*\*Guard )?card/.test(x.text || '');
+  const moodsOf = (def, o) => (def.moods || []).concat(o.new4 ? def.moods4 || [] : []);
   const round = (l, r) => { const i = Math.floor(r() * l.length); return l.slice(i).concat(l.slice(0, i)); };
-  function deal(r, def, offers, o, used) { const moods = round((def.moods || []).filter(o.may || (() => true)), r), old = round(def.tempers, r), l = r() < OLD || !moods.length ? old.slice(0, 1).concat(moods, old) : moods.concat(old), ok = l.filter(id => fitsHere(id, offers, o) && (!o.soft || !TU(id).hard)); return ok.find(id => !used.has(id)) || ok[0] || 'fair'; }
-  function settle(S, site, shops, picks, need, comp, base) { const l = shops.filter(x => picks[x.id]), used = new Set(), W = E.worldOf(S), o = { two: l.length > 1, realm: !!E.realmAt(W, site) }, dies = id => dice(mix32(mix32(S.map.run, site), (hash(id) + 30011) | 0));
+  function deal(r, def, offers, o, used) { const moods = round(moodsOf(def, o).filter(o.may || (() => true)), r), old = round(def.tempers, r), l = r() < OLD || !moods.length ? old.slice(0, 1).concat(moods, old) : moods.concat(old), ok = l.filter(id => fitsHere(id, offers, o) && (!o.soft || !TU(id).hard)); return ok.find(id => !used.has(id)) || ok[0] || 'fair'; }
+  function settle(S, site, shops, picks, need, comp, base) { const l = shops.filter(x => picks[x.id]), used = new Set(), W = E.worldOf(S), o = { two: l.length > 1, realm: !!E.realmAt(W, site), new4: (S.map.folk || 0) >= 4 /* EXPANSION 4D */ }, dies = id => dice(mix32(mix32(S.map.run, site), (hash(id) + 30011) | 0));
     for (const x of l) { const p = picks[x.id]; p.temper = deal(dies(x.id), defOf(p.id), comp(p, x.id), p.late ? Object.assign({ may: id => id !== 'grieving' }, o) : o, used); used.add(p.temper); }
     for (const kind of need) { const doors = shops.filter(x => (picks[x.id] ? comp(picks[x.id], x.id) : base(x.id)).some(y => plainOf(y) === kind)), safe = x => !picks[x.id] || !TU(picks[x.id].temper).hard || comp(picks[x.id], x.id).some(y => y.staple && plainOf(y) === kind);
       if (!doors.length || doors.some(safe)) continue; const x = doors[0], p = picks[x.id]; p.temper = deal(dies(x.id), defOf(p.id), comp(p, x.id), Object.assign({ soft: true }, o), new Set(l.filter(y => y !== x).map(y => picks[y.id].temper))); } }
   // on the road: only what makes sense there, and nothing that could keep you from the one who sells Health
   function road(S, p, offers, o) { const at = (o && o.at) || [], alone = at.includes('lone'), r = dice(mix32(mix32(S.g.seed, S.g.n), hash('temper ' + p.id)));
-    return deal(r, defOf(p.id), offers, { two: !alone, soft: !!(o && o.heal), may: id => !TU(id).map && !(TU(id).stall && !alone) }, new Set()); }
+    return deal(r, defOf(p.id), offers, { new4: true /* EXPANSION 4D */, two: !alone, soft: !!(o && o.heal), may: id => !TU(id).map && !(TU(id).stall && !alone) }, new Set()); }
 
   // ---- offers that need more than a line of effects: why one cannot be taken now, and what its number is now ----
   const law = (o, id) => (o.fx || []).find(e => e[0] === 'law' && e[1] === id), per = (S, a) => a.of === 'any' ? deck(S).filter(K => K.type === 'burden').length : S.me.deck.filter(c => c.id === a.of).length;
@@ -160,7 +164,7 @@ function attach(E) {
   const later = (S, X, raw, kp) => !!kp && !raw.staple && temperOf(S, X, kp) === 'slow' && !fare(S);
   const delayed = fx => { const now = fx.filter(isCost), then = fx.filter(e => !isCost(e)); return then.length ? now.concat([['law', 'klater', { n: 1, fx: then }]]) : now; };
 
-  return { MARK, pctOf, shifts, gift, limit, mark, way, take, bought, enter, gone, moved, settle, road, now, live, idle, payOf, fits, pickCard, terms, after, later, delayed, temperOf };
+  return { MARK, pctOf, shifts, gift, limit, mark, way, take, bought, enter, gone, moved, settle, road, now, live, idle, payOf, fits, pickCard, terms, after, later, delayed, temperOf, workOne /* EXPANSION 4D */ };
 }
 
 const api = { attach, OLD, MARK };

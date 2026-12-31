@@ -98,7 +98,8 @@ function equip(S, id, out) { const m = S.me, G = D.gear[id]; if (!G) return; con
 function mend(S, id, n, out) { const m = S.me; let left = n === 'all' ? 99 : n || 1, done = 0; for (let i = m.deck.length - 1; i >= 0 && left > 0; i--) { const c = m.deck[i]; if (Fight.def(c).type === 'burden' && !c.bound && !c.errand && (id === 'any' || c.id === id)) { out.push({ k: 'mended', id: c.id }); m.deck.splice(i, 1); left--; done++; } } return done; }
 // A mode of its own (gauntlet.js) adds here what only it knows: effects by their word, and what it does when a fight is over
 // draw: which cards are offered · ways { [way]: (S, pays, trophy) lays the card reward of a fight in another way } · sheets { [kind]: (S, j) answers a sheet of its own that can stand under a result }
-const ALSO = { fx: {}, after: [], spare: [], draw: null, ways: {}, sheets: {} };
+// EXPANSION 4E (added): words { [effect]: (S, e) => what an option of its own says it does, or null } · fits { [why]: (S, card) => whether it may be chosen from the deck } · stakes [(S, F, c, stakes)]: changes what a fight pays
+const ALSO = { fx: {}, after: [], spare: [], draw: null, ways: {}, sheets: {}, words: {}, fits: {}, stakes: [] };
 function apply(S, fx, out) { const m = S.me; out = out || [];
   for (const e of fx || []) { if (S.over) return out; const [k, a, b, c, d] = e;
     switch (k) {
@@ -157,6 +158,7 @@ function needs(S, o) { const m = S.me, n = o.need || {}, l = [], ask = (what, me
   if (n.gear) ask('gear', m.gear[n.gear] || Object.values(m.gear).includes(n.gear), SLOTS[n.gear] ? `Needs a piece of gear in your ${SLOTS[n.gear]} slot.` : `Needs ${(D.gear[n.gear] || { name: n.gear }).name}.`);
   if (n.coin != null) ask('coin', m.coin >= n.coin, `Needs ${n.coin} coin.`, { n: n.coin });
   if (n.body != null) ask('body', m.body > n.body, `Needs more than ${n.body} Health.`, { n: n.body });
+  if (n.lords) ask('lords', (S.stats.bosses || 0) >= n.lords, 'You have beaten no lord yet.'); if (n.slain) ask('slain', (S.stats.slain || 0) >= n.slain, 'You have killed nobody yet.'); if (n.guilty) ask('burden', mendable(S, 'guilt').length + mendable(S, 'shame').length, 'Needs a Guilt or a Shame in your deck.', { id: 'guilt' });   // EXPANSION 4D (added line)
   if (n.nerve != null) ask('nerve', m.nerve >= n.nerve, `Needs ${n.nerve} Nerve.`, { n: n.nerve });
   return l; }
 // the Health an option can cost at worst: inside a test the branch that will be taken, inside a chance the worse one, inside a further choice the mildest
@@ -282,7 +284,7 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
         case 'errand': l.push(Object.assign(it(k, errandSays(S, a, b)), { what: a, id: a === 'take' ? (b && b.id) || null : b }, a === 'break' ? { bad: true } : null)); break;
         case 'law': l.push(it(k, '', { id: a })); break;
         case 'say': case 'var': break;
-        default: l.push(it('unknown', '', { id: k }));
+        default: if (ALSO.words[k]) { l.push(...[].concat(ALSO.words[k](S, e) || [])); break; } /* EXPANSION 4E (added words) */ l.push(it('unknown', '', { id: k }));
       } }
     return l; }
   return needs(S, o).concat(read(o.fx), o.gives || []); }
@@ -335,6 +337,7 @@ function fits(S, c, X) { const K = Fight.def(c), burden = K.type === 'burden';
   if (X.why === 'upgrade') return upgradable(c) && (!X.type || K.type === X.type); if (X.why === 'hold') return !burden && !c.hold && !(K.traits || []).includes('held') && K.cost != null;
   if (X.why === 'edition') return Editions.may(c);
   if (c.bound || c.errand) return false;
+  if (ALSO.fits[X.why]) return ALSO.fits[X.why](S, c, X);   // EXPANSION 4E (added line)
   if (X.why === 'remove') return (X.burden === 'only' ? burden : X.burden ? true : !burden) && (!X.type || K.type === X.type); return !burden && (X.tier == null || K.tier >= X.tier) && (!X.type || K.type === X.type); }
 function eligible(S, c) { const X = S.modal; return !!X && X.kind === 'deck' && fits(S, c, X); }
 function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'deck') return false; const out = [];
@@ -390,7 +393,7 @@ function trophyOf(S, F, c) { const K = Fight.FOES[F.foe.id], T = K.trophy && Fig
 // What the fight under way pays, by how it ends: coin for a slain enemy, half of it for one that got away, what one that you let go gives, and the trophy that can be taken from it slain.
 function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : Math.round(PURSE.fight * (c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl)) + (S.map && api.deathsPays ? api.deathsPays(S) : 0);   // THE DEATHS (added): the League's new ruler pays for its roads
  
-  return { breaksAt: Fight.breaksAt(f), coin, half: Math.ceil(coin / 2), yields: !!K.yields, trophy: trophyOf(S, F, c), spare: f.breakAt > 0 ? spareOf(S, F) : null }; }
+  const st = { breaksAt: Fight.breaksAt(f), coin, half: Math.ceil(coin / 2), yields: !!K.yields, trophy: trophyOf(S, F, c), spare: f.breakAt > 0 ? spareOf(S, F) : null }; for (const f of ALSO.stakes) f(S, F, c, st); return st; }   // ALSO.stakes: EXPANSION 4E (added words)
 const FLEETING = id => /removed from your deck when (this|the) fight ends/.test((Fight.CARDS[id] || {}).text || '');
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
   // A burden that says it is removed when the fight ends is removed from the deck of the run too, drawn or not: one that a site gave you
@@ -404,7 +407,7 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
   else { const spared = how === 'broke' && !!F.spared; how === 'slain' ? S.stats.slain++ : S.stats.broke++; if (spared) { S.stats.spared = (S.stats.spared || 0) + 1; c.spared = true; }
     text = how === 'broke' && !spared ? `${f.name} ${K.plural ? 'get' : 'gets'} away.` : (c.errand == null && K.end && K.end[how]) || (how === 'slain' ? `${f.name} ${K.plural ? 'are' : 'is'} dead.` : `You let ${f.name.replace(/^The /, 'the ')} go.`);
     // Slain: all the coin, and the trophy. Got away: half the coin, and no trophy. Let go: what it gives you for that (spareOf), no coin, and no trophy.
-    const boss = c.kind === 'boss', st = stakes(S, F, c), full = st.coin ? st.coin + Math.floor(rand(S) * 5) : 0, pay = spared ? 0 : how === 'broke' ? Math.ceil(full / 2) : full;
+    const boss = c.kind === 'boss', st = stakes(S, F, c), full = st.coin ? st.coin + Math.floor(rand(S) * 5) : 0, pay = spared ? 0 : how === 'broke' ? st.half ? Math.ceil(full / 2) : 0 /* EXPANSION 4E (added words) */ : full;
     if (spared) { out.push({ say: `The enemy pays no coin${S.map ? ', leaves no trophy, and never comes back' : ' and leaves no trophy'}.` }); const G = st.spare; if (G) G.give(S, out); }
     else if (how === 'broke') out.push({ say: `An enemy that gets away leaves ${pay ? 'half the coin and ' : ''}no trophy.` });
     // Coin the enemy took comes back only from a slain enemy.
@@ -633,7 +636,7 @@ function pass(S, n, told) { const M = S.map; M.day += n; if (ERRANDS.days) for (
 const tally = S => { const M = S.map, l = landAt(S), kept = S.stats.kept || 0, broken = S.stats.unkept || 0; return { days: M.day, sites: M.dealt, lords: M.lords, moves: M.moves, camps: M.camps, kept, broken, land: l ? l.name : null, score: M.dealt * 3 + M.lords * 25 + kept * 10 + Math.floor(S.stats.coin / 10) }; };
 
 // ---- setting out, moving, making camp ----
-function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, folk: 3, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
+function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, folk: 4 /* EXPANSION 4D: was 3 */, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
   if (!W || !W.sites || !D.land) throw new Error('A run on the map needs a world and land.js: Run.use({ world, land }).');
   M.at = W.start != null && typeof W.start === 'object' ? W.start.id : W.start; if (M.start == null) { M.start = M.at; if (typeof D.world === 'function') WORLDS.set(M.run + ':' + M.start, W); } M.laws = W.second = dealLaws(M.run, W);   // EXPANSION 3R: the laws of the lands are dealt
   M.done[M.at] = true; M.seen[M.at] = 4; enterLand(S, W.sites[M.at].land); look(S); return S; }
@@ -1287,7 +1290,31 @@ function tamed(S, out, now) { for (const G of things(S)) { const T = G.tames, me
     const g = S.queue.concat([S.modal]).find(m => m && m.kind === 'gear' && /^Taken from/.test(m.title || '') && m.ids.length > 1); if (g) g.ids = g.ids.slice(0, 1); return ok; }; }
 // ==== EXPANSION 3A end ====
 
-const api = { recalled, beast, gained, /* EXPANSION 3A */ choices, answer, clashes, fullOf, ODDS, weighted, push, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+// ==== EXPANSION 4D begin ==== followers who want something (data/x4d.js, `wish`). S.me.co[id].wish: 1 once it is fulfilled; .beasts: beasts let live. A wish that is betrayed ends with the follower gone.
+//   city         fulfilled on coming into a city together; betrayed by a fight with a lord before that        pay, rich     paid at a place of rest (keepers.js, wants); betrayed by a won fight with so much coin
+//   beasts       so many beasts that got away or were let go; betrayed by one slain                           gear, most    a Rare piece of yours (keepers.js, wants); betrayed by carrying so many after a won fight
+//   stead        in a fight with a lord they die in your place, once (fight.js, terms.stead); betrayed by a yield             kit   what they bring from then on
+const wishOf = (S, f) => { const G = D.followers[f], w = G && G.wish; return w && S.me.followers.includes(f) && !((S.me.co || {})[f] || {}).wish ? w : null; };
+function wishDone(S, f, out) { const G = D.followers[f], w = wishOf(S, f); if (!w) return false; co(S, f).wish = 1; if (w.done) out.push({ say: w.done, good: true }); const c = S.me.deck.find(x => x.bound === 'follower:' + f && upgradable(x)); if (c) { c.up = true; out.push({ k: 'upgraded', id: c.id }); }
+  if (w.city) apply(S, [['nerveMax', 1]], out); if (w.beasts) apply(S, [['max', 4]], out); refresh(S); return true; }
+// the lines for the sheet of a town: a city seen
+function wishTown(S, X) { const l = []; if (X.size !== 'city') return l; for (const f of S.me.followers.slice()) { const w = wishOf(S, f); if (w && w.city && wishDone(S, f, [])) l.push(`${w.done} ${Fight.CARDS[D.followers[f].card].name} is upgraded, and your maximum Nerve rises by 1.`); } return l; }
+{ const kit0 = coKit; coKit = function (S, add) { kit0(S, add); for (const f of S.me.followers) { const w = (D.followers[f] || {}).wish; if (w && w.kit && ((S.me.co || {})[f] || {}).wish === 1) add(w.kit); } }; }
+{ const joined0 = coJoined; coJoined = function (S, id, out) { const me = co(S, id); delete me.wish; delete me.beasts; joined0(S, id, out); if (api.joined4 && S.me.followers.includes(id)) api.joined4(S, id); }; }
+{ const terms0 = coTerms; coTerms = function (S, n, t, foe) { terms0(S, n, t, foe); if (n.type !== 'boss') return; const f = S.me.followers.find(f => (wishOf(S, f) || {}).stead); if (f) t.stead = { n: wishOf(S, f).stead, id: f, card: D.followers[f].card }; }; }
+{ const after0 = coAfter; coAfter = function (S, F, how, c, out) { after0(S, F, how, c, out); const m = S.me, go = (f, say, fx) => { out.push({ say }); apply(S, [['unfollow', f]].concat(fx || []), out); };
+    for (const f of m.followers.slice()) { const w = wishOf(S, f), G = D.followers[f], me = co(S, f); if (!w) continue;
+      if (w.stead && F.stead) { me.wish = 1; go(f, `${G.name} died in your place, as she wanted.`); } else if (w.stead && how === 'yield') go(f, `${G.name} leaves you, because you yielded.`, [['burden', 'shame', 1]]);
+      if (w.city && c.kind === 'boss') go(f, `${G.name} goes home. She has seen a lord fight, and no city.`);
+      if (w.beasts && beast(F.foe.id)) { if (how === 'slain') go(f, `${G.name} leaves you, because you have slain a beast.`, [['burden', 'guilt', 1]]); else if (how === 'broke') { me.beasts = (me.beasts || 0) + 1; if (me.beasts >= w.beasts) wishDone(S, f, out); } }
+      if (w.rich && won(how) && m.coin >= w.rich) go(f, `${G.name} takes his ${w.pay} coin and leaves you. You could have paid him.`, [['coin', -w.pay]]);
+      if (w.most && won(how)) { const l = Object.values(m.gear).filter(id => D.gear[id] && !D.gear[id].cursed && D.gear[id].tier >= w.gear); if (l.length >= w.most) { const id = l[Math.floor(rand(S) * l.length)]; go(f, `${G.name} leaves you in the night, with ${D.gear[id].name}.`); loseGear(S, id, out); } } } }; }
+// what is still open stands on the plate of the follower
+{ const note0 = companyNote; companyNote = function (S, id) { const G = D.followers[id], w = G && G.wish, me = ((S.me && S.me.co) || {})[id] || {}, l = [note0(S, id)]; if (w) l.push(me.wish ? w.done : w.beasts ? `The wish is open. Beasts let live: ${me.beasts || 0} of ${w.beasts}.` : 'The wish is open.'); return l.filter(Boolean).join('\n'); }; company.note = companyNote; }
+const wishShort = (S, id) => { const w = (D.followers[id] || {}).wish; return !w ? '' : ((S.me.co || {})[id] || {}).wish ? w.done : w.short; };
+// ==== EXPANSION 4D end ====
+
+const api = { wishDone, wishTown, wishShort, /* EXPANSION 4D */ recalled, beast, gained, /* EXPANSION 3A */ choices, answer, clashes, fullOf, ODDS, weighted, push, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour
@@ -1344,6 +1371,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 { const KP = typeof module !== 'undefined' && module.exports ? require('./keepers.js') : root.Keepers;
   if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, dealtBase: (S, site) => D.land.deal(worldOf(S), site, landData(), grownAt(S, site), facesAt(S, site)), period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
       loseGear: (S, id, out) => loseGear(S, id, out),   // EXPANSION 3K (added line)
+      pass: (S, n, out) => pass(S, n, out),   // EXPANSION 4D (added line): days that go by while you wait at a counter
       push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, advance: S => advance(S), sight: api.sight });
     push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;
     Object.assign(api, { fits, buy, next, pickCard, sight: k.sight }, k.api);

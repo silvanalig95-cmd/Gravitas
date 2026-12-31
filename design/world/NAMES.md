@@ -143,6 +143,7 @@ The designer ruled, after the register was settled: names should not all be Engl
 | Name | What | Where | Known for | From |
 |---|---|---|---|---|
 | Countess Kelda | person, ruler | Ravorn (496) | Holds the wall with a levy that should have gone home. | map |
+| Yngva | person, a follower | on the road | Has outlived nine captains, and wants to die in a fight with a lord. | new |
 | Earl Hargund | person, dead | Sable Lea (land 25) | Would not strip the wall. Killed eleven years ago. | new |
 | The House of the Raven | house | Ravorn (496) | Hargund, Kelda, and Odrek. The banner was lost with him. | new |
 | Thalis | person, abbess | Candle Abbey (683) | Buries both sides without the fee. | new |
@@ -351,7 +352,7 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The old blood price for a free man: forty shillings. | everywhere |
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
-**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thesk. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Yngva, Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek, Halvard. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thesk. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek, Halvard. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
 
 ## 2. Bosses with a fixed seat
 

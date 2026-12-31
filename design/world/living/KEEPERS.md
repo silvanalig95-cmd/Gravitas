@@ -366,6 +366,138 @@ ask something of you: come here first, come with a trophy, come wounded, take a 
 | The smiths strike for a wager | A good piece of steel is worth a penny. Today it is worth a crowd. | A good piece steil is worth a penny. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
 <!-- EXPANSION 3K end -->
 
+<!-- EXPANSION 4D begin (written from play/game/data/x4d.js) -->
+## People who remember
+
+A temper says what a keeper is like. A memory says what they know of you. A keeper has one temper, and at most one memory at a time: both are one flag and one
+line of rules on the sheet, one under the other. The memory's line is said in the place where the keeper's usual line stands, so the sheet does not grow.
+
+- **Healing is never refused.** No temper, memory, or day of this part keeps Health or the removal of a Wound from you (`cures` in the block EXPANSION 4D of
+  `play/game/keepers.js`), and none of them charges Nerve for it. In a land where every service takes a card, none of them makes healing dearer, because it would ask for a rarer card. `x4d.test.js` tries every pair of them.
+- **When it is settled.** On the map, when you come in, for that day. In the Gauntlet it is read from what is kept, and only the memories of a deal count there.
+  A memory that has done what it does stays on the sheet until you leave, dimmed.
+- **One at a time.** The first of the list below that fits. Those that belong to a town (lost, helped) are settled once for the town, not once for each keeper.
+- **A second price stands only once.** A keeper whose temper already names a second way to pay does not take spoils as well.
+- **Old runs** (`S.map.folk` below 4) keep the people, the tempers, the strangers, and the days they had, and nobody in them remembers anything new.
+
+### 12 tempers that change how you deal
+
+| Temper | The rule, as the sheet says it | Suits | |
+|---|---|---|---|
+| **Patient** | Asks 15% more. Each visit without a purchase takes 15% off, down to 30% less. | Bone-Setter, Grey Sister, Quack, Widow, Ostler, Guest-Master, Smith’s Widow, Pawnbroker, Chapman, Packwoman, Anchoress, Penitent Brother, Hermit, Apothecary, Chart-Maker, Gaoler’s Wife, Old-Clothes Man, Bedesman | map only |
+| **Single-Minded** | Healing aside, sells only the dearest thing: for half the price, or for an Uncommon card. | Bladesmith, Old Master, Nailer, Bookseller, Collector, Fencing Master, Prize-Fighter, Old Headsman, Goldsmith, Auctioneer, One-Legged Master | can keep you from it, never from healing |
+| **Curious** | Pays 8 coin to keep 1 Rare card of yours until you win a fight. | Herbalist, Bladesmith, Bookseller, Collector, Old Soldier, Juggler, Sacristan, Hermit, Stone-Wife, Copyist, Chess-Player, Cutler |  |
+| **Merciful** | Sells only healing, until your Health is at half or less. Then everything costs 30% less. | Almoner, Guest-Master, Storekeeper, Old Soldier, Parish Priest, Anchoress, Penitent Brother, Infirmarer, Sin-Eater, Sanctuary-Keeper, Scar-Wife | can keep you from it, never from healing |
+| **Ambitious** | Sells healing, and the dearest thing first. After that, the rest costs 40% less today. | Armourer, Relic-Monger, Chapman, Factor, Packwoman, Bell-Founder, Chart-Maker, Auctioneer, Hiring Clerk | can keep you from it, never from healing |
+| **Obliging** | You pay half now and half in the next town. If you cannot, you get a Debt. | Leech, Bone-Setter, Grey Sister, Field Surgeon, Bath-Keeper, Midwife, Innkeeper, Almoner, Widow, Brewster, Mess Sergeant, Hedge-Smith, Pawnbroker, Factor, Fossor, Apothecary, Infirmarer, Baker, Sin-Eater, Horse-Doctor, Cookshop-Keeper, Hiring Clerk | map only |
+| **Carefree** | If your coin is short, all of it pays, as long as it covers half the price. | Quack, Bath-Keeper, Barber, Kitchen-Keeper, Ostler, Army Smith, Relic-Monger, Fence, Poor Knight, Juggler, Baker, Cockpit-Keeper, Drummer |  |
+| **Vain** | 1 Renown of yours pays for up to 15 coin of a price. | Innkeeper, Armourer, Bladesmith, Fencing Master, Poor Knight, Sacristan, Goldsmith, Dancing-Master, Sanctuary-Keeper, Letter-Cutter, Bedesman | map only |
+| **Unhurried** | Half the price, if you wait 2 days for it. | Leech, Old Master, Hedge-Smith, Barrow-Digger, Old Headsman, Well-Keeper, Copyist, Chess-Player, Letter-Cutter, Gaoler’s Wife, Cutler | map only |
+| **Even-Handed** | A card as rare pays half the price of a card, and gear half that of gear. | Army Smith, Pawnbroker, Fence, Bookseller, Chapman, Storekeeper, Barrow-Digger, Copyist, Old-Clothes Man |  |
+| **Thorough** | Asks 70% more for work on your cards, and does it twice. | Armourer, Old Master, Smith’s Widow, Drill Sergeant, Parish Priest, Fossor, Bell-Founder, Scar-Wife, One-Legged Master | can keep you from it, never from healing |
+| **Sharp-Tongued** | Asks 35% less. Each thing you buy costs 1 Nerve as well, except healing. | Field Surgeon, Barber, Midwife, Kitchen-Keeper, Brewster, Mess Sergeant, Nailer, Fencing Master, Drill Sergeant, Prize-Fighter, Cockpit-Keeper, Dancing-Master, Horse-Doctor, Cookshop-Keeper, Drummer | can keep you from it, never from healing |
+
+### 8 memories
+
+| Flag | The rule, as the sheet says it | When | What the keeper says (one of three) |
+|---|---|---|---|
+| **Lost One of Theirs** | The first thing you buy in this town costs 25% more. Then it is forgiven. | A follower joined you in this town, and is with you no more (not when they are away at work). | You may seize goods for a debt, but not for unkindness. / You went out of here with one of ours. You have come back without. / The mother lives two doors down. Keep your voice low. |
+| **Helped Here** | 1 thing of up to 12 coin costs nothing, once in this town. | You did one of the good deeds of a town here (`DEEDS.md`). | Give and take makes good friends. / You did not have to do that. Take something. / They still talk about it at the well. |
+| **Killed the Lord** | With the first thing you buy, 2 unknown sites near you are shown. | The lord of this land is beaten. | All the keys of the country do not hang at one belt. / Nobody has come for the rent since. / We took his arms down from the gate the same night. |
+| **Came Back Poor** | Everything costs 25% less while you carry less than 15 coin. | You left with 40 coin or more the last time, and come with 12 or less. | An empty purse makes a shy buyer. / You had a full purse the last time. It happens. / Sit down first. We will talk about the money after that. |
+| **Sold Spoils** | A trophy pays for up to 12 coin of a price. | You paid this keeper with a trophy, a piece of gear, or a load. | An ill-won penny brings down a pound. / I had no trouble selling the last one. Do you have another? / I did not ask then, and I am not asking now. |
+| **Hard Bargain** | The first thing you buy costs 15% more. | The temper took 25% or more off what you bought the last time, or you won the toss, or came to a haggler’s second price. | Honey is bought dear when you lick it off a thorn. / I have thought about our last price since. / You had the better of me once. |
+| **Paid Well** | The first thing you buy costs 15% less. | You paid 25 coin or more for one thing, or 15% more than its usual price. | Goodwill should be taken as part of the payment. / You did not argue the last time. I noticed. / I keep the good ones under the table, for people like you. |
+| **Bought Nothing** | What only this keeper sells, you get after you have bought something else. | You left twice in a row without buying anything. | They buy cheap who bring nothing home. / You again. Looking costs nothing, as you know. / You had everything in your hands the last time, and put it all back. |
+
+"Came back rich" is no memory: the temper Shrewd already asks more of a full purse.
+
+### 10 more keepers
+
+| Keeper | Trade | Line | The offer nobody else has | Tempers |
+|---|---|---|---|---|
+| **The Scar-Wife** | Healer | A bad wound may heal. A bad name will kill you. | *It will hold now* (16 coin): 1 Wound in your deck becomes Old Scar | war-worn, merciful, rough, thorough |
+| **The Horse-Doctor** | Healer | A short horse is soon rubbed down. He makes no other difference between patients. | *What he gives a horse* (11 coin): Health: half of what you are missing | sharp-tongued, in a hurry, haggler, obliging |
+| **The Cookshop-Keeper** | Rest | Hungry men think the cook lazy. She lets them think it. | *A pot for the whole table* (7 coin): Health +4, and +4 for each follower with you | sociable, obliging, neighbourly, sharp-tongued |
+| **The Gaoler’s Wife** | Rest | Slow to bed, slow out of it. She lets the empty cells, and leaves the door open. | *Two nights in the end cell* (no coin): Costs no coin; 2 days pass; Health +12 | patient, crooked, trusting, unhurried |
+| **The Cutler** | Smith | He asks what it is used for. Then he asks to keep it a while. | *Left on the wheel* (9 coin): 1 card of your choice leaves your deck until you have won 2 fights; It comes back upgraded | unhurried, slow, curious, proud |
+| **The Old-Clothes Man** | Trader | A new pair of breeches shames an old coat. He buys the coat. | *Yours for one of his* (10 coin): 1 piece of your gear is gone; You may take 1 of 3 pieces for the same slot, as rare or 1 rarity better | even-handed, haggler, crooked, patient |
+| **The Hiring Clerk** | Trader | Everybody in the book can be had. She writes down who comes back. | *One out of the book* (6 coin): 1 follower of yours stays here; You may take on 1 of 3 others | ambitious, shrewd, sociable, obliging |
+| **The One-Legged Master** | Trainer | He lost the leg to a beginner. He teaches beginners. | *Learned again, properly* (20 coin): 1 card of your choice leaves your deck; You may add 1 of 3 cards of the same rarity and type, upgraded | single-minded, thorough, unimpressed, war-worn |
+| **The Drummer** | Trainer | She beat the retreat once. Nobody has asked her about it a second time. | *On the first beat* (18 coin): 1 card of your choice is in your hand at the start of every fight | sharp-tongued, carefree, drinker, jealous |
+| **The Bedesman** | Shrine | He is paid to pray for the dead. For lords he takes a longer candle. | *A candle for each lord* (10 coin): Maximum Health +1 for each lord you have beaten, 4 at most | devout, vain, patient, grieving |
+
+### 10 strangers with a choice, and 5 second meetings
+
+Before you open them, the list of the town shows a name and one line. Opened, there are two or three things to do with them. You choose one, and the others stay in
+their places, closed. Some come again: at least 4 days later, in another town, once, and only after the choice named here.
+
+| Stranger | Line | What can be done |
+|---|---|---|
+| **The Man With a Box** | He has been told not to open it, and not to put it down. His arms are tired. | *Keep it for him* (no coin): Coin +5; Nerve -1; He may come back for it<br>*Break the seal* (no coin): 50 in 100: Coin +16; 50 in 100: Wound in your deck +1 |
+| **The Man With a Door** | The house has burned down. He has the door on his back, and has not found a place for it. | *Money for a wall* (9 coin): Your Favour with this realm +1; He may remember it<br>*Carry it a mile for him* (no coin): Health -5; Nerve +1; He may remember it |
+| **The Star-Reader** | We can cut a person’s coat, she says, but not their fate. She has taken bets on yours. | *Bet against her* (12 coin): If you meet her again: Coin +26<br>*Ask what she sees* (8 coin): Your next 3 fights: you see the enemy’s cards for the next 2 rounds |
+| **The Hunted Man** | Hanging goes by luck, he says. He asks which of the gates is not watched. | *Show him the gate* (no coin): Your Favour with this realm -1; He may remember it<br>*Show him to the watch* (no coin): Coin +12; Guilt in your deck +1; He has a brother |
+| **The Substitute** | He serves other people’s sentences. He has been hanged for a grocer, though not completely. | *He carries it for you* (9 coin): Guilt in your deck -1<br>*He carries everything* (9 coin): Removes every Guilt and every Shame from your deck; Your Renown -1 |
+| **The Needle-Man** | He draws under the skin, with soot and a bone needle. None of it comes off. | *A bear on the shoulder* (6 coin): Might +1; Maximum Health -4<br>*An eye in the palm* (6 coin): Wits +1; Maximum Health -4<br>*A nail over the heart* (6 coin): Will +1; Maximum Health -4 |
+| **The Buyer of Years** | She pays for years. She has been thirty for as long as the innkeeper can remember. | *Sell her some* (no coin): Maximum Health -4; Coin +18<br>*Buy some back* (28 coin): Maximum Health +4; Health +4 |
+| **The Executor** | Death and marriage make settling day. He reads out the will of a man you killed, and you are in it. | *Take what he left you* (no coin): You may take 1 of 2 Uncommon pieces of gear; Guilt in your deck +1<br>*Pay for his stone* (14 coin): Renown +1; Guilt in your deck -1, if you have one |
+| **The Fight-Book Writer** | She draws how people kill each other, with notes in the margin. She has room for one more page. | *Show her yours* (no coin): 1 upgraded card of your choice loses its upgrade; Coin +14<br>*Buy a page of hers* (15 coin): You may add 1 of 3 Uncommon attack cards to your deck |
+| **The Lazar** | He rings before he speaks. It is eleven years since anybody shook his hand. | *Shake his hand* (no coin): Health -4; Nerve +2<br>*Put coin in the bowl* (4 coin): Nerve +1 |
+| **The Man With a Box** (again, after *Keep it for him*) | He is glad to see you, and gladder to see the box. He looks at the seal first. | *Give it back* (no coin): Coin +12; Nerve +1<br>*Say that it was stolen* (no coin): You may take 1 of 2 Rare pieces of gear; Guilt in your deck +1 |
+| **The Man With a Door** (again) | There is a house round the door now. It has one room, and he offers it to you. | *Sleep there* (no coin): Health +14; Nerve +1<br>*Drink to the house* (no coin): Removes 1 Burden of your choice from your deck |
+| **The Star-Reader** (again, after *Bet against her*) | You are not dead. She counts it out without a word, and then asks you to sit. | *Take the money* (no coin): Coin +26<br>*Take her word instead* (no coin): Your next 4 fights: the enemy starts with 5 Fear |
+| **The Hunted Man** (again, after *Show him the gate*) | He has a clean shirt and a horse. He does not say where they are from. | *Take a share* (no coin): You may take 1 of 3 Uncommon pieces of gear<br>*Tell him to go home* (no coin): Renown +1 |
+| **The Brother of the Hanged** (again, after *Show him to the watch*) | You showed his brother to the watch. He has walked a long way to look at you. | *Pay him what a brother costs* (16 coin): Guilt in your deck -1, if you have one<br>*Let him hit you* (no coin): Health -9 |
+
+### 6 more days of a town
+
+| Day | Line | What it does |
+|---|---|---|
+| **Barter day** | The mint has not paid the garrison, and nobody trusts a new penny. | Every keeper is Even-Handed today: a card as rare pays half the price of a card, and gear half that of gear. |
+| **The day of the dice** | Once a year the law on gaming is not read out. Everybody has noticed. | Every keeper is a Gambler today: you may toss for a thing, and pay nothing or double. |
+| **Pardon day** | A fault once denied is committed twice. Today people prefer to say it aloud. | Nobody here holds anything against you today. One choice, *Say it aloud* (no coin): Removes 1 Guilt or 1 Shame from your deck; Your Renown -1 |
+| **The early bell** | The gate closes at noon for a burial. People buy with one eye on the tower. | Every service asks 15% less today. You can buy 2 things in this town today, and healing is not counted. |
+| **Masters’ day** | Each trade puts its best piece in the window, and looks at the windows of the others. | What only one keeper sells costs 30% less today. |
+| **The shutters are down** | Somebody important is dying in the big house. The town is keeping quiet for him. | Healers, shrines and places to rest ask 20% less today. Smiths and traders sell only what nobody else sells. |
+
+### 5 followers who want something
+
+The wish stands on the plate of the follower: in the side strip the word *Wish*, as long as it is open, and on the sheet of the character what it is. They are met on the map only.
+
+| Follower | Rarity | Line | The rule | The card |
+|---|---|---|---|---|
+| **The Goose-Girl** | Common | She has never seen a house with stairs. | Adds Every Goose at Once to your deck; Wish: to see a city; You enter a city with her: her card is upgraded, and your maximum Nerve +1; You fight a lord before that: she goes home after the fight | *Every Goose at Once*: Deal 2 4 times. Upgraded: Deal 2 5 times. The enemy deals 2 less damage this round. |
+| **The Unpaid Crossbowman** | Uncommon | He that pays last never pays twice. He has heard that one. | Adds On Account to your deck; Wish: the 24 coin he is owed. You can pay him wherever there is a place to rest; You pay him: his card is upgraded, and the damage of each of your attacks +1; You win a fight and carry 60 coin or more before that: he takes 24 coin and leaves you | *On Account*: Deal 12. This attack ignores Armour. Upgraded: Deal 16. This attack ignores Armour. |
+| **The Barefoot Friar** | Uncommon | He preached to a wolf once. It heard him out. | Adds He Speaks to It First to your deck; Wish: that you slay no beast; 2 beasts got away or were let go: his card is upgraded, and Maximum Health +4; You slay a beast before that: he leaves you, Guilt in your deck +1 | *He Speaks to It First*: The enemy deals 5 less damage this round. Draw 1 card. Upgraded: The enemy deals 7 less damage this round. Draw 2 cards. |
+| **The Younger Son** | Rare | Many a dog will die before he inherits. | Adds His Father’s Sword to your deck; Wish: a Rare piece of your gear or better. You can give it to him at a smith’s or a trader’s; You give it to him: his card is upgraded, and Guard at the start of every round +3; You carry 3 such pieces after a won fight, and he has none: he leaves you with 1 of them | *His Father’s Sword*: Deal 8. Gain 5 Guard. Upgraded: Deal 11. Gain 7 Guard. |
+| **Yngva** | Legendary | She has outlived nine captains, two husbands, and every song about her. | Adds Yngva’s Shield to your deck; Wish: to die in a fight with a lord; Your Health would fall to 0 in such a fight: she dies in your place, and your Health is 15; You yield in any fight: she leaves you, Shame in your deck +1 | *Yngva’s Shield*: Held. Gain 15 Guard. Your Guard is not removed when the next round begins. Upgraded: Held. Gain 20 Guard. Your Guard is not removed when the next round begins. |
+
+### Lines that people wrote
+
+| Who | The line in the game | The original | The work |
+|---|---|---|---|
+| Lost One of Theirs | You may seize goods for a debt, but not for unkindness. | Ye may puind for debt, but not for unkindnesse. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Helped Here | Give and take makes good friends. | Giff, gaff, makes good friends. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Killed the Lord | All the keys of the country do not hang at one belt. | All the Keys of the Countrey hangs not at one Belt. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Came Back Poor | An empty purse makes a shy buyer. | A teem purse makes a bleat merchant. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Sold Spoils | An ill-won penny brings down a pound. | An ill win penny will cast down a pound. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Hard Bargain | Honey is bought dear when you lick it off a thorn. | It is dear bought honey that is lickt off a thorn. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Paid Well | Goodwill should be taken as part of the payment. | Good-will should be tane in part of payment. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Bought Nothing | They buy cheap who bring nothing home. | They buy good cheap that brings nothing hame. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Scar-Wife | A bad wound may heal. A bad name will kill you. | A bad wound may heal, but a bad name will kill. | Alexander Hislop, The Proverbs of Scotland (gutenberg.org/ebooks/26150) |
+| Horse-Doctor | A short horse is soon rubbed down. He makes no other difference between patients. | a short Horse is soon wispt. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Cookshop-Keeper | Hungry men think the cook lazy. She lets them think it. | Hungry men think the cook lazy. | Thomas Preston, A Dictionary of English Proverbs (gutenberg.org/ebooks/39281) |
+| Gaoler’s Wife | Slow to bed, slow out of it. She lets the empty cells, and leaves the door open. | Laith to bed, laith out of it. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Old-Clothes Man | A new pair of breeches shames an old coat. He buys the coat. | A new pair o’ breeks will cast down an auld coat. | Alexander Hislop, The Proverbs of Scotland (gutenberg.org/ebooks/26150) |
+| Star-Reader | We can cut a person’s coat, she says, but not their fate. She has taken bets on yours. | We can shape their wylie-coat, but no their weird. | Alexander Hislop, The Proverbs of Scotland (gutenberg.org/ebooks/26150) |
+| Hunted Man | Hanging goes by luck, he says. He asks which of the gates is not watched. | Hanging gangs by hap. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Executor | Death and marriage make settling day. He reads out the will of a man you killed, and you are in it. | Dead and marriage makes Term-day. | A Collection of Scotch Proverbs, 1663 (gutenberg.org/ebooks/7018) |
+| Pardon day | A fault once denied is committed twice. Today people prefer to say it aloud. | A fault once denied is twice committed. | Thomas Preston, A Dictionary of English Proverbs (gutenberg.org/ebooks/39281) |
+| The Unpaid Crossbowman | He that pays last never pays twice. He has heard that one. | He that pays last never pays twice. | Thomas Preston, A Dictionary of English Proverbs (gutenberg.org/ebooks/39281) |
+| The Younger Son | Many a dog will die before he inherits. | Mony a dog will dee ere you fa’ heir. | Alexander Hislop, The Proverbs of Scotland (gutenberg.org/ebooks/26150) |
+<!-- EXPANSION 4D end -->
+
 ## Where it lives
 
 | File | What it holds |
@@ -374,6 +506,7 @@ ask something of you: come here first, come with a trophy, come wounded, take a 
 | `play/game/data/days.js` | The week, and the days of a town: the 42 below, and 9 that follow a trouble (`DEEDS.md`). |
 | `play/game/data/strangers.js` | The 30 strangers. |
 | `play/game/keepers.js` | The rules: who keeps what, the safeguard, the prices, the new kinds of payment, later and wears off, the week, the day, strangers. It is laid over `run.js` by one marked block at the end of that file. |
+| `play/game/data/x4d.js`, `play/game/x4d.test.js` | EXPANSION 4D: 12 tempers, 8 memories, 10 keepers, 10 strangers with a choice and their second meetings, 6 days, 5 followers with a wish. The rules are in the blocks EXPANSION 4D of `keepers.js` (tempers, memories, strangers, days) and `run.js` (wishes), and one line of `fight.js`. |
 | `play/game/keepers.test.js` | The check: the same seed gives the same keeper, the safeguard over 40 worlds, every offer read and paid, each kind of price, the week, every day and stranger, an older save. |
 | `art/studio/data/prompts/keepers.json`, `strangers.json` | A prompt for the picture of every keeper, every stranger, and the 16 people who hand out jobs in the Gauntlet (95). |
 

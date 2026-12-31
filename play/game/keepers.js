@@ -30,7 +30,7 @@ function attach(E) {
   const note = (k, id) => { if (api.keepHook) api.keepHook(k, id); };   // for whoever counts (sim.js)
 
   // ---- what the run keeps ----
-  const fresh = () => ({ paid: {}, menus: {}, later: [], news: null, day: {}, str: {}, mood: {}, gone: {}, prep: [], sold: null, word: null }), EMPTY = fresh();   // from mood on: x3k.js (EXPANSION 3K)
+  const fresh = () => ({ paid: {}, menus: {}, later: [], news: null, day: {}, str: {}, mood: {}, gone: {}, prep: [], sold: null, word: null, p4: {} /* EXPANSION 4D, below */ }), EMPTY = fresh();   // from mood on: x3k.js (EXPANSION 3K)
   const kept = S => { const at = S.map || S.g; return (at && at.keep) || EMPTY; };   // on the map in S.map.keep, in the Gauntlet in S.g.keep
   const keep = S => { const at = S.map || S.g, k = at.keep || (at.keep = fresh()), f = fresh(); for (const x in f) if (k[x] === undefined) k[x] = f[x]; return k; };
 
@@ -131,9 +131,9 @@ function attach(E) {
   // ---- the day of a town, and a stranger: rolled from the run, the town and the day, and kept while that day lasts ----
   const dayDef = id => (DD() && DD().DAYS.find(d => d.id === id)) || null, strangerDef = id => (SD() && SD().STRANGERS.find(d => d.id === id)) || null;
   function happening(S, site) { const Dd = DD(); if (!Dd) return null; const n = weekday(S); if (n === Dd.WEEK.holy) return 'holy'; if (n === marketDay(S, site)) return 'market';
-    const r = dice(mix32(mix32(S.map.run, site), S.map.day * 7 + 3)); if (r() >= Dd.LUCK) return null; const x = pickW(r, Dd.DAYS.filter(d => !d.known), tokens(S, site).concat(landState(S, site) || [])); return x ? x.id : null; }
-  function strangerRoll(S, site) { const Sd = SD(); if (!Sd) return null; const r = dice(mix32(mix32(S.map.run, site), S.map.day * 7 + 5)); if (r() >= Sd.ODDS) return null; const x = pickW(r, Sd.STRANGERS, tokens(S, site)); return x ? x.id : null; }
-  const strangerName = (S, def) => { const r = dice(mix32(S.map.run, hash(def.id))), keys = Object.keys(STOCK); return `${given(r, keys[Math.floor(r() * keys.length)], def.sex)} the ${def.title}`; };
+    const r = dice(mix32(mix32(S.map.run, site), S.map.day * 7 + 3)); if (r() >= Dd.LUCK) return null; const x = pickW(r, Dd.DAYS.filter(d => !d.known && (d.since || 0) <= markOf(S)) /* since: EXPANSION 4D */, tokens(S, site).concat(landState(S, site) || [])); return x ? x.id : null; }
+  function strangerRoll(S, site) { const Sd = SD(); if (!Sd) return null; const back = comesAgain(S, site); if (back) return back; const r = dice(mix32(mix32(S.map.run, site), S.map.day * 7 + 5)); if (r() >= Sd.ODDS) return null; const x = pickW(r, Sd.STRANGERS.filter(d => mayMeet(S, d)), tokens(S, site)); return x ? x.id : null; }   // comesAgain, mayMeet: EXPANSION 4D, below
+  const strangerName = (S, def) => { const r = dice(mix32(S.map.run, hash(def.back && !def.kin ? def.back.of : def.id))) /* back: EXPANSION 4D */, keys = Object.keys(STOCK); return `${given(r, keys[Math.floor(r() * keys.length)], def.sex)} the ${def.title}`; };
   // a stranger stands in a town today. One who asks a promise has it dealt now; where none can be dealt, nobody stands there
   function strangerSet(S, site, id) { const st = keep(S).str[site] = { d: S.map.day, id: id || null }, def = st.id && strangerDef(st.id), pay = def && def.offer.pay;
     if (pay && pay.k === 'errand') { const e = dealErrand(S, site, pay.kinds, 77); if (e) st.errand = e; else st.id = null; } return st; }
@@ -239,7 +239,8 @@ function attach(E) {
     return true; }
 
   // ---- the one choice of a town's day, and the one offer of a stranger ----
-  const townThing = (S, X, what) => { const st = (what === 'day' ? kept(S).day : kept(S).str)[X.site], def = st && st.id && !st.gone ? (what === 'day' ? dayDef(st.id) : strangerDef(st.id)) : null; return def && def.offer && X[what === 'day' ? 'day' : 'stranger'] ? { st, def } : null; };
+  const townThing = (S, X, what) => { const st = (what === 'day' ? kept(S).day : kept(S).str)[X.site], def = st && st.id && !st.gone ? (what === 'day' ? dayDef(st.id) : strangerDef(st.id)) : null; return def && def.offer && X[what === 'day' ? 'day' : 'stranger'] ? { st, def: optNow && def.also ? Object.assign({}, def, { offer: def.also[optNow - 1] }) : def } : null; };
+  let optNow = 0;   // EXPANSION 4D (added line): which of the options of a stranger is meant: 0 is `offer`, the others are those of `also`
   function townOffer(S, what, X) { X = X || (S && S.modal); if (!X || X.kind !== 'town' || !on(S)) return null; const t = townThing(S, X, what); if (!t) return null; let o = Object.assign({}, t.def.offer); if (t.st.errand) withErrand(S, o, t.st.errand);
     const pay = o.pay ? payOf(S, o.pay, o) : null, price = o.price || 0;
     const off = t.st.taken ? 'Taken.' : (S.me.coin < price ? `Costs ${price} coin.` : null) || E.lack(S, o) || E.idle(S, o.fx) || (pay && pay.off) || (promised(o) ? promiseFull(S) : null) || wearIdle(S, o) || (TK && TK.idle(S, o));
@@ -296,6 +297,185 @@ function attach(E) {
   // ---- EXPANSION 3K begin ---- the tempers, and what the people who came with them can do (x3k.js)
   { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3K; if (X3) TK = X3.attach(Object.assign({}, E, { hash, kept, keep, today, seller, keyOf, plainOf, defOf, isTrophy, payDeck, fxOf, offersOf, buy: (S, j) => api.buy(S, j) })); }
   // ---- EXPANSION 3K end ----
+  // ==== EXPANSION 4D begin ==== people who remember: 12 tempers that change how you deal, what a keeper remembers of you, strangers with a choice and a second meeting, days that change what
+  // can be done, and what 10 more keepers do. The words and the numbers are in data/x4d.js. It lays itself over the functions of x3k.js (TK) and over five of this file.
+  // Kept in S.map.keep (S.g.keep in the Gauntlet): in mood[key], beside what x3k.js keeps there: wait (visits in a row without a purchase), amb (the day the dearest thing was bought), purse (your coin
+  //   when you came in last), f { dear, hag, loot: the day it happened }, mem { d, id, say, used }, lord (that memory is spent) · in p4: from { [follower]: the site where they joined you }, lost and helped { [site]: spent },
+  //   due { n, by, site: half a price still to pay }, bell { at, d, n: things bought here today }, met { [stranger]: { d, opt, at } }.
+  // Runs begun before (S.map.folk below 4) keep the people, the tempers, the strangers and the days they had, and nobody in them remembers anything new.
+  const NEW4 = 4, new4 = S => !!S && !!KD() && (S.map ? markOf(S) >= NEW4 : !!S.g), U4 = id => KD().TEMPERS[id] || {}, MEM = id => (KD().MEMORIES || {})[id] || null, T3 = TK, p4 = S => { const k = keep(S); return k.p4 || (k.p4 = {}); }, seen4 = S => kept(S).p4 || {};
+  const mood0 = (S, key) => (kept(S).mood || {})[key] || {}, mood4 = (S, key) => { const k = keep(S); return k.mood[key] || (k.mood[key] = {}); }, site4 = S => S.map ? S.map.at : null, coins = n => `${n} coin`;
+  const dayHere = S => { if (!S.map) return null; const d = kept(S).day[S.map.at]; return d && d.d === today(S) && d.id ? dayDef(d.id) : null; }, fare4 = S => !!E.law(S).fare, low4 = S => S.me.body * 2 <= S.me.max;
+  // healing: whatever gives Health or takes a Wound away. No temper, no memory and no day of this block keeps it from you
+  const cures = o => !!o && (!!o.staple || !!o.heals || E.heals(o.fx) || (o.fx || []).some(e => e[0] === 'mend' && e[1] === 'wound'));
+  const noDearer = (S, o) => cures(o) && fare4(S);   // where every service takes a card, a higher price would ask for a rarer card: no new temper and no memory does that to healing
+  const plainly = o => !!o && !o.staple && !o.pay && !o.p4 && o.price > 0, goodsOf = (S, X, kp) => X.offers.filter(o => seller(X, o) === kp && plainly(o) && !cures(o));
+  const dearest = (S, X, kp, left) => goodsOf(S, X, kp).filter(o => !left || !o.used).reduce((a, b) => !a || b.price > a.price ? b : a, null);
+  const rareGear = S => Object.values(S.me.gear).filter(id => D.gear[id] && !D.gear[id].cursed && D.gear[id].tier >= 2), article = w => (/^[AEIOU]/i.test(w) ? 'an ' : 'a ') + w;
+
+  // ---- what a keeper remembers. On the map it is settled when you come in and stands for that day; on the road it is read from what is kept ----
+  const GOOD_DEEDS = ['hold', 'word', 'host', 'physic', 'cart', 'pale', 'share', 'barn', 'famine', 'council'], OWN_WAY = ['proud', 'p4-patient', 'hurried', 'grieving', 'unimpressed', 'p4-single', 'p4-merciful', 'p4-ambitious'];
+  const PAYS_TWICE = ['gambler', 'trusting', 'covetous', 'rough', 'p4-single', 'p4-carefree', 'p4-vain', 'p4-unhurried', 'p4-evenhanded'];
+  const helpedAt = (S, site) => Object.keys(((S.map.hand || {}).done) || {}).some(k => { const [, id, at] = k.split(':'); return +at === site && GOOD_DEEDS.includes(id); });
+  const lostFrom = (S, site) => Object.entries(seen4(S).from || {}).some(([f, at]) => at === site && !S.me.followers.includes(f) && !(api.workIs && api.workIs(S, f)));
+  const lordGone = (S, site) => { const s = world(S).sites[site], l = s && S.map.lands && S.map.lands[s.land]; return !!(l && l.lordDown); };
+  const CALLS = {
+    'p4-lost': (S, c) => c.site != null && !(seen4(S).lost || {})[c.site] && lostFrom(S, c.site),
+    'p4-helped': (S, c) => c.site != null && !(seen4(S).helped || {})[c.site] && helpedAt(S, c.site),
+    'p4-lord': (S, c) => c.site != null && !c.m.lord && lordGone(S, c.site),
+    'p4-poor': (S, c, t) => (c.purse || 0) >= t.had && S.me.coin <= t.now,
+    'p4-spoils': (S, c) => c.old('loot') && !PAYS_TWICE.includes(c.kp.temper),
+    'p4-bargain': (S, c) => c.old('hag'), 'p4-paid': (S, c) => c.old('dear'),
+    'p4-nothing': (S, c, t) => (c.m.wait || 0) >= t.visits && !OWN_WAY.includes(c.kp.temper) && !(c.day && c.day.ownOnly) && c.X.offers.some(o => o.own && !cures(o) && !o.used) && c.X.offers.some(o => plainly(o) && !o.own && !o.used) };
+  function recalls(S, X, kp, key, purse) { if (!KD().MEMORIES || !new4(S) || fare4(S)) return null; const m = mood0(S, key), day = dayHere(S), c = { X, kp, key, m, purse, day, site: site4(S), old: k => m.f && m.f[k] != null && m.f[k] < today(S) };
+    for (const id in KD().MEMORIES) { const t = MEM(id); if ((t.map && !S.map) || (t.bad && day && day.pardon) || !CALLS[id] || !CALLS[id](S, c, t)) continue; return { d: today(S), id, say: mix32(S.map ? S.map.run : S.g.seed, hash(id + key) + today(S)) % t.said.length }; } return null; }
+  const memOf = (S, X, kp) => { if (!kp || !new4(S)) return null; const key = keyOf(X, kp), m = mood0(S, key).mem; if (m && m.d === today(S)) return !m.id ? null : m.used || !(({ 'p4-lost': seen4(S).lost, 'p4-helped': seen4(S).helped })[m.id] || {})[site4(S)] ? m : Object.assign({}, m, { used: true }); return S.map ? null : recalls(S, X, kp, key); };
+  const open4 = (S, X, kp) => { const m = memOf(S, X, kp); return m && !m.used ? m.id : null; };   // the memory that still waits for your first purchase
+  // for the sheet: the flag beside the temper, its rule, and what the keeper says in place of the usual line. used: it has done what it does, and the flag stays until you leave
+  function memoryNow(S, kp) { const X = S && S.modal; if (!kp || !X || !X.offers) return null; const m = memOf(S, X, kp); if (!m) return null; const t = MEM(m.id); return { id: m.id, name: t.name, text: t.text, say: t.said[m.say], used: !!m.used, bad: !!t.bad }; }
+
+  // ---- the tempers ----
+  const PCT4 = {
+    'p4-patient': (S, t, c) => { const n = c.m.wait || 0; return [Math.max(-t.most, t.more - t.step * n), n ? `you left ${n} ${n === 1 ? 'time' : 'times'} with nothing` : '']; },
+    'p4-single': (S, t, c) => [c.o && dearest(S, c.X, c.kp) === c.o ? -t.less : 0], 'p4-merciful': (S, t) => [low4(S) ? -t.less : 0],
+    'p4-ambitious': (S, t, c) => [c.m.amb === today(S) ? -t.less : 0], 'p4-obliging': (S, t) => [-t.less], 'p4-thorough': (S, t, c) => [c.o && c.o.x2 ? t.more : 0], 'p4-sharp': (S, t) => [-t.less] };
+  const SAID4 = {
+    'p4-patient': (S, t, c) => { const [n, why] = PCT4['p4-patient'](S, t, c); return [n, `Now ${n ? `${Math.abs(n)}% ${n < 0 ? 'less' : 'more'}` : 'the usual price'}${why ? ': ' + why : ''}.`]; },
+    'p4-curious': S => S.me.deck.some(c => fits(S, c, { why: 'p4-lend', tier: 2 })) ? null : [0, 'You have no Rare card to show.'],
+    'p4-merciful': S => low4(S) ? [-1, 'You are hurt enough.'] : [1, `Your **Health** is ${S.me.body} of ${S.me.max}.`], 'p4-ambitious': (S, t, c) => c.m.amb === today(S) ? [-t.less, `Now ${t.less}% less.`] : null,
+    'p4-obliging': S => { const d = seen4(S).due; return d && d.n ? [0, `You owe ${d.n} **coin** in the next town.`] : null; }, 'p4-vain': S => [0, `Your **Renown** is ${api.renown ? api.renown(S) : 0}.`], 'p4-sharp': S => [0, `Your **Nerve** is ${S.me.nerve}.`] };
+  const temper4 = (S, X, kp) => T3.temperOf(S, X, kp), ctx4 = (S, X, o, kp) => { const key = keyOf(X, kp); return { X, o, kp, key, m: mood0(S, key) }; };
+  function limit4(S, X, o, kp) { if (!kp || o.p4 || cures(o) || fare4(S)) return null; const id = temper4(S, X, kp), m = mood0(S, keyOf(X, kp)), t = U4(id), day = dayHere(S);
+    if (id === 'p4-single' && dearest(S, X, kp) !== o) return 'Sells only the dearest thing.'; if (id === 'p4-merciful' && !low4(S)) return 'Not while your Health is above half.';
+    if (id === 'p4-ambitious' && m.amb !== today(S)) { const top = dearest(S, X, kp, true); if (top && top !== o) return 'Sells the dearest thing first.'; }
+    if (id === 'p4-sharp' && S.me.nerve < t.nerve) return `Costs ${t.nerve} Nerve as well.`; if (open4(S, X, kp) === 'p4-nothing' && o.own) return 'Buy something else first.';
+    if (day && day.most) { const b = seen4(S).bell; if (b && b.at === S.map.at && b.d === today(S) && b.n >= day.most) return `You have bought ${day.most} things here today.`; }
+    if (day && day.ownOnly && day.ownOnly.includes(sortAt(X)) && !o.own) return 'Not today. The shutters are down.'; return null; }
+  // the second way to pay. `off`: what stands in the way beside coin
+  function way4(S, X, raw, o, kp, off) { const p = o.price, id = temper4(S, X, kp), t = U4(id), coin = S.me.coin; if (!kp || raw.staple || raw.pay || raw.p4 || !(p > 0) || fare4(S)) return null;
+    const half = Math.ceil(p / 2), and = n => n ? ` + ${n} coin` : '', poor = n => n > coin ? `Costs ${n} coin as well.` : null, pays = n => n ? [`You pay ${n} **coin**`] : [], rar = n => (api.RARITY || [])[n] || 'Rare';
+    if (id === 'p4-single' && dearest(S, X, kp) === raw) return { k: 'card', tier: t.tier, rest: 0, name: `or ${article(rar(t.tier))} card`, tip: [`You give 1 ${rar(t.tier)} card of your choice or better`], off: off || (S.me.deck.some(c => fits(S, c, { why: 'leave', tier: t.tier })) ? null : `You have no ${rar(t.tier)} card to give.`) };
+    if (id === 'p4-carefree') return p <= coin || coin * 100 < p * t.part || !coin ? null : { k: 'purse', rest: coin, name: `or all your coin: ${coin}`, tip: [`You pay ${coin} **coin** in place of ${p}`], off };
+    if (id === 'p4-vain') { const rest = Math.max(0, p - t.upTo), r = api.renown ? api.renown(S) : 0; return { k: 'renown', rest, name: 'or 1 Renown' + and(rest), tip: ['Your **Renown** [-1]'].concat(pays(rest)), off: off || (r < 1 ? 'You have no Renown.' : null) || poor(rest) }; }
+    if (id === 'p4-unhurried') return { k: 'wait', rest: half, days: t.days, name: `or ${half} coin and ${t.days} days`, tip: [`You wait here: ${t.days} days pass`].concat(pays(half)), off: off || (half > coin ? `Costs ${half} coin.` : null) };
+    if (id === 'p4-evenhanded' && raw.ware) { const card = raw.ware === 'card', K = card ? Fight.CARDS[raw.id] : D.gear[raw.id], tier = (K && K.tier) || 0, any = card ? S.me.deck.some(c => fits(S, c, { why: 'leave', tier })) : swaps(S, tier).length, what = `${rar(tier)} ${card ? 'card' : 'piece'}`;
+      return { k: card ? 'card' : 'gear', tier, rest: half, name: `or ${article(what)}${and(half)}`, tip: [card ? `You give 1 ${rar(tier)} card of your choice or better` : `You give 1 ${rar(tier)} piece of gear or better`].concat(pays(half)), off: off || (any ? null : `You have no ${what} to give.`) || poor(half) }; }
+    if (memOf(S, X, kp) && memOf(S, X, kp).id === 'p4-spoils') { const rest = Math.max(0, p - MEM('p4-spoils').upTo); return { k: 'trophy', rest, name: 'or a trophy' + and(rest), tip: ['You give 1 **trophy** of your choice'].concat(pays(rest)), off: off || (S.me.deck.some(isTrophy) ? null : 'You have no trophy in your deck.') || poor(rest) }; }
+    return null; }
+  const swaps = (S, tier) => Object.values(S.me.gear).filter(id => D.gear[id] && !D.gear[id].cursed && (D.gear[id].tier || 0) >= tier);
+  let asked4 = false;   // the price of a thing that would be free, asked once without asking whether it is free
+  const freed = (S, X, o, kp) => { if (!kp || asked4 || !plainly(o) || open4(S, X, kp) !== 'p4-helped') return false; asked4 = true; try { return priceOf(S, X, o).price <= MEM('p4-helped').upTo; } finally { asked4 = false; } };
+  if (T3) TK = Object.assign({}, T3, {
+    pctOf(S, X, o, kp) { const id = temper4(S, X, kp); if (o && o.p4) return 0; if (PCT4[id]) { const n = PCT4[id](S, U4(id), ctx4(S, X, o, kp))[0]; return n > 0 && noDearer(S, o) ? 0 : n; } return T3.pctOf(S, X, o, kp) + (o && o.x2 ? U4('p4-thorough').more : 0); },   // x2: work done twice stays dearer on a day that changes the temper
+    now(S, kp) { const a = T3.now(S, kp), X = S && S.modal; if (a || !kp || !X || !X.offers || !SAID4[kp.temper] || fare4(S) || temper4(S, X, kp) !== kp.temper) return a; const r = SAID4[kp.temper](S, U4(kp.temper), ctx4(S, X, null, kp)); return r ? { pct: r[0], text: r[1] } : null; },
+    shifts(S, X, o, kp) { const l = T3.shifts(S, X, o, kp); if (!kp || o.staple) return l; const id = open4(S, X, kp), t = id && MEM(id), day = dayHere(S);
+      if (t && (id !== 'p4-poor' || S.me.coin < t.below) && (t.less || (t.more && !noDearer(S, o)))) l.push({ pct: t.more || -t.less, name: t.name }); if (day && day.own && o.own) l.push({ pct: day.own, name: day.name }); return l; },
+    gift: (S, X, o, kp) => T3.gift(S, X, o, kp) || freed(S, X, o, kp),
+    limit: (S, X, o, kp) => o.p4 ? null : T3.limit(S, X, o, kp) || limit4(S, X, o, kp),
+    way(S, X, raw, o, kp, off) { const w = T3.way(S, X, raw, o, kp, off) || way4(S, X, raw, o, kp, off); if (w && !w.off) w.off = TK.limit(S, X, raw, kp); return w; },
+    take(S, j) { const X = S && S.modal; if (!X || X.kind !== 'shop' || S.over) return false; const o = offersOf(S)[j], w = o && o.way, raw = X.offers[j]; if (!w || w.off) return false; const kp = seller(X, raw), key = keyOf(X, kp), late = [['law', 'kpaid', j]];
+      const fact = k => { const m = mood4(S, key); (m.f = m.f || {})[k] = today(S); };
+      if (w.k === 'trophy') { payDeck(S, X, { k: 'trophy' }, o, 'Paid with a trophy', (w.rest ? [['coin', -w.rest]] : []).concat(fxOf(o), raw.risk || [], late, [['law', 'p4loot', key]])); return true; } if (w.k === 'toss') { if (!T3.take(S, j)) return false; if (new4(S) && (S.note || []).some(x => x.good && /win the toss/.test(x.say || ''))) fact('hag'); return true; }
+      if (w.k === 'card') { payDeck(S, X, { k: 'card', tier: w.tier }, o, 'Paid with a card', (w.rest ? [['coin', -w.rest]] : []).concat(fxOf(o), raw.risk || [], late)); return true; }
+      if (w.k === 'gear') { S.modal = { kind: 'event', title: 'Paid with gear', text: 'Choose 1 piece of your gear to give.', options: swaps(S, w.tier).map(id => ({ label: D.gear[id].name, fx: [['law', 'p4geared', { id, j, rest: w.rest }]] })).concat([{ label: 'Keep it all', fx: [] }]) }; S.queue.unshift(X); return true; }
+      if (!['purse', 'renown', 'wait'].includes(w.k)) return T3.take(S, j);
+      X.free = j; let ok; try { ok = api.buy(S, j); } finally { delete X.free; } if (!ok) return false; const say = [], k = keep(S); if (key && k.paid[key] == null) k.paid[key] = today(S);
+      if (w.rest) E.apply(S, [['coin', -w.rest]], say); if (w.k === 'renown' && api.fame) api.fame(S, -1, 'a favour called in at a counter', say); if (w.k === 'wait' && E.pass) { E.pass(S, w.days, say); say.push({ say: `${w.days} days have passed.` }); }
+      S.note = say.concat(S.note || []); return true; },
+    enter(S, key, X) { if (!S.map || !new4(S)) return T3.enter(S, key, X); const kp = X.keeper, day = dayHere(S), was = mood0(S, key), first = was.s !== today(S);
+      if (day && day.mood && U4(day.mood).name) Object.assign(kp, { temper: day.mood, temperName: U4(day.mood).name, temperText: U4(day.mood).text });   // every keeper is of this temper today
+      if (first && was.s != null) mood4(S, key).wait = was.b === was.s ? 0 : (was.wait || 0) + 1;
+      T3.enter(S, key, X); wants(S, X, kp); const m = mood4(S, key), purse = m.purse; if (first) m.purse = S.me.coin; if (first || !(m.mem && m.mem.id)) m.mem = recalls(S, X, kp, key, first ? purse : 0) || { d: today(S), id: null }; },
+    // what follows a purchase: a memory is spent, a new one is made, and the temper has its due
+    bought(S, X, raw, kp, out) { if (raw.p4) return; if (!kp || S.over || !new4(S)) return T3.bought(S, X, raw, kp, out); const key = keyOf(X, kp), id = temper4(S, X, kp), best = id === 'p4-ambitious' && !cures(raw), mem = open4(S, X, kp), free = freed(S, X, raw, kp), d = today(S), pay = paidNow; paidNow = null;
+      T3.bought(S, X, raw, kp, out); const o = out || S.note || (S.note = []); if (raw.staple) return; const m = mood4(S, key), q = p4(S), t = mem && MEM(mem), f = m.f || (m.f = {});
+      const spend = () => { m.mem = Object.assign({}, m.mem && m.mem.d === d && m.mem.id ? m.mem : recallsAs(S, X, kp, key, mem), { used: true }); };
+      if (mem === 'p4-helped' ? free : t && !['p4-poor', 'p4-spoils'].includes(mem)) { spend(); if (mem === 'p4-lost') (q.lost = q.lost || {})[site4(S)] = 1; if (mem === 'p4-helped') (q.helped = q.helped || {})[site4(S)] = 1; if (mem === 'p4-bargain') delete f.hag; if (mem === 'p4-paid') delete f.dear; if (mem === 'p4-lord') { m.lord = 1; E.apply(S, [['reveal', { n: t.sites, within: t.within }]], o); } if (mem === 'p4-nothing') m.wait = 0; }
+      if (raw.pay && ['trophy', 'gear', 'load'].includes(raw.pay.k)) f.loot = d;
+      if (pay && pay.base > 0) { const own = pay.own;   // what the temper alone took off: a memory or an old acquaintance is no haggling, and a mercy is none either
+        if (!['p4-obliging', 'p4-merciful', 'p4-ambitious'].includes(id) && pay.price > 0 && pay.base >= 8 && (own <= -MEM('p4-bargain').by || (id === 'haggler' && own < 0))) { f.hag = d; delete f.dear; } else if (!(t && t.bad) && (pay.price >= MEM('p4-paid').from || pay.price * 100 >= pay.base * (100 + MEM('p4-paid').by))) { f.dear = d; delete f.hag; } }
+      m.wait = 0; if (best) m.amb = d; if (id === 'p4-obliging' && pay && pay.price > 0) { const u = q.due && q.due.n ? q.due : (q.due = { n: 0, by: kp.name.split(' the ')[0], site: site4(S) }); u.n += pay.price; u.site = site4(S); }
+      if (id === 'p4-sharp' && !cures(raw)) E.apply(S, [['nerve', -U4(id).nerve]], o);
+      const day = dayHere(S); if (day && day.most && !cures(raw)) { const b = q.bell && q.bell.at === S.map.at && q.bell.d === d ? q.bell : (q.bell = { at: S.map.at, d, n: 0 }); b.n++; } },
+    live(S, o) { const a = T3.live(S, o); if (a) return a; const X = S.modal, kp = X && X.kind === 'shop' && X.offers ? seller(X, o) : null, id = kp ? temper4(S, X, kp) : null, L = k => (o.fx || []).find(e => e[0] === 'law' && e[1] === k);
+      if (L('p4half')) return `Now [+${Math.floor((S.me.max - S.me.body) / 2)}]`; if (L('p4table')) { const p = L('p4table')[2]; return `Now [+${p.base + p.each * S.me.followers.length}]`; } if (L('p4lords')) return `Now [+${Math.min(L('p4lords')[2].most, S.stats.bosses || 0)}]`;
+      return id === 'p4-sharp' && !o.p4 && !cures(o) ? '**Nerve** [-1] as well' : null; },
+    idle(S, o) { const a = T3.idle(S, o); if (a) return a; for (const e of o.fx || []) { if (e[0] !== 'law') continue; const any = w => S.me.deck.some(c => fits(S, c, w)), x = e[2] || {};
+        if (e[1] === 'p4lend' && !any({ why: 'p4-lend', tier: x.tier, up: x.up })) return x.up ? 'You have no card that can be left here.' : 'You have no Rare card to leave here.'; if (e[1] === 'p4again' && !any({ why: 'p4-again' })) return 'You have no card that can be learned again.'; if (e[1] === 'p4first' && !any({ why: 'p4-first' })) return 'Every card of yours is in your first hand already.';
+        if (e[1] === 'p4page' && !any({ why: 'p4-page' })) return 'You have no upgraded card.'; if (e[1] === 'p4half' && S.me.body >= S.me.max) return 'You are not hurt.'; if (e[1] === 'p4swap' && !swappable(S).length) return 'You have no gear he would take.'; if (e[1] === 'p4trade' && !leavers(S).length) return 'You have no follower who can leave you.'; } return null; },
+    payOf(S, pay) { if (pay.k === 'p4coin') return { k: 'coin', text: `${pay.n} coin`, off: S.me.coin >= pay.n ? null : `Costs ${pay.n} coin.` }; if (pay.k === 'p4rare') return { k: 'gear', text: '1 Rare piece of gear', off: rareGear(S).length ? null : 'You have no Rare piece of gear.' }; return T3.payOf(S, pay); },
+    pickCard(S, i) { const a = T3.pickCard(S, i); if (a != null) return a; const X = S.modal; if (!X || X.kind !== 'deck' || !/^p4-/.test(X.why || '') || i == null) return null; const c = S.me.deck[i]; if (!c || !fits(S, c, X)) return false; const K = Fight.def(c), out = [], away = () => { S.me.deck.splice(i, 1); out.push({ k: 'lost', id: c.id, up: !!c.up }); };
+      if (X.why === 'p4-lend') { away(); keep(S).later.push({ n: X.lend.n, fx: [['law', 'p4back', { card: Object.assign({}, c), up: !!X.lend.up }]] }); if (X.lend.coin) E.apply(S, [['coin', X.lend.coin]], out); out.push({ say: `${K.name} comes back ${X.lend.up ? 'upgraded ' : ''}after ${X.lend.n === 1 ? 'your next won fight' : `${X.lend.n} won fights`}.` }); }
+      else if (X.why === 'p4-first') { c.first = true; out.push({ say: `${K.name} is in your hand at the start of every fight.`, good: true }); }
+      else if (X.why === 'p4-page') { delete c.up; out.push({ say: `${K.name} is no longer upgraded.` }); E.apply(S, [['coin', X.coin]], out); }
+      else { away(); const l = api.drawCards(S, { n: 3, tier: [K.tier || 0, K.tier || 0], type: K.type }).filter(x => x.id !== c.id && Fight.CARDS[x.id].up); if (l.length) ahead(S, { kind: 'cards', title: 'Learned again', cards: l.map(x => Object.assign({}, x, { up: true })) }); }
+      S.note = out; S.last = { sheet: 'deck', why: X.why, id: c.id }; S.picked = { id: c.id, up: !!c.up }; E.advance(S); return true; },
+    // a card that is always in your first hand is laid into it as the fight begins (fight.js, terms.startHand)
+    terms(S, n, t) { t = T3.terms(S, n, t); const l = S.me.deck.filter(c => c.first).map(c => c.id); if (l.length && t) t.startHand = (t.startHand || []).concat(l); return t; } });
+  // what follows a choice comes before the sheet of the shop, which waits in the queue
+  const ahead = (S, m) => { const n = S.queue.length; E.push(S, m); if (S.queue.length > n) S.queue.unshift(S.queue.pop()); };
+  const recallsAs = (S, X, kp, key, id) => { const m = recalls(S, X, kp, key); return m && m.id === id ? m : { d: today(S), id, say: 0 }; };
+  { const fits1 = fits, own = c => { const K = Fight.def(c); return K.type !== 'burden' && !c.bound && !c.errand; };   // which cards such a choice allows
+    fits = function (S, c, X) { const w = X.why; if (!/^p4-/.test(w || '')) return fits1(S, c, X); const K = Fight.def(c), few = S.me.deck.filter(own).length <= 5;
+      if (w === 'p4-lend') return own(c) && !few && (X.tier == null || (K.tier || 0) >= X.tier) && (!X.up || api.upgradable(c)); if (w === 'p4-again') return own(c) && !isTrophy(c) && (K.tier || 0) <= 3 && ['attack', 'guard', 'trick'].includes(K.type);
+      return w === 'p4-first' ? K.type !== 'burden' && K.cost != null && !c.first : w === 'p4-page' ? !!c.up && !c.wears : false; }; }
+  // what was paid for the thing just bought: the two memories of a price are made of it
+  let paidNow = null; { const buy1 = buy; buy = function (S, j) { const X = S && S.modal, raw = X && X.kind === 'shop' && X.offers && X.offers[j]; paidNow = null; if (raw && open(S) && seller(X, raw) && plainly(raw) && X.free == null) { const o = offersOf(S)[j]; paidNow = { price: o.price, base: priceOf(S, X, raw).base, own: TK ? TK.pctOf(S, X, raw, seller(X, raw)) || 0 : 0 }; } try { return buy1(S, j); } finally { paidNow = null; } }; }
+
+  // ---- what the menu of such a keeper has beside the usual: something to show, and work done twice. And who can be hired there now and then ----
+  const twice = o => { const t = o.text.replace(/\b1 (random )?((\*\*\w+\*\* |\*\*Guard )?)card/, (all, r, w) => `[2] ${r || ''}${w}card`).replace(/card(\*\*)?( of your choice| from your deck|$)/m, (all, b, z) => `cards${b || ''}${z}`); return Object.assign({}, o, { x2: true, text: t, fx: o.fx.map(e => (e[0] === 'upgrade' || e[0] === 'remove') && (e[1] || {}).n === 1 ? [e[0], Object.assign({}, e[1], { n: 2 })] : e) }); };
+  const shape = (l, temper) => { if (temper === 'p4-thorough') return l.map(o => plainly(o) && T3.workOne(o) ? twice(o) : o); if (temper !== 'p4-curious') return l; const t = U4(temper);
+    return l.concat([{ label: 'A card of yours, to look at', text: `1 Rare card of yours or better leaves your deck until you win a fight\n**Coin** [+${t.pays}]`, price: 0, once: true, p4: 'show', fx: [['law', 'p4lend', { n: 1, tier: t.tier, coin: t.pays, title: 'Choose 1 Rare card or better. It comes back after your next won fight' }]], gives: [{ k: 'law', id: 'p4lend', text: 'It comes back after your next won fight.', sym: 'coin', tag: `Coin ${t.pays}` }] }]); };
+  { const deal1 = dealMenu; dealMenu = function (S, site, sid) { const l = deal1(S, site, sid); if (!new4(S)) return l; const p = siteKeepers(S, site).picks[sid], r = dice(mix32(mix32(S.map.run, site), hash(sid) + 4409)); let out = shape(l, p.temper);
+      for (const [sort, o, some] of KD().HIRES4 || []) { const hit = r() * some < 1, who = o.fx[0][1]; if (!hit || sort !== p.sort || S.me.followers.includes(who) || out.some(hires)) continue; if (out.length >= MAX) { let i = out.length - 1; while (i >= 0 && (out[i].own || out[i].staple || out[i].p4 || plainOf(out[i]))) i--; if (i < 0) break; out = out.slice(0, i).concat(out.slice(i + 1)); } out.push(Object.assign({}, o)); break; }
+      return out; };
+    const road1 = roadMenu; roadMenu = function (S, p, o) { return shape(road1(S, p, o), p.temper); }; }
+  // somebody with you who wants to be paid, or to have a piece of yours: it stands on the menu where it can be done
+  function wants(S, X, kp) { const l = X.offers; for (let i = l.length - 1; i >= 0; i--) if (l[i].p4 === 'wish') l.splice(i, 1); for (const f of S.me.followers) { const G = D.followers[f], w = G && G.wish; if (!w || ((S.me.co || {})[f] || {}).wish) continue; const one = { price: 0, once: true, p4: 'wish', gives: [{ k: 'law', id: 'p4wish', text: G.text.split('\n').pop(), sym: 'companion', tag: 'A wish' }] };
+      if (w.pay && kp.sort === 'rest') l.push(Object.assign({ label: `What ${G.name.replace(/^The /, 'the ')} is owed`, text: 'His card is upgraded\nThe damage of each of your **attacks** [+1] while he is with you', pay: { k: 'p4coin', n: w.pay }, need: { coin: w.pay }, fx: [['coin', -w.pay], ['law', 'p4wish', f]] }, one));
+      if (w.gear && (kp.sort === 'smith' || kp.sort === 'trader')) l.push(Object.assign({ label: `A piece of yours for ${G.name.replace(/^The /, 'the ')}`, text: 'His card is upgraded\n**Guard** at the start of every round [+3] while he is with you', pay: { k: 'p4rare' }, fx: [['law', 'p4give', f]] }, one)); } }
+
+  // ---- strangers: more than one thing can be done with them, and some come again ----
+  function mayMeet(S, d) { return (d.since || 0) <= markOf(S) && !d.back && !(d.slain && !(S.stats.slain > 0)) && !(d.also && (seen4(S).met || {})[d.id]); }
+  function comesAgain(S, site) { const met = seen4(S).met; if (!met || !new4(S)) return null; const r = dice(mix32(mix32(S.map.run, site), S.map.day * 7 + 6)), l = SD().STRANGERS.filter(d => { const b = d.back, m = b && met[b.of]; return m && !met[d.id] && m.at !== site && S.map.day - m.d >= 4 && (b.opt == null || b.opt === m.opt); }); return l.length && r() < .4 ? l[Math.floor(r() * l.length)].id : null; }
+  { const offer1 = townOffer, do1 = townDo, at = (i, f) => { const was = optNow; optNow = i; try { return f(); } finally { optNow = was; } };
+    // what can be done with a stranger: one of these, and the others are closed then. opt: the one that was chosen
+    api.townOffers = (S, what, X) => { X = X || (S && S.modal); if (!X || X.kind !== 'town' || !on(S)) return []; const t = townThing(S, X, what); if (!t) return []; const n = what === 'stranger' ? 1 + (t.def.also || []).length : 1; return Array.from({ length: n }, (_, i) => at(i, () => offer1(S, what, X))).map((o, i) => !o || !t.st.taken || n < 2 ? o : Object.assign(o, (t.st.opt || 0) === i ? {} : { taken: false, off: 'You chose otherwise.' })); };
+    townDo = function (S, key) { const [what, n] = String(key).split(':'), i = +n || 0, X = S && S.modal, t = X && X.kind === 'town' && on(S) ? townThing(S, X, what) : null; if (!t || i > (t.def.also || []).length) return false; const st = t.st, id = st.id, site = X.site; if (!at(i, () => do1(S, what))) return false;
+      if (what === 'stranger' && t.def.also) { st.opt = i; const q = p4(S); (q.met = q.met || {})[id] = { d: S.map.day, opt: i, at: site }; } return true; }; }
+  // coming into a town: half a price still owed is paid, and a wish may come true (run.js). What was done stands on the sheet of the town in one line each (X.told4)
+  { const dress1 = dressTown; dressTown = function (S, X) { dress1(S, X); const u = seen4(S).due, say = []; if (u && u.n && u.site !== X.site) { const paid = S.me.coin >= u.n; E.apply(S, paid ? [['coin', -u.n]] : [['burden', 'debt', 1]], []); say.push(paid ? `You pay the ${coins(u.n)} you still owed to ${u.by}.` : `You cannot pay the ${coins(u.n)} you still owe to ${u.by}. A Debt is added to your deck.`); p4(S).due = null; }
+      if (api.wishTown) say.push(...api.wishTown(S, X)); if (say.length) X.told4 = say; }; }
+
+  // ---- what the new offers do ----
+  const swappable = S => Object.entries(S.me.gear).filter(([s, id]) => D.gear[id] && !D.gear[id].cursed && !D.gear[id].unique && (D.gear[id].tier || 0) <= 3 && api.SLOTS[D.gear[id].slot]).map(x => x[1]), leavers = S => S.me.followers.filter(f => !(D.followers[f] || {}).stays), asks = (S, title, text, options) => ahead(S, { kind: 'event', title, text, options });
+  Object.assign(E.DEEDS, {
+    p4lend(S, out, a) { E.push(S, { kind: 'deck', why: 'p4-lend', n: 1, tier: a.tier, up: a.up, lend: { n: a.n, up: a.up, coin: a.coin }, title: a.title, must: false }); },
+    p4back(S, out, a) { const c = Object.assign({}, a.card); if (a.up && Fight.CARDS[c.id] && Fight.CARDS[c.id].up) c.up = true; S.me.deck.push(c); out.push({ k: 'card', id: c.id, up: !!c.up }); },
+    p4turn(S, out, a) { if (S.me.deck.some(c => c.id === a.from)) E.apply(S, [['mend', a.from, 1], ['card', a.to]], out); },
+    p4loot(S, out, key) { if (!new4(S)) return; const m = mood4(S, key); (m.f = m.f || {}).loot = today(S); },
+    p4half(S, out) { E.apply(S, [['heal', Math.floor((S.me.max - S.me.body) / 2)]], out); },
+    p4table(S, out, a) { E.apply(S, [['heal', a.base + a.each * S.me.followers.length]], out); },
+    p4lords(S, out, a) { E.apply(S, [['max', Math.min(a.most, S.stats.bosses || 0)]], out); },
+    p4wait(S, out, n) { if (S.map && E.pass) { E.pass(S, n, out); out.push({ say: `${n} days have passed.` }); } },
+    p4mend(S, out, what) { const has = id => S.me.deck.some(c => c.id === id), id = what === 'fault' ? (has('guilt') ? 'guilt' : 'shame') : what; if (has(id)) E.apply(S, [['mend', id, 1]], out); },
+    p4bet(S, out) { out.push({ say: 'She writes your name down, and the sum beside it.' }); },
+    p4again(S, out, a) { E.push(S, { kind: 'deck', why: 'p4-again', n: 1, title: a.title, must: false }); }, p4first(S, out, a) { E.push(S, { kind: 'deck', why: 'p4-first', n: 1, title: a.title, must: false }); },
+    p4page(S, out, a) { E.push(S, { kind: 'deck', why: 'p4-page', n: 1, coin: a.coin, title: a.title, must: false }); },
+    p4swap(S, out) { asks(S, 'Yours for one of his', 'Choose 1 piece of your gear. You lose it, and may take 1 of 3 others for the same slot.', swappable(S).map(id => ({ label: D.gear[id].name, hint: `${api.RARITY[D.gear[id].tier || 0]}, for the ${api.SLOTS[D.gear[id].slot]} slot`, fx: [['law', 'p4swapped', id]] }))); },
+    p4swapped(S, out, id) { const G = D.gear[id], t = G.tier || 0; if (!E.loseGear(S, id, out)) return; const l = api.drawGear(S, { n: 4, tier: [t, Math.min(3, t + 1)], slot: G.slot }).filter(x => x !== id).slice(0, 3); if (l.length) ahead(S, { kind: 'gear', title: 'Yours for one of his', ids: l }); },
+    p4trade(S, out, a) { asks(S, 'One out of the book', `Choose 1 follower. They stay here, and you may take on 1 of ${a.n} others.`, leavers(S).map(f => ({ label: D.followers[f].name, fx: [['law', 'p4traded', { id: f, n: a.n }]] }))); },
+    p4traded(S, out, a) { const pool = Object.values(D.followers).filter(G => (G.tier || 0) <= 1 && G.id !== a.id && !G.of && !G.ordeal && !G.stays && !G.loan && !(G.wish && !new4(S)) && !(G.wish && !S.map) && !S.me.followers.includes(G.id) && !(api.workNo && api.workNo(S, G.id))), l = []; E.apply(S, [['unfollow', a.id]], out);
+      while (l.length < a.n && pool.length) l.push(pool.splice(Math.floor(Fight.rand(S) * pool.length), 1)[0]); if (l.length) asks(S, 'One out of the book', 'Choose who goes with you.', l.map(G => ({ label: G.name, hint: G.text, fx: [['follower', G.id]] })).concat([{ label: 'Nobody', fx: [] }])); },
+    p4geared(S, out, a) { const X = S.queue.find(m => m && m.kind === 'shop'), raw = X && X.offers[a.j]; if (!raw || !E.loseGear(S, a.id, out)) return; mood4(S, keyOf(X, seller(X, raw))).f = Object.assign(mood0(S, keyOf(X, seller(X, raw))).f || {}, { loot: today(S) }); E.apply(S, [['coin', -a.rest]].concat(fxOf(raw), raw.risk || [], [['law', 'kpaid', a.j]]), out); },
+    p4wish(S, out, f) { if (api.wishDone) api.wishDone(S, f, out); },
+    p4give(S, out, f) { const w = rareGear(S); if (w.length) asks(S, 'Something of yours', `Choose 1 piece of your gear for ${D.followers[f].name.replace(/^The /, 'the ')}. You do not get it back.`, w.map(id => ({ label: D.gear[id].name, hint: D.gear[id].text, fx: [['law', 'p4given', { id, f }]] }))); },
+    p4given(S, out, a) { if (E.loseGear(S, a.id, out) && api.wishDone) api.wishDone(S, a.f, out); } });
+  for (const k of ['p4lend', 'p4back', 'p4turn', 'p4half', 'p4table', 'p4lords', 'p4mend', 'p4again', 'p4first', 'p4page', 'p4swap', 'p4swapped', 'p4trade', 'p4traded', 'p4geared', 'p4loot', 'p4wish', 'p4give', 'p4given']) E.DEEDS[k].road = true;
+  Object.assign(api, { memoryNow, NEW4 });
+  // where somebody joined you: the people of that place ask after them later
+  api.joined4 = (S, f) => { const s = S.map && new4(S) && world(S) ? world(S).sites[S.map.at] : null; if (!s) return; const q = p4(S), l = q.from || (q.from = {}); if (s.kind === 'town' || s.kind === 'service') l[f] = S.map.at; else delete l[f]; };
+  // ==== EXPANSION 4D end ====
   api.strangerNamed = (S, id) => { const d = strangerDef(id); return d ? strangerName(S, d) : null; };   // THE LEDGER (added line): the name of a stranger met before (ledger.js)
   return { push, shopSheet, offersOf, buy, next, fits, pickCard, fightOver, sight,
     api: { keepHook: null, NEWS_DAYS, keeperAt, menuOf, staples, weekOf, newsOf, townOffer, townDo, townSet, plainOf, landState, roadDeal, roadKeeper, roadMenu, roadOffers, personOf },
