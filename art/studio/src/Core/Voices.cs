@@ -605,7 +605,49 @@ public sealed partial class Voices : IAsyncDisposable
             SaveTakes(id);
             Have h = HaveOf(id);
             int with = before == null || before == ReferenceOf(s)!.Mark ? 0 : s.Lines.Count(l => h.Kept.ContainsKey(l.Mark) || h.Takes.GetValueOrDefault(l.Mark)?.Values.Any(t => t.Clip == before) == true);
-            return new Said(true, $"This is the voice of “{s.Name}” now." + (with > 0 ? $" {Lines(with)} made with the earlier voice {(with == 1 ? "counts" : "count")} as missing." : ""));
+            return new Said(true, $"Clip {n} is the default voice of “{s.Name}” now." + (with > 0 ? $" {Lines(with)} made with the earlier voice {(with == 1 ? "counts" : "count")} as missing." : ""));
+        }
+    }
+
+    /// <summary>
+    /// A clip the designer does not like is deleted, or, with others, every clip but the default voice. A default voice the designer set stays; one the
+    /// program picked may go, and then the next best by measure is picked.
+    /// </summary>
+    public Said Drop(string id, int n, bool others)
+    {
+        lock (gate)
+        {
+            Refresh();
+            if (!byId.TryGetValue(id, out Speaker? s)) return new Said(false, "This speaker is not in the list.");
+            Have h = HaveOf(id);
+            Reference? r = ReferenceOf(s);
+            bool Default(Take c) => r != null && c.Record.Str("clip") == r.Mark;
+            if (others && r is not { ByYou: true }) return new Said(false, "Set a default voice first.");
+            List<Take> go = h.Clips.Values.Where(c => others ? !Default(c) : c.N == n).ToList();
+            if (go.Count == 0) return new Said(false, others ? "There are no other clips." : "That clip is no longer there.");
+            if (!others && Default(go[0]) && r!.ByYou) return new Said(false, "This is the default voice. Set another clip as the default first.");
+            // the number decides how a clip sounds: it is not given out again, or the deleted clip would come back
+            h.Records["last"] = Math.Max((int)h.Records.Num("last", 0), h.Clips.Keys.Last());
+            int gone = 0;
+            foreach (Take c in go)
+            {
+                try
+                {
+                    foreach (string end in (string[])[".flac", ".opus"]) File.Delete(Path.Combine(TakesOf(id), $"voice-{c.N}{end}"));
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { continue; }
+                h.Clips.Remove(c.N);
+                h.Records.Remove($"voice-{c.N}");
+                gone++;
+            }
+            bool picked = r is { ByYou: false } && !h.Clips.Values.Any(Default);
+            if (picked) h.Records.Remove("chosen");
+            references.Remove(id);
+            SaveTakes(id);
+            if (picked) ChooseByMeasure(s);
+            if (gone < go.Count) return new Said(false, "A clip could not be deleted, because another program has it open. Try again in a moment.");
+            return new Said(true, (others ? gone == 1 ? "The other clip was deleted." : $"The {gone} other clips were deleted." : $"Clip {n} was deleted.")
+                + (!picked ? "" : ReferenceOf(s) is { } now ? $" The program picked clip {now.N} instead." : " There is no voice now: make four new clips."));
         }
     }
 

@@ -519,11 +519,11 @@ const HEROES = {
     wins: ['Stand easy. Strip what is useful.', 'Clean your blades. We march.'],
     dies: ['Hold the line without me.', 'A long service. It will do.'] },
   deserter: {
-    start: ['I ran from a war. I can run from you. After.', 'I know how this ends. I mostly leave first.'],
-    hurt: ['This is why I left.', 'Not again. Not here.'],
-    blow: ['They taught me that. Then I left.', 'Take it. I never wanted it.'],
-    wins: ['Nobody saw. Good.', 'Still alive. It is all I am good at.'],
-    dies: ['I should have kept running.', 'It caught up with me. Fair.'] },
+    start: ['I walked away from a war. You are in my way.', 'I know how this ends. I usually leave before it does.'],
+    hurt: ['This is why I left.', 'I have had worse from my own side.'],
+    blow: ['They taught me that. Then I left.', 'Nobody had to order me to do that.'],
+    wins: ['Nobody saw. Good.', 'Still alive. That was the whole idea.'],
+    dies: ['I should have kept walking.', 'It caught up with me. It took its time.'] },
   boundswalker: {
     start: ['You are standing on a boundary. I walked it this spring.', 'I know this ground. It has no place for you.'],
     hurt: ['Over the line, that. Well over.', 'I was beaten at every boundary stone as a boy. It teaches.'],

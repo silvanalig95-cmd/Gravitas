@@ -11,7 +11,7 @@ const FILTERS = [['all', 'All'], ['hear', 'To hear'], ['doubt', 'Doubtful'], ['l
 const SPEAKERS = [['all', 'All'], ['voice', 'Voice not heard yet'], ['hear', 'Lines to hear'], ['lacks', 'Something missing']];
 const PLAY = '<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13l11-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>';
 
-let S = null, V = null, at = 'trial', filter = 'all', who = '', editing = null, open = null, timer = 0;
+let S = null, V = null, at = 'trial', filter = 'all', who = '', editing = null, timer = 0;
 try { at = localStorage.getItem('gravitas-voices-at') || 'trial'; } catch { }
 const isGroup = a => GROUPS.some(g => g[0] === a), speaker = id => S.speakers.find(s => s.id === id), groupOf = a => isGroup(a) ? a : speaker(a)?.group;
 const face = p => `<span class="face">${p ? `<img src="${esc(p)}" alt="" loading="lazy">` : ''}</span>`;
@@ -99,7 +99,7 @@ function drawGroup() {
     <button class="btn small" data-act="make" data-what="voices" data-group="${at}" ${none.length ? '' : 'disabled'}>Make the missing voices${none.length ? ` (${none.length})` : ''}</button><button class="btn small" data-act="make" data-what="all" data-group="${at}" ${lacks ? '' : 'disabled'} title="${many(lacks, 'line', 'lines')}${about(sum(l, s => s.seconds))}">Make the missing lines${lacks ? ` (${num(lacks)})` : ''}</button></div>`);
   put($('#voice'), '');
   const rows = l.filter(s => passesS(s, f)).map(s => {
-    const v = s.clips ? ['', 'Clips of the voice wait to be made.'] : s.voice === 'you' ? ['', 'The voice is chosen.'] : s.voice === 'measure' ? ['warn', 'Chosen by measure, not heard yet.'] : s.voice === 'none' ? ['', 'No voice yet.'] : ['bad', 'No description of a voice yet.'];
+    const v = s.clips ? ['', 'Clips of the voice wait to be made.'] : s.voice === 'you' ? ['', 'Default voice set by you.'] : s.voice === 'measure' ? ['warn', 'Default voice picked by the program, not confirmed.'] : s.voice === 'none' ? ['', 'No voice yet.'] : ['bad', 'No description of a voice yet.'];
     return `<div class="spk" data-act="go" data-id="${s.id}" tabindex="0" role="button">${face(s.pic)}<span class="nm">${esc(s.name)}</span><span class="vs ${v[0]}">${s.error ? esc(s.error) : v[1]}</span><span class="ln">${s.kept} of ${s.lines} lines${s.waits ? `, ${s.waits} in the line` : ''}<span class="bar"><i class="f" style="width:${100 * s.kept / s.lines}%"></i><i class="w" style="width:${100 * s.hear / s.lines}%"></i></span></span><span class="stt ${s.hear ? 'hear' : ''}">${s.hear ? `${s.hear} to hear${s.doubt ? `, ${s.doubt} doubtful` : ''}` : ''}</span></div>`; });
   put($('#rows'), rows.join('') || '<div class="empty">Nobody here with this filter.</div>');
 }
@@ -123,20 +123,24 @@ function drawSpeaker() {
 
 function drawVoice() {
   if (editing === 'voice' && $('#vIn')) return;   // what is being typed stays
-  const r = V.ref, shown = open === V.id || editing === 'voice' || !r || !r.you || V.clipsWait, status = V.clipsWait ? ['', `${many(V.clipsWait, 'clip waits', 'clips wait')} to be made`] : !V.voice ? ['warn', 'There is no description yet'] : !r ? ['', 'No voice yet'] : r.you ? ['good', 'Chosen by you'] : ['warn', 'Chosen by measure: hear it, then use it or another'];
+  const r = V.ref, inUse = V.clips.find(c => c.use), rest = V.clips.filter(c => !c.use).sort((a, b) => a.n - b.n), sub = c => `<small class="${c.doubts.length ? 'warn' : ''}" title="${esc(c.before || '')}">${c.doubts.length ? esc(c.doubts[0]) : c.before != null ? 'made with an earlier description' : `${c.seconds.toFixed(1)} seconds`}</small>`;
+  const status = V.clipsWait ? ['', `${many(V.clipsWait, 'clip waits', 'clips wait')} to be made`] : !V.voice ? ['warn', 'There is no description yet'] : ['', ''];
   const words = editing === 'voice' ? `<div class="edit"><label>Who speaks, and how the voice sounds: sex, age, build, pitch, pace, accent, bearing. Never the name of a real person.<textarea id="vIn" maxlength="600" spellcheck="false">${esc(V.voice)}</textarea></label><label>What is said in the clips, about eight seconds<input id="pIn" maxlength="400" value="${esc(V.sample)}" spellcheck="false"></label>
       <div class="row">${V.voice0 != null ? '<button class="linkbtn small" data-act="wordsBack">Back to the first description</button>' : ''}<span class="grow"></span><button class="btn small" data-act="editNo">Cancel</button><button class="btn small" data-act="words">Save</button><button class="btn small main" data-act="wordsMake">Save and make four clips</button></div></div>`
     : `<p class="desc">${esc(V.voice || 'Write in words who speaks and how the voice sounds.')}</p><p class="smp">“${esc(V.sample)}”</p>`;
-  const clips = V.clips.map(c => `<div class="clip ${c.use ? 'pick' : ''}">${playBtn(clipUrl(V.id, c.n, c.t))}<span class="cn">Clip ${c.n}<small class="${c.doubts.length ? 'warn' : ''}" title="${esc(c.before || '')}">${c.doubts.length ? esc(c.doubts[0]) : c.before != null ? 'made with an earlier description' : `${c.seconds.toFixed(1)} seconds`}</small></span>${c.use && r?.you ? '<span class="stt">In use</span>' : `<button class="btn small ${c.use ? 'yes' : ''}" data-act="choose" data-n="${c.n}">Use this</button>`}</div>`).join('');
-  put($('#voice'), `<div class="voice">${face(V.pic)}<div><h3>The voice <span class="stt ${status[0]}">${status[1]}</span></h3>${words}${r?.differs && editing !== 'voice' ? '<p class="note">The chosen clip was made with an earlier description.</p>' : ''}${V.error ? `<p class="note">${esc(V.error)}</p>` : ''}
-    ${shown && clips ? `<div class="clips">${clips}</div>` : ''}<div class="now">${r ? playBtn(clipUrl(V.id, 0, r.t), 'Play the chosen clip') + '<span class="quiet">The clip every line is taken from</span>' : ''}<span class="links">${r?.you && V.clips.length ? `<button class="linkbtn small" data-act="more">${open === V.id ? 'Hide the other clips' : 'Other clips'}</button>` : ''}${editing === 'voice' ? '' : '<button class="linkbtn small" data-act="editVoice">Change the description</button>'}${V.voice ? `<button class="linkbtn small" data-act="clips" ${V.clipsWait ? 'disabled' : ''}>Make four new clips</button>` : ''}</span></div></div></div>`);
+  // the default voice stands alone and large; whatever else was made lies below it, each clip to be set as the default or deleted
+  const main = r ? `<div class="deft ${r.you ? 'set' : ''}">${playBtn(clipUrl(V.id, 0, r.t), 'Play the default voice')}<div><b>Default voice<i>${r.n ? `Clip ${r.n}` : ''}</i></b><span>${r.you ? 'Set by you. Every line of this speaker is made in this voice.' : 'Picked by the program, not confirmed by you. Every line is made in this voice.'}${r.differs ? ' It was made with an earlier description.' : ''}${!r.you && inUse?.doubts.length ? ` ${esc(inUse.doubts[0])}` : ''}</span></div>${r.you ? '<span class="stt good">Set</span>' : `<div class="ac"><button class="btn small main" data-act="choose" data-n="${r.n}">Confirm</button><button class="btn small no" data-act="drop" data-n="${r.n}">Delete</button></div>`}</div>`
+    : `<div class="deft none"><span></span><div><b>No default voice yet</b><span>${V.clipsWait ? 'Four clips are being made. Then you choose one of them.' : rest.length ? 'Set one of the clips below as the default.' : V.voice ? 'Make four clips, and choose one of them.' : 'Describe the voice first.'}</span></div></div>`;
+  const clips = rest.map(c => `<div class="clip">${playBtn(clipUrl(V.id, c.n, c.t))}<span class="cn">Clip ${c.n}${sub(c)}</span><button class="btn small" data-act="choose" data-n="${c.n}">Set as default</button><button class="btn small no" data-act="drop" data-n="${c.n}">Delete</button></div>`).join('');
+  put($('#voice'), `<div class="voice">${face(V.pic)}<div><h3>The voice <span class="stt ${status[0]}">${status[1]}</span></h3>${words}${V.error ? `<p class="note">${esc(V.error)}</p>` : ''}${main}
+    ${clips ? `<h4>${many(rest.length, 'other clip', 'other clips')}</h4><div class="clips">${clips}</div>` : ''}<div class="now"><span class="links">${editing === 'voice' ? '' : '<button class="linkbtn small" data-act="editVoice">Change the description</button>'}${V.voice ? `<button class="linkbtn small" data-act="clips" ${V.clipsWait ? 'disabled' : ''}>Make four new clips</button>` : ''}</span>${r?.you && rest.length > 1 ? `<button class="linkbtn small del" data-act="dropRest">Delete all ${rest.length} other clips</button>` : ''}</div></div></div>`);
 }
 
 function lineHtml(l, named) {
   const id = `data-id="${l.who}" data-m="${l.m}"`, busy = l.waits === 'now' ? '<span class="stt run">being made</span>' : l.waits ? '<span class="stt wait">waits</span>' : '', edit = editing === l.who + '/' + l.m;
   const again = busy ? '' : `<button class="linkbtn" data-act="again" ${id}>${l.made ? 'Make again' : 'Make it'}</button>`, one = l.state === 'hear' ? `${busy}<button class="btn small yes" data-act="keep" data-n="${l.n}" ${id}>Keep</button><button class="btn small no" data-act="no" data-n="${l.n}" ${id}>No</button>` : l.state === 'kept' ? busy || '<span class="stt">In the game</span>' : busy || `<span class="stt">${l.why === 'no' ? 'Not this one' : l.why === 'voice' ? 'Made with another voice' : l.seldom ? 'Missing, seldom heard' : 'Missing'}</span>`;
   return `${playBtn(lineUrl(l))}<div><div class="tx">${esc(l.text)}</div>${edit ? '' : `<div class="dr">${esc(l.dir)}</div>`}${l.before ? `<div class="bf">Made with the direction: ${esc(l.before)}</div>` : ''}${l.doubts && l.state === 'hear' ? `<div class="dt">${l.doubts.map(esc).join(' ')}</div>` : ''}${l.error ? `<div class="er">${esc(l.error)}</div>` : ''}</div>
-    <div class="oc">${named ? `<b>${esc(l.name)}</b>` : ''}${esc(l.occ)}</div>
+    <div class="oc">${named ? `<button class="linkbtn nm" data-act="go" data-id="${l.who}" title="Open the speaker: the voice and all lines">${esc(l.name)}</button>` : ''}${esc(l.occ)}</div>
     ${edit ? `<div class="edit"><label>How the line is spoken: the mood, then loudness or pace, then what lies beneath it<input id="dIn" maxlength="200" value="${esc(l.dir)}" spellcheck="false"></label><div class="row">${l.dir0 != null ? `<button class="linkbtn small" data-act="dirBack" ${id}>Back to: ${esc(l.dir0)}</button>` : ''}<span class="grow"></span><button class="btn small" data-act="editNo">Cancel</button><button class="btn small" data-act="dir" ${id}>Save</button><button class="btn small main" data-act="dirMake" ${id}>Save and make again</button></div></div>`
       : `<div class="ac"><div class="l1">${one}</div><div class="l2">${l.state === 'kept' ? `<button class="linkbtn" data-act="no" data-n="0" ${id}>Take out</button>` : ''}${again}<button class="linkbtn" data-act="edit" ${id}>Change the direction</button></div></div>`}`;
 }
@@ -183,19 +187,25 @@ async function answer(yes) {
   if (x.n + 1 < x.clips.length) { x.n++; audio.pause(); return hear(); }
   R.answers.set(keyOf(x), false); quiet('clips', { id: x.v.id }); toast(`Four new clips of “${x.v.name}” will be made.`); go(1);
 }
+// the clip that is heard is deleted, and the next one of the same voice is played; after the last, four new ones are made
+function dropThis() {
+  const x = R?.items[R.i]; if (!x?.v || !x.clips) return; const [c] = x.clips.splice(x.n, 1); audio.pause();
+  quiet('drop', { id: x.v.id, n: c.n }); if (x.clips.length) { if (x.n >= x.clips.length) x.n = 0; return hear(); }
+  R.answers.set(keyOf(x), false); quiet('clips', { id: x.v.id }); toast(`Four new clips of “${x.v.name}” will be made.`); go(1);
+}
 function paint() { const b = $('#lpause'); if (b) b.firstChild.textContent = audio.paused ? 'Play' : 'Pause'; }
 function drawListen() {
   const x = R.items[R.i], l = x.l, had = R.answers.get(keyOf(x)), key = (act, label, k, cls = '') => `<button class="btn ${cls}" data-act="${act}">${label}<kbd>${k}</kbd></button>`;
   const text = l ? l.text : V?.id === x.v.id ? V.sample : x.d?.sample || '', name = l ? l.name || R.name : x.v.name, pic = l ? l.pic || speaker(l.who)?.pic : x.v.pic;
   put($('#listen'), `<div class="lbox" role="dialog" aria-label="Listen through">${face(pic)}<div class="lb"><div class="top1"><h2>${esc(name)}</h2><span class="of">${R.i + 1} of ${R.items.length}</span><button class="linkbtn" data-act="endlisten">Close</button></div><div class="occ">${esc(l ? l.occ : `Clip ${x.n + 1} of ${x.clips.length} for this voice`)}</div>
     <div class="say2"><div class="big2 ${text.length > 90 ? 'long' : ''}">${esc(text)}</div><div class="dir2">${esc(l ? l.dir : x.d?.voice || '')}</div>${(l ? l.doubts : x.clips[x.n].doubts)?.length ? `<div class="dt">${(l ? l.doubts : x.clips[x.n].doubts).map(esc).join(' ')}</div>` : ''}</div>
-    <div class="bar"><i class="f" id="lbar" style="width:0"></i></div><div class="keys">${key('yes', l ? 'Keep' : 'Use this voice', 'K', 'yes' + (had === true ? ' chosen' : ''))}${key('nay', l ? 'No' : x.n + 1 < x.clips.length ? 'Next clip' : 'None of the four', 'N', 'no' + (had === false ? ' chosen' : ''))}</div>
-    <div class="keys2">${key('back', 'Back', '←')}<button class="btn" data-act="pause" id="lpause"><span>Pause</span><kbd>Space</kbd></button>${key('on', 'Forward', '→')}</div></div></div>`);
+    <div class="bar"><i class="f" id="lbar" style="width:0"></i></div><div class="keys">${key('yes', l ? 'Keep' : 'Set as default voice', 'K', 'yes' + (had === true ? ' chosen' : ''))}${key('nay', l ? 'No' : x.n + 1 < x.clips.length ? 'Next clip' : 'None of the four', 'N', 'no' + (had === false ? ' chosen' : ''))}</div>
+    <div class="keys2">${key('back', 'Back', '←')}<button class="btn" data-act="pause" id="lpause"><span>Pause</span><kbd>Space</kbd></button>${l ? '' : key('dropThis', 'Delete this clip', 'D', 'no')}${key('on', 'Forward', '→')}</div></div></div>`);
   paint();
 }
 async function finish() {
   const yes = [...R.answers.values()].filter(Boolean).length, no = R.answers.size - yes, left = R.items.filter(x => !R.answers.has(keyOf(x))), voices = !!R.items[0].v, next = R.then?.(); R.open = left; R.next = next;
-  put($('#listen'), `<div class="lbox" style="grid-template-columns:minmax(0,1fr);width:min(720px,94vw)"><div class="lb" style="min-height:0"><h2>${esc(R.name)}: heard</h2><div class="sum" style="margin-top:16px"><div><b>${yes}</b><span>${voices ? 'voices chosen' : 'kept, now in the game'}</span></div><div><b>${no}</b><span>${voices ? 'get four new clips' : 'turned down'}</span></div><div><b>${left.length}</b><span>still open</span></div></div>
+  put($('#listen'), `<div class="lbox" style="grid-template-columns:minmax(0,1fr);width:min(720px,94vw)"><div class="lb" style="min-height:0"><h2>${esc(R.name)}: heard</h2><div class="sum" style="margin-top:16px"><div><b>${yes}</b><span>${voices ? 'default voices set' : 'kept, now in the game'}</span></div><div><b>${no}</b><span>${voices ? 'get four new clips' : 'turned down'}</span></div><div><b>${left.length}</b><span>still open</span></div></div>
     ${no && !voices ? '<p class="quiet" style="margin-top:12px">What was turned down is missing again: “Make the missing ones” makes another recording of it.</p>' : ''}<div class="row" style="margin-top:16px">${left.length ? '<button class="btn" data-act="openones">Hear the open ones</button>' : ''}<span class="grow"></span>${next ? `<button class="btn main" data-act="nextone">Go on with ${esc(next.name)} (${next.hear})</button>` : ''}<button class="btn ${next ? '' : 'main'}" data-act="endlisten">Close</button></div></div></div>`);
 }
 async function close() { clearTimeout(step); audio.pause(); R = null; $('#listen').hidden = true; put($('#listen'), ''); await sending; read(); }
@@ -222,7 +232,7 @@ let sending = Promise.resolve();
 function quiet(button, body) { sending = sending.then(() => post(button, body)).then(a => { if (!a.ok) toast(a.message, true); }).catch(() => { $('#offline').hidden = false; }); }
 let hide = 0;
 function toast(text, bad) { const t = $('#toast'); t.textContent = text; t.classList.toggle('bad', !!bad); t.hidden = false; clearTimeout(hide); hide = setTimeout(() => { t.hidden = true; }, bad ? 7000 : 3500); }
-function show(id) { at = id; filter = 'all'; editing = open = null; who = ''; $('#who').value = ''; try { localStorage.setItem('gravitas-voices-at', id); } catch { } draw(); scrollTo(0, 0); read(); }
+function show(id) { at = id; filter = 'all'; editing = null; who = ''; $('#who').value = ''; try { localStorage.setItem('gravitas-voices-at', id); } catch { } draw(); scrollTo(0, 0); read(); }
 const done = ok => { if (ok) { editing = null; $('#voice').__html = ''; for (const e of $('#rows').children) if (e.querySelector('#dIn')) e.__html = ''; draw(); } };
 
 document.addEventListener('click', e => {
@@ -244,7 +254,8 @@ document.addEventListener('click', e => {
     case 'none': send('none', { id: at }); break;
     case 'choose': send('choose', { id: at, n }); break;
     case 'clips': send('clips', { id: at }); break;
-    case 'more': open = open === at ? null : at; draw(); break;
+    case 'drop': send('drop', { id: at, n }); break;
+    case 'dropRest': send('drop', { id: at, others: true }); break;
     case 'editVoice': editing = 'voice'; draw(); $('#vIn')?.focus(); break;
     case 'edit': editing = id + '/' + m; draw(); $('#dIn')?.focus(); break;
     case 'editNo': done(true); break;
@@ -259,6 +270,7 @@ document.addEventListener('click', e => {
     case 'back': go(-1); break;
     case 'on': go(1); break;
     case 'pause': pause(); break;
+    case 'dropThis': dropThis(); break;
     case 'openones': { const l = R.open, name = R.name, then = R.then; begin(l, name, then); break; }
     case 'nextone': listen(R.next.id); break;
     case 'endlisten': close(); break;
@@ -270,7 +282,7 @@ document.addEventListener('keydown', e => {
   const typing = e.target.closest('textarea, input');
   if (R) {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, on = !!R.items[R.i];
-    const act = on ? { k: () => answer(true), n: () => answer(false), ' ': pause, ArrowLeft: () => go(-1), ArrowRight: () => go(1) }[k] : k === 'ArrowLeft' ? () => go(-1) : null;
+    const act = on ? { k: () => answer(true), n: () => answer(false), d: dropThis, ' ': pause, ArrowLeft: () => go(-1), ArrowRight: () => go(1) }[k] : k === 'ArrowLeft' ? () => go(-1) : null;
     if (k === 'Escape') close(); else if (act) { e.preventDefault(); if (!e.repeat) act(); }
     return;
   }
