@@ -360,7 +360,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Cut and Gone | attack | 0 | **Foul**. Deal 3. The enemy deals 2 less damage this round. **Return** 3. *By the time he had turned round there were two of them.* | **Foul**. Deal 3. The enemy deals 2 less damage this round. **Return** 2. |
 | Blow on Your Fingers | trick | 0 | Draw 1 card for each 2 other cards you have played this round (up to 3 cards). **Unplayed**: next round you draw 1 more card. *The only remedy was to keep moving, without stopping for an instant.* | Draw 1 card, and 1 more for each 2 other cards you have played this round (up to 3 more). **Unplayed**: next round you draw 1 more card. |
 | Pins in the Hem | curse | 0 | The enemy gains 2 **Hex**. **Return** 3. *He wore that coat all winter.* | The enemy gains 2 **Hex**. **Return** 2. |
-| One After Another | attack | 1 | Deal 4 2 times, and 1 more time for each Companion card you have played this round (up to 3 more times). *The door is narrow. They wait their turn.* | Deal 5 2 times, and 1 more time for each Companion card you have played this round (up to 4 more times). |
+| One After Another | attack | 1 | Deal 4 2 times, and 1 more time for each Companion card you have played this round (up to 3 more times). *The door is narrow. Your people wait their turn.* | Deal 5 2 times, and 1 more time for each Companion card you have played this round (up to 4 more times). |
 
 **Rare** (13)
 
@@ -466,7 +466,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | **The Weight of Snow** ◆ | curse | 3 | The enemy gains 8 **Hex**. Then the enemy deals 1 less damage this round for each **Hex** on the enemy (up to 16 less). *The snow covered the stacked arms, and the men lying beside them.* | The enemy gains 10 **Hex**. Then the enemy deals 1 less damage this round for each **Hex** on the enemy (up to 20 less). |
 | Nothing Stays Down | curse | 1 | **Lasting**. The enemy gains 1 **Hex**. Each time your discard pile is shuffled into your draw pile, the enemy gains 4 **Hex**. *Who knows how often he is to be buried?* | Costs 0 in place of 1. |
 | Something on Every Blade | curse | 1 | **Once in a fight**. For the rest of the fight, each time you play a **Foul** card, the enemy gains 2 **Hex**. *He has not cut himself yet.* | Costs 0 in place of 1. |
-| At Both Ends | curse | 0 | **Blood** 3. The enemy loses 1 Health for each **Hex** on the enemy (up to 20). If the enemy has no **Hex**, the enemy gains 4 **Hex** instead. *It gives more light this way, for half as long.* | **Blood** 2. The enemy loses 1 Health for each **Hex** on the enemy (up to 28). If the enemy has no **Hex**, the enemy gains 5 **Hex** instead. |
+| At Both Ends | curse | 0 | **Blood** 3. The enemy loses 1 Health for each **Hex** on the enemy (up to 20). If the enemy has no **Hex**, the enemy gains 4 **Hex** instead. *The candle gives more light this way, for half as long.* | **Blood** 2. The enemy loses 1 Health for each **Hex** on the enemy (up to 28). If the enemy has no **Hex**, the enemy gains 5 **Hex** instead. |
 
 **Legendary** (7)
 
@@ -770,7 +770,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | **Open the Wall** ◆ | guard | 1 | Gain 8 Guard. When this round ends, the enemy loses as much Health as you have Guard left (up to 10). *Whatever the wall did not need, it gave back.* | Gain 8 Guard. When this round ends, the enemy loses as much Health as you have Guard left (up to 18). |
 | The Ice Holds | guard | 3 | Gain 20 Guard. This round, each time your Guard blocks an attack completely, the enemy loses 10 Health. *The ice did not give, and neither did he.* | Gain 24 Guard. This round, each time your Guard blocks an attack completely, the enemy loses 14 Health. |
 | The Weight Behind the Shield | guard | 2 | Gain 12 Guard. **Wind-up**: at the start of next round, deal 16. **Spoil** 6. *Let him push. He is only tiring himself.* | Gain 15 Guard. **Wind-up**: at the start of next round, deal 20. **Spoil** 6. |
-| Let Him Tire on It | guard | 1 | **Foul**. Gain 9 Guard. If you lose no Health this round, the enemy is **Open** next round. *He has a good arm. He has only the one.* | **Foul**. Gain 11 Guard. If you lose no Health this round, the enemy is **Open** next round and you draw 1 more card. |
+| Let Him Tire on It | guard | 1 | **Foul**. Gain 9 Guard. If you lose no Health this round, the enemy is **Open** next round. *His arm is strong, and it is getting slower.* | **Foul**. Gain 11 Guard. If you lose no Health this round, the enemy is **Open** next round and you draw 1 more card. |
 | Kneel Behind It | guard | 1 | **Litany**. Gain 8 Guard. **Unmarked**: this card counts as 3 **Litany** cards played. *The shield is as tall as you are, once you kneel.* | **Litany**. Gain 11 Guard. **Unmarked**: this card counts as 3 **Litany** cards played. |
 
 **Rare** (10)
@@ -785,8 +785,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Shield First | trick | 1 | **Once in a fight**. For the rest of the fight, you begin every round with 6 Guard, and your attacks deal 1 less damage. *Dig first. Decide what you are defending afterwards.* | Costs 0 in place of 1. |
 | Leave the Shield | trick | 0 | Lose all your Guard. For each 8 Guard you lost, gain 1 Effort and draw 1 card (up to 3 times). *Forty pounds of oak, and the arm under it suddenly light.* | Lose all your Guard. For each 5 Guard you lost, gain 1 Effort and draw 1 card (up to 3 times). |
 | **Paid Back in Full** ◆ | attack | 2 | Deal 15, and 1 more for each damage your Guard blocked last round (up to 20 more). *You kept count of every blow.* | Deal 19, and 1 more for each damage your Guard blocked last round (up to 26 more). |
-| A Little Too Low | trick | 0 | **Foul**. Lose 6 Guard. The enemy is **Open** this round. Your next attack this round deals 6 more damage. Draw 1 card. *He sees the gap. That is what it is for.* | **Foul**. Lose 6 Guard. The enemy is **Open** this round. Your next attack this round deals 10 more damage. Draw 1 card. |
-| Nobody Reached the Altar | trick | 1 | **Lasting**. **Litany**. Gain 5 Guard. At the start of each round, if you are **Unmarked**, gain 4 Guard, heal 1 Health, and this card counts as 2 **Litany** cards played. Leaves play at the end of a round in which you lost 8 Health or more. *They sang until it was light. The door held.* | **Lasting**. **Litany**. Gain 8 Guard. At the start of each round, if you are **Unmarked**, gain 6 Guard, heal 2 Health, and this card counts as 3 **Litany** cards played. Leaves play at the end of a round in which you lost 8 Health or more. |
+| A Little Too Low | trick | 0 | **Foul**. Lose 6 Guard. The enemy is **Open** this round. Your next attack this round deals 6 more damage. Draw 1 card. *Your shield hangs low. He sees the gap, and that is what the gap is for.* | **Foul**. Lose 6 Guard. The enemy is **Open** this round. Your next attack this round deals 10 more damage. Draw 1 card. |
+| Nobody Reached the Altar | trick | 1 | **Lasting**. **Litany**. Gain 5 Guard. At the start of each round, if you are **Unmarked**, gain 4 Guard, heal 1 Health, and this card counts as 2 **Litany** cards played. Leaves play at the end of a round in which you lost 8 Health or more. *The people in the church sang until it was light. The door held.* | **Lasting**. **Litany**. Gain 8 Guard. At the start of each round, if you are **Unmarked**, gain 6 Guard, heal 2 Health, and this card counts as 3 **Litany** cards played. Leaves play at the end of a round in which you lost 8 Health or more. |
 
 **Legendary** (4)
 
@@ -831,7 +831,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Wire at the Ankle | trick | 1 | **Trap**: when the enemy plays an attack card, the enemy deals 6 less damage this round and gains 4 **Bleed**. *Set at the height of a man who is looking at your face.* | **Trap**: when the enemy plays an attack card, the enemy deals 8 less damage this round and gains 6 **Bleed**. |
 | Pitfall | trick | 1 | **Trap**: when the enemy plays an attack that would deal 10 damage or more, the enemy loses 14 Health. *Dug for boar. The boar went round.* | **Trap**: when the enemy plays an attack that would deal 8 damage or more, the enemy loses 17 Health. |
 | The Same Place Twice | attack | 1 | Deal 6. The enemy gains 2 **Bleed**. If another The Same Place Twice is in your discard pile, the enemy gains 6 **Bleed** instead. *She remembers where the first one went in.* | Deal 8. The enemy gains 3 **Bleed**. If another The Same Place Twice is in your discard pile, the enemy gains 7 **Bleed** instead. |
-| Open It Again | attack | 0 | Deal 2. The enemy gains 1 **Bleed** for each attack you have made this round, this one included (up to 4). *It had nearly stopped.* | Deal 3. The enemy gains 1 **Bleed** for each attack you have made this round, this one included (up to 6). |
+| Open It Again | attack | 0 | Deal 2. The enemy gains 1 **Bleed** for each attack you have made this round, this one included (up to 4). *The bleeding had nearly stopped.* | Deal 3. The enemy gains 1 **Bleed** for each attack you have made this round, this one included (up to 6). |
 
 **Uncommon** (13)
 
@@ -865,8 +865,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | **Steady the Hand** ◆ | attack | 1 | Deal 7. The enemy gains 3 **Bleed**. **Steel**: the **Bleed** on the enemy is then doubled. *The cut was already made. She only made sure of it.* | Deal 7. The enemy gains 6 **Bleed**. **Steel**: the **Bleed** on the enemy is then doubled. |
 | **The Hound of Hazel Chase** ◆ | ally | 1 | Ally with 8 Health. Each round: deal 3 damage. If the enemy has **Bleed**, deal 6 damage instead. *He would sooner die than anything be lost in his keeping.* | Ally with 10 Health. Each round: deal 3 damage. If the enemy has **Bleed**, deal 8 damage instead. |
 | Run Him Until He Drops | attack | 2 | Deal 16. If the enemy has **Bleed**, the enemy gains 6 **Fear**. If the enemy has **Fear**, the enemy gains 6 **Bleed**. *One of them is running. The other does not need to.* | Deal 16. The enemy gains 6 **Fear**. The enemy gains 6 **Bleed**. |
-| Light in the Head | trick | 0 | **Foul**. If the enemy has 6 **Bleed** or more, the enemy is **Open** this round and you draw 2 cards. If not, the enemy gains 4 **Bleed**. *He is looking at you, and at another one beside you.* | **Foul**. If the enemy has 4 **Bleed** or more, the enemy is **Open** this round and you draw 2 cards. If not, the enemy gains 5 **Bleed**. |
-| A Cut for Every Step | attack | 1 | Deal 3 2 times, and 1 more time for each 3 **Bleed** on the enemy (up to 4 more times). *He backs away. That opens them wider.* | Deal 3 3 times, and 1 more time for each 2 **Bleed** on the enemy (up to 5 more times). |
+| Light in the Head | trick | 0 | **Foul**. If the enemy has 6 **Bleed** or more, the enemy is **Open** this round and you draw 2 cards. If not, the enemy gains 4 **Bleed**. *He sees two of you, and he is looking at the wrong one.* | **Foul**. If the enemy has 4 **Bleed** or more, the enemy is **Open** this round and you draw 2 cards. If not, the enemy gains 5 **Bleed**. |
+| A Cut for Every Step | attack | 1 | Deal 3 2 times, and 1 more time for each 3 **Bleed** on the enemy (up to 4 more times). *He backs away. Every step opens the cuts wider.* | Deal 3 3 times, and 1 more time for each 2 **Bleed** on the enemy (up to 5 more times). |
 
 **Legendary** (5)
 
@@ -1391,7 +1391,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Salt on the Stone | companion | 1 | Deal 7. Your **Rite** counts 1 more round. *They come for the salt. The stone does not mind.* | Deal 7. Your **Rite** counts 1 more round. Draw 1 card. |
 | The Stones Cry Out | rite | 1 | Each round: the enemy gains 2 **Fear**. **Released**: the enemy gains 4 **Fear**. **Ripe** after 2 rounds: deal 10 damage, and 1 more for each **Fear** on the enemy (up to 16 more) instead. *Loud roar the dwarfs by the doors of stone.* | Each round: the enemy gains 3 **Fear**. **Released**: the enemy gains 4 **Fear**. **Ripe** after 2 rounds: deal 14 damage, and 1 more for each **Fear** on the enemy (up to 16 more) instead. |
 | Nobody Crosses the Line | guard | 1 | Gain 8 Guard. If a **Rite** of yours stands, the enemy also gains 3 **Fear** and deals 3 less damage this round. *It is only chalk.* | Gain 10 Guard. If a **Rite** of yours stands, the enemy also gains 4 **Fear** and deals 3 less damage this round. |
-| Throw It Down Yourself | attack | 1 | **Foul**. Deal 8. If a Rite of yours stands, it is broken, and you deal 8 2 more times. *It stood for as long as you needed it.* | **Foul**. Deal 10. If a Rite of yours stands, it is broken, and you deal 10 2 more times. |
+| Throw It Down Yourself | attack | 1 | **Foul**. Deal 8. If a Rite of yours stands, it is broken, and you deal 8 2 more times. *The stone stood for as long as you needed it.* | **Foul**. Deal 10. If a Rite of yours stands, it is broken, and you deal 10 2 more times. |
 | Stones at Your Back | guard | 1 | Gain 9 Guard. If you lose no Health this round, your Rite counts 2 more rounds when next round begins. *Nobody has come from behind here for a thousand years.* | Gain 12 Guard. If you lose no Health this round, your Rite counts 2 more rounds when next round begins. |
 | The Old Altar | rite | 1 | Each round: gain 2 Guard, and this Rite counts as 1 **Litany** card played. **Released**: draw 2 cards. **Ripe** after 2 rounds: deal 8 damage instead, and 2 more for each **Litany** card you have played in this fight (up to 16 more). *They built the church around it. It was easier than moving it.* | Each round: gain 3 Guard, and this Rite counts as 1 **Litany** card played. **Released**: draw 2 cards. **Ripe** after 2 rounds: deal 10 damage instead, and 2 more for each **Litany** card you have played in this fight (up to 24 more). |
 | Hand on the Stone | guard | 1 | **Oath**. Gain 10 Guard. **Pledge**: play no attack card next round. **Kept**: your Rite counts 2 more rounds, and you draw 2 more cards the round after. *The stone is warm where the others laid their hands.* | **Oath**. Gain 13 Guard. **Pledge**: play no attack card next round. **Kept**: your Rite counts 3 more rounds, and you draw 2 more cards the round after. |
@@ -1418,7 +1418,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | **The Slate Circle** ◆ | trick | 1 | Can only be played if a **Rite** of yours stands. Your Rite does what its card says after **Released**, or after **Ripe** if it is Ripe. It stays on the field. *Sevar taxes it as a quarry. Nobody has quarried it.* | Costs 0 in place of 1. |
 | The Bleak Sisters | rite | 2 | Each round: deal 3 damage and gain 4 Guard. This **Rite** cannot be broken. **Released**: deal 10 damage. **Ripe** after 3 rounds: deal 32 damage instead. *Nine stones at Keth. In some lights there are ten.* | Each round: deal 5 damage and gain 6 Guard. This **Rite** cannot be broken. **Released**: deal 10 damage. **Ripe** after 3 rounds: deal 32 damage instead. |
 | The Basin of Saint Samarene | rite | 1 | Each round: the enemy gains 3 **Hex**. **Released**: the enemy loses as much Health as the enemy has **Hex**. **Ripe** after 2 rounds: the enemy loses 3 Health for each **Hex** on the enemy (up to 60) instead. *The water in it is older than the saint.* | Each round: the enemy gains 4 **Hex**. **Released**: the enemy loses as much Health as the enemy has **Hex**. **Ripe** after 2 rounds: the enemy loses 3 Health for each **Hex** on the enemy (up to 60) instead. |
-| Saint Philene Among the Stones | trick | 1 | **Once in a fight**. For the rest of the fight, the first **Litany** card you play each round makes your Rite do at once what it does each round. Draw 1 card. *She walked in alone to break them. In the morning she was still singing, and they stood.* | **Once in a fight**. Take a Rite card from your draw pile into your hand. For the rest of the fight, the first **Litany** card you play each round makes your Rite do at once what it does each round. Draw 1 card. |
+| Saint Philene Among the Stones | trick | 1 | **Once in a fight**. For the rest of the fight, the first **Litany** card you play each round makes your Rite do at once what it does each round. Draw 1 card. *She walked in alone to break the stones. In the morning she still sang, and they stood.* | **Once in a fight**. Take a Rite card from your draw pile into your hand. For the rest of the fight, the first **Litany** card you play each round makes your Rite do at once what it does each round. Draw 1 card. |
 | **The Moot Stone at Eskar** ◆ | rite | 2 | **Oath**. Each round: gain 1 Guard for each **Oath** in your deck (up to 9). **Released**: the enemy loses 1 Health for each **Oath** in your deck (up to 9). **Ripe** after 2 rounds: the enemy loses 5 Health for each **Oath** in your deck instead (up to 45). *May every oath you swore bite you, by the bright water and the ice-cold stone.* | **Oath**. Each round: gain 1 Guard for each **Oath** in your deck (up to 12). **Released**: the enemy loses 2 Health for each **Oath** in your deck (up to 18). **Ripe** after 2 rounds: the enemy loses 6 Health for each **Oath** in your deck instead (up to 60). |
 
 ### The Wolfskin
@@ -1445,10 +1445,10 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | First Watch | guard | 1 | Gain 7 Guard. When you next become a wolf, draw 1 card. *The first watch is the easy one.* | Gain 7 Guard. When you next become a wolf, draw 2 cards. |
 | The Good Knife | attack | 1 | Deal 7. When you next become a wolf, your next attack deals 4 more damage. *It is only for bread, he says.* | Deal 8. When you next become a wolf, your next attack deals 7 more damage. |
 | By the Fire | guard | 0 | Gain 4 Guard. If you have not changed in this fight, draw 1 card. *He sits further from it than the others do.* | Gain 7 Guard. If you have not changed in this fight, draw 1 card. |
-| Shut the Fold | guard | 1 | Gain 6 Guard. If you changed this round, gain 12 Guard instead. *Forty in, and he counts them twice.* | Gain 8 Guard. If you changed this round, gain 15 Guard instead. |
+| Shut the Fold | guard | 1 | Gain 6 Guard. If you changed this round, gain 12 Guard instead. *Forty sheep are in, and he counts them twice.* | Gain 8 Guard. If you changed this round, gain 15 Guard instead. |
 | Cross by the Stones | guard | 1 | Gain 7 Guard. If you change later this round, draw 1 card. *The third stone moves.* | Gain 7 Guard. If you change later this round, draw 2 cards. |
-| Eat Before You Go | guard | 1 | Gain 6 Guard. When you next become a wolf, gain 5 Guard. *He eats as though somebody were timing it.* | Gain 7 Guard. When you next become a wolf, gain 8 Guard. |
-| Feel for the Seam | trick | 0 | Draw 1 card. If the **Claim** took Health from you this round, draw 2 cards instead. *She sewed it so that nobody would find it. Nobody can.* | Draw 1 card. If the **Claim** took Health from you this round, draw 3 cards instead. |
+| Eat Before You Go | guard | 1 | Gain 6 Guard. When you next become a wolf, gain 5 Guard. *He eats as though somebody were holding the door for him.* | Gain 7 Guard. When you next become a wolf, gain 8 Guard. |
+| Feel for the Seam | trick | 0 | Draw 1 card. If the **Claim** took Health from you this round, draw 2 cards instead. *The seam was sewn so that nobody would find it. He cannot find it either.* | Draw 1 card. If the **Claim** took Health from you this round, draw 3 cards instead. |
 | Stay In | guard | 1 | Gain 8 Guard. If this card turns over in your hand, gain 4 Guard. *Tell them he has a fever.* | Gain 10 Guard. If this card turns over in your hand, gain 6 Guard. |
 
 **Uncommon** (18)
@@ -1467,9 +1467,9 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Back Again | trick | 0 | Can only be played if you changed this round. Gain 1 Effort and draw 1 card. *He left his boots where he could find them.* | Can only be played if you changed this round. Gain 1 Effort and draw 2 cards. |
 | Hold Out | guard | 1 | Gain 6 Guard, and 2 more for each round of this fight you have ended as a human (up to 8 more). *He has tied himself to the bed.* | Gain 8 Guard, and 2 more for each round of this fight you have ended as a human (up to 10 more). |
 | Out After Dark | trick | 1 | **Change**. If you have 4 or more other cards in your hand, gain 1 Effort. *He leaves the cup half full.* | Costs 0 in place of 1. |
-| Show the Scar | guard | 1 | Gain 8 Guard, and 2 more for each Health the **Claim** has taken from you in this fight (up to 12 more). *He tells it differently every time.* | Gain 9 Guard, and 3 more for each Health the **Claim** has taken from you in this fight (up to 15 more). |
+| Show the Scar | guard | 1 | Gain 8 Guard, and 2 more for each Health the **Claim** has taken from you in this fight (up to 12 more). *He tells the story of the scar differently every time.* | Gain 9 Guard, and 3 more for each Health the **Claim** has taken from you in this fight (up to 15 more). |
 | Skin What You Kill | attack | 1 | Deal 7. The enemy gains 3 **Bleed**. If you end this round as a human, the enemy gains 3 more **Bleed**. *Nothing is thrown away.* | Deal 9. The enemy gains 4 **Bleed**. If you end this round as a human, the enemy gains 4 more **Bleed**. |
-| Cut the Rope | trick | 0 | **Blood** 2. When you next become a wolf, gain 1 Effort and draw 1 card. *He keeps the rope in case they ask.* | **Blood** 1. When you next become a wolf, gain 1 Effort and draw 1 card. |
+| Cut the Rope | trick | 0 | **Blood** 2. When you next become a wolf, gain 1 Effort and draw 1 card. *He hides the cut rope from the people who tied him.* | **Blood** 1. When you next become a wolf, gain 1 Effort and draw 1 card. |
 | Count to Ten | guard | 1 | Gain 8 Guard. **Steel**: **Change**. *He got as far as six.* | Gain 9 Guard. **Steel**: **Change**, and draw 1 card. |
 | Stand Up Straight | guard | 1 | Gain 8 Guard. **Stance**: **Change**. *Chin up. Heels together.* | Gain 11 Guard. **Stance**: **Change**. |
 | Learn Its Road | trick | 0 | Draw 1 card. You see the cards the enemy will play next round, and they are **Known**. If you become a wolf later this round, gain 1 Effort. *The same ford, the same hour, three nights running.* | Draw 2 cards. You see the cards the enemy will play next round, and they are **Known**. If you become a wolf later this round, gain 1 Effort. |
@@ -1479,7 +1479,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **Until Morning** ◆ | guard | 2 | Gain 17 Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to 15). *They stand back to back and do not talk.* | Gain 20 Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to 20). |
-| Let It Out at the Shoulders | trick | 1 | **Once in a fight**. For the rest of the fight, the Guard your cards give in wolf form is not halved. *He has let it out at the shoulders.* | Costs 0 in place of 1. |
+| Let It Out at the Shoulders | trick | 1 | **Once in a fight**. For the rest of the fight, the Guard your cards give in wolf form is not halved. *The skin was cut for a smaller man.* | Costs 0 in place of 1. |
 | A Fair Trade | trick | 1 | **Once in a fight**. For the rest of the fight, each time the **Claim** takes Health from you, the enemy loses 5 Health for each Health it took. When you next become a wolf, the **Claim** begins 2 higher. *His hand first, and then theirs.* | Costs 0 in place of 1. |
 | One Night Out | trick | 1 | **Change**. When you end this round, you become a human again before the enemy’s cards take effect. *For three whole days in every week her lord was absent from her side.* | Costs 0 in place of 1. |
 | Until the Tenth Day | trick | 1 | **Lasting**. At the end of each round you end as a human, this card counts 1 (up to 3). When you become a wolf, gain 1 Effort and draw 1 card for each 1 it has counted. Then this card leaves play. *Every tenth day they might come out of those skins.* | **Lasting**. This card begins at 1. At the end of each round you end as a human, it counts 1 more (up to 4). When you become a wolf, gain 1 Effort and draw 1 card for each 1 it has counted. Then this card leaves play. |
@@ -1491,15 +1491,15 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | One Bad Night | attack | 2 | Deal 18. If you end this round as a human, gain 9 Guard before the enemy’s cards take effect. *He was sick until noon.* | Deal 23. If you end this round as a human, gain 12 Guard before the enemy’s cards take effect. |
 | A Snare Across the Path | trick | 1 | The enemy gains 4 **Bleed**. When you next become a wolf, the enemy gains 5 more **Bleed**. *A loop of wire, at the height of a throat.* | The enemy gains 5 **Bleed**. When you next become a wolf, the enemy gains 7 more **Bleed**. |
 | It Will Hurt Tomorrow | trick | 1 | **Once in a fight**. For the rest of the fight, each time you lose Health on your own turn, gain 2 Guard for each Health you lost. *He folds his shirt before it begins.* | Costs 0 in place of 1. |
-| Burn the Skin | curse | 1 | The enemy gains 3 **Hex**, and 1 more for each time you have changed in this fight (up to 5 more). *They burnt them with fire, and prayed that no more hurt might come to anyone from them.* | The enemy gains 4 **Hex**, and 1 more for each time you have changed in this fight (up to 7 more). |
+| Burn the Skin | curse | 1 | The enemy gains 3 **Hex**, and 1 more for each time you have changed in this fight (up to 5 more). *They burnt the skins, and prayed that no more hurt might come to anyone from them.* | The enemy gains 4 **Hex**, and 1 more for each time you have changed in this fight (up to 7 more). |
 
 **Legendary** (4)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | The Skin of Gundrask | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. **Change**. *It took four men to lift it off the wall.* | Costs 0 in place of 1. |
-| **The Feathers of Kraddik** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. **Change** beside your character costs 1 Effort. Each time you change, draw 1 card. **Change**. *It weighs nothing at all.* | Costs 0 in place of 1. |
-| **Beorflaed’s Needle** ◆ | trick | 1 | **Once in a fight**. The next time the **Claim** would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken. *She stitched eleven of them into their skins, and herself into none.* | Costs 0 in place of 1. |
+| **The Feathers of Kraddik** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. **Change** beside your character costs 1 Effort. Each time you change, draw 1 card. **Change**. *The cloak weighs nothing at all.* | Costs 0 in place of 1. |
+| **Beorflaed’s Needle** ◆ | trick | 1 | **Once in a fight**. The next time the **Claim** would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken. *She stitched eleven men into their skins, and never herself.* | Costs 0 in place of 1. |
 | Ulfgyth Goes Out | trick | 1 | **Once in a fight**. **Change**. The **Claim** begins 4 higher. *She left the door open behind her.* | Costs 0 in place of 1. |
 
 **Mythic** (1)
@@ -1644,8 +1644,8 @@ The common pool: glue, answers and honest staples that any character can be offe
 | Change Places | trick | 0 | You and the enemy exchange your Guard (up to 20 from each side). *One stroke for another.* | You and the enemy exchange your Guard (up to 20 from each side). Draw 1 card. |
 | Hand to Mouth | trick | 1 | Discard your hand and draw 2 cards. Each time you play a card for the rest of this round, draw 1 card (up to 4 times). *They lived from hand to mouth, and it was hard work even then.* | Discard your hand and draw 3 cards. Each time you play a card for the rest of this round, draw 1 card (up to 4 times). |
 | Make It Quick | trick | 0 | Can only be played as the first card of a round. The last card the enemy shows is not played. You can play only 2 more cards this round. *He was about to say more. Everybody knew what.* | Can only be played as the first card of a round. The last card the enemy shows is not played. You can play only 3 more cards this round. |
-| **It Can Wait** ◆ | attack | 3 | **Held**. Deal 30. This card costs 1 Effort less for each round it has been held. *He keeps looking up at it.* | **Held**. Deal 38. This card costs 1 Effort less for each round it has been held. |
-| Three Nights Behind the Wall | guard | 3 | Gain 14 Guard, now and at the start of each of the next 2 rounds. *On the third night they stopped shouting.* | Gain 17 Guard, now and at the start of each of the next 2 rounds. |
+| **It Can Wait** ◆ | attack | 3 | **Held**. Deal 30. This card costs 1 Effort less for each round it has been held. *The rope is good. The riders are still a long way off.* | **Held**. Deal 38. This card costs 1 Effort less for each round it has been held. |
+| Three Nights Behind the Wall | guard | 3 | Gain 14 Guard, now and at the start of each of the next 2 rounds. *On the third night the men outside stopped shouting.* | Gain 17 Guard, now and at the start of each of the next 2 rounds. |
 | Two Things at Once | trick | 3 | Choose two: deal 21, gain 21 Guard, or draw 4 cards. *You have two hands and no time.* | Choose two: deal 26, gain 26 Guard, or draw 5 cards. |
 | Turn Out the Storehouse | trick | 3 | **Once in a fight**. Draw 4 cards. The cards in your hand cost 1 Effort less this round. *Take it all. We are not wintering here.* | Costs 2 in place of 3. |
 | What Is Left Over | trick | 1 | **Lasting**. Each time a card of yours is set aside, gain 3 Guard and draw 1 card (up to 2 times a round). Leaves play when the fight ends. *Nails, a hinge, half a rope. Keep them.* | **Lasting**. Each time a card of yours is set aside, gain 4 Guard and draw 1 card (up to 3 times a round). Leaves play when the fight ends. |
@@ -2264,12 +2264,15 @@ Engine: 949 cards carry `fx`, 10 carry `wants`. Every effect, question and count
   - handtomouth (13)
   - tr_herd (16)
   - j4_newman (13)
+  - j4_slip (16)
   - j4_threshold (14)
   - j4_whip (17)
   - j4_mail (14)
   - j4_names (15)
+  - j4_altarsafe (13)
   - j4_backwards (16)
   - j4_philene (17)
+  - j4_lightheaded (13)
   - j4_orders (17)
   - j4_moot (15)
   - j4_answer (15)
@@ -2277,11 +2280,15 @@ Engine: 949 cards carry `fx`, 10 carry `wants`. Every effect, question and count
   - j4_pullout (18)
   - j4_loom (15)
   - ws_skin (15)
+  - ws_seam (15)
+  - ws_cost-wolf (14)
   - ws_floor (16)
+  - ws_floor-wolf (13)
+  - ws_home-wolf (13)
   - ws_morning-wolf (13)
   - ws_night (14)
   - ws_kraddik-wolf (15)
-  - ws_burn (17)
+  - ws_burn (16)
   - wc_belt (14)
 - Upgrades whose text changes but nothing the engine runs does:
   - dorvelbell

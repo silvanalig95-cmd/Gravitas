@@ -1,0 +1,1313 @@
+[
+ {
+  "at": "cards/ws_skin-wolf/flavour",
+  "text": "He tore off the skin, from the head down to the navel, and folded it back.",
+  "original": "he tore off the skin of the she-wolf, from the head down to the navel, folding it back.",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/ws_fire/flavour",
+  "text": "The wolf gave them his company at their little fire, behaving more like a man than a beast.",
+  "original": "the he-wolf gave them his company during the whole night at their little fire, behaving more like a man than a beast.",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/ws_fire-wolf/flavour",
+  "text": "A wolf came up to the fire and said: “Rest secure, and do not be afraid.”",
+  "original": "he was watching by a fire … a wolf came up to them, and immediately addressed them to this effect : \" Rest secure, and be not afraid,",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/ws_wound-wolf/flavour",
+  "text": "A dog heals his wounds by licking them.",
+  "original": "the dog heals his wounds by licking them,",
+  "source": "1148"
+ },
+ {
+  "at": "cards/ws_home/flavour",
+  "text": "The desire to run comes at night. The men leave their beds, and jump out of a window.",
+  "original": "The desire to run comes upon them at night. They leave their beds, jump out of a window,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_home-wolf/flavour",
+  "text": "At the approach of dawn the men lose their furry skins, and go back to their beds.",
+  "original": "At the approach of dawn, they return to the spring, plunge into it, lose their furry skins, and regain their deserted beds.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_shirt-wolf/flavour",
+  "text": "There are always some hairs in the hollow of his hand.",
+  "original": "there are always some hairs in the hollow of his hand.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/wf_hair/flavour",
+  "text": "His skin became covered with shaggy grey hair.",
+  "original": "his skin became covered with shaggy grey hair.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_river-wolf/flavour",
+  "text": "A wolf came swimming across the river, and ran directly towards the haymakers.",
+  "original": "a wolf came swimming across the Swine, and ran directly towards the haymakers.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_fold/flavour",
+  "text": "When the dogs are restless, and snuff the wind, “The wolf is abroad,” say the peasants.",
+  "original": "When the dogs growl in an under tone, when they are restless and agitated, and snuff the wind as it drives in eddies through the shutters, \"The wolf is abroad,\" say the peasants.",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_fold-wolf/flavour",
+  "text": "He attacks the sheepfolds, scratches his way under the doors, and puts everything to death.",
+  "original": "attacks the sheepfolds, scratches his way under the doors, and entering wild with rage, puts everything to death",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_leg-wolf/flavour",
+  "text": "In his violent efforts to escape the wolf would succeed, only leaving a leg behind him.",
+  "original": "the wolf would probably … in his violent endeavours to escape, succeed, only leaving a leg behind him.",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_burn/flavour",
+  "text": "If anyone succeeds in obtaining the skin and burning it, the wolf is from then on disenchanted.",
+  "original": "If any one succeeds in obtaining the skin and burning it, the vlkoslak is thenceforth disenchanted.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_door-wolf/flavour",
+  "text": "The wolves besiege the house, striving to break in the doors.",
+  "original": "they besiege it with atrocity, striving to break in the doors,",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "cards/ws_ulfgyth/flavour",
+  "text": "The woman said that she had no more peace, she could stay no longer, and went away.",
+  "original": "the woman said to the man that she had no more peace, she could stay no longer, and went away.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_drink-wolf/flavour",
+  "text": "“I have killed dogs and drunk their blood.”",
+  "original": "I have killed dogs and drunk their blood;",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_seam/flavour",
+  "text": "The country folk wanted to flay him, to discover whether the hair grew inwards.",
+  "original": "The country-folk wanted to flay him, to discover whether the hair grew inwards,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_cost/flavour",
+  "text": "He was often confined to his bed for days, and could hardly move hand or foot.",
+  "original": "was often confined to his bed for days, and could hardly move hand or foot,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_hurts/flavour",
+  "text": "The body is exhausted and aches, as though it had been put through violent exercise.",
+  "original": "the body is exhausted and aches as though it had been put through violent exercise.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_stay/flavour",
+  "text": "He was closely watched, lest he should become a wolf and attempt to escape.",
+  "original": "He was kept long in prison and closely watched, lest he should become a were-wolf during his confinement and attempt to escape,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_give/flavour",
+  "text": "When people approached, he called to them to flee, for he was a wolf, and would tear them.",
+  "original": "when people approached, he called to them to flee, as he was a were wolf, and would rend them.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_tooth-wolf/flavour",
+  "text": "The canine teeth protruded over the lower lip when the mouth was closed.",
+  "original": "the canine teeth protruded over the lower lip when the mouth was closed.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_dark/flavour",
+  "text": "“If the sun were to set, I would soon fall on one of you.”",
+  "original": "if the sun were to set I would soon fall on one of you",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_again/flavour",
+  "text": "When he desired to recover his true form, he rolled himself in the dewy grass.",
+  "original": "When he desired to recover his true form, he rolled himself in the dewy grass.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_gundrask/flavour",
+  "text": "He spoke of many other things, till the bear’s form stole over him.",
+  "original": "He spoke to her of many other things, till the bear’s form stole over him,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_gundrask-wolf/flavour",
+  "text": "He wearied many men before he was brought to bay, and had killed all the dogs.",
+  "original": "He wearied many men before he was brought to bay, and had slain all the dogs.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_kraddik/flavour",
+  "text": "The body lay as though sleeping or dead, but he was a bird, and went to distant lands.",
+  "original": "the bodies lay as though sleeping or dead, but he was a bird or a beast, a fish, or a woman, and went in a twinkling to far distant lands,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_floor-wolf/flavour",
+  "text": "He had dug up a corpse, and was carrying off the leg.",
+  "original": "had dug up a corpse and was carrying off the leg upon his shoulders.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_night-wolf/flavour",
+  "text": "He had spent the night in profound sleep, and only once made a slight motion with his hands.",
+  "original": "he had spent the night in profound sleep, and that he had only at one time made a slight motion with his head and hands and feet.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_tracks/flavour",
+  "text": "The men gave chase immediately, following the bloody tracks till they lost them.",
+  "original": "The men gave chase immediately, following their bloody tracks till they lost them;",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_wind-wolf/flavour",
+  "text": "He turns round, snuffs the breeze, and plunges his nostrils deep into the passing wind.",
+  "original": "there turning round, he snuffs the breeze, plunges his nostrils deep into the passing wind,",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_road-wolf/flavour",
+  "text": "He lies in wait the whole day, where he knows they will pass when the sun goes down.",
+  "original": "by lying in wait the whole day, at a spot where he knows they will be certain to pass when the sun goes down, a defenceless roebuck will occasionally fall into his jaws.",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_dark-wolf/flavour",
+  "text": "The wolf will follow a string of mules as soon as it becomes dusk, keeping parallel with them.",
+  "original": "the lobo will follow a string of mules, as soon as it becomes dusk, keeping parallel with them as they proceed,",
+  "source": "28573"
+ },
+ {
+  "at": "cards/wf_honey/flavour",
+  "text": "She snuffed at him where the honey was smeared, and began to lick his face with her tongue.",
+  "original": "she snuffed at him, where the honey was smeared, and began to lick his face with her tongue,",
+  "source": "5324"
+ },
+ {
+  "at": "gear/the-wolf-belt/line",
+  "text": "When he had put on the belt, he was seized with such a raging hunger that he was ready to devour everything.",
+  "original": "when he had put on the girdle, he was seized with such a raging hunger, that he was ready to tear in pieces and devour all that came in his way.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/wc_belt/flavour",
+  "text": "By putting on a certain belt, some men could turn themselves into wolves.",
+  "original": "by putting on a certain girdle, could transform themselves into were-wolves.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/wc_belt-wolf/flavour",
+  "text": "He buckled it round him, and was instantly turned into an animal.",
+  "original": "he buckled it round him … and was instantaneously turned into an animal,",
+  "source": "5324"
+ },
+ {
+  "at": "foes/wf-nine/line",
+  "text": "Nine years after, if he had not tasted human flesh, he was at liberty to take his former shape again.",
+  "original": "Nine years after, if he had not tasted human flesh, he was at liberty to swim back and resume his former shape,",
+  "source": "5324"
+ },
+ {
+  "at": "events/wf-the-lake/options/1/text",
+  "text": "Your former shape has in the meantime become aged, as though you had worn it for nine years.",
+  "original": "his former shape, which had in the meantime become aged, as though he had worn it for nine years.",
+  "source": "5324"
+ },
+ {
+  "at": "foes/wf-bodvik/line",
+  "text": "In the shape of a huge bear he fights desperately with the enemy, whilst his human body lies drunkenly beside the embers within.",
+  "original": "in the shape of a huge bear, fights desperately with the enemy, which has surrounded the hall of his king, whilst his human body lies drunkenly beside the embers within.",
+  "source": "5324"
+ },
+ {
+  "at": "foes/wf-skin/line",
+  "text": "At times a dress of skin was cast over the body, and at once the transformation was complete.",
+  "original": "At times, a dress of skin was cast over the body, and at once the transformation was complete;",
+  "source": "5324"
+ },
+ {
+  "at": "foes/wf-paw/line",
+  "text": "He was attacked by a wolf while he was hewing timber. He defended himself, and struck off a foreleg of the beast.",
+  "original": "a peasant was attacked by a wolf, whilst he was hewing timber; he defended himself, and smote off a fore-leg of the beast.",
+  "source": "5324"
+ },
+ {
+  "at": "followers/wf-ulf/line",
+  "text": "By day he has the human form, though he may be known by the meeting of his eyebrows above the nose.",
+  "original": "By day the were-wolf has the human form, though he may be known by the meeting of his eyebrows above the nose.",
+  "source": "5324"
+ },
+ {
+  "at": "followers/wf-den-boy/line",
+  "text": "Very shy, and unwilling to look anyone in the face. His eyes were deep-set and restless.",
+  "original": "very shy, and unwilling to look any one in the face. His eyes were deep set and restless;",
+  "source": "5324"
+ },
+ {
+  "at": "days/DAYS/wf-barred-doors/line",
+  "text": "For some time past a wolf has often been seen, who has already carried off several little children.",
+  "original": "has often been seen and met, for some time past, a were-wolf, who, it is said, has already seized and carried off several little children,",
+  "source": "5324"
+ },
+ {
+  "at": "traits/wf-not-asked-in/line",
+  "text": "“Never after could I eat bread with him, no, not if you would have killed me.”",
+  "original": "never after could I eat bread with him, no, not if you would have killed me.",
+  "source": "5324"
+ },
+ {
+  "at": "traits/wf-stayed-outside/line",
+  "text": "To put off the human form, and depart from the dwellings of men.",
+  "original": "to put off the human form, and depart from the dwellings of men.",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/ws_ten/flavour",
+  "text": "He showed much uneasiness and discomfort when the wolf-hair began to break out.",
+  "original": "exhibit much uneasiness and discomfort when the wolf-hair began to break out",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_watch-wolf/flavour",
+  "text": "When the hounds were unleashed they ran this way and that, and swiftly came upon his scent.",
+  "original": "When the hounds were unleashed they ran this way and that, and swiftly came upon his scent.",
+  "source": "11417"
+ },
+ {
+  "at": "cards/ws_first-wolf/flavour",
+  "text": "He ran towards the knight, and seized him with his fangs, in the king’s very presence.",
+  "original": "He ran towards him, and seized him with his fangs, in the King's very presence,",
+  "source": "11417"
+ },
+ {
+  "at": "cards/ws_murth-wolf/flavour",
+  "text": "A fearsome beast. He lurks within the thick forest, mad and horrible to see.",
+  "original": "The Were-Wolf is a fearsome beast. He lurks within the thick forest, mad and horrible to see.",
+  "source": "11417"
+ },
+ {
+  "at": "cards/j4_hold/flavour",
+  "text": "He was seized and had his arms held behind him, while one of the company struck at him.",
+  "original": "he himself was seized and had his arms held behind him, while one of the company struck at him.",
+  "source": "43348"
+ },
+ {
+  "at": "cards/j4_whip/flavour",
+  "text": "When a nobleman had committed a fault, his clothes were stripped off and whipped for him.",
+  "original": "ordaining that the nobility who had committed a fault, instead of being whipped, as they were used to be, should be stripped only and their clothes whipped for them;",
+  "source": "3600"
+ },
+ {
+  "at": "cards/j4_letthru/flavour",
+  "text": "He passed his spear right through the shield and through the arm, and pinned it to his side.",
+  "original": "passeth his spear right through the shield and through the arm, in such sort that he pinneth it to his side.",
+  "source": "750"
+ },
+ {
+  "at": "cards/j4_boards/flavour",
+  "text": "He got his back to the wall, and stood and defended himself. He received seven wounds.",
+  "original": "got his back to the wall, and stood and defended himself In a short time he received seven wounds,",
+  "source": "cloud-of-witnesses"
+ },
+ {
+  "at": "cards/j4_kneel/flavour",
+  "text": "Those in the first rank knelt on one knee, holding their shields before them.",
+  "original": "those in the first rank knelt on one knee, holding their shields before them,",
+  "source": "674"
+ },
+ {
+  "at": "cards/j4_table/flavour",
+  "text": "They rushed into the room with such haste that they overturned the table.",
+  "original": "the conspirators rushed into the room with such haste that they overturned the table.",
+  "source": "2760"
+ },
+ {
+  "at": "cards/j4_meal/flavour",
+  "text": "We started with empty stomachs, and marched on till noon with nothing to eat.",
+  "original": "we started with empty stomachs and haversacks, and marched on till noon with nothing to eat.",
+  "source": "44970"
+ },
+ {
+  "at": "cards/j4_never/flavour",
+  "text": "“Now or never! One small effort, and the rest of the march we shall go in peace.”",
+  "original": "now or never!--to find your boys, your wives; one small effort, and the rest of the march we shall pursue in peace,",
+  "source": "1170"
+ },
+ {
+  "at": "cards/j4_doors/flavour",
+  "text": "Night came on. The house was shut up, the candles put out, the stables barricaded.",
+  "original": "Night came on; the house was shut up, the candles extinguished, the stables barricaded,",
+  "source": "28573"
+ },
+ {
+  "at": "cards/j4_cartwood/flavour",
+  "text": "They had set wagons in the way as a rampart, and threw their spears from between the wheels.",
+  "original": "they had set waggons in the way as a rampart, and from the higher ground kept throwing weapons upon our men, as they came on, and some from between the waggons and the wheels kept darting their lances and javelins from beneath,",
+  "source": "10657"
+ },
+ {
+  "at": "cards/j4_store/flavour",
+  "text": "The famine was over all the face of the earth, and they opened all the storehouses.",
+  "original": "the famine was over all the face of the earth: and Joseph opened all the storehouses,",
+  "source": "10"
+ },
+ {
+  "at": "cards/j4_leftover/flavour",
+  "text": "“Gather up the fragments that remain, that nothing be lost.”",
+  "original": "Gather up the fragments that remain, that nothing be lost.",
+  "source": "10"
+ },
+ {
+  "at": "cards/j4_altar/flavour",
+  "text": "“The temples ought not to be destroyed. Let the idols in them be destroyed, and altars be erected.”",
+  "original": "the temples of the idols in that nation ought not to be destroyed; but let the idols that are in them be destroyed; let water be consecrated and sprinkled in the said temples, let altars be erected,",
+  "source": "38326"
+ },
+ {
+  "at": "cards/j4_rested/flavour",
+  "text": "He sat down to rest, for he was sore spent with the blows he had given and received.",
+  "original": "He sate himself down at the top of the hall to rest him, for he was sore spent with the blows he had given and received.",
+  "source": "750"
+ },
+ {
+  "at": "cards/j4_lightheaded/flavour",
+  "text": "I saw one man, faint with loss of blood, staggering along.",
+  "original": "I saw one man, faint with loss of blood, staggering along,",
+  "source": "56211"
+ },
+ {
+  "at": "cards/j4_again/flavour",
+  "text": "The wounds burst open, and bled as they had done before.",
+  "original": "The wounds burst open and bled as they had done afore;",
+  "source": "3636"
+ },
+ {
+  "at": "cards/j4_step/flavour",
+  "text": "I left the print of my feet in blood almost at every step I took.",
+  "original": "I left the print of my feet in blood almost at every step I took.",
+  "source": "38404"
+ },
+ {
+  "at": "cards/j4_another/flavour",
+  "text": "Only one or two at a time could attack. He struck them down as fast as they came.",
+  "original": "But only one or two at a time could attack; and the young champion struck them down right and left as fast as they came up,",
+  "source": "38041"
+ },
+ {
+  "at": "cards/r4_cord/flavour",
+  "text": "They gave him a cord with three knots. If the third were loosed, a gale would blow.",
+  "original": "They gave a cord with three knots in it. If one were i loosed, a fair wind would blow; if two, a storm, and three, ' a gale.",
+  "source": "bassett-sea"
+ },
+ {
+  "at": "cards/r4_halfshield/flavour",
+  "text": "At the first stroke he clove the shield in two pieces.",
+  "original": "at the first stroke he clave Sir Marhaus’ shield in two pieces.",
+  "source": "1251"
+ },
+ {
+  "at": "cards/r4_marrend/flavour",
+  "text": "He maintained his ground, and his shield was hit in two hundred and thirty places.",
+  "original": "invincibly maintained his ground, having lost an eye, with one shoulder and one thigh shot through, and his shield hit in two hundred and thirty places.",
+  "source": "3600"
+ },
+ {
+  "at": "cards/r4_bell/flavour",
+  "text": "Unless it is fastened every night by some cord, it is found next morning in its old church.",
+  "original": "there is a bell, which, unless it is adjured by its keeper every night with an exorcism composed for the purpose, and fastened by some cord, however slight, is found next morning at Clunarech, in Meath, in the church of St. Finnan, from which it had come.",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/r4_lamp/flavour",
+  "text": "It never goes out. Not that it cannot, but the nuns tend and feed it with diligent care.",
+  "original": "the fire of St. Brigit, which is reported never to go out. … that it cannot be extinguished, but the nuns and holy women tend and feed it, adding fuel, with such watchful and diligent care,",
+  "source": "giraldus-ireland"
+ },
+ {
+  "at": "cards/f-w4-brings-it-up/flavour",
+  "text": "He plunged in, and swimming three times round the lake, he found it at last.",
+  "original": "he plunged in without a moment's hesitation, and examined the lake on all sides, diving and searching into every nook and cranny at the bottom. After swimming in this manner three times round and round the lake, he found the ring at last;",
+  "source": "38041"
+ },
+ {
+  "at": "cards/wf_boybites/flavour",
+  "text": "“I could bite a stone in two, so fierce is my mood.”",
+  "original": "I could bite a stone in two, so fierce is my mood.",
+  "source": "robinson-readings-1"
+ },
+ {
+  "at": "foes/w4_reeve/line",
+  "text": "Those who have banks near the sea, and let them decay, are staked in the breach, and remain there as part of the new wall.",
+  "original": "such as having walls and banks near unto the sea, and do suffer the same to decay (after convenient admonition), whereby the water entereth and drowneth up the country, are by a certain ancient custom apprehended, condemned, and staked in the breach, where they remain for ever as parcel of the foundation of the new wall",
+  "source": "13674"
+ },
+ {
+  "at": "foes/w4_lamps/line",
+  "text": "They led a horse with a false light, and heard the crash of the vessel and the shrieks of the drowning crew.",
+  "original": "the willing murderer, who was leading the horse with the false light, as he heard the crash of the vessel, and the shrieks of the drowning crew,",
+  "source": "42415"
+ },
+ {
+  "at": "events/w4-lamp-on-the-cliff/line",
+  "text": "It was a pastime with the men of that shore to lure a vessel onto the rocks by a treacherous light.",
+  "original": "the cruel and covetous natives of the strand, with whom it was a matter of pastime to lure a vessel ashore by a treacherous light,",
+  "source": "45316"
+ },
+ {
+  "at": "foes/w4_village/line",
+  "text": "The sea destroyed the chapel to its foundations, so that the corpses and bones of the dead buried there horribly appeared.",
+  "original": "the inundations of the sea and of the Humber had destroyed to the foundations the chapel of Ravenserre Odd, built in honour of the Blessed Virgin Mary, so that the corpses and bones of the dead there buried horribly appeared,",
+  "source": "boyle-lost-humber"
+ },
+ {
+  "at": "events/w4-people-on-the-roof/line",
+  "text": "The floods surrounded the town like a wall on every side, and the people flocked together and mournfully begged for grace.",
+  "original": "sometimes exceeding beyond measure the height of the town, and surrounding it like a wall on every side, … flocking together, mournfully imploring grace,",
+  "source": "boyle-lost-humber"
+ },
+ {
+  "at": "events/w4-people-on-the-roof/line",
+  "text": "The town is several miles distant from the coast, and the water was up to the roofs.",
+  "original": "although it is several miles distant from the coast, the water was up to the roofs.",
+  "source": "27799"
+ },
+ {
+  "at": "events/w4-bell-under-water/line",
+  "text": "In calm weather the church steeple could be seen at the bottom, and in the loneliness of the night the bells were often heard ringing.",
+  "original": "in clear and calm weather the chimneys and even the church steeple could be seen at the bottom of the lake, and in the loneliness of the night the bells were often heard ringing in the lake.",
+  "source": "55989"
+ },
+ {
+  "at": "events/w4-grey-horse-on-the-shore/options/0/text",
+  "text": "If anyone is so foolish as to mount it, it gallops off, and plunges into the sea with its burden.",
+  "original": "If any one is so foolish as to mount him, he gallops off, and plunges into the sea with his burden.",
+  "source": "41006"
+ },
+ {
+  "at": "foes/w4_nix/line",
+  "text": "When any person is drowned, she is often heard to cry in a hollow, unearthly voice: “Cross over!”",
+  "original": "person is drowned the Nok is often heard to cry in a hollow, unearthly voice : ^' Sset over ! '^ (Cross over).",
+  "source": "thorpe-mythology-2"
+ },
+ {
+  "at": "foes/w4_nix/line",
+  "text": "Hard by the water a voice was heard crying out: “The hour is come, but the man is not!”",
+  "original": "he heard, when hard by Llyn Gwernen, a voice crying out from the water:-- … The hour is come but the man is not!",
+  "source": "55025"
+ },
+ {
+  "at": "foes/w4_crew/line",
+  "text": "Hollow voices were hailing their own names, as drowned men are said to do when they want the help of the living.",
+  "original": "the hollow voices of the smugglers, drowned with the old Squire, hailing their own names, as drowned men's ghosts are said to do when they want the assistance of the living",
+  "source": "41761"
+ },
+ {
+  "at": "foes/w4_village/line",
+  "text": "They came in heaps and shoals, one after the other, and their mouths gaped open as if they had been swallowing water.",
+  "original": "their mouths gaped open with glistening teeth, as if they had been swallowing water. They came in heaps and shoals, one after the other:",
+  "source": "13508"
+ },
+ {
+  "at": "events/w4-bell-under-water/options/0/text",
+  "text": "There is a wading sound, as of many people coming ashore, and then over the headland you see them coming along.",
+  "original": "he heard a wading sound, as of many people coming ashore, and then up over the headland he saw a boat's crew coming along.",
+  "source": "13508"
+ },
+ {
+  "at": "cards/f-w4-back-under/flavour",
+  "text": "Dead hands stretched themselves across the water, and sank again.",
+  "original": "Dead hands grabbed at the corners of them with their white knuckles and couldn't grip fast. They stretched themselves across the water and sank again.",
+  "source": "13508"
+ },
+ {
+  "at": "followers/w4-widow-of-ravensey/line",
+  "text": "In those days a fisherman never grew old. It was mostly women and children who were buried ashore.",
+  "original": "In those days a fisherman never grew old. It was mostly womenfolk and children, and the lame and halt, who were buried ashore.",
+  "source": "13508"
+ },
+ {
+  "at": "events/w4-hand-under-the-boat/line",
+  "text": "Despite all their efforts, it was impossible to move the boat from the spot. They tried once, twice, thrice.",
+  "original": "despite all their exertions, it was impossible to move the boat from the spot. They tried once, twice, thrice;",
+  "source": "13508"
+ },
+ {
+  "at": "cards/ws_stitch/flavour",
+  "text": "She took a strong needle and some tough thread, and sewed him up in the skin.",
+  "original": "she took a strong needle, and some tough thread, and sewed him up in the goatskin.",
+  "source": "22373"
+ },
+ {
+  "at": "cards/ws_needle-wolf/flavour",
+  "text": "She began to cut the thread at the seam, when out flowed blood, and he began to howl.",
+  "original": "was beginning to cut the thread at the seam, when forth flowed blood, and the pope began to howl:",
+  "source": "22373"
+ },
+ {
+  "at": "cards/ws_seam-wolf/flavour",
+  "text": "The skin had united with his body all round.",
+  "original": "The goatskin had united with his body all round.",
+  "source": "22373"
+ },
+ {
+  "at": "cards/ws_trade/flavour",
+  "text": "“I consent, provided one of you put his hand into my mouth as a pledge,” said the wolf.",
+  "original": "I will consent, provided one of you put his hand into my mouth as a pledge that ye intend me no deceit.",
+  "source": "14726",
+  "instead": true
+ },
+ {
+  "at": "cards/wf_ironjaw/flavour",
+  "text": "The wolf used all his might to free himself, but the more he struggled, the tighter it became.",
+  "original": "he forcibly stretched himself as he had formerly done, and used all his might to disengage himself, but the more efforts he made the tighter became the cord,",
+  "source": "14726"
+ },
+ {
+  "at": "gear/wf-iron-jaw/line",
+  "text": "The wolf made in vain the most violent efforts to break loose.",
+  "original": "The wolf made in vain the most violent efforts to break loose, and opening his tremendous jaws endeavoured to bite them.",
+  "source": "14726"
+ },
+ {
+  "at": "cards/ws_latch-wolf/flavour",
+  "text": "The wolf lifted the latch, the door sprang open, and he went straight to the bed.",
+  "original": "The wolf lifted the latch, the door sprang open, and without saying a word he went straight to the grandmother’s bed,",
+  "source": "2591"
+ },
+ {
+  "at": "cards/ws_tooth/flavour",
+  "text": "I thought that a loose tooth fell out, and that I took it up and kept it.",
+  "original": "I thought that a tooth (whilk was loose) fell out of my gums, and that I took it up in my hands and kep it;",
+  "source": "73695"
+ },
+ {
+  "at": "cards/ws_morning/flavour",
+  "text": "In spite of the cold, we remained in order of battle until daylight.",
+  "original": "in spite of the cold, we remained in order of battle until daylight.",
+  "source": "59489"
+ },
+ {
+  "at": "cards/ws_wind/flavour",
+  "text": "At daybreak he listened at the door, to find out whether the soldier was alive or not.",
+  "original": "At daybreak came the merchant, and listened at the door to find out whether the Soldier was alive or not.",
+  "source": "22373"
+ },
+ {
+  "at": "cards/ws_night/flavour",
+  "text": "“Every Monday, Friday, and Sunday, and for an hour at dusk every other day, I am a wolf.”",
+  "original": "every Monday, Friday, and Sunday, and for about an hour at dusk every other day, I am a wolf,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_eat-wolf/flavour",
+  "text": "Though eating as fast as they could, the wolves remained with ears erect.",
+  "original": "though eating as fast as they could, they remained with ears erect, and each eye still on the gate.",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_hurts-wolf/flavour",
+  "text": "The wound was so slight that the next morning he did not feel it any more.",
+  "original": "the wound was so slight that the roebuck, next morning, did not feel it any more.",
+  "source": "5314"
+ },
+ {
+  "at": "cards/ws_upright-wolf/flavour",
+  "text": "Nothing is guarded against except what is straight before a man. Another may crawl unperceived along the ground.",
+  "original": "when nothing is usually guarded against by a combatant except that which is straight before him, may crawl unperceivedly along the ground,",
+  "source": "28587"
+ },
+ {
+  "at": "cards/ws_door/flavour",
+  "text": "The king took the wolf to his chamber, and shut the doors upon him fast.",
+  "original": "The King carried the Wolf to his chamber, and shut the doors upon him fast.",
+  "source": "11417"
+ },
+ {
+  "at": "cards/ws_front-wolf/flavour",
+  "text": "He left the room, and in another moment a wolf was seen running over the country.",
+  "original": "He left the room, and in another moment a wolf was observed running over the country.",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_watch/flavour",
+  "text": "I passed the whole night there on the watch, shivering in my jacket.",
+  "original": "I passed the whole night there on the watch, shivering in my jacket, sitting astride upon one branch, my feet on another,",
+  "source": "28573"
+ },
+ {
+  "at": "cards/ws_winter-wolf/flavour",
+  "text": "On winter nights the wolves will come and prey in villages and in the suburbs of cities.",
+  "original": "on winter nights they will come and prey in villages and the suburbs of cities.",
+  "source": "harting-extinct"
+ },
+ {
+  "at": "cards/wf_meat/flavour",
+  "text": "He threw the wolves scraps till all was gone. Then they came nearer.",
+  "original": "he threw them scraps of bread and cheese till all was done ; then the Woolfs making a nearer approach unto him,",
+  "source": "harting-extinct"
+ },
+ {
+  "at": "events/wf-the-last-house/line",
+  "text": "It was the last house that I saw in those parts. For twelve days after I saw no habitation of any creature but deer and wolves.",
+  "original": "it was the last house that I saw in those parts ; for I was the space of twelve days after before I saw either house, cornfield, or habitation of any creature, but deer, wild horses. Wolves,",
+  "source": "harting-extinct"
+ },
+ {
+  "at": "keepers/KEEPERS/wf-fold-keeper/line",
+  "text": "For fear of the wolves they keep the cattle in the yards, where all the winter nights they stand up to their bellies in dirt.",
+  "original": "\"to house their cattle in the bawnes of their castles, where all the winter nights they stood up to their bellies in dirt.",
+  "source": "harting-extinct"
+ },
+ {
+  "at": "traits/wf-the-back-door/line",
+  "text": "“He goes in and out amongst us, nor has he harmed any man.”",
+  "original": "He goes in and out amongst us, nor has molested any man,",
+  "source": "11417"
+ },
+ {
+  "at": "cards/ws_first-wolf/flavour",
+  "text": "The bite of the wolf is a succession of quick, savage snaps.",
+  "original": "The bite of the wolf is a succession of quick, savage snaps",
+  "source": "34501"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-scar-wife/line",
+  "text": "Some give themselves great scars, and so that these may last the longer, they at once clap fire to the wound.",
+  "original": "The Turks give themselves great scars in honour of their mistresses, and to the end they may the longer remain, they presently clap fire to the wound,",
+  "source": "3600"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-horse-doctor/line",
+  "text": "A doctor who through neglect failed to cure a wound had to pay the same fine as if he had inflicted it himself.",
+  "original": "A leech who through carelessness, or wilful neglect, or gross want of skill, failed to cure a wound, might be brought before a brehon or judge, and if the case was proved home against him, he had to pay the same fine to the patient, as if he had inflicted the wound with his own hand.",
+  "source": "33439"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-cookshop-keeper/line",
+  "text": "The cooks cried hot ribs of beef roasted, pies well baked, and other victuals, and there was a clattering of pewter pots.",
+  "original": "the cooks cried hot ribs of beef roasted, pies well baked, and other victuals: there was clattering of pewter-pots,",
+  "source": "42959"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-gaolers-wife/line",
+  "text": "He had been ordered to be set at liberty, but the gaoler kept him in for fourscore pounds of house-dues.",
+  "original": "had been ordered by them to be set at liberty, but he was detained by his jailer for fourscore pounds Scots of house-dues.",
+  "source": "72262"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-old-clothes-man/line",
+  "text": "In the market of old clothes a man was forced to buy his own hood, which he had lost in the great hall.",
+  "original": "to buy old apparel and household stuff, where he was forced to buy his own hood, which he had lost in Westminster hall:",
+  "source": "42959"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-hiring-clerk/line",
+  "text": "Those who are to be hired wear a green sprig in their hat, and it is very seldom that servants will hire in any other place.",
+  "original": "those who are to hire wear a green sprig in their hat: and it is very seldom that servants will hire in any other place.",
+  "source": "53277"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-one-legged-master/line",
+  "text": "“Never yet did I see men go to battle who could not carry themselves.” He answered that this could not be known until it was tried.",
+  "original": "Never yet did I see men go to battle who could not carry themselves.\" Onund said that could not be known until it was tried.",
+  "source": "347"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-drummer/line",
+  "text": "A drummer was beating the retreat at the head of the crowd.",
+  "original": "A drummer was beating the retreat at the head of the first crowd,",
+  "source": "59489"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-bedesman/line",
+  "text": "“I will that twenty-four poor men be clothed in black, and that each of them carry a torch, receiving two pence apiece.”",
+  "original": "that twenty-four poor men be cloathed in black, and that each of them carry a torch, receiving two pence a piece for that service.",
+  "source": "testamenta-vetusta"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-door-carrier/line",
+  "text": "With the door on his back he lost his balance and fell into the stream. By good luck the door was under and floated him down.",
+  "original": "with the door on his back, over the wet and slippery stones, he lost his balance, and fell into the stream. By good luck the door was under, and floated him down",
+  "source": "41761"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-star-reader/line",
+  "text": "“Much was told me that I often wished, and still wish, I had been told nothing of at all.”",
+  "original": "old Herzbruder told me much that I often wished and still wish he had told me nothing of at all:",
+  "source": "33858"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-star-reader/line",
+  "text": "Having predicted the time of his own death, one celebrated astrologer starved himself to make it come true.",
+  "original": "a celebrated astrologer lost his life to save his credit; for having predicted the time of his own death, he starved himself to verify it:",
+  "source": "53276"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-hunted-man/line",
+  "text": "Asked what became of the man, they say that he fled at once, but where he went, or who received him, they do not know.",
+  "original": "Being asked what became of the said Robert, they say that he forthwith fled, but whither he went or who received him they know not.",
+  "source": "coroners-london"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-hunted-man-3/line",
+  "text": "He made the guards drunk, and took down the dead body of his brother.",
+  "original": "he made drunk the guards and took down the dead body of his brother hanging up;",
+  "source": "2707"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-substitute/line",
+  "text": "At daybreak they saw the woman in the cell in her husband’s clothes, and were so deceived that they thought he was still there.",
+  "original": "At daybreak they saw in the cell the woman in her husband's clothes, and were so completely deceived as to think that Cabades was there,",
+  "source": "16764"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-needle-man/line",
+  "text": "They take five needles joined together, and with these they prick the flesh till the blood comes, and rub in a black colour that never fades.",
+  "original": "they take five needles joined together, and with these they prick the flesh till the blood comes, and then they rub in a certain black colouring stuff, and this is perfectly indelible.",
+  "source": "12410"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-executor/line",
+  "text": "“We have a debt of five pounds on the dead man, and we won’t let his body be buried till the debt is paid.”",
+  "original": "We have a debt of five pounds on the dead man, and we won't let his body be buried till the debt is paid.",
+  "source": "36540"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-lazar/line",
+  "text": "Lepers might not speak to a stranger, lest their breath should harm him. To be noticed, they clashed wooden clappers together.",
+  "original": "The Lepers were not allowed to speak to a stranger, lest they should contaminate him with their breath. To attract attention, they would clash their wooden clappers together.",
+  "source": "29737"
+ },
+ {
+  "at": "days/DAYS/p4-barter/line",
+  "text": "They refuse to take your small money. You change a crown, and at the next inn they will not accept the coin given to you.",
+  "original": "They refuse to take your small money, so that you are obliged to change a crown, and then at the next inn they decline to accept the coin given to you",
+  "source": "33891"
+ },
+ {
+  "at": "cards/r4_cut/flavour",
+  "text": "As long as he lived, the scar of his wound opened afresh on the same night every year.",
+  "original": "as long as he lived, the scar of his wound opened afresh on the anniversary of the eve on which he encountered the spirit.",
+  "source": "12882"
+ },
+ {
+  "at": "followers/p4-goose-girl/line",
+  "text": "It was strange to me to see geese led to the field like sheep.",
+  "original": "strange to me to see or hear of geese to be led to the field like sheep; yet so it is, and their gooseherd carrieth a rattle of paper or parchment with him when he goeth about in the morning to gather his goslings together,",
+  "source": "13674"
+ },
+ {
+  "at": "keepers/KEEPERS/p4-cutler/line",
+  "text": "Every knife is made by three different crafts: the blade by the bladesmiths, the handle by the cutlers, and the sheath by the sheathers.",
+  "original": "every knife is prepared separately by three different crafts, first, the blade by smiths called “ Bladsmythes,” the handle and the other fitting work by the cutlers, and the sheath by the sheathers;",
+  "source": "memorials-london"
+ },
+ {
+  "at": "strangers/STRANGERS/p4-sealed-box/line",
+  "text": "Upon the box is written that it is to be delivered to no one except to both brothers together, or to him who lives longest.",
+  "original": "upon the box there is written in manner as follows.— “ In this box is an indenture, … and is not to be “ delivered unto any one, unless it be in the presence of both the “ aforesaid Richard and William, or of him who shall live the “ longest,",
+  "source": "memorials-london"
+ },
+ {
+  "at": "cards/f-p4-on-account/flavour",
+  "text": "“Keep my tally for me,” he said. “Cut a notch for every man I slay.”",
+  "original": "'Keep my tally for me,' he said to myself; 'cut a notch for every man I slay';",
+  "source": "1631"
+ },
+ {
+  "at": "cards/j4_litnames/flavour",
+  "text": "A name was read, and the man was not there to answer, and the priest quenched the candles.",
+  "original": "And when Roche's name was read and he not there to answer, with the dint of madness Father Boyle quenched the candles on the altar,",
+  "source": "43974"
+ },
+ {
+  "at": "cards/ws_both/flavour",
+  "text": "He could strike and cut equally well with both hands, and could throw two spears at once.",
+  "original": "could strike and cut equally well with both hands, and could cast two spears at once.",
+  "source": "598"
+ },
+ {
+  "at": "cards/r4_gorn/flavour",
+  "text": "The knife would not cut. He said that his brother’s awl would be better.",
+  "original": "the knife would not cut. Then he said that his brother’s awl would be better ;",
+  "source": "corpus-poeticum-boreale-1"
+ },
+ {
+  "at": "cards/r4_seed/flavour",
+  "text": "When we entered the town, it was in such distress that it needed seed-corn.",
+  "original": "When we entered the town, it was in such distress that it needed seed-corn and money-advances;",
+  "source": "44608"
+ },
+ {
+  "at": "cards/ws_tooth/flavour",
+  "text": "Wolves cast their first teeth. Then other teeth come to them, which they bear all their life.",
+  "original": "The first teeth they cast when they are half a year old and also their hooks. Then other teeth come to them which they bear all their life-time and never cast.",
+  "source": "43452"
+ },
+ {
+  "at": "cards/ws_fold-wolf/flavour",
+  "text": "If a wolf comes to a fold, he will slay all the sheep before he begins to eat.",
+  "original": "if a wolf come to a fold of sheep if he may abide any while he will slay them all before he begins to eat any of them.",
+  "source": "43452"
+ },
+ {
+  "at": "cards/ws_snare/flavour",
+  "text": "A snare by which wolves were jerked from the ground by a noose.",
+  "original": "haussepiez, a snare by which they were jerked from the ground by a noose.",
+  "source": "43452"
+ },
+ {
+  "at": "cards/ws_leg/flavour",
+  "text": "By good luck he had his knife in his pocket, got at it, and cut the rope.",
+  "original": "by good luck having his knife in his pocket, managed to get at it, cut the rope,",
+  "source": "41761"
+ },
+ {
+  "at": "cards/wf_halfadog/flavour",
+  "text": "He will never be so tame but that he looks here and there for some harm to do.",
+  "original": "he will never be so tame, but that when men leave him out he will look hither and thither to see if he may do any harm,",
+  "source": "43452"
+ },
+ {
+  "at": "traits/wf-meat-on-the-step/line",
+  "text": "If wolves have eaten there two or three times, and are assured that no one will do them harm, then sometimes they will stay.",
+  "original": "if they have eaten two or three times, and they are assured that no one will do them harm, then sometimes they will abide.",
+  "source": "43452"
+ },
+ {
+  "at": "cards/ws_latch/flavour",
+  "text": "I went in, for the door was “on the latch,” that is, not locked.",
+  "original": "I went in, for the door was ‘on the latch,’—that is, not locked,",
+  "source": "59033"
+ },
+ {
+  "at": "gear/w4-arnvids-lead/line",
+  "text": "We cast the lead often in that time, and found ground at sixty and seventy fathoms.",
+  "original": "in that time wee cast the lead often times out, and found ground at 60 and 70 fadome,",
+  "source": "64257"
+ },
+ {
+  "at": "gear/w4-eel-fork/line",
+  "text": "He thrust his eel-spear into the water and it hit something, and he fainted, and they had to carry him to land.",
+  "original": "one of them had an eel-spear and he thrust it into the water and it hit something, and the man fainted, and they had to carry him in out of the boat to land.",
+  "source": "43974"
+ },
+ {
+  "at": "gear/w4-eel-trap/line",
+  "text": "A thief might get in with perfect ease, but would find some difficulty in getting out. The idea was borrowed from an eel-pot.",
+  "original": "fect ease, he would find some embarrassment in getting out---an idea most probably borrowed by the architect, Yost Van Houten, from the mystery of an eel-pot.",
+  "source": "2048"
+ },
+ {
+  "at": "gear/w4-grey-bridle/line",
+  "text": "When the horse is tamed, his bridle must not be taken off, or he will rush into the river.",
+  "original": "When tamed, his bridle must not be taken off, or he will rush into the river.",
+  "source": "bassett-sea"
+ },
+ {
+  "at": "foes/w4_horse/line",
+  "text": "One of the boys ventured to set himself on its back, but in the same moment the horse darted off towards the lake.",
+  "original": "The boys ran to look at it, and one of them ventured to set himself on its back ; but in the same moment the horse darted off and was about to plunge into the lake,",
+  "source": "thorpe-mythology-2"
+ },
+ {
+  "at": "foes/w4_lamps/line",
+  "text": "They watched eagerly for the shipwrecks that were certain to happen, and counted on the plunder to feed their families.",
+  "original": "watched eagerly and expectantly for the shipwrecks that were certain to happen, and upon the plunder of which they surely calculated for the scant provision of their families.",
+  "source": "56899"
+ },
+ {
+  "at": "foes/w4_village/line",
+  "text": "The abbot was ordered to gather up the bodies of the dead, which the floods had washed up out of the chapel yard.",
+  "original": "the abbot of Meaux was ordered to gather up the bodies of the dead which had been buried in the chapel yard of Ravenser, and which by reason of inundations were then washed up and uncovered,",
+  "source": "boyle-lost-humber"
+ },
+ {
+  "at": "foes/w4_nix/line",
+  "text": "It is, generally speaking, a bad river. Every year it requires a sacrifice.",
+  "original": "The Eyder is, generally speaking, a bad river ; every year it requires a sacrifice.",
+  "source": "thorpe-mythology-3"
+ },
+ {
+  "at": "events/w4-the-sluice/options/0/text",
+  "text": "A great flood of waters follows, and the dykes are burst. Much of the corn land is under water, and the seeds have perished.",
+  "original": "a great flood of waters followed, and the dykes were burst by the rushing thereof, so that much of the corn land was overflowed, and the seeds perished.",
+  "source": "16759"
+ },
+ {
+  "at": "events/w4-wreck-at-low-water/options/1/text",
+  "text": "Side by side are the graves of the seamen, hurled by the sea on the rocks, and gathered up and buried by you.",
+  "original": "side by side, are the graves of between thirty and forty seamen, hurled by the sea, in shipwreck, on the neighbouring rocks, and gathered up and buried there by the present vicar and his people.",
+  "source": "45316"
+ },
+ {
+  "at": "foes/w4_whale/line",
+  "text": "Seamen imagine they are gazing upon an island, and moor their high-prowed ships with cables to that false land.",
+  "original": "seamen imagine they are gazing upon an island, and moor their high-prowed ships with cables to that false land,",
+  "source": "14529"
+ },
+ {
+  "at": "foes/w4_whale/line",
+  "text": "When he feels that the seamen are firmly settled upon him, he sinks without warning, and makes for the bottom.",
+  "original": "feels that the seamen are firmly established upon him, and have settled down to enjoy the weather, the guest of ocean sinks without warning into the salt wave with his prey (?), and makes for the bottom,",
+  "source": "14529"
+ },
+ {
+  "at": "foes/w4_skorvald/line",
+  "text": "An old sea-poem says that the dead are buried where the ninth wave breaks.",
+  "original": "An old Welsh sea-poem says the dead are buried \"where the ninth wave breaks.\"",
+  "source": "bassett-sea"
+ },
+ {
+  "at": "foes/wf-snakes/line",
+  "text": "When the second snake saw the other lying cut in pieces, it went back, but soon came again with green leaves in its mouth.",
+  "original": "a second snake crept out of the hole, and when it saw the other lying dead and cut in pieces, it went back, but soon came again with three green leaves in its mouth.",
+  "source": "5314"
+ },
+ {
+  "at": "gear/wf-boar-spear/line",
+  "text": "Broad and very sharp, and branching into forks, so that the boar may not break through them upon the huntsman.",
+  "original": "must be very sharp and broad, branching forth into certain forks, so that the boar may not break through them upon the huntsman.",
+  "source": "harting-extinct"
+ },
+ {
+  "at": "gear/wf-paw-shoes/line",
+  "text": "My tracks were at all times confused, as in a maze, so that those who pursued me could never come at me.",
+  "original": "my tracks were at all times confused, as in a maze, so that they who should pursue or seek news of me from the footprints could never come at me.",
+  "source": "33858"
+ },
+ {
+  "at": "cards/ws_fits-wolf/flavour",
+  "text": "The coat held as fast as if it had grown to the flesh.",
+  "original": "The mail-coat was as fast as if it had grown to the flesh.",
+  "source": "73533"
+ },
+ {
+  "at": "cards/j4_tire/flavour",
+  "text": "They were so wearied with striking that their hands grew stiff upon their swords.",
+  "original": "so wearied with striking that their hands grew stiff upon their swords,",
+  "source": "50778"
+ },
+ {
+  "at": "cards/f-p4-his-fathers-sword/flavour",
+  "text": "“This was the sword of my father’s father. In his hands it was blessed with victory.”",
+  "original": "This was the sword of Jokull, my father's father and of the ancient Vatnsdal men, in whose hands it was blessed with victory.",
+  "source": "347"
+ },
+ {
+  "at": "traits/q4-two-for-one/line",
+  "text": "One of the sisters drowned herself in the well, the other hanged herself on a tree.",
+  "original": "the two sisters came back in full dress, … One of them drowned herself in the well, the other hanged herself on a tree.",
+  "source": "5314"
+ },
+ {
+  "at": "traits/q4-did-not-let-go/line",
+  "text": "They turned him in her arms into an adder and a newt. She held him fast in every shape.",
+  "original": "They shaped him in fair Janet's arms, An esk[F], but and an adder; She held him fast in every shape--",
+  "source": "12882"
+ },
+ {
+  "at": "followers/q4-corrin/line",
+  "text": "“A sharp wind came out of the north, and a dead sleep came over me, and from my horse I fell.”",
+  "original": "\"There came a wind out of the north, \"A sharp wind and a snell; \"And a dead sleep came over me, \"And frae my horse I fell.",
+  "source": "12882"
+ },
+ {
+  "at": "traits/q4-a-blotted-book/line",
+  "text": "“Look, the book of your works and deeds.” “Not one letter here can I see.”",
+  "original": "Look, the books of your works and deeds eke; Oh, see how they lie under the feet, To your soul's heaviness. … For one letter here I can not see.",
+  "source": "19481"
+ },
+ {
+  "at": "cards/j4_lightheaded/flavour",
+  "text": "“I have sixteen wounds. It is dark before my eyes, and I cannot see to walk.”",
+  "original": "sixteen wounds, my mail-coat is cut through, it is dark before mine eyes, I cannot see to walk.",
+  "source": "corpus-poeticum-boreale-1"
+ },
+ {
+  "at": "traits/q4-lots-are-burned/line",
+  "text": "Many of the town had been given to the dragon, and at last the lot fell upon the king’s daughter.",
+  "original": "So it happed that many of them of the town were then delivered, insomuch that the lot fell upon the king's daughter,",
+  "source": "golden-legend-3"
+ },
+ {
+  "at": "traits/q4-paid-the-musicians/line",
+  "text": "At the very first notes they sprang up, shouting for joy, and danced on until they sank to the ground exhausted.",
+  "original": "at the very first tones of their favourite melodies they sprang up, shouting for joy, and danced on without intermission, until they sank to the ground exhausted and almost lifeless.",
+  "source": "1739"
+ },
+ {
+  "at": "traits/q4-nobody-let-go/line",
+  "text": "We kept on singing as though we had been insane. First we sank into the ground up to our knees, next to our thighs.",
+  "original": "we kept on singing as though we had been insane. First we sank into the ground up to our knees: next to our thighs;",
+  "source": "50778"
+ },
+ {
+  "at": "followers/w4-widow-of-ravensey/line",
+  "text": "In one night the waters broke the dykes and destroyed more than seventy villages, leaving in the midst of the ruin one upright tower.",
+  "original": "the waters of the Waal and the Meuse broke the dykes, destroyed more than seventy villages, drowned almost a hundred thousand souls, and broke up the plain into a thousand islands, leaving in the midst of this ruin one upright tower",
+  "source": "27799"
+ },
+ {
+  "at": "traits/q4-last-to-carry-it/line",
+  "text": "“I will hold the keen blade and take it in my hands. I care not for the burning fire.”",
+  "original": "I will hold the keen blade and take it in my hands, if I may get it. I care not for the burning fire,",
+  "source": "corpus-poeticum-boreale-1"
+ },
+ {
+  "at": "traits/q4-the-end-of-your-kin/line",
+  "text": "“I care little how my sons may hereafter come to quarrel.”",
+  "original": "I care little, O son of kings, how my sons may hereafter come to quarrel.",
+  "source": "corpus-poeticum-boreale-1"
+ },
+ {
+  "at": "traits/q4-you-hear-it-too/line",
+  "text": "Even old men of ninety threw aside their crutches at the sound of the dance, and joined the most extravagant dancers.",
+  "original": "even old men of ninety threw aside their crutches at the sound of the tarantella, and, as if some magic potion, restorative of youth and vigour, were flowing through their veins, joined the most extravagant dancers.",
+  "source": "1739"
+ },
+ {
+  "at": "traits/q4-the-pocket/line",
+  "text": "The landlord would not even let him have a place in the stable, because he was afraid the horses would be scared.",
+  "original": "the landlord would not receive him, and would not even let him have a place in the stable, because he was afraid the horses would be scared.",
+  "source": "5314"
+ },
+ {
+  "at": "cards/ws_knife/flavour",
+  "text": "The children ran about gathering flowers, while this man sat whetting a knife.",
+  "original": "The children ran about gathering flowers and pursuing butterflies, while this fiend-transformed man sat whetting a knife",
+  "source": "72262"
+ },
+ {
+  "at": "cards/ws_river/flavour",
+  "text": "These old foot-bridges were ugly things to cross by night, and the stepping-stones were worse.",
+  "original": "These old foot-bridges were ugly things to cross by night and the stepping-stones were worse.",
+  "source": "41761"
+ },
+ {
+  "at": "cards/ws_drink/flavour",
+  "text": "He flayed the hunted deer, and received as his reward the horns and the hide.",
+  "original": "He embowelled and flayed the hunted deer, and carried the carcass on his own shoulders to the Hall, where he received as his guerdon the horns and the hide.",
+  "source": "45316"
+ },
+ {
+  "at": "cards/r4_boy/flavour",
+  "text": "He had not as much as a pocket knife. He got hold of a large pitchfork.",
+  "original": "he had not as much as a pocket knife wherewith to repel an assailant armed with a sword and a hatchet. He rushed into a spurmaker's shop, getting hold of a large pitchfork,",
+  "source": "33891"
+ },
+ {
+  "at": "cards/ws_both-wolf/flavour",
+  "text": "He ran frantically about the cloister and gardens upon all fours.",
+  "original": "he ran frantically about the cloister and gardens upon all fours,",
+  "source": "5324"
+ },
+ {
+  "at": "traits/wf-stone-on-top/line",
+  "text": "A man who had a wolf girdle forgot one day, when going out, to lock it up.",
+  "original": "transform themselves into were-wolves. A man of the neighbourhood, who had such a girdle, forgot one day when going out to lock it up,",
+  "source": "5324"
+ },
+ {
+  "at": "cards/ws_give-wolf/flavour",
+  "text": "The nature of the beast came over the men, and they howled as wolves.",
+  "original": "the nature of the original beasts came over them, and they howled as wolves",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "cards/r4_letter/flavour",
+  "text": "The letter is sealed in three places with beautiful red wax.",
+  "original": "The next seal known in the order of time is on a letter written in 1561 to the council of Gorlitz at Breslau: it is sealed in three places with beautiful red wax.",
+  "source": "53276"
+ },
+ {
+  "at": "followers/w4-cradle-cat/line",
+  "text": "The mother went to the cradle and found it empty. The child was nowhere to be seen, nor yet the cat that always slept with it.",
+  "original": "She went to the cradle and found it empty; the child was nowhere to be seen; nor yet the cat that always slept with it,",
+  "source": "41761"
+ },
+ {
+  "at": "followers/wf-three-legs/line",
+  "text": "“That crippled wolf will do more damage in a month than half a dozen other wolves in a whole year.”",
+  "original": "that crippled wolf, unable as she now is to chase and catch her wild prey, will turn her attention to domestic stock, and, with the aid of her mate, will do more damage in a month than half-a-dozen other wolves in a whole year.",
+  "source": "davies-wolf-hunting"
+ },
+ {
+  "at": "days/DAYS/p4-dice-day/line",
+  "text": "Some will rattle the dice the whole night through, and will neglect the best of food and drink if they can but play.",
+  "original": "some will rattle the dice the whole night through and will neglect the best of food and drink if they can but play",
+  "source": "33858"
+ },
+ {
+  "at": "days/DAYS/p4-dice-day/line",
+  "text": "Gaming was forbidden many times on pain of loss of life and limb. Yet the gamesters betook themselves to secret corners and behind hedges.",
+  "original": "Yet this gaming hath already been forbidden at divers times on pain of loss of life and limb, … Yet 'twas all in vain; for the gamesters betook themselves to secret corners and behind hedges,",
+  "source": "33858"
+ },
+ {
+  "at": "gear/w4-tarred-coat/line",
+  "text": "His coat was frozen so hard that it stood upright and rigid on the cottage floor when he took it off.",
+  "original": "his oilskin coat was frozen so hard that it stood upright and rigid on his cottage floor when he took it off",
+  "source": "24685"
+ },
+ {
+  "at": "gear/wf-dogs-collar/line",
+  "text": "When dogs were used to protect the flocks against wolves, huge iron spiked collars were fastened round their necks.",
+  "original": "when they were used to protect their master's flocks against wolves, huge iron spiked collars were fastened round the dog's neck.",
+  "source": "43452"
+ },
+ {
+  "at": "followers/p4-barefoot-friar/line",
+  "text": "“Come to me and hear the word of God.” All the flock of birds drew near and surrounded him, and the chirping was hushed.",
+  "original": "to come to me and hear the word of God, … All that flock of birds then drew near and surrounded him, and having ordered silence, all kinds of chirping was hushed,",
+  "source": "wendover-2"
+ },
+ {
+  "at": "followers/p4-unpaid-crossbowman/line",
+  "text": "The frontier troops were treated with such neglect that their pay was four, or even five years in arrears.",
+  "original": "they had established garrisons called \"frontier troops.\" Justinian at first treated these troops with such shameful neglect that their pay was four, or even five years in arrear;",
+  "source": "12916"
+ },
+ {
+  "at": "followers/p4-unpaid-crossbowman/line",
+  "text": "The soldiers began to reckon up how they had never yet received their pay in full, and that even this was paid irregularly.",
+  "original": "the soldiers and some persons of consideration besides the soldiery began to reckon up how they had never yet received their pay in full; that what they did receive was small in quantity, and even that paid irregularly,",
+  "source": "7142"
+ },
+ {
+  "at": "followers/p4-younger-son/line",
+  "text": "He was a younger son of a noble house, and had been obliged to leave the sword to his elder brother.",
+  "original": "was a younger son of the noble house of Langlade, and by the circumstances of his birth, in spite of his soldierly instincts, had been obliged to leave epaulet and sword to his elder brother,",
+  "source": "2760"
+ },
+ {
+  "at": "traits/wf-sees-in-the-dark/line",
+  "text": "He needs less sleep than a bird, and sees by night, as well as by day, a hundred miles around him.",
+  "original": "He requires less sleep than a bird, and sees by night, as well as by day, a hundred miles around him.",
+  "source": "14726"
+ },
+ {
+  "at": "days/DAYS/p4-early-bell/line",
+  "text": "The sexton goes through the town, ringing a small bell, and announcing the death of the departed, and the time of the funeral.",
+  "original": "The sexton goes through the town, ringing a small bell, and announcing the death of the departed, and the time of the funeral.",
+  "source": "12882"
+ },
+ {
+  "at": "cards/r4_chest/flavour",
+  "text": "The men lifted the chest, and found it so heavy that they thought it full of stones.",
+  "original": "when the men lifted the chest into the cart, they found it so heavy that they thought it must be full of stones,",
+  "source": "19438"
+ },
+ {
+  "at": "cards/r4_ostrand/flavour",
+  "text": "All the rust dropped off, and the blade was pure as shining silver.",
+  "original": "all the rust dropped off; the blade was pure as shining silver.",
+  "source": "36540"
+ },
+ {
+  "at": "cards/r4_blade/flavour",
+  "text": "“I have seen a brave man win the day with a blunt sword.”",
+  "original": "I have seen a brave man win the day with a blunt sword,",
+  "source": "corpus-poeticum-boreale-1"
+ },
+ {
+  "at": "cards/j4_round/flavour",
+  "text": "I was led astray in that field, and went round and round and could find no way out.",
+  "original": "Once I was led astray in that field and went round and round and could find no way out",
+  "source": "43974"
+ },
+ {
+  "at": "cards/ws_kraddik-wolf/flavour",
+  "text": "He looked behind him and saw a large crow. In the twinkling of an eye it had vanished.",
+  "original": "the coachman looked behind him, and saw a large crow perched on the roof of the carriage. In the twinkling of an eye the black bird had vanished,",
+  "source": "gregor-scotland"
+ },
+ {
+  "at": "cards/ws_tenth-wolf/flavour",
+  "text": "In the night he broke out of his prison, and killed the keeper of the gate.",
+  "original": "in the night time, he broke his prison, killed Robert the castle gate-keeper,",
+  "source": "sanctuaries"
+ },
+ {
+  "at": "cards/ws_morning-wolf/flavour",
+  "text": "The snow was all trodden down solid around him.",
+  "original": "The snow was all trodden down solid around him",
+  "source": "34076"
+ },
+ {
+  "at": "days/DAYS/p4-pardon-day/line",
+  "text": "He professed his hearty repentance, and so they pardoned him, but ordered that he should confess his sin, and do public penance in all the churches.",
+  "original": "professed his hearty repentance ... and so the government pardoned him, but withal ordered that he should confess his sin, and do public penance in all the churches",
+  "source": "72262"
+ },
+ {
+  "at": "events/w4-forest-in-the-sea/line",
+  "text": "The sea has gained upon the land. On the shore and in the sea tree-roots, stone dykes, and dwellings may be seen.",
+  "original": "There are many evidences that the sea has gained upon the land in the Long Island. In the shore and in the sea, peat-moss, treeroots, sessile reeds, stone dykes, dwellings and temples may be seen,",
+  "source": "carmina-gadelica-2"
+ },
+ {
+  "at": "gear/w4-arnvids-lead/line",
+  "text": "A long line, marked at every five fathoms with small strands of line, knotted, and used with the deep-sea lead.",
+  "original": "A long line, marked at every five fathoms with small strands of line, knotted, and used with the deep-sea lead.",
+  "source": "26000"
+ },
+ {
+  "at": "cards/wf_rauka/flavour",
+  "text": "“He will bay at every man whom he knows is your foe, but never at your friends.”",
+  "original": "he will bay at every man whom he knows is thy foe, but never at thy friends;",
+  "source": "597"
+ },
+ {
+  "at": "cards/j4_backs/flavour",
+  "text": "No longer able to fly, he sets his back against some rock, and faces his numerous enemies.",
+  "original": "no longer able to fly, he sets his back against some rock or tree, and faces his numerous enemies.",
+  "source": "28573"
+ },
+ {
+  "at": "cards/j4_altarsafe/flavour",
+  "text": "The monks were very much afraid. Some ran into the church, and locked the doors after them.",
+  "original": "Then were the monks very much afraid … and some ran into the church, and locked the doors after them.",
+  "source": "657"
+ },
+ {
+  "at": "cards/f-p4-every-goose/flavour",
+  "text": "The geese flapped their wings, stretched out their necks, and ran, cackling all the while.",
+  "original": "When the geese perceived the old woman, they flapped their wings, stretched out their necks, ran to meet her, cackling all the while.",
+  "source": "5314"
+ },
+ {
+  "at": "cards/r4_thread/flavour",
+  "text": "She would go on pulling a thread, or mending a broken one, for she was wise.",
+  "original": "she'd go on pulling a thread of the flax, or mending a broken one, for she was wise,",
+  "source": "43974"
+ },
+ {
+  "at": "cards/ws_knife-wolf/flavour",
+  "text": "A great and fierce wolf came out of a thicket, and sprang straight at the throat.",
+  "original": "there came forth of a thicket a great and fierce wolf, which sprang straight at her throat",
+  "source": "23700"
+ }
+]

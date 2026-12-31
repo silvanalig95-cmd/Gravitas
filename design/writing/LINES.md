@@ -29,8 +29,8 @@ records, letters, chronicles, manuals, and sagas before you look in poetry.
 | `library/check.py` | Proves each line: the original stands in the work, the line is close to it, and it is short enough |
 | `play/game/lines.js` | Deals one line of all for each thing, by the seed of the run |
 
-**Where it stands (30 December):** 1042 lines from 128 works stand in the game: 334 on the player's cards, 242 on enemies and their cards, 237 on gear, people, and places, 229 in events and leads. Each was read
-against the thing it stands on. The library holds 166 works. Left out for good: works whose rights are clear only through a modern translation, and every modern rule book.
+**Where it stands (31 December):** 2144 lines from 235 works stand in the game: 913 on cards, 225 on enemies, 350 in events and leads, and 656 on gear, people, traits, and places. Each was read
+against the thing it stands on. The library holds 256 works; 62 of them are scans or web pages without a plain text to load, and their link leads to the book. Left out for good: works whose rights are clear only through a modern translation, and every modern rule book.
 
 **What was struck in the reading, so that it is not proposed again**
 - A line in the place of something the player must know (what a place holds, what a school does, what somebody owes).

@@ -38,8 +38,8 @@ const FOLLOWERS = [
 ];
 const CARDS = [
   bound({ id: 'f-w4-brings-it-up', name: 'He Brings It Up', cost: 1, tier: 2, flavour: 'He is gone for a long time. He does not breathe any faster afterwards.', text: 'Deal {c8}. Choose a card in your draw pile. Next round it comes into your hand and costs [0] Effort in that round.', fx: [['hit', 8], ['haul', 1]], up: { text: 'Deal {c12}. Choose a card in your draw pile. Next round it comes into your hand and costs [0] Effort in that round.', fx: [['hit', 12], ['haul', 1]] } }),
-  bound({ id: 'f-w4-back-under', name: 'Back Under', cost: 1, tier: 1, conditional: true, flavour: 'She knows most of them by name.', text: 'Deal {c7}. If the enemy has no Guard left after that, deal {c5} once more.', fx: [['hit', 7], ['if', 'foeNoGuard', [['hit', 5]]]], up: { text: 'Deal {c9}. If the enemy has no Guard left after that, deal {c8} once more.', fx: [['hit', 9], ['if', 'foeNoGuard', [['hit', 8]]]] } }),
-  bound({ id: 'f-w4-balance', name: 'It Keeps the Balance', cost: 0, tier: 1, conditional: true, flavour: 'It leans to whichever side is higher.', text: 'If you have more Guard than the enemy, deal {c6}. If not, gain [6] Guard.', fx: [['if', 'guardAhead', [['hit', 6]], [['flatGuard', 6]]]], up: { text: 'If you have more Guard than the enemy, deal {c9}. If not, gain [9] Guard.', fx: [['if', 'guardAhead', [['hit', 9]], [['flatGuard', 9]]]] } }),
+  bound({ id: 'f-w4-back-under', name: 'Back Under', cost: 1, tier: 1, conditional: true, flavour: 'She knows most of the drowned by name.', text: 'Deal {c7}. If the enemy has no Guard left after that, deal {c5} once more.', fx: [['hit', 7], ['if', 'foeNoGuard', [['hit', 5]]]], up: { text: 'Deal {c9}. If the enemy has no Guard left after that, deal {c8} once more.', fx: [['hit', 9], ['if', 'foeNoGuard', [['hit', 8]]]] } }),
+  bound({ id: 'f-w4-balance', name: 'It Keeps the Balance', cost: 0, tier: 1, conditional: true, flavour: 'The cat leans to whichever side is higher.', text: 'If you have more Guard than the enemy, deal {c6}. If not, gain [6] Guard.', fx: [['if', 'guardAhead', [['hit', 6]], [['flatGuard', 6]]]], up: { text: 'If you have more Guard than the enemy, deal {c9}. If not, gain [9] Guard.', fx: [['if', 'guardAhead', [['hit', 9]], [['flatGuard', 9]]]] } }),
 ];
 // what each of them can do when sent to work, or in camp (data/work.js, WHO)
 const WORK = { 'w4-man-from-the-nets': { good: 'carry', can: ['ahead'], camp: ['forage+'], home: ['coin', 8] }, 'w4-widow-of-ravensey': { good: 'word', can: ['in', 'ahead'], camp: ['watch'], home: ['coin', 7] }, 'w4-cradle-cat': { good: 'scout', can: ['in'], camp: ['watch+'], home: ['body', 5] } };
@@ -70,7 +70,7 @@ const EVENTS = [
       o('Take a share and say nothing', '**Coin** [+16]\n**Guilt** in your deck [+1!]' + LATER, [['coin', 16], ['burden', 'guilt', 1], did('lamplit', 'w4-wreck-at-low-water')], 'They pay you before the ship has struck.')]),
   ev('w4-wreck-at-low-water', 'The Wreck at Low Water', ['water', 'wild', 'war'], 'any', 1, 'A wreck lies on the sand at low water. The sea will be back over it by evening.', '',
     'A wreck. What it is to you depends on what you did.', 'If you let the false lamp burn, her drowned crew is still aboard. If you stopped it, the ship is whole and her crew pays you. Otherwise: search the hold, bury the crew, or go on.', [
-      o('Search the hold', '**Health** [-4]\nYou take 1 of 2 pieces of gear', [['body', -4], ['gears', { n: 2, tier: [0, 2] }]], 'You are up to your neck in it before you find anything.'),
+      o('Search the hold', '**Health** [-4]\nYou take 1 of 2 pieces of gear', [['body', -4], ['gears', { n: 2, tier: [0, 2] }]], 'The water in the hold is up to your neck before you find anything.'),
       o('Bury the crew', '**Health** [-3]\n**Nerve** [+1]\nRemoves 1 **Burden** from your deck', [['body', -3], ['nerve', 1], ['mend', 'any', 1]], 'You dig until the water is at your feet.'),
       o('Go on', NONE, [], 'The sea comes back for the rest.')],
     { recalls: [
@@ -89,7 +89,7 @@ const EVENTS = [
       o('Leave it as it is', NONE, [], 'You take the high path.')], { kinds: ['ferry'] }),
   ev('w4-people-on-the-roof', 'People on the Roof', ['water', 'town', 'wild'], 'any', 1, 'The river broke through its dyke in the night. The people of a village have climbed onto the tops of their houses.', '',
     'A village under water.', 'If you opened the sluice, this is your doing. If you shut it, the village is dry and thanks you. Otherwise: fetch the people for 6 Health and 10 coin, swim after a cat for 5 Health, rob the houses for 14 coin and a Guilt, or go on.', [
-      o('Fetch them with a boat', '**Health** [-6]\n**Coin** [+10]' + LATER, [['body', -6], ['coin', 10], did('roof', 'w4-bell-under-water')], 'It takes nine journeys. On the last one they pay you.'),
+      o('Fetch them with a boat', '**Health** [-6]\n**Coin** [+10]' + LATER, [['body', -6], ['coin', 10], did('roof', 'w4-bell-under-water')], 'You row out nine times. On the last journey they pay you.'),
       o('Swim after the cradle', '**Health** [-5]\n**The Cat From the Cradle** joins you', [['body', -5], ['follower', 'w4-cradle-cat']], 'There is no child in it, only a cat, and it is dry.', { need: { room: true } }),
       o('Search the empty houses', '**Coin** [+14]\n**Guilt** in your deck [+1!]', [['coin', 14], ['burden', 'guilt', 1]], 'They can see you from the roofs.'),
       o('Go on', NONE, [], 'After two days the water goes back by itself.')],
@@ -105,7 +105,7 @@ const EVENTS = [
         o('Let the old dyke-man teach you', '**Upgrade** 1 guard card of your choice\n**Health** [+4]', [['upgrade', { n: 1, type: 'guard' }], ['heal', 4]], 'He shows you where a wall gives way first.')] }] }),
   ev('w4-forest-in-the-sea', 'The Forest in the Sea', ['water', 'uncanny'], 'any', 2, 'A storm has laid the sands bare. The trunks of trees stand in the sea itself.', 'They have been cut off, and the strokes of the axe look as if they were made yesterday.',
     'An old forest that the sea has given back for a day.', 'Walk out: tests Finesse 3 for a card, or lose 7 Health. Or dig under the roots: gear up to rare and a Dread. Or bury a card there for 3 Health. Or go back.', [
-      o('Walk out between the trunks', 'Tests **Finesse** [3]\n> _Pass:_ you may add 1 of 3 cards, from Uncommon to Rare\n> _Fail:_ **Health** [-7]', [['test', 'finesse', 3, [['cards', { n: 3, tier: [1, 2] }], ['say', 'You are back on the shore before the water is.']], [['body', -7], ['say', 'The sand gives way, and the tide is quicker than you are.']]]], 'It is further than it looks.'),
+      o('Walk out between the trunks', 'Tests **Finesse** [3]\n> _Pass:_ you may add 1 of 3 cards, from Uncommon to Rare\n> _Fail:_ **Health** [-7]', [['test', 'finesse', 3, [['cards', { n: 3, tier: [1, 2] }], ['say', 'You are back on the shore before the water is.']], [['body', -7], ['say', 'The sand gives way, and the tide is quicker than you are.']]]], 'The last trunk is further out than it looks.'),
       o('Dig under the roots', 'You take 1 of 2 pieces of gear, up to Rare\n**Dread** in your deck [+1!]', [['gears', { n: 2, tier: [1, 2] }], ['burden', 'dread', 1]], 'Whoever cut the trees left his tools behind.'),
       o('Leave something at the roots', '**Health** [-3]\nYou remove 1 card of your choice', [['body', -3], ['remove', { n: 1, burden: true }]], 'By evening it lies under the sea.'),
       o('Go back before the tide', NONE, [], 'In the morning there is only sand.')]),
@@ -114,7 +114,7 @@ const EVENTS = [
       o('Ring back', 'A fight against The People of Ravensey\n> _If you win:_ **upgrade** 1 card of your choice\n> **Maximum Health** [+2]', [fight('w4_village', [['upgrade', { n: 1 }], ['max', 2]])], 'The bell stops. Then they come up the beach, in their Sunday clothes.'),
       o('Say the prayers for them', '**Nerve** [-1]\nRemoves 1 **Burden** from your deck', [['nerve', -1], ['mend', 'any', 1]], 'There are more names than you thought.', { need: { nerve: 1 } }),
       o('Fetch the widow out of the water', '**Health** [-4]\n**The Widow of Ravensey** joins you', [['body', -4], ['follower', 'w4-widow-of-ravensey']], 'She has walked in up to her chest. “They are all down there but me,” she says.', { need: { room: true } }),
-      o('Go inland for the night', '**Health** [-3]', [['body', -3]], 'You can still hear it from the hills.')],
+      o('Go inland for the night', '**Health** [-3]', [['body', -3]], 'You can still hear the bell from the hills.')],
     { recalls: [{ how: 'w4', who: 'roof', text: 'A church bell rings under the water. The people you took off the roofs stand on the shore and listen, and they make room for you.', options: [
       o('Pray with them', '**Nerve** [+2]\nRemoves 1 **Burden** from your deck', [['nerve', 2], ['mend', 'any', 1]], 'For a while the bell keeps time with you.'),
       o('Row out to the tower with them', '**Health** [-4]\nYou may add 1 of 3 cards, from Rare to Legendary', [['body', -4], ['cards', { n: 3, tier: [2, 3] }]], 'The top of the tower is just under the boat.'),
@@ -123,7 +123,7 @@ const EVENTS = [
   ev('w4-grey-horse-on-the-shore', 'The Grey Horse', ['water', 'wild'], 'any', 2, 'A fine grey horse stands on the shore with a bridle on. Its hooves point the wrong way.', '',
     'A horse that wants a rider.', 'Mount it: fight The Grey Horse of Thull Mere for 1 of 3 pieces of gear. Or take the bridle, which is cursed. Or go round it for 3 Health. If you have killed it already, its foal stands there.', [
       o('Get on its back', 'A fight against The Grey Horse of Thull Mere\n> _If you win:_ you take 1 of 3 pieces of gear, up to Rare', [fight('w4_horse', [['gears', { n: 3, tier: [1, 2] }]])], 'It gallops off, and it does not turn at the water.'),
-      o('Take only the bridle', 'You get **The Grey Horse’s Bridle**\n> It is **Cursed**: it cannot be taken off', [['gear', 'w4-grey-bridle']], 'The horse lets you. It goes back into the lake without it.'),
+      o('Take only the bridle', 'You get **The Grey Horse’s Bridle**\n> It is **Cursed**: it cannot be taken off', [['gear', 'w4-grey-bridle']], 'The horse lets you, and goes back into the lake without its bridle.'),
       o('Go round it by the dunes', '**Health** [-3]', [['body', -3]], 'It keeps level with you for a mile.')],
     { recalls: [{ how: 'slain', who: 'w4_horse', text: 'A grey foal stands on the shore and looks at the water. You killed {foe}, and nobody else is coming.', options: [
       o('Take it to a farm', '**Coin** [+16]', [['coin', 16]], 'The farmer does not ask about the hooves.'),

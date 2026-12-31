@@ -8,7 +8,7 @@ const LIST = [
   card({ id: 'q4-to-the-ground', name: 'Thrown to the Ground', type: 'attack', cost: 2, art: 'cleave',
     text: 'Deal {a17}. If the enemy is at half its Health or less, the last card the enemy shows is not played.', fx: [['hit', 17], ['if', 'foeHalf', [['drop']]]],
     up: { text: 'Deal {a23}. If the enemy is at half its Health or less, the last card the enemy shows is not played.', fx: [['hit', 23], ['if', 'foeHalf', [['drop']]]] },
-    flavour: '“He smote him with his spear and hurt him sore and threw him to the ground.”', said: 'smote him with his spear and hurt him sore and threw him to the ground' }),
+    flavour: '“He struck him with his spear and hurt him sorely and threw him to the ground.”', said: 'smote him with his spear and hurt him sore and threw him to the ground' }),
   card({ id: 'q4-on-the-girdle', name: 'On the Girdle', type: 'companion', cost: 2, art: 'hired',
     text: 'Choose another card in your hand. It is set aside until the fight ends. Deal {c26}. If this is the last card in your hand, you lose [6] Health instead of the other card.', fx: [['if', 'lastCard', [['hit', 26], ['pay', 6]], [['tithe', 26, 0, 0]]]],
     up: { text: 'Choose another card in your hand. It is set aside until the fight ends. Deal {c35}. If this is the last card in your hand, you lose [6] Health instead of the other card.', fx: [['if', 'lastCard', [['hit', 35], ['pay', 6]], [['tithe', 35, 0, 0]]]] },
@@ -16,7 +16,7 @@ const LIST = [
   card({ id: 'q4-somebody-elses-lot', name: 'Somebody Else’s Lot', type: 'trick', cost: 0, art: 'nick', traits: ['held', 'once'],
     text: '**Held**. **Once in a fight**. The enemy’s first attack this round deals no damage to you. A **Guilt** is added to your discard pile for this fight.', fx: [['turn', 'firstOff'], ['burden', 'guilt']],
     up: { text: '**Held**. **Once in a fight**. The enemy’s first attack this round deals no damage to you. Draw [2] cards. A **Guilt** is added to your discard pile for this fight.', fx: [['turn', 'firstOff'], ['draw', 2], ['burden', 'guilt']] },
-    flavour: '“Were he gentle or poor, he should be delivered when the lot fell on him.”', said: 'were he gentle or poor, should be delivered when the lot fell on him or her' }),
+    flavour: '“Were he rich or poor, he was given up when the lot fell on him.”', said: 'were he gentle or poor, should be delivered when the lot fell on him or her' }),
   // They cannot stop dancing
   card({ id: 'q4-hand-in-hand', name: 'Hand in Hand', type: 'attack', cost: 0, art: 'nick', returns: 2,
     text: 'Deal {a4}. **Return** [2].', fx: [['hit', 4]], up: { text: 'Deal {a6}. **Return** [2].', fx: [['hit', 6]] },
@@ -24,11 +24,11 @@ const LIST = [
   card({ id: 'q4-the-musicians', name: 'The Musicians Are Paid', type: 'trick', cost: 0, art: 'nick', traits: ['once'],
     text: '**Once in a fight**. Pay [3] coin. Gain [2] Effort and draw [2] cards. When you end this round, you lose [1] Health for each card you have played this round (up to [6]).', fx: [['payCoin', 3], ['effort', 2], ['draw', 2], ['lastly', [], [['pay', [0, 'played', 1, 6]]]]],
     up: { text: '**Once in a fight**. Pay [3] coin. Gain [3] Effort and draw [2] cards. When you end this round, you lose [1] Health for each card you have played this round (up to [6]).', fx: [['payCoin', 3], ['effort', 3], ['draw', 2], ['lastly', [], [['pay', [0, 'played', 1, 6]]]]] },
-    flavour: '“The magistrates hired musicians, to carry the dancers so much the quicker through the attacks.”', said: 'the magistrates hired musicians for the purpose of carrying the St. Vitus’s dancers so much the quicker through the attacks' }),
+    flavour: '“The town hired musicians, so that the dancers would get through the attacks the sooner.”', said: 'the magistrates hired musicians for the purpose of carrying the St. Vitus’s dancers so much the quicker through the attacks' }),
   // The piper was not paid
   card({ id: 'q4-his-pipe', name: 'His Pipe', type: 'trick', cost: 1, art: 'nick',
     text: 'Draw [1] card for each card the enemy shows (up to [4]). The enemy gains {f3} **Fear**.', fx: [['draw', [0, 'theirCards', 1, 4]], ['fear', 3]], up: { text: 'Draw [1] card for each card the enemy shows (up to [4]). The enemy gains {f6} **Fear**.', fx: [['draw', [0, 'theirCards', 1, 4]], ['fear', 6]] },
-    flavour: '“Whereupon he betakes him again to his pipe, and going through the streets as before, was followed of a number of boys.”', said: 'whereupon he betakes him again to his pipe, and going through the streets as before, was followed of a number of boys' }),
+    flavour: '“He took up his pipe again and went through the streets, and a number of boys followed him.”', said: 'whereupon he betakes him again to his pipe, and going through the streets as before, was followed of a number of boys' }),
   card({ id: 'q4-the-towns-purse', name: 'The Town’s Purse', type: 'attack', cost: 1, art: 'volley',
     text: 'Pay up to [10] coin. Deal {a8}, and [1] more for each coin you paid. If you slay the enemy this round, you get the coin back.', fx: [['purse', 10, true], ['hit', [8, 'paidCoin', 1]]],
     up: { text: 'Pay up to [14] coin. Deal {a10}, and [1] more for each coin you paid. If you slay the enemy this round, you get the coin back.', fx: [['purse', 14, true], ['hit', [10, 'paidCoin', 1]]] },
@@ -36,11 +36,11 @@ const LIST = [
   // The wall falls every night
   card({ id: 'q4-a-little-window', name: 'A Little Window', type: 'guard', cost: 1, art: 'brace',
     text: 'Gain {g8} Guard. You see the cards the enemy will play next round. Those cards are **Known**.', fx: [['guard', 8], ['look', 1]], up: { text: 'Gain {g12} Guard. You see the cards the enemy will play next round. Those cards are **Known**.', fx: [['guard', 12], ['look', 1]] },
-    flavour: '“Leave for these mine eyes a little window.”' }),
+    flavour: '“Leave a little window for my eyes.”' }),
   card({ id: 'q4-what-the-wall-holds', name: 'What the Wall Holds', type: 'trick', cost: 1, art: 'nick',
     text: '**Lasting**. Gain {g6} Guard. At the start of each round, gain {g6} Guard. Leaves play at the end of a round in which you played an attack card.', fx: [['guard', 6]], lasts: { each: [['guard', 6]], until: 'attackCard' },
     up: { text: '**Lasting**. Gain {g9} Guard. At the start of each round, gain {g9} Guard. Leaves play at the end of a round in which you played an attack card.', fx: [['guard', 9]], lasts: { each: [['guard', 9]], until: 'attackCard' } },
-    flavour: '“Her immure within the wall’s foundations.”' }),
+    flavour: '“Immure her within the foundations of the wall.”' }),
   card({ id: 'q4-bread-in-the-basket', name: 'Bread in the Basket', type: 'companion', cost: 0, art: 'hired', traits: ['once'],
     text: '**Once in a fight**. Heal [3] Health. Draw [1] card.', fx: [['heal', 3], ['draw', 1]], up: { text: '**Once in a fight**. Heal [4] Health. Draw [2] cards.', fx: [['heal', 4], ['draw', 2]] },
     flavour: 'She cuts it against her chest, and the largest piece is never hers.' }),
@@ -78,14 +78,14 @@ const LIST = [
     flavour: '“He took a ring from his finger, broke it in two, and gave her one half, the other he kept for himself.”' }),
   card({ id: 'q4-two-souls', name: 'Two Souls for One', type: 'attack', cost: 1, art: 'cleave',
     text: 'Deal {a8} [2] times. You lose [2] Health.', fx: [['hit', 8, { times: 2 }], ['pay', 2]], up: { text: 'Deal {a11} [2] times. You lose [2] Health.', fx: [['hit', 11, { times: 2 }], ['pay', 2]] },
-    flavour: '“I have now got two souls in the place of thy one.”', said: 'I have now got two souls in the place of thy one!' }),
+    flavour: '“I have now got two souls in the place of your one.”', said: 'I have now got two souls in the place of thy one!' }),
 ];
 // What Good-Deeds can do, one card for each good thing you did. They cost no Effort when she plays them
 const GRACE = [
   { id: 'q4-fear-not', name: 'Fear Not', text: 'Gain {c13} Guard.', fx: [['guard', 13]], up: { text: 'Gain {c18} Guard.', fx: [['guard', 18]] }, flavour: '“Fear not, I will speak for thee.”' },
   { id: 'q4-friend-at-need', name: 'A Good Friend at Need', text: 'Deal {c15}.', fx: [['hit', 15]], up: { text: 'Deal {c20}.', fx: [['hit', 20]] }, flavour: '“Thou shalt find me a good friend at need.”' },
   { id: 'q4-now-i-can-walk', name: 'Now I Can Walk', text: 'Gain [1] Effort. Draw [2] cards.', fx: [['effort', 1], ['draw', 2]], up: { text: 'Gain [2] Effort. Draw [2] cards.', fx: [['effort', 2], ['draw', 2]] }, flavour: '“I thank God, now I can walk and go.”' },
-  { id: 'q4-whole-and-sound', name: 'Whole and Sound', text: 'Heal [6] Health.', fx: [['heal', 6]], up: { text: 'Heal [9] Health.', fx: [['heal', 9]] }, flavour: '“Ye have me made whole and sound, therefore I will bide by thee.”', said: 'Ye have me made whole and sound, Therefore I will bide by thee in every stound.' },
+  { id: 'q4-whole-and-sound', name: 'Whole and Sound', text: 'Heal [6] Health.', fx: [['heal', 6]], up: { text: 'Heal [9] Health.', fx: [['heal', 9]] }, flavour: '“You have made me whole and sound, therefore I will bide by you.”', said: 'Ye have me made whole and sound, Therefore I will bide by thee in every stound.' },
   { id: 'q4-reckoning-clear', name: 'Our Reckoning Is Clear', text: 'The last card the enemy shows is not played. Draw [1] card.', fx: [['drop'], ['draw', 1]], up: { text: 'The last card the enemy shows is not played. Draw [2] cards.', fx: [['drop'], ['draw', 2]] }, flavour: '“Good-Deeds, have we clear our reckoning?”' },
   { id: 'q4-bide-with-thee', name: 'I Will Bide with Thee', text: 'This round, if you would die, you stay at [1] Health instead. Gain {c6} Guard.', fx: [['turn', 'spared'], ['guard', 6]], up: { text: 'This round, if you would die, you stay at [1] Health instead. Gain {c10} Guard.', fx: [['turn', 'spared'], ['guard', 10]] }, flavour: '“I will bide with thee, I will not forsake thee indeed.”' },
 ].map(k => card(Object.assign({ type: 'companion', cost: 1, art: 'hired', taught: 'death-has-sent-for-you' }, k)));

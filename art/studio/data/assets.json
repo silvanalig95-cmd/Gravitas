@@ -4206,7 +4206,7 @@
    "group": "followers",
    "name": "Jelva",
    "facts": {
-    "line": "She does not go back to a house with a wall.",
+    "line": "She will not walk beside a wall that is still being built.",
     "does": "Adds Bread in the Basket to your deck",
     "card": "Bread in the Basket: Once in a fight. Heal 3 Health. Draw 1 card."
    }
@@ -4228,7 +4228,7 @@
    "group": "followers",
    "name": "Good-Deeds",
    "facts": {
-    "line": "She walks upright now.",
+    "line": "She could not stand when you found her. She walks upright now.",
     "does": "In each fight you may let her play 1 of her cards. It costs no Effort"
    }
   },
@@ -5776,7 +5776,7 @@
    "facts": {
     "slot": "feet",
     "rarity": 1,
-    "line": "The tracks they leave are not worth following, for anybody alone.",
+    "line": "Whoever follows the tracks finds paws, and thinks again.",
     "does": "Camp risk each night [-10!]%\nA path, a ford or a pass of 2 days or more takes 1 day fewer"
    }
   },
@@ -5800,7 +5800,7 @@
    "facts": {
     "slot": "charm",
     "rarity": 1,
-    "line": "He drinks it before supper. Nobody sits next to him after.",
+    "line": "The man who owned it drank from it before supper. Nobody sat next to him afterwards.",
     "does": "_Rounds 1 to 3:_ damage of each of your attacks [-1]\n_From round 4 on:_ damage of each of your attacks [+3]"
    }
   },
@@ -5824,7 +5824,7 @@
    "facts": {
     "slot": "body",
     "rarity": 2,
-    "line": "Two captains paid him the same winter. Neither saw the lining.",
+    "line": "Two captains paid the man who wore it, in the same winter. Neither saw the lining.",
     "does": "_In odd rounds:_ damage of each of your attacks [+2]\n_In even rounds:_ Guard from each of your cards that gives Guard [+2]"
    }
   },
@@ -6052,7 +6052,7 @@
    "facts": {
     "slot": "pack",
     "rarity": 1,
-    "line": "A hand’s breadth of grey hide. He keeps it rolled up, with a stone on top of it.",
+    "line": "A hand’s breadth of grey hide. Its owner keeps it rolled up, with a stone on top.",
     "does": "Adds The Belt, Done Up to your deck"
    }
   },
@@ -17708,7 +17708,7 @@
     "rarity": 1,
     "school": "The Wall",
     "does": "Foul. Gain 9 Guard. If you lose no Health this round, the enemy is Open next round.",
-    "flavour": "He has a good arm. He has only the one.",
+    "flavour": "His arm is strong, and it is getting slower.",
     "placeholderMotif": "hold"
    }
   },
@@ -17723,7 +17723,7 @@
     "rarity": 2,
     "school": "The Wall",
     "does": "Foul. Lose 6 Guard. The enemy is Open this round. Your next attack this round deals 6 more damage. Draw 1 card.",
-    "flavour": "He sees the gap. That is what it is for.",
+    "flavour": "Your shield hangs low. He sees the gap, and that is what the gap is for.",
     "placeholderMotif": "poison"
    }
   },
@@ -17753,7 +17753,7 @@
     "rarity": 1,
     "school": "The Stone Rite",
     "does": "Foul. Deal 8. If a Rite of yours stands, it is broken, and you deal 8 2 more times.",
-    "flavour": "It stood for as long as you needed it.",
+    "flavour": "The stone stood for as long as you needed it.",
     "placeholderMotif": "hew"
    }
   },
@@ -17843,7 +17843,7 @@
     "rarity": 2,
     "school": "The Evil Eye",
     "does": "Blood 3. The enemy loses 1 Health for each Hex on the enemy (up to 20). If the enemy has no Hex, the enemy gains 4 Hex instead.",
-    "flavour": "It gives more light this way, for half as long.",
+    "flavour": "The candle gives more light this way, for half as long.",
     "placeholderMotif": "fear"
    }
   },
@@ -17858,7 +17858,7 @@
     "rarity": 1,
     "school": "A Thousand Cuts",
     "does": "Deal 4 2 times, and 1 more time for each Companion card you have played this round (up to 3 more times).",
-    "flavour": "The door is narrow. They wait their turn.",
+    "flavour": "The door is narrow. Your people wait their turn.",
     "placeholderMotif": "strike"
    }
   },
@@ -17903,7 +17903,7 @@
     "rarity": 2,
     "school": "The Wall",
     "does": "Lasting. Litany. Gain 5 Guard. At the start of each round, if you are Unmarked, gain 4 Guard, heal 1 Health, and this card counts as 2 Litany cards played. Leaves play at the end of a round in which you lost 8 Health or more.",
-    "flavour": "They sang until it was light. The door held.",
+    "flavour": "The people in the church sang until it was light. The door held.",
     "placeholderMotif": "snare"
    }
   },
@@ -18023,7 +18023,7 @@
     "rarity": 3,
     "school": "The Stone Rite",
     "does": "Once in a fight. For the rest of the fight, the first Litany card you play each round makes your Rite do at once what it does each round. Draw 1 card.",
-    "flavour": "She walked in alone to break them. In the morning she was still singing, and they stood.",
+    "flavour": "She walked in alone to break the stones. In the morning she still sang, and they stood.",
     "placeholderMotif": "grudge"
    }
   },
@@ -18053,7 +18053,7 @@
     "rarity": 2,
     "school": "The Bleeder",
     "does": "Foul. If the enemy has 6 Bleed or more, the enemy is Open this round and you draw 2 cards. If not, the enemy gains 4 Bleed.",
-    "flavour": "He is looking at you, and at another one beside you.",
+    "flavour": "He sees two of you, and he is looking at the wrong one.",
     "placeholderMotif": "caltrops"
    }
   },
@@ -18068,7 +18068,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Deal 2. The enemy gains 1 Bleed for each attack you have made this round, this one included (up to 4).",
-    "flavour": "It had nearly stopped.",
+    "flavour": "The bleeding had nearly stopped.",
     "placeholderMotif": "volley"
    }
   },
@@ -18083,7 +18083,7 @@
     "rarity": 2,
     "school": "The Bleeder",
     "does": "Deal 3 2 times, and 1 more time for each 3 Bleed on the enemy (up to 4 more times).",
-    "flavour": "He backs away. That opens them wider.",
+    "flavour": "He backs away. Every step opens the cuts wider.",
     "placeholderMotif": "vein"
    }
   },
@@ -18413,7 +18413,7 @@
     "rarity": 2,
     "school": "common",
     "does": "Held. Deal 30. This card costs 1 Effort less for each round it has been held.",
-    "flavour": "He keeps looking up at it.",
+    "flavour": "The rope is good. The riders are still a long way off.",
     "placeholderMotif": "strike"
    }
   },
@@ -18428,7 +18428,7 @@
     "rarity": 2,
     "school": "common",
     "does": "Gain 14 Guard, now and at the start of each of the next 2 rounds.",
-    "flavour": "On the third night they stopped shouting.",
+    "flavour": "On the third night the men outside stopped shouting.",
     "placeholderMotif": "last-stand"
    }
   },
@@ -18623,7 +18623,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Deal 6. If this attack takes the last of the enemy’s Guard, draw 2 cards.",
-    "flavour": "They should risk the onset of seven men, but no more.",
+    "flavour": "The wolves besiege the house, striving to break in the doors.",
     "placeholderMotif": "sunder"
    }
   },
@@ -18743,7 +18743,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "The enemy deals 3 less damage this round, and 1 less again for each Claim (up to 6 less again).",
-    "flavour": "They keep putting on more wood.",
+    "flavour": "The men at the fire keep putting on more wood.",
     "placeholderMotif": "eye"
    }
   },
@@ -18758,7 +18758,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Gain 6 Guard. If you changed this round, gain 12 Guard instead.",
-    "flavour": "Forty in, and he counts them twice.",
+    "flavour": "Forty sheep are in, and he counts them twice.",
     "placeholderMotif": "shield-wall"
    }
   },
@@ -18773,7 +18773,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Deal 2 2 times. If you changed this round, deal 2 3 times instead.",
-    "flavour": "He took one. The others died of it.",
+    "flavour": "He took one sheep. The others died of fright.",
     "placeholderMotif": "cleave"
    }
   },
@@ -18818,7 +18818,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Gain 6 Guard. When you next become a wolf, gain 5 Guard.",
-    "flavour": "He eats as though somebody were timing it.",
+    "flavour": "He eats as though somebody were holding the door for him.",
     "placeholderMotif": "foundling"
    }
   },
@@ -18848,7 +18848,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Draw 1 card. If the Claim took Health from you this round, draw 2 cards instead.",
-    "flavour": "She sewed it so that nobody would find it. Nobody can.",
+    "flavour": "The seam was sewn so that nobody would find it. He cannot find it either.",
     "placeholderMotif": "snare"
    }
   },
@@ -18863,7 +18863,7 @@
     "rarity": 0,
     "school": "The Wolfskin",
     "does": "Deal 3. The Claim rises by 1.",
-    "flavour": "It has closed.",
+    "flavour": "Where the seam was, there is only hide.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -19013,7 +19013,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Change. Gain 6 Guard, and 3 more for each Health the Claim has taken from you this round (up to 15 more).",
-    "flavour": "Some of what comes off is his.",
+    "flavour": "Some of the skin that comes off is his own.",
     "placeholderMotif": "bloodprice"
    }
   },
@@ -19043,7 +19043,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "The Claim falls by up to 3. The enemy loses 6 Health for each 1 it fell.",
-    "flavour": "It had to come out of somebody.",
+    "flavour": "Somebody had to bleed for the wolf. This time it was the other man.",
     "placeholderMotif": "curse"
    }
   },
@@ -19103,7 +19103,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Deal 6, and 3 more for each card that turned over in your hand this round (up to 12 more).",
-    "flavour": "He remembers where. He does not remember what.",
+    "flavour": "He remembers where he buried it. He does not remember what it was.",
     "placeholderMotif": "cleave"
    }
   },
@@ -19133,7 +19133,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Deal 14. If you changed this round, this attack ignores Guard and Armour.",
-    "flavour": "That was the last of it.",
+    "flavour": "That was the last of the daylight.",
     "placeholderMotif": "maul"
    }
   },
@@ -19223,7 +19223,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "The Claim rises by 2. Gain 1 Effort and draw 1 card.",
-    "flavour": "The same nature went with them as before.",
+    "flavour": "The nature of the beast came over the men, and they howled as wolves.",
     "placeholderMotif": "pact"
    }
   },
@@ -19253,7 +19253,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Change. If the Claim is 2 or less, it takes no Health from you, and you draw 2 cards.",
-    "flavour": "There is milk on the step. She has always left it there.",
+    "flavour": "There is milk on the step. Somebody always leaves it there for him.",
     "placeholderMotif": "hound"
    }
   },
@@ -19268,7 +19268,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Gain 8 Guard, and 2 more for each Health the Claim has taken from you in this fight (up to 12 more).",
-    "flavour": "He tells it differently every time.",
+    "flavour": "He tells the story of the scar differently every time.",
     "placeholderMotif": "brand"
    }
   },
@@ -19328,7 +19328,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "Once in a fight. For the rest of the fight, the Guard your cards give in wolf form is not halved.",
-    "flavour": "He has let it out at the shoulders.",
+    "flavour": "The skin was cut for a smaller man.",
     "placeholderMotif": "bulwark"
    }
   },
@@ -19358,7 +19358,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "Once in a fight. For the rest of the fight, each time the Claim takes Health from you, the enemy loses 5 Health for each Health it took. When you next become a wolf, the Claim begins 2 higher.",
-    "flavour": "His hand first, and then theirs.",
+    "flavour": "“I consent, provided one of you put his hand into my mouth as a pledge,” said the wolf.",
     "placeholderMotif": "debt"
    }
   },
@@ -19373,7 +19373,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "Once in a fight. For the rest of the fight, each time the Claim rises, the enemy loses 5 Health. The Claim rises by 1.",
-    "flavour": "It wants something every night.",
+    "flavour": "The skin wants something every night.",
     "placeholderMotif": "curse"
    }
   },
@@ -19553,7 +19553,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "This round, the first attack card of the enemy deals no damage to you. If the Claim is 4 or more, none of its attacks do.",
-    "flavour": "The straw is still warm.",
+    "flavour": "They shot a dozen arrows into an empty coat.",
     "placeholderMotif": "smoke"
    }
   },
@@ -19613,7 +19613,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "Deal 5, and once more for each round of this fight you have ended as a wolf (up to 4 times more).",
-    "flavour": "They stopped going out after the third week.",
+    "flavour": "The villagers stopped going out after the third week.",
     "placeholderMotif": "cleave"
    }
   },
@@ -19658,7 +19658,7 @@
     "rarity": 3,
     "school": "The Wolfskin",
     "does": "Once in a fight. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. Change beside your character costs 1 Effort. Each time you change, draw 1 card. Change.",
-    "flavour": "It weighs nothing at all.",
+    "flavour": "The cloak weighs nothing at all.",
     "placeholderMotif": "smoke"
    }
   },
@@ -19688,7 +19688,7 @@
     "rarity": 3,
     "school": "The Wolfskin",
     "does": "Once in a fight. The next time the Claim would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken.",
-    "flavour": "She stitched eleven of them into their skins, and herself into none.",
+    "flavour": "She stitched eleven men into their skins, and never herself.",
     "placeholderMotif": "snare"
    }
   },
@@ -19703,7 +19703,7 @@
     "rarity": 3,
     "school": "The Wolfskin",
     "does": "Once in a fight. Change. The Claim takes no Health from you. The enemy loses 3 Health for each Claim you had.",
-    "flavour": "It goes through both of you.",
+    "flavour": "The needle goes through the wolf and the man.",
     "placeholderMotif": "hex"
    }
   },
@@ -19793,7 +19793,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Deal 6. If the enemy has Bleed, the Claim falls by 2 and heal 1 Health.",
-    "flavour": "It was quiet for a while afterwards.",
+    "flavour": "The hunger was quiet for a while afterwards.",
     "placeholderMotif": "drain"
    }
   },
@@ -19823,7 +19823,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "Deal 4. The enemy gains 2 Bleed, and 1 more for each Claim (up to 6 more).",
-    "flavour": "It ran for a mile. He walked.",
+    "flavour": "The stag ran for a mile. The wolf walked.",
     "placeholderMotif": "vein"
    }
   },
@@ -19838,7 +19838,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Blood 2. When you next become a wolf, gain 1 Effort and draw 1 card.",
-    "flavour": "He keeps the rope in case they ask.",
+    "flavour": "He hides the cut rope from the people who tied him.",
     "placeholderMotif": "bloodprice"
    }
   },
@@ -19913,7 +19913,7 @@
     "rarity": 1,
     "school": "The Wolfskin",
     "does": "Deal 7. Steel: Change, and the Claim takes 3 less Health from you.",
-    "flavour": "The ears go back before he does.",
+    "flavour": "The ears go back first. The teeth come after.",
     "placeholderMotif": "goad"
    }
   },
@@ -19958,7 +19958,7 @@
     "rarity": 2,
     "school": "The Wolfskin",
     "does": "The enemy gains 3 Hex, and 1 more for each time you have changed in this fight (up to 5 more).",
-    "flavour": "They burnt them with fire, and prayed that no more hurt might come to anyone from them.",
+    "flavour": "They burnt the skins, and prayed that no more hurt might come to anyone from them.",
     "placeholderMotif": "torch"
    }
   },
@@ -20361,7 +20361,7 @@
     "rarity": 1,
     "school": "The Red Ledger",
     "does": "Blood 2. Deal 7. After you have played it 6 times in this run, it becomes The Ivark Scar.",
-    "flavour": "You keep picking at it. It keeps the edge on.",
+    "flavour": "You keep picking at it. It never quite closes.",
     "placeholderMotif": "drain"
    }
   },
@@ -20512,7 +20512,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "The enemy deals 5 less damage this round. Draw 1 card.",
-    "flavour": "It is short, and it is about grass.",
+    "flavour": "His sermon is short, and it is about grass.",
     "belongsTo": "follower/p4-barefoot-friar",
     "placeholderMotif": "hired"
    }
@@ -20544,7 +20544,7 @@
     "rarity": 3,
     "school": "bound",
     "does": "Held. Gain 15 Guard. Your Guard is not removed when the next round begins.",
-    "flavour": "There is a dent in it for each of the captains.",
+    "flavour": "There is a dent in it for each captain she has outlived.",
     "belongsTo": "follower/p4-yngva",
     "placeholderMotif": "hired"
    }
@@ -20942,7 +20942,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Deal 17. If the enemy is at half its Health or less, the last card the enemy shows is not played.",
-    "flavour": "“He smote him with his spear and hurt him sore and threw him to the ground.”",
+    "flavour": "“He struck him with his spear and hurt him sorely and threw him to the ground.”",
     "belongsTo": "the trait \"The Lots Are Burned\"",
     "placeholderMotif": "cleave"
    }
@@ -20974,7 +20974,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Held. Once in a fight. The enemy’s first attack this round deals no damage to you. A Guilt is added to your discard pile for this fight.",
-    "flavour": "“Were he gentle or poor, he should be delivered when the lot fell on him.”",
+    "flavour": "“Were he rich or poor, he was given up when the lot fell on him.”",
     "belongsTo": "the trait \"In Your Place\"",
     "placeholderMotif": "goad"
    }
@@ -21006,7 +21006,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Once in a fight. Pay 3 coin. Gain 2 Effort and draw 2 cards. When you end this round, you lose 1 Health for each card you have played this round (up to 6).",
-    "flavour": "“The magistrates hired musicians, to carry the dancers so much the quicker through the attacks.”",
+    "flavour": "“The town hired musicians, so that the dancers would get through the attacks the sooner.”",
     "belongsTo": "the trait \"You Paid the Musicians\"",
     "placeholderMotif": "grudge"
    }
@@ -21022,7 +21022,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Draw 1 card for each card the enemy shows (up to 4). The enemy gains 3 Fear.",
-    "flavour": "“Whereupon he betakes him again to his pipe, and going through the streets as before, was followed of a number of boys.”",
+    "flavour": "“He took up his pipe again and went through the streets, and a number of boys followed him.”",
     "belongsTo": "the trait \"Took His Pipe\"",
     "placeholderMotif": "spoil"
    }
@@ -21054,7 +21054,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Gain 8 Guard. You see the cards the enemy will play next round. Those cards are Known.",
-    "flavour": "“Leave for these mine eyes a little window.”",
+    "flavour": "“Leave a little window for my eyes.”",
     "belongsTo": "the trait \"The Wall Stands\"",
     "placeholderMotif": "brace"
    }
@@ -21070,7 +21070,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Lasting. Gain 6 Guard. At the start of each round, gain 6 Guard. Leaves play at the end of a round in which you played an attack card.",
-    "flavour": "“Her immure within the wall’s foundations.”",
+    "flavour": "“Immure her within the foundations of the wall.”",
     "placeholderMotif": "grudge"
    }
   },
@@ -21229,7 +21229,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Deal 8 2 times. You lose 2 Health.",
-    "flavour": "“I have now got two souls in the place of thy one.”",
+    "flavour": "“I have now got two souls in the place of your one.”",
     "belongsTo": "the trait \"Two for One\"",
     "placeholderMotif": "cleave"
    }
@@ -21290,7 +21290,7 @@
     "rarity": 2,
     "school": "bound",
     "does": "Heal 6 Health.",
-    "flavour": "“Ye have me made whole and sound, therefore I will bide by thee.”",
+    "flavour": "“You have made me whole and sound, therefore I will bide by you.”",
     "placeholderMotif": "hired"
    }
   },
@@ -21335,7 +21335,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Choose a card in your hand that costs Effort, 1 more for each time you have fed the enemy. The cards are set aside until the fight ends. The enemy becomes a human for this round and plays no attack card in it. This card is gone when the round ends.",
-    "flavour": "It has not forgotten how you hold it out.",
+    "flavour": "The wolf still knows how to take meat from a hand.",
     "placeholderMotif": "spoil"
    }
   },
@@ -22653,7 +22653,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "Deal 7. If the enemy has no Guard left after that, deal 5 once more.",
-    "flavour": "She knows most of them by name.",
+    "flavour": "She knows most of the drowned by name.",
     "belongsTo": "follower/w4-widow-of-ravensey",
     "placeholderMotif": "hound"
    }
@@ -22669,7 +22669,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "If you have more Guard than the enemy, deal 6. If not, gain 6 Guard.",
-    "flavour": "It leans to whichever side is higher.",
+    "flavour": "The cat leans to whichever side is higher.",
     "belongsTo": "follower/w4-cradle-cat",
     "placeholderMotif": "pilgrim"
    }
@@ -22685,7 +22685,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "Once in a fight. The last card the enemy shows is not played. In the next round, each of the enemy’s attacks deals 3 more.",
-    "flavour": "Nobody has ever been grateful for being let out of it.",
+    "flavour": "Nobody has ever thanked the man who let him out of a trap.",
     "belongsTo": "gear/wf-iron-jaw",
     "placeholderMotif": "prayer"
    }
@@ -22733,7 +22733,7 @@
     "rarity": 1,
     "school": "bound",
     "does": "Gain 8 Guard. If you are at half Health or less, gain 14 Guard instead.",
-    "flavour": "It is hard to get up, and harder to get past.",
+    "flavour": "It is hard to get up with her there, and harder to get past her.",
     "belongsTo": "follower/wf-three-legs",
     "placeholderMotif": "foundling"
    }
@@ -34432,7 +34432,7 @@
    "group": "keepers",
    "name": "The Cutler",
    "facts": {
-    "line": "He asks what it is used for. Then he asks to keep it a while.",
+    "line": "He asks what the blade is used for. Then he asks to keep it a while.",
     "trade": "A smith",
     "is": "a man",
     "twist": "Leave a card with him. It comes back better than it went.",
@@ -39697,8 +39697,8 @@
    "group": "events",
    "name": "She Has Known Three",
    "facts": {
-    "line": "An old woman from Oldby has known three who could do it. Two of them she buried, and one she did not.",
-    "text": "An old woman from Oldby has known three who could do it. Two of them she buried, and one she did not. She looks at you for a while. Then she asks whether you roll it up at night, and what you put on top.",
+    "line": "An old woman from Oldby has known three men who could turn into wolves. Two of them she buried, and one she did not.",
+    "text": "An old woman from Oldby has known three men who could turn into wolves. Two of them she buried, and one she did not. She looks at you for a while. Then she asks whether you roll up the skin at night, and what you put on top.",
     "fits": [
      "town",
      "holy",

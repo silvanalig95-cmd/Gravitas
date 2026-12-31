@@ -99,7 +99,7 @@ const KEEPERS = [
   K('gaolers-wife', 'rest', 'Gaoler’s Wife', 'w', 'Slow to bed, slow out of it. She lets the empty cells, and leaves the door open.', { stand: 'gaoler', moods: ['p4-patient', 'crooked', 'trusting', 'p4-unhurried'], more: ['garrison', 'city', 'town', 'fallen-hall'], never: ['village'],
     twist: 'Her cheapest bed is paid for in days.', always: ['sleep', 'broth'], from: ['sit', 'dice', 'mend'], n: 1,
     own: Object.assign({ label: 'Two nights in the end cell', text: 'Costs no **coin**\n[2] days pass\n**Health** [+12]', price: 0, once: true }, both(wait(2), fx([['heal', 12]]))) }),
-  K('cutler', 'smith', 'Cutler', 'm', 'He asks what it is used for. Then he asks to keep it a while.', { stand: 'smith', moods: ['p4-unhurried', 'slow', 'p4-curious', 'proud'], more: ['town', 'city', 'west', 'market-town'],
+  K('cutler', 'smith', 'Cutler', 'm', 'He asks what the blade is used for. Then he asks to keep it a while.', { stand: 'smith', moods: ['p4-unhurried', 'slow', 'p4-curious', 'proud'], more: ['town', 'city', 'west', 'market-town'],
     twist: 'Leave a card with him. It comes back better than it went.', always: ['temper'], from: ['hand', 'off', 'planish', 'iron'], n: 2,
     own: Object.assign({ label: 'Left on the wheel', text: '1 card of your choice leaves your deck until you have won [2] fights\n> It comes back upgraded', price: 9, once: true }, law('p4lend', { n: 2, up: true, title: 'Choose 1 card. It comes back upgraded after 2 won fights' }, 'Choose 1 card that can be upgraded. It leaves your deck, and comes back upgraded after you have won 2 fights.', { sym: 'upgrade', tag: 'After 2 fights' })) }),
   K('old-clothes-man', 'trader', 'Old-Clothes Man', 'm', 'A new pair of breeches shames an old coat. He buys the coat.', { stand: 'relic-thief', wants: 'Takes coin, and your old gear.', moods: ['p4-evenhanded', 'haggler', 'crooked', 'p4-patient'], more: ['market-town', 'city', 'town', 'east'],
@@ -166,10 +166,10 @@ const STRANGERS = [
   again('door-carrier-2', 'door-carrier', null, 'Man With a Door', 'm', 'charcoal-burner', 'There is a house round the door now. It has one room, and he offers it to you.', [
     O('Sleep there', '**Health** [+14]\n**Nerve** [+1]', 0, { fx: [['heal', 14], ['nerve', 1]] }),
     O('Drink to the house', 'Removes 1 **Burden** of your choice from your deck', 0, { need: { burden: 'any' }, fx: [['remove', { n: 1, burden: 'only' }]] })]),
-  again('star-reader-2', 'star-reader', 0, 'Star-Reader', 'w', 'bog-witch', 'You are not dead. She counts it out without a word, and then asks you to sit.', [
+  again('star-reader-2', 'star-reader', 0, 'Star-Reader', 'w', 'bog-witch', 'You are not dead. She counts out the lost bet without a word, and then asks you to sit.', [
     O('Take the money', '**Coin** [+26]', 0, { fx: [['coin', 26]] }),
     O('Take her word instead', '', 0, ready(4, { fear: 5 }, 'the enemy starts with [5] **Fear**', 'fear', 'Fear'))]),
-  again('hunted-man-2', 'hunted-man', 0, 'Hunted Man', 'm', 'outlaw-chief', 'He has a clean shirt and a horse. He does not say where they are from.', [
+  again('hunted-man-2', 'hunted-man', 0, 'Hunted Man', 'm', 'outlaw-chief', 'He has a clean shirt and a horse, and does not say where he got them.', [
     O('Take a share', 'You may take 1 of 3 Uncommon pieces of gear', 0, { fx: [['gears', { n: 3, tier: [1, 1], title: 'He says it was given to him' }]] }),
     O('Tell him to go home', '**Renown** [+1]', 0, renown(1))]),
   again('hunted-man-3', 'hunted-man', 1, 'Brother of the Hanged', 'm', 'bruiser', 'You showed his brother to the watch. He has walked a long way to look at you.', [
@@ -212,11 +212,11 @@ const CARDS = [
     up: { text: 'Deal {c2} [5] times. The enemy deals [2] less damage this round.', fx: [['hit', 2, { times: 5 }], ['cut', 2]] } }),
   card({ id: 'f-p4-on-account', flavour: 'He notches the stock for each bolt he is owed.', name: 'On Account', type: 'companion', cost: 1, tier: 1, text: 'Deal {c12}. This attack ignores **Armour**.', fx: [['hit', 12, { pierce: true }]],
     up: { text: 'Deal {c16}. This attack ignores **Armour**.', fx: [['hit', 16, { pierce: true }]] } }),
-  card({ id: 'f-p4-he-speaks-first', flavour: 'It is short, and it is about grass.', name: 'He Speaks to It First', type: 'companion', cost: 1, tier: 1, text: 'The enemy deals [5] less damage this round. Draw [1] card.', fx: [['cut', 5], ['draw', 1]],
+  card({ id: 'f-p4-he-speaks-first', flavour: 'His sermon is short, and it is about grass.', name: 'He Speaks to It First', type: 'companion', cost: 1, tier: 1, text: 'The enemy deals [5] less damage this round. Draw [1] card.', fx: [['cut', 5], ['draw', 1]],
     up: { text: 'The enemy deals [7] less damage this round. Draw [2] cards.', fx: [['cut', 7], ['draw', 2]] } }),
   card({ id: 'f-p4-his-fathers-sword', flavour: 'It was meant for the elder brother.', name: 'His Father’s Sword', type: 'companion', cost: 1, tier: 2, text: 'Deal {c8}. Gain {g5} Guard.', fx: [['hit', 8], ['guard', 5]],
     up: { text: 'Deal {c11}. Gain {g7} Guard.', fx: [['hit', 11], ['guard', 7]] } }),
-  card({ id: 'f-p4-yngvas-shield', flavour: 'There is a dent in it for each of the captains.', name: 'Yngva’s Shield', type: 'companion', cost: 1, tier: 3, traits: ['held'], text: '**Held**. Gain {g15} Guard. Your Guard is not removed when the next round begins.', fx: [['guard', 15], ['keep']],
+  card({ id: 'f-p4-yngvas-shield', flavour: 'There is a dent in it for each captain she has outlived.', name: 'Yngva’s Shield', type: 'companion', cost: 1, tier: 3, traits: ['held'], text: '**Held**. Gain {g15} Guard. Your Guard is not removed when the next round begins.', fx: [['guard', 15], ['keep']],
     up: { text: '**Held**. Gain {g20} Guard. Your Guard is not removed when the next round begins.', fx: [['guard', 20], ['keep']] } }),
 ];
 // what they do away from you and in camp (as WHO in data/work.js)
