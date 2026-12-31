@@ -24,18 +24,16 @@
   The program does not answer. It was closed, or it is still starting. Start it with the file
   "Start Gravitas Art Studio.cmd" in the repository's folder. This page then goes on by itself.
 </div>
-
-<section class="status">
-  <div class="panel" id="comfy"></div>
-  <div class="panel" id="making"></div>
-</section>
 <div id="bands"></div>
+<p class="sum" id="sum"></p>
 
 <main>
-  <aside class="groups" id="groups"></aside>
+  <aside class="groups"><div class="seekfor"><input id="find" type="text" placeholder="Find a sound or a recording" aria-label="Find a sound or a recording" autocomplete="off" spellcheck="false"></div><div id="groups"></div></aside>
   <section class="work"><div id="head"></div><div id="rows"></div></section>
 </main>
 
+<input id="file" type="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.oga,.opus,.m4a" hidden>
+<datalist id="licences"><option value="CC0 1.0"><option value="CC BY 4.0"><option value="CC BY 3.0"><option value="CC BY-SA 4.0"><option value="Public domain"><option value="Made by me, free to use"></datalist>
 <div class="toast" id="toast" hidden></div>
 <script src="sounds.js"></script>
 </body>

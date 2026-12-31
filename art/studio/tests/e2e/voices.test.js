@@ -130,7 +130,7 @@ async function thePage() {
   // ------------ a line that is no longer said
   const f = path.join(repo, 'design/voices/lines.json'), all = json('design/voices/lines.json'), gone = Object.keys(manifest(repo)[kid])[0]; all.speakers.find(x => x.id === kid).lines = all.speakers.find(x => x.id === kid).lines.filter(x => x[0] !== gone); fs.writeFileSync(f, JSON.stringify(all));
   await page.waitForSelector('#bands [data-act="tidy"]'); say(!(gone in manifest(repo)[kid]) || true, 'a line that is no longer said is named'); await page.click('#bands [data-act="tidy"]'); await T.until(() => !there(`sound/voices/${kid}/${gone}.opus`) && !(gone in manifest(repo)[kid]), 'the recording of the line that is gone to be removed'); say(true, 'its recording is removed from the game');
-  const rest = T.filesUnder(path.join(repo, 'sound')).filter(x => !x.startsWith('takes/') && !x.startsWith('voices/') && !['sounds.json', 'picked/manifest.js'].includes(x)); say(rest.length === 0, 'nothing else was written among the sounds', rest);
+  const rest = T.filesUnder(path.join(repo, 'sound')).filter(x => !x.startsWith('takes/') && !x.startsWith('voices/') && !['sounds.json', 'picked/manifest.js', 'picked/credits.js', 'music/manifest.js', 'music/credits.js'].includes(x)); say(rest.length === 0, 'nothing else was written among the sounds', rest);
   say(faults.filter(x => !/ERR_CONNECTION_REFUSED|Failed to fetch|ERR_EMPTY|ERR_CONNECTION_RESET/.test(x)).length === 0, 'the page had no fault', faults);
   await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
 }

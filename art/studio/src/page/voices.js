@@ -57,7 +57,7 @@ const sum = (l, f) => l.reduce((a, s) => a + f(s), 0);
 function drawMaking() {
   const l = S.line, all = S.speakers, voiceless = all.filter(noVoice), lacks = sum(all, s => s.lacks), seldom = sum(all, s => s.seldom), t = S.trial, trialLacks = t.lines - t.kept - t.hear;
   const say = l.now ? `ComfyUI is making ${esc(l.now)}` : !l.count ? 'Nothing is being made.' : S.comfy.state !== 'ready' ? 'The recordings wait until ComfyUI is ready.'
-    : l.others === 'sounds' ? 'The voices begin when the sounds are made.' : l.others === 'picture' ? 'The voices begin when ComfyUI has finished its picture.' : 'ComfyUI is about to begin.';
+    : l.others === 'picture' ? 'The voices begin when ComfyUI has finished its picture.' : 'ComfyUI is about to begin.';
   const notes = [];
   if (l.count) {
     notes.push(`${num(l.done)} made, ${num(l.count)} to go${l.again ? `, ${num(l.again)} of them made again because the first was doubtful` : ''}. Each goes into the game as soon as it is made.`);

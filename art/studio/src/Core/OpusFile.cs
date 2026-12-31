@@ -4,36 +4,42 @@ using Concentus.Enums;
 
 namespace Gravitas.ArtStudio;
 
-/// <summary>Writes a voice as Opus in an Ogg file, one channel, which every browser plays. The encoder is Concentus: Opus written in C#, so no further program is needed.</summary>
+/// <summary>Writes a voice (one channel) or another sound (one or two) as Opus in an Ogg file, which every browser plays. The encoder is Concentus: Opus written in C#, so no further program is needed.</summary>
 public static class OpusFile
 {
     private const int Rate = 48000, Frame = 960;
 
-    public static byte[] Write(double[] x, int bitsPerSecond)
+    public static byte[] Write(double[] x, int bitsPerSecond) => Write(1, x.Length, (i, _) => (float)Math.Clamp(x[i], -1, 1), bitsPerSecond, OpusSignal.OPUS_SIGNAL_VOICE);
+
+    /// <summary>A sound that is no voice: one array of samples for each channel.</summary>
+    public static byte[] Write(float[][] x, int bitsPerSecond) => Write(x.Length, x[0].Length, (i, c) => Math.Clamp(x[c][i], -1, 1), bitsPerSecond, OpusSignal.OPUS_SIGNAL_MUSIC);
+
+    private static byte[] Write(int channels, int length, Func<int, int, float> sample, int bitsPerSecond, OpusSignal signal)
     {
         OpusCodecFactory.AttemptToUseNativeLibrary = false;
-        using IOpusEncoder coder = OpusCodecFactory.CreateEncoder(Rate, 1, OpusApplication.OPUS_APPLICATION_AUDIO);
+        using IOpusEncoder coder = OpusCodecFactory.CreateEncoder(Rate, channels, OpusApplication.OPUS_APPLICATION_AUDIO);
         coder.Bitrate = bitsPerSecond;
         coder.UseVBR = true;
         coder.Complexity = 10;
-        coder.SignalType = OpusSignal.OPUS_SIGNAL_VOICE;
+        coder.SignalType = signal;
         int before = coder.Lookahead;
 
         using var file = new MemoryStream();
         var pages = new Pages(file, serial: 0x47565258);
-        byte[] head = [.. "OpusHead"u8, 1, 1, (byte)before, (byte)(before >> 8), 0x80, 0xBB, 0, 0, 0, 0, 0];
+        byte[] head = [.. "OpusHead"u8, 1, (byte)channels, (byte)before, (byte)(before >> 8), 0x80, 0xBB, 0, 0, 0, 0, 0];
         pages.Add(head, 0, begins: true);
         pages.Flush(ends: false);
         byte[] maker = [.. "Gravitas Art Studio"u8];
         pages.Add([.. "OpusTags"u8, (byte)maker.Length, 0, 0, 0, .. maker, 0, 0, 0, 0], 0);
         pages.Flush(ends: false);
 
-        var input = new float[Frame];
+        var input = new float[Frame * channels];
         var packet = new byte[4000];
-        long end = before + x.Length;
+        long end = before + length;
         for (long at = 0; at < end; at += Frame)
         {
-            for (int i = 0; i < Frame; i++) input[i] = at + i < x.Length ? (float)Math.Clamp(x[at + i], -1, 1) : 0;
+            for (int i = 0; i < Frame; i++)
+                for (int c = 0; c < channels; c++) input[i * channels + c] = at + i < length ? sample((int)at + i, c) : 0;
             int n = coder.Encode(input, Frame, packet, packet.Length);
             pages.Add(packet[..n], Math.Min(at + Frame, end));
         }

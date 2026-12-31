@@ -62,7 +62,7 @@ public class HostingTests
         File.WriteAllText(Path.Combine(Path.GetDirectoryName(repo.Root)!, Path.GetFileName(repo.Root) + "-outside.txt"), "outside");
 
         var holder = new RunningCopyHolder { Copy = new RunningCopy(0, Environment.ProcessId, "THE-KEY", "test") };
-        await using WebApplication app = StudioHost.Build(new Options { Port = 0 }, studio, new Sounds(repo.Root, own, new Tuning()), new Voices(repo.Root, own, new Tuning()), own, holder);
+        await using WebApplication app = StudioHost.Build(new Options { Port = 0 }, studio, new Sounds(repo.Root, own), new Voices(repo.Root, own, new Tuning()), own, holder);
         await app.StartAsync();
         string address = StudioHost.AddressOf(app);
         Assert.StartsWith("http://127.0.0.1:", address);                // this computer only
@@ -145,6 +145,26 @@ public class HostingTests
         Assert.Contains("the game", (await Get("/repo/play/game/")).Text);
         Assert.StartsWith("window.GRAVITAS_FINAL = ", (await Get("/repo/art/final/manifest.js")).Text);
         Assert.Equal("image/png", (await Get("/repo/art/final/card/strike.png")).Type);
+        // Before anything was marked there is no file of the marks, and the game is told of none.
+        Assert.Equal((HttpStatusCode.OK, "{}", "application/json"), await Get("/repo/sound/marks.json"));
+        // A sound is sent in parts when a browser asks for one: it reads the length of a piece at the end of its file. A picture is always sent whole.
+        Directory.CreateDirectory(Path.Combine(repo.Root, "sound", "music"));
+        File.WriteAllText(Path.Combine(repo.Root, "sound", "music", "long.opus"), "0123456789");
+        foreach ((string asked, HttpStatusCode status, string part, string? range) in new[]
+        {
+            ("", HttpStatusCode.OK, "0123456789", null), ("bytes=0-", HttpStatusCode.PartialContent, "0123456789", "bytes 0-9/10"),
+            ("bytes=3-5", HttpStatusCode.PartialContent, "345", "bytes 3-5/10"), ("bytes=7-99", HttpStatusCode.PartialContent, "789", "bytes 7-9/10"),
+            ("bytes=-4", HttpStatusCode.PartialContent, "6789", "bytes 6-9/10"), ("bytes=-99", HttpStatusCode.PartialContent, "0123456789", "bytes 0-9/10"),
+            ("bytes=10-", HttpStatusCode.RequestedRangeNotSatisfiable, "", "bytes */10"), ("bytes=-0", HttpStatusCode.RequestedRangeNotSatisfiable, "", "bytes */10"),
+            ("bytes=0-1,4-5", HttpStatusCode.OK, "0123456789", null), ("nonsense", HttpStatusCode.OK, "0123456789", null),
+        })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, "/repo/sound/music/long.opus");
+            if (asked != "") request.Headers.TryAddWithoutValidation("Range", asked);
+            using HttpResponseMessage response = await http.SendAsync(request);
+            Assert.Equal((asked, status, part, range), (asked, response.StatusCode, await response.Content.ReadAsStringAsync(), response.Content.Headers.ContentRange?.ToString()));
+        }
+        Assert.Equal(HttpStatusCode.OK, (await Get("/repo/art/final/card/strike.png", r => r.Headers.TryAddWithoutValidation("Range", "bytes=0-1"))).Status);
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/repo/.git/config")).Status);
         Directory.CreateDirectory(Path.Combine(repo.Root, "GIT~1"));                           // the short name Windows gives .git
         File.WriteAllText(Path.Combine(repo.Root, "GIT~1", "config"), "secret");

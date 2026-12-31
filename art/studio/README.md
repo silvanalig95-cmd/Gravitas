@@ -9,7 +9,7 @@ the .NET runtime inside, committed to `art/studio/app`, and started by `Start Gr
 repository's root.
 
 It is small on purpose: one web server (Kestrel, one handler, no framework above it), one page of plain HTML, CSS and
-JavaScript, no database. About 6,000 lines of C# and 1,900 lines of page.
+JavaScript, no database. About 9,500 lines of C# and 2,800 lines of page.
 
 ## Where things are
 
@@ -377,32 +377,41 @@ record key, prefix, picture address, the candidate buttons, removed and spare na
 
 ## The sounds
 
-`Core/Sounds.cs` holds the sounds of the game: a list, takes, picks, and a line of its own; its header names every file
-under `sound/`. The page is `page/sounds.html` with `sounds.js` and `sounds.css`. It shares the ComfyUI calls (`Comfy`) with
-the pictures and nothing else.
+The page **Sounds** manages the recordings and the music of the game. Nothing is made there, and ComfyUI has no part in it (until 0.7.0 it generated effects;
+those are obsolete). `Core/Sounds.cs` holds the files and what the page is told, `Sounds.Changes.cs` the buttons, and `Sounds.Old.cs` what earlier versions left.
+The page is `page/sounds.html` with `sounds.js` and `sounds.css`.
 
-- `sound/sounds.json` is only read: sounds, and for each its directions (`ways`), an idea with words, a length, and a model of its
-  own. What the designer changes on the page goes to `sound/words.json`, by `sound/direction`; their own directions
-  (`own1`, `own2`) stand there as well.
-- A take is `sound/takes/<id>__<take>`, `.flac` for effects and `.opus` (192 kbit/s) for ambience and music, which would
-  be large otherwise. The folder is not synced, only `sound/picked` is. `takes.json` says of which direction a take is. Its seed is the seed of the list plus its
-  number, and the number of a deleted take is not used again. Takes of a direction that is gone are shown as earlier takes.
-- `aside` in `sounds.json` sets whole groups aside (music, since 30 December; ambience was set aside with it for a day): they are neither shown nor made, the
-  models only they need are not asked for, and `manifest.js` does not name them. What was chosen of them stays in `picked` and `picks.json`.
-- A take in use that was made on another computer has no file and no record in `takes`: its record is read from `picks.json`,
-  it counts as made, and new takes go on from its number.
-- A recording is a take whose record in `picks.json` has the way `recorded`. People made it and it came with the repository, so the record also has `by` (its authors) and `licence`, which every writing keeps. Its number is
-  101 or higher; takes made here step over these numbers and do not count on from them. While one is in use, the sound lacks nothing. Taken out, it moves to `sound/takes` with its record, because it cannot be made again.
-- A sound may use several takes: copies in `sound/picked` under the same names, recorded in `sound/picks.json`;
-  `sound/picked/manifest.js` (`v: 2`) tells the game, which plays them by turns. It has a line for each sound, so that git can join two
-  computers' choices, and is written anew at every start if it is not right (a sync once left conflict markers in it).
-- Until 0.6.3 the takes lay in `sound/incoming`, which was synced for a while. `TakeOver` moves them to `sound/takes` at the start. What was chosen before there were
-  directions (`picked/<id>.flac`) is taken over at the first reading.
-- While takes that can be made wait, `Studio.HeldBack` keeps the pictures in the program's own line.
-- Two workflows: that of ComfyUI's template for Stable Audio 3 (8 steps, cfg 1, `lcm`, `simple`), and for a direction with a
-  `plan` that of ACE Music V1 Flash (15 steps, cfg 1, `ab3`), whose boxes ComfyUI has from 0.49 on. A model whose file or
-  boxes are missing is left out, and the page says so. Both were tested against the stand-in only.
-- The test is `tests/e2e/sounds.test.js`.
+```
+sound/sounds.json                    every sound: id, group, name, where it is heard, "most" (seconds)  committed, only read
+sound/picked/<id>__<n>.flac|.opus    the recordings                                                     committed
+sound/picks.json                     their records: way, name, by, licence, link, seconds, off, gain    committed
+sound/settings.json                  { "silent": [ids] }: silent on purpose                             committed
+sound/picked/manifest.js             what the game plays (window.GRAVITAS_SOUNDS, v 2)                  committed
+sound/music/music.json, <id>.opus    the pieces of music, with "moods": where each may be played        committed
+sound/music/manifest.js              what the game plays of them (window.GRAVITAS_MUSIC, v 1)           committed
+sound/marks.json                     what was marked while playing: "out" or "review", note, date       committed
+sound/CREDITS.md, */credits.js       whose recordings and music these are, for the game                 committed, not written here
+sound/takes/removed/, takes.json     what was removed on the page, and its records                      ignored by git
+```
+
+- A recording is known by its key, `amb-heath__101`, a piece by `music/<id>`. `way` is `recorded` for what came with the repository (numbers from 101 on) and `own` for
+  what the designer put in (from 501 on). An own number is made from the content of the file, so that two computers seldom give the same number to different files.
+  Numbers up to 100 were generated. A field the program does not know is kept.
+- Both manifests are written anew at every start and at every look of the page if they are not right. They have a line for each sound or piece, so that git can join two
+  computers' changes. `off` recordings are not in them, `gain` only when it is not 0, and a silent sound has no files and `"silent": true`.
+- `Core/SyncedList.cs` reads and writes the four lists. One that a sync left with conflict marks is read as two versions, joined, and written back; the page says so. One
+  that cannot be read at all is not written over: its changes are refused, and the manifest stays as it was.
+- What the game does is asked of the game: the page runs `play/game/ui/sound.js` apart from itself (with a make-believe window) and uses its `KIN` (what is borrowed),
+  `measure` (how loud a file is played), and `most` (how long an effect may last). When that file cannot be read, the page still works and says less.
+- A file of the designer's own is read by the browser and sent as samples (`POST /api/sound/put`, 16 bits, 48000 a second, at most 12 minutes). `Core/SoundFinish.cs` cuts the silence at both ends and brings it to
+  the level of its kind: an effect to -15.5 dB in its loudest 20 ms as the ear hears it, ambience to -27 LUFS, music to -20 LUFS, no peak above -1.5 dBFS. `Core/OpusFile.cs`
+  writes it, with 96 kbit/s for one channel of an effect and 48 for one of the others. Five minutes of music take some ten seconds.
+- The marks come from the game's settings: `POST /api/sound/mark` with `{ "key", "mark": "out" | "review" | "", "note"? }`, `Content-Type: application/json`, from a page of the program's own address
+  (`/repo/play/game/index.html`); `LocalOnly` refuses every other. The game reads `/repo/sound/marks.json` when it starts; while there is no such file, the answer is `{}`. It streams its music, so sound files are also sent in parts
+  (`Web.Send`): without that a browser knows neither the length of a piece nor how to go to a place in it. A mark goes with its recording when that is removed or replaced.
+- `TakeOver` puts a computer of 0.7.0 in order at the first start: a recording that had been taken out goes from `sound/takes` back to `picked`, switched off; what was generated leaves `picked`. What was
+  generated and still lies in `takes`, `takes/removed`, or `incoming` is counted, and one button erases it (`sound/clear-generated`). `sound/takes/voices` is never looked at.
+- Tests: `tests/Tests/SoundTests.cs`, `tests/e2e/sounds.test.js` (short tones made by the test).
 
 ## The voices
 
@@ -426,7 +435,7 @@ writes, and `Core/OpusFile.cs` writes what the game plays. No other program is n
   which has a line for each speaker so that git can join two computers' work. The default voice goes to `design/voices/chosen/<speaker>.flac` and `chosen.json`.
 - `VoiceSound.Measure` finds a cut end, distortion, silence, a length that does not fit the words, something said twice, and a pitch far from that of the
   clip. A doubtful line is made again by itself, twice at most, and the best is used. There is no speech recogniser: the simple ones for Windows are further programs with models of their own.
-- `Voices.HeldBack` waits for the sounds, and the pictures wait for both.
+- While voices are made, `Studio.HeldBack` keeps the pictures in the program's own line.
 - `setup/` puts the add-on and the model into ComfyUI (`Set Up Voices.cmd`, `Set-Up-Voices.ps1`, `look.py`); `voices.json` names one version of each, and the
   sum of every file of the model. Only packages that are missing are installed, and no package that is there may change.
 - Tests: `tests/Tests/VoiceTests.cs`, `tests/e2e/voices.test.js`, `tests/e2e/setup.test.js`, all against stand-ins (`tests/fake-voice.js`). The add-on and the model

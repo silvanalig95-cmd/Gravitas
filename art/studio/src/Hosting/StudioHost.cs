@@ -70,11 +70,10 @@ public static class StudioHost
         if (port < 0) return Leave($"The ports {options.Port} to {options.Port + PortsTried - 1} are all taken by other programs. Start the program with --port <number> to choose another.", 1);
 
         await using var studio = new Studio(repo, own, options.Tuning, AppInfo.Build);
-        await using var sounds = new Sounds(repo, own, options.Tuning);
+        var sounds = new Sounds(repo, own);
         await using var voices = new Voices(repo, own, options.Tuning);
-        // One after the other: the sounds first, then the voices, then the pictures. Each has a model of its own to load.
-        voices.HeldBack = () => sounds.Busy;
-        studio.HeldBack = () => sounds.Busy || voices.Busy;
+        // One after the other: the voices first, then the pictures. Each has a model of its own to load.
+        studio.HeldBack = () => voices.Busy;
         var holder = new RunningCopyHolder();
         await using WebApplication app = Build(options with { Port = port }, studio, sounds, voices, own, holder);
         await app.StartAsync();
@@ -83,7 +82,6 @@ public static class StudioHost
         holder.Copy = me;
         me.Write(own.RunningFile);
         studio.Start();
-        sounds.Start();
         voices.Start();
 
         own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}. Repository: {studio.Layout.Repo}. Its own folder: {own.Folder}.");

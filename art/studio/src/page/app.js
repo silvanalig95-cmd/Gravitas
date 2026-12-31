@@ -238,7 +238,7 @@ function drawPaint() {
   let say, dot = '';
   if (l.now === 'painting') { say = `ComfyUI is painting: ${esc(l.name)}.`; dot = 'busy'; }
   else if (l.now === 'about') { say = 'ComfyUI is about to paint.'; dot = 'busy'; }
-  else if (l.now === 'sounds') { say = 'ComfyUI is making sounds.'; dot = 'busy'; }
+  else if (l.now === 'voices') { say = 'ComfyUI is making voices.'; dot = 'busy'; }
   else if (l.now === 'others') { say = 'ComfyUI is busy with other work.'; dot = 'busy'; }
   else if (l.now === 'waiting') { say = c.state === 'away' ? 'The pictures wait until ComfyUI answers again.' : c.state === 'notready' ? 'The pictures wait until ComfyUI is ready.' : 'The pictures wait until ComfyUI is found.'; dot = 'warn'; }
   else say = 'Nothing is being painted.';
@@ -251,7 +251,7 @@ function drawPaint() {
   else if (!inLine && l.average) notes.push(`A picture took ${secs(l.average)} on average.`);
   if (l.warming && inLine && c.state === 'ready') notes.push('The first picture after ComfyUI starts can take a few minutes, because ComfyUI loads the model first.');
   else if (l.first && !l.average) notes.push(`The first picture took ${secs(l.first)}. It is slower than the rest, because ComfyUI loads the model for it. The time left is shown from the second picture on.`);
-  if (l.now === 'sounds') notes.push('The pictures go on by themselves when the sounds are done.');
+  if (l.now === 'voices') notes.push('The pictures go on by themselves when the voices are done.');
   if (l.now === 'others') notes.push('That work did not come from this program. The pictures wait behind it.');
   const slow = l.handed.find(h => h.slow);
   if (slow && c.state === 'ready') notes.push(`${esc(slow.name)} takes far longer than usual. Look at ComfyUI's own window.`);

@@ -1,8 +1,10 @@
 using System.Globalization;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.Hosting;
 
 namespace Gravitas.ArtStudio.Hosting;
@@ -17,8 +19,10 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/spares            the shelf of spare pictures, and the moves that can be undone
 /// GET  /api/spare?key=        one spare picture in full, with what it could fit
 /// GET  /api/give?...          what a picture may be given to: a spare (key=), a picture of the game (id=, n=) or one to choose from (id=, seed=)
-/// GET  /api/sounds            the sounds, their takes, and the line of takes to make
-/// GET  /sound?id=&amp;n=           a take of a sound
+/// GET  /api/sounds            the sounds, their recordings, the pieces of music, and what was marked while playing
+/// GET  /sound?id=&amp;n=           a recording of a sound; with piece= instead: a piece of music
+/// POST /api/sound/mark        a mark on what is heard: the game's settings call this as well as the page
+/// POST /api/sound/put         a file of the designer's own: its samples as the body, and what it is in the address
 /// GET  /api/voices            the speakers of the game and what is recorded; with speaker= one of them with all their lines
 /// GET  /voice?id=&amp;m=&amp;n=        a recording of a line (m: its mark; "voice" for a clip of the voice itself)
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
@@ -77,9 +81,9 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
             {
                 case "ping": await Json(context, J.Text(new JsonObject { ["app"] = AppInfo.FileName, ["version"] = AppInfo.Version, ["build"] = AppInfo.Build })); return;
                 case "state": await Json(context, studio.StateJson()); return;
-                case "sounds": await Json(context, sounds.StateJson(studio.HasPicturesInComfy)); return;
+                case "sounds": await Json(context, sounds.StateJson()); return;
                 case "voices":
-                    if (request.Query["speaker"].ToString() is not { Length: > 0 } who) await Json(context, voices.StateJson(studio.HasPicturesInComfy, sounds.Busy));
+                    if (request.Query["speaker"].ToString() is not { Length: > 0 } who) await Json(context, voices.StateJson(studio.HasPicturesInComfy));
                     else if (voices.SpeakerJson(who) is { } speaker) await Json(context, speaker);
                     else await Json(context, Answer(new Said(false, "This speaker is not in the list.")), 404);
                     return;
@@ -118,6 +122,8 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
             return;
         }
 
+        if (name == "sound/put") { await PutSound(context); return; }
+
         // A button sends its details as JSON. A form of another page cannot send that kind of content.
         if (request.ContentType?.StartsWith("application/json", StringComparison.OrdinalIgnoreCase) != true || request.ContentLength is > 1_000_000)
         {
@@ -132,7 +138,7 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
         // Which picture of the asset a button means, where an asset has several: 0 stands for its main picture.
         int number = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, Layout.MostPictures);
 
-        // A line of a speaker, and which recording of it; of a sound, which take. There can be more takes than pictures.
+        // A line of a speaker, and which recording of it. There can be more of them than pictures.
         string mark = body.Str("m") ?? "";
         int take = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, 999);
 
@@ -176,14 +182,15 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
             "comfy" => studio.NameComfy(body.Str("address") ?? ""),
             "check" => studio.CheckAgain(),
             "clear" => studio.ClearFailures(),
-            "sound-make" => sounds.Make(body.Str("group"), body.Flag("trial"), id),
-            "sound-more" => sounds.More(id, body.Str("way") ?? "", (int)Math.Clamp(J.AsWhole(body.At("count")) ?? 2, 1, 12)),
-            "sound-stop" => sounds.Stop(),
-            "sound-pick" => sounds.Pick(id, take),
-            "sound-unpick" => sounds.Unpick(id, take),
-            "sound-remove" => sounds.Remove(id, take),
-            "sound-words" => sounds.Words(id, body.Str("way") ?? "", body.Str("prompt") ?? "", body.Str("lyrics"), J.AsNumber(body.At("seconds")), body.Str("name"), body.Str("model"), body.Flag("make")),
-            "sound-check" => sounds.CheckAgain(),
+            // A recording is named by its key ("amb-heath__101"), a piece of music by "music/<id>".
+            "sound/mark" => sounds.Mark(body.Str("key") ?? "", body.Str("mark") ?? "?", body.Str("note")),
+            "sound/switch" => sounds.Switch(body.Str("key") ?? "", body.Flag("on")),
+            "sound/gain" => sounds.Gain(body.Str("key") ?? "", J.AsNumber(body.At("gain")) ?? 0),
+            "sound/remove" => sounds.Remove(body.Str("key") ?? ""),
+            "sound/silent" => sounds.Silent(id, body.Flag("on")),
+            "sound/places" => sounds.Places(body.Str("key") ?? "", (body.At("moods") as JsonArray ?? []).Select(J.AsText).OfType<string>()),
+            "sound/describe" => sounds.Describe(body.Str("key") ?? "", new Origin(body.Str("name") ?? "", body.Str("by") ?? "", body.Str("licence") ?? "", body.Str("link") ?? "")),
+            "sound/clear-generated" => sounds.ClearGenerated(),
             "voice-make" => voices.Make(body.Str("what") ?? "lines", body.Str("group"), id, body.Flag("mixed")),
             "voice-clips" => voices.Clips(id),
             "voice-another" => voices.Another(id),
@@ -205,6 +212,28 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
         };
         if (said == null) await Text(context, "Not found.", 404);
         else await Json(context, Answer(said), said.Ok ? 200 : 400);
+    }
+
+    /// <summary>The longest sound of the designer's own that is taken: twelve minutes, both channels, 16 bits.</summary>
+    private const long MostSamples = 12L * 60 * SoundFinish.Rate * 2 * 2;
+
+    /// <summary>A file of the designer's own. The browser has read it; its samples are the body. A form of another page cannot send this kind of content either.</summary>
+    private async Task PutSound(HttpContext context)
+    {
+        HttpRequest request = context.Request;
+        if (request.ContentType?.StartsWith("application/octet-stream", StringComparison.OrdinalIgnoreCase) != true || request.ContentLength is not > 0)
+        {
+            await Json(context, Answer(new Said(false, "The page did not send this as it should.")), 400);
+            return;
+        }
+        if (request.ContentLength > MostSamples) { await Json(context, Answer(new Said(false, "This file is longer than 12 minutes.")), 400); return; }
+        if (context.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } size) size.MaxRequestBodySize = MostSamples;
+        var samples = new byte[request.ContentLength.Value];
+        await request.Body.ReadExactlyAsync(samples, context.RequestAborted);
+        IQueryCollection q = request.Query;
+        Said said = await Task.Run(() => sounds.Put(q["to"].ToString(), q["instead"].ToString(), new Origin(q["name"].ToString(), q["by"].ToString(), q["licence"].ToString(), q["link"].ToString()),
+            samples, q["channels"].ToString() == "1" ? 1 : 2));
+        await Json(context, Answer(said), said.Ok ? 200 : 400);
     }
 
     private static Box BoxOf(JsonNode? node)
@@ -251,7 +280,8 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
     {
         IQueryCollection query = context.Request.Query;
         int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int take);
-        if (sounds.FileOf(query["id"].ToString(), take) is not { } file) { await Text(context, "Not found.", 404); return; }
+        string? file = query.ContainsKey("piece") ? sounds.MusicFileOf(query["piece"].ToString()) : sounds.FileOf(query["id"].ToString(), take);
+        if (file == null) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
     }
 
@@ -277,6 +307,8 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
         string file = Path.GetFullPath(Path.Combine([root, .. parts]));
         if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) && file != root) { await Text(context, "Not found.", 404); return; }
         if (Directory.Exists(file)) file = Path.Combine(file, "index.html");
+        // The game asks for the marks at every start. Before anything was marked there is no file, and that is no fault.
+        if (!File.Exists(file) && string.Join('/', parts) == "sound/marks.json") { await Json(context, "{}"); return; }
         if (!File.Exists(file)) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, "no-store");
     }
@@ -288,8 +320,29 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
         context.Response.Headers.XContentTypeOptions = "nosniff";
         // Read whole and sent whole: a picture that is being replaced at this moment is then either the old or the new one.
         byte[] bytes = await File.ReadAllBytesAsync(file, context.RequestAborted);
-        context.Response.ContentLength = bytes.Length;
-        await context.Response.Body.WriteAsync(bytes, context.RequestAborted);
+        ReadOnlyMemory<byte> wanted = bytes;
+        // The game streams its music. A browser asks for a part of the file to learn how long a piece is, and to go to a place in it.
+        if (context.Response.ContentType.StartsWith("audio/", StringComparison.Ordinal))
+        {
+            context.Response.Headers.AcceptRanges = "bytes";
+            if (RangeHeaderValue.TryParse(context.Request.Headers.Range.ToString(), out RangeHeaderValue? asked) && asked is { Unit: "bytes", Ranges.Count: 1 })
+            {
+                RangeItemHeaderValue r = asked.Ranges.First();
+                long from = r.From ?? Math.Max(0, bytes.Length - r.To!.Value), to = r.From == null ? bytes.Length - 1 : Math.Min(r.To ?? long.MaxValue, bytes.Length - 1);
+                if (from > to)
+                {
+                    context.Response.StatusCode = 416;
+                    context.Response.Headers.ContentRange = $"bytes */{bytes.Length}";
+                    context.Response.ContentLength = 0;
+                    return;
+                }
+                context.Response.StatusCode = 206;
+                context.Response.Headers.ContentRange = $"bytes {from}-{to}/{bytes.Length}";
+                wanted = bytes.AsMemory((int)from, (int)(to - from + 1));
+            }
+        }
+        context.Response.ContentLength = wanted.Length;
+        await context.Response.Body.WriteAsync(wanted, context.RequestAborted);
     }
 
     private static async Task Json(HttpContext context, string json, int status = 200)

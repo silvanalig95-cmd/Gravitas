@@ -363,7 +363,7 @@ public sealed partial class Voices : IAsyncDisposable
 
     // ------------------------------------------------------------------ what the page shows
 
-    public string StateJson(bool painting = false, bool sounds = false)
+    public string StateJson(bool painting = false)
     {
         lock (gate)
         {
@@ -410,7 +410,7 @@ public sealed partial class Voices : IAsyncDisposable
                 {
                     ["count"] = line.Count, ["lines"] = line.Count(j => j.Mark != null), ["now"] = being, ["since"] = now?.RunningSince is { } began ? Math.Round((DateTime.UtcNow - began).TotalSeconds) : 0,
                     ["left"] = line.Count > 0 && Pace is { } p1 ? Math.Round(line.Sum(j => j.Seconds) * p1) : null, ["done"] = done, ["again"] = madeAgain,
-                    ["others"] = now != null || line.Count == 0 ? null : sounds ? "sounds" : painting ? "picture" : null, ["notice"] = notice, ["resting"] = resting.Count,
+                    ["others"] = now != null || line.Count == 0 ? null : painting ? "picture" : null, ["notice"] = notice, ["resting"] = resting.Count,
                 },
                 // how long the work of one second of speech takes here, as measured so far; null until it was
                 ["pace"] = Pace is { } p2 ? Math.Round(p2, 3) : null, ["measured"] = (int)timed.Count, ["old"] = old, ["trial"] = TrialCounts(), ["speakers"] = all,

@@ -258,33 +258,32 @@ To compare two strengths on a few cards before you paint a whole group:
 
 ## The sounds
 
-**Sounds**, at the top beside **Pictures**, is the page for everything the game lets you hear: the fight, cards and
-sheets, the road, and ambience. ComfyUI makes the sounds with Stable Audio 3. Music is set aside: the page does not
-show it, and the game does not play any.
+**Sounds**, at the top beside **Pictures**, shows every sound of the game: the fight, cards and sheets, the road, the ambience, and the music. People recorded and
+composed them. ComfyUI is not needed for this page. Every change is saved at once, and the game has it when its page is loaded again. Sync afterwards, so that your other
+computer has it too.
 
-**Recordings** stand first in a sound that has some. People recorded them; nobody made them here. Each has its name and its authors,
-and is used and taken out like any other take. While a recording is in the game, nothing counts as missing for that sound, and **Make the missing ones** leaves
-it out. **Two more takes** still makes a take for it if you want one. A recording that you take out stays on the page of this computer, to be put back.
+**Listening.** Press the round button of a recording, or the space key for the row under the pointer. One plays at a time, as loud as the game plays it. A long one has a line
+under it: a click on it goes to that place. **As in the game** plays all recordings of an effect by turns, each a little different.
 
-**Once, before the first sound:** update ComfyUI (0.22 or newer), and put the two files into its folders: the main model
-(9.2 GB) and the text encoder (1.2 GB). The box **ComfyUI** on the page lists each file that is missing, with its size,
-its link, and its folder. Then restart ComfyUI and press **Look again**. No account is needed. A take marked **small
-model** was made with the smaller model that made the effects before; it can be used all the same.
+**Each recording** has
 
-Every sound has two **directions**: different ideas of the same sound, each with its own words and takes.
+- a **switch**: off means that it stays here and the game does not play it;
+- a slider for its **loudness**, from 12 dB quieter to 6 dB louder than the others of its kind. A double click sets it back to 0;
+- **Replace**, to put a file of your own in its place, and **Remove**. Removing asks once. Nothing is erased: the file moves to `sound/takes/removed` on this computer.
 
-1. Press **Make the trial**: 14 sounds of every kind, in all their directions.
-2. Listen, and press **Use this** at every take you like, as many as you like. The game plays them by turns, never the same
-   one twice in a row. **Take out** undoes it.
-3. If nothing in a direction is good, press **Two more takes** or **Change the words**, or write **A direction of your
-   own**: what makes the sound, what is struck, how heavy or soft it is.
-4. **Delete** moves a take to `sound/takes/removed`. Nothing is erased, and it is not made again as missing.
+**Each sound** has **Put in a file**, for one more recording, and **No sound here**: it then stays silent on purpose. A sound without a recording says what the game plays instead.
 
-While sounds are made, pictures that wait go on waiting, and then go on by themselves: ComfyUI would otherwise load the
-models by turns.
+**A file of your own.** Press **Put in a file**, or drop the file on the sound. Most kinds work: wav, flac, mp3, ogg, opus, m4a. The program cuts the silence at both ends and makes it as loud
+as the others. The page asks for a name, the author, and the licence. The repository is public, so put in only what is free to share. An effect should end within about
+1.2 seconds; a longer one is shown in yellow. The ends of fights, bells, and horns may be longer.
 
-Only the takes in use are sent with the sync. All others stay on the computer that made them, in `sound/takes`, so
-listen and choose there.
+**Music** has a box for each place: the title screen, the road, ordinary fights, great fights, the Gauntlet, and death. Tick where a piece may be played; several are possible. A piece
+that is ticked nowhere is not played.
+
+**Marked while playing.** In the game's settings you can flag the ambience or the piece that is playing for removal, or mark it for review. The page lists these under **Marked while playing**, where you
+remove them, switch them off, or take the mark away. The game no longer plays what is flagged for removal. This works when you play the game through the Studio ("Play the game" at the top right, or `Play Gravitas.cmd`).
+
+**Generated sounds of earlier versions.** If some still lie on this computer, a line at the top says how many. The game does not use them, and **Remove them for good** erases them.
 
 ## The voices
 
@@ -327,8 +326,7 @@ and forth.
 
 **Change the direction** below a line says how it is spoken: "whispered, bending down". It holds for this line alone.
 
-While voices are made, pictures wait, and voices wait while sounds are made: ComfyUI would otherwise load the models by
-turns. Only what the game uses is sent with the sync. All other recordings stay on the computer that made them, in
+While voices are made, pictures wait: ComfyUI would otherwise load the models by turns. Only what the game uses is sent with the sync. All other recordings stay on the computer that made them, in
 `sound/takes/voices`. ComfyUI keeps a copy of each in its own folder `output\gravitas-voices`, which you can delete at any
 time.
 
@@ -406,6 +404,9 @@ game**.
 | `art\originals\removed` | Every picture that was deleted or replaced: its original, and the picture the game had (`...final.png`) | no |
 | `art\studio\data\prompts-edited.json` | The prompts you changed on the page | yes |
 | `art\studio\data\settings.json` | The style strength you chose | yes |
+| `sound\picked`, `sound\music` | The recordings and the pieces of music, and for each folder `manifest.js`, the list the game reads | yes |
+| `sound\picks.json`, `sound\settings.json`, `sound\marks.json` | Who made each recording, what you switched off or made louder, and what you marked | yes |
+| `sound\takes\removed` | The recordings and pieces you removed | no |
 | `sound\voices` | The recorded lines the game plays, and `manifest.js`, the list of them | yes |
 | `design\voices\chosen` | The default voice of each speaker, from which the lines are made | yes |
 | `design\voices\changes.json` | The descriptions and directions you changed on the page | yes |

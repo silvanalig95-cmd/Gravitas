@@ -53,10 +53,14 @@ function makeRepo(name, options = {}) {
     const file = path.join(data, 'style.json'), style = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!style.classes.card.shots) { style.classes.card.shots = sampleShots; fs.writeFileSync(file, JSON.stringify(style, null, 2) + '\n'); }
   }
-  // the list of the sounds, and the (empty) list of those the game plays
+  // the list of the sounds, and the (empty) lists the game asks for at its start: what it plays, whose recordings these are, and the music
   fs.mkdirSync(path.join(repo, 'sound', 'picked'), { recursive: true });
   fs.copyFileSync(path.join(repoRoot, 'sound', 'sounds.json'), path.join(repo, 'sound', 'sounds.json'));
   fs.writeFileSync(path.join(repo, 'sound', 'picked', 'manifest.js'), 'window.GRAVITAS_SOUNDS = {"v":2,"sounds":{}};\n');
+  fs.writeFileSync(path.join(repo, 'sound', 'picked', 'credits.js'), 'window.GRAVITAS_SOUND_CREDITS = [];\n');
+  fs.mkdirSync(path.join(repo, 'sound', 'music'), { recursive: true });
+  fs.writeFileSync(path.join(repo, 'sound', 'music', 'manifest.js'), 'window.GRAVITAS_MUSIC = {"v":1,"pieces":[\n]};\n');
+  fs.writeFileSync(path.join(repo, 'sound', 'music', 'credits.js'), 'window.GRAVITAS_MUSIC_CREDITS = [];\n');
   // the (empty) list of the recorded voices, which is synced like the list of the sounds, so that the game never asks for a file that is not there
   fs.mkdirSync(path.join(repo, 'sound', 'voices'), { recursive: true });
   fs.writeFileSync(path.join(repo, 'sound', 'voices', 'manifest.js'), 'window.GRAVITAS_VOICES = {"v":1,"speakers":{\n}};\n');

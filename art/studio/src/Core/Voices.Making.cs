@@ -60,9 +60,6 @@ public sealed partial class Voices
     private CancellationTokenSource? ending;
     private Task? rounds;
 
-    /// <summary>True while something else is made first (the sounds): nothing is given to ComfyUI then.</summary>
-    public Func<bool>? HeldBack { get; set; }
-
     /// <summary>Something of the voices is being made, or will be as soon as ComfyUI is free. The pictures wait meanwhile.</summary>
     public bool Busy { get { lock (gate) return comfyNow.State == "ready" && line.Count > 0; } }
 
@@ -473,7 +470,6 @@ public sealed partial class Voices
 
     private async Task<bool> HandOver(ComfyNow c)
     {
-        if (HeldBack?.Invoke() == true) return false;
         Job? job;
         JsonObject graph;
         Reference? r = null;
