@@ -4841,7 +4841,7 @@
     "slot": "off",
     "rarity": 1,
     "line": "It does not let go. You may, when it lets you.",
-    "does": "_At the end of each round:_ 1 card of your choice stays in your hand as if it were Held"
+    "does": "_Once in every round, by its button:_ you choose 1 card in your hand\n> It stays in your hand when this round ends"
    }
   },
   {
@@ -4853,7 +4853,7 @@
     "slot": "body",
     "rarity": 2,
     "line": "A herald’s person is sacred. The tabard is all that says so.",
-    "does": "_Once in each land:_ you may put off 1 fight\n> You then fight that enemy straight after the fight against the lord of that land, without healing in between"
+    "does": "_Once in a fight, before you attack in a round, by its button:_ the enemy’s attacks are not played this round\n> You cannot play attack cards this round"
    }
   },
   {
@@ -4877,7 +4877,7 @@
     "slot": "charm",
     "rarity": 1,
     "line": "Three marks. Nobody living reads them the same way.",
-    "does": "_If you play cards of 3 different types in a round:_ Effort next round [+1]"
+    "does": "_When you play the third kind of card in a round:_ Effort next round [+1]\n> The kinds are attack, Guard, trick, Rite, Companion, and so on"
    }
   },
   {
@@ -4889,7 +4889,7 @@
     "slot": "charm",
     "rarity": 2,
     "line": "It points at what you want. It also points at what wants you.",
-    "does": "1 card of your choice in your deck is in your first hand of every fight\n_If you have any Burden in your deck:_ 1 Burden is in your first hand as well"
+    "does": "The rarest card in your deck is in your first hand of every fight\n_If you have any Burden in your deck:_ 1 Burden is in your first hand as well"
    }
   },
   {
@@ -4901,7 +4901,7 @@
     "slot": "pack",
     "rarity": 1,
     "line": "Three hooks and forty feet of somebody’s bell-rope.",
-    "does": "_Once in each land, at a stop with 3 doors:_ you may spend 1 Nerve to open a second door"
+    "does": "_Once in a fight, by its button:_ the enemy cannot get away this round\n> You draw 1 card"
    }
   },
   {
@@ -4913,7 +4913,7 @@
     "slot": "pack",
     "rarity": 3,
     "line": "Twelve doors in the house. The steward counted twice.",
-    "does": "_Once in each land:_ a stop with 3 doors has a fourth door\n> The fourth door comes from a later part of the run and shows no hint\n> _If you take it:_ the enemy at the way out is 1 level stronger"
+    "does": "_Once in a fight, by its button:_ you choose 1 card in your draw pile or discard pile\n> It comes into your hand\n> You have 1 more Effort this round"
    }
   },
   {
@@ -4925,7 +4925,7 @@
     "slot": "pack",
     "rarity": 3,
     "line": "Forty links. It measured every field in the hundred, and moved a few.",
-    "does": "_When you choose your next place:_ you may swap the laws of 2 of the places on offer\n> This works 3 times in a run"
+    "does": "_Once in a fight, by its button:_ you and the enemy exchange your Guard\n> Your Guard is not removed when the next round begins"
    }
   },
   {
@@ -24359,7 +24359,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Deals 4, and 3 more for each counted card the enemy has already played in this fight (up to 12 more). This is a counted card.",
+    "does": "Deals 4, and 3 more for each counted card the enemy played before this one in this fight (up to 12 more). This is a counted card.",
     "playedBy": [
      "enemy/preacher",
      "enemy/flagellants",
@@ -24378,7 +24378,7 @@
    "facts": {
     "type": "guard",
     "school": "Enemies, the common stock",
-    "does": "The enemy gains 5 Guard, and 2 more for each counted card the enemy has already played in this fight (up to 8 more). This is a counted card.",
+    "does": "The enemy gains 5 Guard, and 2 more for each counted card the enemy played before this one in this fight (up to 8 more). This is a counted card.",
     "playedBy": [
      "enemy/flagellants",
      "enemy/deacon",
@@ -25218,7 +25218,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Deals 8, and 2 more for each counted card the enemy has already played in this fight (up to 4 more). This is a counted card.",
+    "does": "Deals 8, and 2 more for each counted card the enemy played before this one in this fight (up to 4 more). This is a counted card.",
     "flavour": "He knows it by heart.",
     "playedBy": [
      "enemy/flayedprior"

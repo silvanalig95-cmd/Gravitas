@@ -13,9 +13,9 @@ module.exports = {
   facts: [{ if: 'flag:sword', say: 'You carry Tyrfing. It has [{measure}] cups of blood in it.' }],
   rules: [
     { if: 'flag:sword', terms: BLADE, say: 'You fight with Tyrfing. In every fight each of your attacks deals [3] more damage.' },
-    { if: 'flag:sword', on: 'win', fx: [['measure', 3, 'from a fight you won']], say: 'Each fight you win gives the sword [3] cups to drink.' },
-    { if: 'flag:sword,measure=0', on: ['road', 'town'], fx: [['body', -6]], say: 'The sword is dry. At each place you come to, it drinks from your hand. You lose [6] Health.' },
-    { if: 'flag:sword,measure>0', on: ['road', 'town'], fx: [['measure', -1, 'dried on the blade']], say: 'At each place you come to, the sword needs [1] cup. If there is none, you lose [6] Health.' },
+    { if: 'flag:sword', on: 'win', fx: [['measure', 3, 'from a fight you won']], say: 'Each fight you win gives the sword [3] cups to drink.', g: { on: 'slain', fx: [['measure', 3, 'from an enemy you killed']], say: 'Each enemy you kill gives the sword [3] cups to drink. One you let go gives it nothing.' } },
+    { if: 'flag:sword,measure=0', on: ['road', 'town'], fx: [['body', -6]], say: 'The sword is dry. At each place you come to, it drinks from your hand. You lose [6] Health.', g: { say: 'The sword is dry. At each step that is no fight and no camp, it drinks from your hand. You lose [6] Health.' } },
+    { if: 'flag:sword,measure>0', on: ['road', 'town'], fx: [['measure', -1, 'dried on the blade']], say: 'At each place you come to, the sword needs [1] cup. If there is none, you lose [6] Health.', g: { say: 'At each step that is no fight and no camp, the sword needs [1] cup. If there is none, you lose [6] Health.' } },
     { say: 'If you learn why he took it into his grave before you reach {kin}, you draw [2] more cards at the start of the last fight.' },
   ],
   first: 'barrow',

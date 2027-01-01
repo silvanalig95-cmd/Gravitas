@@ -12,9 +12,9 @@ module.exports = {
   measure: { form: 'scales', name: 'What has a hold on you', sides: ['The house', 'The wood'] },
   facts: ['In {home}, somebody knows whose skin it is.', 'The house and the wood pull at you. What pulls harder in the end is what you become.'],
   rules: [
-    { on: 'town', fx: [['weigh', 'a', 'you came among people']], say: 'Each time you come to a town, the house gains [1].' },
-    { on: 'town', if: 'measure>0', fx: [['heal', 5]], say: 'While the house has more, somebody lets you in: you heal [5] Health in each town you come to.' },
-    { on: 'camp', fx: [['weigh', 'b', 'you slept outside']], say: 'After each camp, the wood gains [1].' },
+    { on: 'town', fx: [['weigh', 'a', 'you came among people']], say: 'Each time you come to a town, the house gains [1].', g: { on: 'let', fx: [['weigh', 'a', 'you let somebody go']], say: 'For each enemy you let go, the house gains [1].' } },
+    { on: 'town', if: 'measure>0', fx: [['heal', 5]], say: 'While the house has more, somebody lets you in: you heal [5] Health in each town you come to.', g: { say: 'While the house has more, somebody lets you in: you heal [5] Health at each market, keeper, and job.' } },
+    { on: 'camp', fx: [['weigh', 'b', 'you slept outside']], say: 'After each camp, the wood gains [1].', g: { on: 'slain', fx: [['weigh', 'b', 'you killed somebody with your teeth']], say: 'For each enemy you kill, the wood gains [1].' } },
     { terms: { edge: 2 }, if: 'measure<0', say: 'While the wood has more, your attacks deal [2] more damage, except in the last fight.' },
   ],
   first: 'hut',

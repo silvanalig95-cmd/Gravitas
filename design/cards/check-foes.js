@@ -62,7 +62,9 @@ const RECORDS_PLAYED = (() => { const S = R.newRun(7, heroes[0]); S.phase = 'pla
 // ---- the rounds ----
 function played(id, lvl) { const hand = !!X.planOf(id) || ((X.FOES[id] || {}).hand || []).length > 0, o = { rounds: 0, attack: 0, other: 0, guard: 0, nothing: 0, unchosen: 0, twoWinds: 0, dead: 0, deadRun: 0, deadTwice: 0, picks: {}, examples: [] }; let row = 0;
   const note = (S, what) => { if (o.examples.length < 3) o.examples.push(`${what} in round ${S.fight.round}: ${S.fight.foe.shown.map(c => name(c.id)).join(' + ') || 'no card'}`); };
-  const log = (S, kind, feel) => { const f = S.fight.foe, L = f.shown.filter(c => !c.gone); o.rounds++; o[kind]++; if (kind === 'nothing') note(S, 'nothing'); if (kind === 'guard' && hand) note(S, 'only Guard');
+  // An enemy that hungers (`hungers`) rests in the round after it has eaten: the player earned that round, so it is not a dead one.
+  const rests = S => !!(X.FOES[id] || {}).hungers && X.MIND.fed(S);
+  const log = (S, kind, feel) => { if (feel === 'dead' && rests(S)) feel = 'rest'; const f = S.fight.foe, L = f.shown.filter(c => !c.gone); o.rounds++; o[kind]++; if (kind === 'nothing') note(S, 'nothing'); if (kind === 'guard' && hand) note(S, 'only Guard');
     if (S.fight.round === 1) row = 0; if (feel === 'dead') { o.dead++; row++; if (row === 2) { o.deadTwice++; note(S, 'second dead round'); } else if (o.examples.filter(e => e.startsWith('dead')).length < 1) note(S, 'dead'); o.deadRun = Math.max(o.deadRun, row); } else if (feel) row = 0;
     const ch = L.find(c => c.chosen); if (ch) { o.picks[ch.id] = (o.picks[ch.id] || 0) + 1; if (X.def(ch).wind && L.some(c => c !== ch && X.def(c).wind)) { o.twoWinds++; note(S, 'two Wind-ups'); } } };
   let n = 8; for (let pass = 0; pass < 6 && o.rounds < ROUNDS; pass++) { o.rounds = o.attack = o.other = o.guard = o.nothing = o.unchosen = o.twoWinds = o.dead = o.deadRun = o.deadTwice = 0; o.picks = {}; o.examples = []; row = 0;

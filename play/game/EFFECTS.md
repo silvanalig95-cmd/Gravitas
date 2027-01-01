@@ -42,6 +42,8 @@ strike: { name: 'Strike', type: 'attack', cost: 1, tier: 0, school: 'common', te
 
 ## Growing numbers
 
+An enemy's count (`rage`) already holds the counted cards that lie to the left of the card in the same round, as long as they are not annulled. Guard of an enemy's card is fixed when the card is laid down, except for that count.
+
 `[6, 'wounds', 4, 16]` is 6, plus 4 for each Wound, at most 16 more. Counters: `wounds`, `woundsHand`, `burdens`, `burdensHand`, `dreadHand`, `oaths`, `companionsHand`, `attacks`, `played`, `litany`, `nerve`, `missing` (Body lost), `round`, `gone` (rounds passed), `guard`, `theirGuard`, `theirHex`, `theirBleed`, `theirFear`, `reached` (Body taken this round), `lostBefore` (Health the enemy lost in the round before), `fallen` (members of a band who no longer stand), `held` (rounds held), `coin`, and for enemies `rage`, `men` (men left in a band).
 
 ## Questions
@@ -353,6 +355,10 @@ Counters: `blockedLast` (what your Guard blocked last round), `lastBlow` (Health
 ### Gear that you use
 
 `use: { text, fx, from }` on a piece of gear: a button on the fight screen, once in each fight, for no Effort. It is no card: nothing that counts cards counts it, and attributes add nothing. `from`: not before that round. `Fight.tools(S)` lists the gear with a button and says why one cannot be used, `Fight.useTool(S, id)` uses it, `fight.used[id]` is the round in which it was used. `sim.js` offers the buttons to the bots as the step `use:<id>`.
+
+`use.each: 'round'`: the button is there again in every round (Locking Gauntlet). `use.needs`, `use.needsText`: a question that must hold, and what the button says when it does not. Questions made for it: `canHold` (there is a card in your hand that can be kept). `['herald']`: the enemy's attacks are not played this round, and you cannot play attack cards for the rest of it.
+
+Values of a piece's `kit` that a fight reads besides those of the table: `kinds: n` (when you play the third kind of card in a round, n more Effort in the next), `lode: n` (the n rarest cards of your deck are in your first hand, and with them a Burden if the deck holds one). `node play/game/eight.test.js` checks the eight pieces these were made for.
 <!-- EXPANSION 3A end -->
 | `['fearFlat', n]` | n Fear, to which Presence adds nothing |
 | `['turn', key, n]` with `crossed`, `cap`, `foeCap`, `floorHit`, `firstBlood` | A rule of this round: attack cards also give Guard and Guard cards also deal damage; the most Health you or the enemy can lose; the least any attack deals; the next of the two to lose Health loses n more |

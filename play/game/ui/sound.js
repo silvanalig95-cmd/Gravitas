@@ -78,9 +78,10 @@
   function measure(buf, kind) { const raw = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), ch = kind === 'sfx' ? raw.map(c => heard(c, buf.sampleRate)) : raw, n = buf.length, rate = buf.sampleRate, win = Math.max(1, Math.round(rate * .02)), hop = kind === 'sfx' ? 1 : 3, W = Math.ceil(n / win), rms = new Float32Array(W), tops = new Float32Array(W); let peak = 0, sum = 0, most = 0;
     for (let w = 0; w < W; w++) { let s = 0, m = 0; const end = Math.min(n, (w + 1) * win); for (const c of ch) for (let i = w * win; i < end; i += hop) { const v = c[i]; s += v * v; m++; const r = raw[ch.indexOf(c)][i], a = r < 0 ? -r : r; if (a > peak) peak = a; if (a > tops[w]) tops[w] = a; } const q = m ? s / m : 0; sum += q; rms[w] = Math.sqrt(q); if (rms[w] > most) most = rms[w]; }
     if (peak < 1e-4) return null;   // an empty take
-    let a = 0, z = W - 1; while (a < z && rms[a] < most * .03) a++; while (z > a && rms[z] < most * .006) z--;
+    const all = Math.sqrt(sum / W), ref = kind === 'sfx' ? most : Math.min(most, HOLD * all);   // (one loud sound in an ambience does not make the rest of it silence)
+    let a = 0, z = W - 1; while (a < z && rms[a] < ref * .03) a++; while (z > a && rms[z] < ref * .006) z--;
     if (most < 1e-5) return null;
-    const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), mean = Math.sqrt(sum / W); let loud = most, hold = null;
+    const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), mean = all; let loud = most, hold = null;
     // ambience: where a single sound stands out, how far it is turned down, 20 milliseconds at a time; it is down a little before, and comes up again slowly
     if (kind !== 'sfx') { const g = tops.map(x => x > HOLD * mean ? HOLD * mean / x : 1); hold = g.map((x, w) => Math.min(x, w ? g[w - 1] : 1, w + 1 < W ? g[w + 1] : 1, w + 2 < W ? g[w + 2] : 1)); for (let w = 1; w < W; w++) hold[w] = Math.min(hold[w], hold[w - 1] * 1.04); let q = 0; for (let w = 0; w < W; w++) q += (rms[w] * hold[w]) ** 2; loud = Math.sqrt(q / W); peak = Math.min(peak, HOLD * mean); hold = hold.every(x => x === 1) ? null : hold.slice(a, z + 1); }
     return { hold, buf, from, len: Math.max(.03, to - from), gain: Math.min(db(LEVEL[kind]) / loud, .95 / peak * (kind === 'sfx' ? 1.3 : 1)) }; }

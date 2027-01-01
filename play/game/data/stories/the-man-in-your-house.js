@@ -16,7 +16,7 @@ module.exports = {
   measure: { form: 'scales', name: 'Witnesses', sides: ['For you', 'For him'] },
   facts: ['You were away at war for eight years. He has lived in your house for three of them.', 'If there are more witnesses for you than for him at the end, you get your name back.'],
   rules: [
-    { on: 'renown', fx: [['weigh', 'a', 'people know your name']], say: 'Each time you gain Renown, [1] witness speaks for you.' },
+    { on: 'renown', fx: [['weigh', 'a', 'people know your name']], say: 'Each time you gain Renown, [1] witness speaks for you.', g: { say: 'Each stronger enemy and each lord you beat makes your name known: [1] witness speaks for you.' } },
     { on: 'yield', fx: [['weigh', 'b', 'you yielded in {here}']], say: 'Each time you yield in a fight, [1] witness speaks for him.' },
     { say: 'If you learn who he is before you reach {home}, you draw [2] more cards at the start of the last fight.' },
   ],
