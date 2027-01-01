@@ -2603,7 +2603,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. As Bold as Death + Latch On
 4. Bite + It Lies Down on the Clothes + Hackles Up from the second time round on
 
-**Where it plays more cards.** Shake It Off, Hackles Up, Bite. **Its attacks** deal more or less by: -4 from level 0, -5 from level 2, -8 from level 5, -14 from level 10. **Its Health** counts times 0.56 from level 0, 0.65 from level 1, 0.73 from level 2, 0.81 from level 3, 0.73 from level 10.
+**Where it plays more cards.** Shake It Off, Hackles Up, Bite. **Its attacks** deal more or less by: -3 from level 0, -4 from level 2, -8 from level 5, -14 from level 10. **Its Health** counts times 0.56 from level 0, 0.65 from level 1, 0.73 from level 2, 0.81 from level 3, 0.73 from level 10.
 
 - **As Bold as Death** (attack): Deals 6, and 1 more for each point of the enemy’s Claim (up to 8 more).
 
@@ -2634,7 +2634,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Nothing in the Paws + Chill Touch
 4. It Closes Round You + The Straps Pull Tight + Chill Touch from the second time round on
 
-**Where it plays more cards.** Chill Touch, Nothing in the Paws, The Straps Pull Tight. **Its attacks** deal more or less by: -4 from level 0, -5 from level 1, -6 from level 3, -9 from level 5, -14 from level 10. **Its Health** counts times 0.59 from level 0, 0.68 from level 1, 0.77 from level 2, 0.85 from level 3, 0.77 from level 10.
+**Where it plays more cards.** Chill Touch, Nothing in the Paws, The Straps Pull Tight. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -9 from level 5, -14 from level 10. **Its Health** counts times 0.59 from level 0, 0.68 from level 1, 0.77 from level 2, 0.85 from level 3, 0.77 from level 10.
 
 - **It Closes Round You** (attack): Deals 5. If you are a human, you become a wolf. If you are a wolf already, the Claim rises by 2.
 
