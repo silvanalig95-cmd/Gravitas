@@ -27,7 +27,7 @@ card makes no sound; what the card does is heard. A sound that has no take yet i
 a blow or a spell, a blow before what comes of it, and that before coins and papers. The later sounds of a burst come softer, and a new one lowers the end of the older ones.
 Measured on eight busy rounds: without this they were up to 9 dB louder than a single blow, with it 0 to 4 dB.
 
-**The ambience stays in the background**, 18 dB below the effects, and changes slowly. It follows the land you stand in, the town, the camp, and what lies over a place
+**The ambience stays in the background**, 24 dB below the effects, and changes slowly. A single sound that stands out of a recording (a bell, a dog, the crack of a log) is held at 14 dB above its mean. It follows the land you stand in, the town, the camp, and what lies over a place
 (a siege, a sickness). About one day in seven it rains over open land. The sea is heard on the coast.
 
 The button with the loudspeaker, at the top right beside the one for the full screen, has a level for each kind of sound, and turns the sound off.
