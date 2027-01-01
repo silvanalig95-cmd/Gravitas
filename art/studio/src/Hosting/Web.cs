@@ -196,6 +196,8 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
             "voice-another" => voices.Another(id),
             "voice-choose" => voices.Choose(id, take),
             "voice-drop" => voices.Drop(id, take, body.Flag("others")),
+            "voice-remove" => voices.RemoveAll(id),
+            "voice-bring-back" => voices.BringBack(id),
             "voice-words" => voices.Words(id, body.Str("voice") ?? "", body.Str("sample"), body.Flag("make")),
             "voice-direct" => voices.Direct(id, mark, body.Str("direction") ?? "", body.Flag("make")),
             "voice-again" => voices.Again(id, mark),
