@@ -38,5 +38,6 @@
   "figure/stranger-pardoner": {"t":39129656430660,"box":[250,100,850,950]},
   "figure/stranger-pardoner.2": {"t":242249291679662,"box":[300,220,800,900]},
   "figure/stranger-tooth-drawer.2": {"t":245946216119998,"box":[10,40,990,990]},
-  "hero/sworn": {"t":22964257010759,"box":[150,180,900,970]}
+  "hero/sworn": {"t":22964257010759,"box":[150,180,900,970]},
+  "figure/people-tusked": { "t": 259658756793990, "box": [235, 230, 945, 975] }
 }

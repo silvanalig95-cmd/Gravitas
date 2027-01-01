@@ -12,6 +12,7 @@
 /* what else hangs under the strip: first what your character says, then who is here, then the Ordeal; what you were just given stands beside it */
 .rv-strip:has(> .rv-line) > .od-plate { top: calc(100% + 38px); } .rv-strip:has(> .wv-chips) > .od-plate { top: calc(100% + 53px); } .rv-strip:has(> .rv-line):has(> .wv-chips) > .od-plate { top: calc(100% + 81px); }
 .rv-strip:has(> .od-plate) ~ .rv-said { left: 434px; top: 140px; max-width: 560px; } .rv-strip:has(> .rv-line):has(> .od-plate) ~ .rv-said { top: 169px; } .rv-strip:has(> .wv-chips):has(> .od-plate) ~ .rv-said { top: 184px; } .rv-strip:has(> .rv-line):has(> .wv-chips):has(> .od-plate) ~ .rv-said { top: 212px; }
+.rv-strip:has(> .rv-line.fol) > .od-plate { top: calc(100% + 50px); } .rv-strip:has(> .rv-line.fol):has(> .wv-chips) > .od-plate { top: calc(100% + 93px); } .rv-strip:has(> .rv-line.fol):has(> .od-plate) ~ .rv-said { top: 181px; } .rv-strip:has(> .rv-line.fol):has(> .wv-chips):has(> .od-plate) ~ .rv-said { top: 224px; }
 .rv.onmap.beside:has(.rv-sheet.ordeal) .od-plate { pointer-events: none; }
 /* the panel */
 .rv.beside .rv-sheet.ordeal:first-child > .od-pass { margin-top: 18px; padding-bottom: 2px; } .od-pass p { margin: 0 0 9px; font: italic 400 18px/1.44 'Spectral', serif; color: #e9dec4; text-wrap: pretty; }

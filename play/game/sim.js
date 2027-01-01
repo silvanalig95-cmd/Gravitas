@@ -486,7 +486,7 @@ const ORDEAL_TALLY = () => ORDEAL_SEEN; let ORDEALS = false, ORDEAL_AS = null; c
   runStep = function (S, r, bot) { if (!ORDEALS || !R.ordealNow || !S.map) return runStep7(S, r, bot); if (!S.map.ordeal && !S.map.moves && !S.fight && !S.modal) R.ordealOn(S, {});
     if (S.fight) { const F = S.fight; if (!F.done && F.friend && !F.wait) for (let i = 0; i < F.friend.l.length; i++) if (!X.friendNo(S, i) && X.friendPlay(S, i)) return true; return runStep7(S, r, bot); }
     if (S.modal || R.ordealOff(S)) return runStep7(S, r, bot); const V = R.ordealNow(S), open = V ? V.choices.map((c, i) => i).filter(i => !V.choices[i].off) : [];
-    if (open.length) { const hurt = S.me.body < S.me.max * .55, l = V.holds ? open : open.filter(i => !(hurt && fights(V, i))), i = ORDEAL_AS ? ORDEAL_AS(S, V, l) : l[Math.floor(r() * l.length)]; if (i != null) return R.ordealDo(S, i); }
+    if (open.length) { const hurt = S.me.body < S.me.max * .55, calm = open.filter(i => !(hurt && fights(V, i))), l = V.holds && !calm.length ? open : calm, i = ORDEAL_AS ? ORDEAL_AS(S, V, l) : l[Math.floor(r() * l.length)]; if (i != null) return R.ordealDo(S, i); }
     return runStep7(S, r, bot); };
   toward = function (S, avoid) { const V = ORDEALS && S.map && R.ordealNow ? R.ordealNow(S) : null, g = V && V.where.find(g => g.site !== S.map.at), w = g && R.wayTo(S, g.site); return w && w.moves ? w.sites[1] : toward7(S, avoid); }; }
 // ==== EXPANSION 3O end ====

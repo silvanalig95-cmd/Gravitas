@@ -278,7 +278,10 @@ the button in the corner, and from the menu, also in a fight, where the fight he
 
 **A line outside of a fight** (run-view.js, the block EXPANSION 3V; `voice-road.css`; chosen by `../voice-road.js`). One line in one fixed place, without a box: in the panel at the
 right, beside your character's picture, where the word "Schools" stands otherwise, and on the map under the strip with your name. It lies over no picture and no number, takes no clicks,
-and goes after you have moved on twice. A follower's line has the follower's name before it. It has room for 66 letters. On the screen where you choose a character, one line stands after
+and goes after you have moved on twice; what is said about a place goes as soon as you leave it. **A line must fit the moment** (the designer, 1 January): the war is spoken of only where it is fought, hunger only where people
+starve, and a remark about the place you came to waits while a window asks something of you (the Ordeal's too), and is said when it is closed. A line that stands in a run when it is loaded is read, and not spoken again. A follower never speaks in your character's place: beside a sheet the line is a
+speech bubble to the left of the panel (`.rv-bub`) whose tip points at the follower's tile (`.fslot.speaks`, lit). It lies over as few buttons as it can, and goes after 9 seconds (not while the pointer is on it, nor while it is being spoken). On the map,
+where no follower is shown, the follower's picture and name stand before the line (`.rv-strip > .rv-line.fol`). A line has room for 66 letters. On the screen where you choose a character, one line stands after
 that character's description. The switch "Voice lines" in the menu covers all of them.
 <!-- EXPANSION 3V end -->
 
@@ -546,9 +549,12 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **The window opens by itself wherever something is asked of you or told** (the designer, 31 December: in the panel it was not clear that you have to act, and the game seemed frozen). It is
   large when an Ordeal is dealt: at the start of a run, when the next one begins, and when you choose between two (`dealt()`; the painting whole, the passage, what to do, and what holds
   while it lasts). It is smaller for a decision, for a scene that comes with a new step, and for the end (`asked()`); then your character stays in view beside it, for what a choice costs. The
-  smaller one also comes with a step that brings a rule you have not read yet, and shows that rule ("From now on"). The large one comes once: `S.map.ordeal.seen` remembers it, so that it does not come again when a run is loaded.
-- **The panel opens only when you select the plate**: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close both, except where
-  `holds` says that you must choose first. Otherwise only the plate changes.
+  smaller one also comes with a step that brings a rule you have not read yet, and shows that rule ("From now on"). **Nothing that was read comes again by itself** (the designer, 1 January: after each event of the Ordeal the
+  opening stood there once more): `S.map.ordeal.seen` remembers the large one, and `S.map.ordeal.read` every scene and rule that was shown, in short marks. After an event of the Ordeal, and when a run is loaded, only the plate changes.
+- **The panel opens only when you select the plate**: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close it. Otherwise only the plate changes.
+- **A decision has no way out** (the designer, 1 January: "i don't think i should be able to skip such events"): where `holds` is true, no button and no key closes the window, and you neither travel nor camp. In a town that can be
+  entered, its foot offers the town first (`footOf()`), so that you may heal and buy before you choose. Where `leave` says that nothing can be paid, or that the step waits for more, one button leads on. The map's panel says
+  "A decision waits here" before you go (`ordealAsks`).
 - **On the map** a gold flag with the days stands at each place to go to, and the way to the nearest is drawn. Marks of promises stay (a flag that reads "A promise"), but only one way is lit.
 - **On the character's sheet** the section "Ordeals" lists what is over, with its end and the day. The rule of an end stands there only where no trait of that name says it already.
 - **A companion** in a fight has a plate of their own (`.gv-friend`), with their cards. A click plays one, for no Effort.

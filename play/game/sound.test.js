@@ -15,6 +15,7 @@ const MUSIC = ['title', 'road', 'fight', 'great'].map(m => ({ id: m, file: m + '
 // a server for each part, with the list of sounds it is to have
 const serve = (list, asked) => http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]);
   if (u === '/sound/picked/manifest.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end('window.GRAVITAS_SOUNDS = ' + JSON.stringify({ v: 2, sounds: Object.fromEntries(Object.entries(list || {}).filter(([k]) => k !== 'quiet')) }) + ';'); }
+  if (u === '/sound/voices/manifest.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end('window.GRAVITAS_VOICES = { v: 1, speakers: {} };'); }   // the voices have a test of their own: voice.test.js
   if (u === '/sound/music/manifest.js') { r.writeHead(200, { 'Content-Type': 'text/javascript' }); return r.end('window.GRAVITAS_MUSIC = ' + JSON.stringify({ v: 1, pieces: list && !list.quiet ? MUSIC : [] }) + ';'); }
   if (/^\/sound\/music\/.*\.opus$/.test(u)) { r.writeHead(200, { 'Content-Type': 'audio/wav' }); return r.end(LONG); }
   if (u.startsWith('/sound/picked/') && !u.endsWith('.js')) { const file = path.basename(u).replace(/\.\w+$/, ''), id = file.replace(/__\d+$/, ''); asked.push(file); if (id === 'hammer') { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': 'audio/wav' }); return r.end(/^(amb|mus)-/.test(id) ? LONG : SHORT); }

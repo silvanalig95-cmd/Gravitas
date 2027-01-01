@@ -84,12 +84,16 @@ other part. Where the land has no such place, the days are stretched. A story of
 
 A step is a goal at a place. It stands until it is done, and never runs out.
 
+**Every decision is answered** (since 1 January). A step with choices at its place, a beat, and the choice between two Ordeals hold the character: the window has no way out, and you can neither travel nor camp until you
+have chosen. The map says it before you go there. Two ways are left open. Where none of the choices can be paid, you may go on: a beat is then over, and a step waits for you. And a step with `later` lets you come back with more.
+
 | Key | What it is |
 |---|---|
 | `goal` | One sentence: what to do |
 | `at` | A part, a list of parts (any of them), or `'least'` |
 | `done` | With a list of parts: `{ smith: 'flag:iron' }`. While this holds, that place is no longer a goal. A step that you stay in has itself as `next` |
 | `choices` | Up to 3. They are open while you stand at the place. Without choices, arriving is enough |
+| `later` | While this holds, you may come back to the place with more, and the decision does not hold you: `'at=cross,measure<3'`. Only for a step that says so in its goal |
 | `next` | Where it goes on: a step, `'end'`, `'end:<id>'`, or one for each answer: `{ father: 'debt', aunt: 'guards', wrong: 'merchant' }` |
 | `tells: true` | Here the answer is told. Beats that always come and have not come yet come first |
 | `each: true` | The step of a `round`: it stands until every place was asked, or the store is empty |
@@ -114,7 +118,7 @@ A small thing on the road: one sentence and 2 or 3 choices. Those with `always` 
 |---|---|
 | `when` | `start`: at once. `night`: after a night in camp, or after 3 moves. `camp`: after a night in camp. `town`: in a town. `road`: anywhere else. `half`: half of the way to the first goal is done. `near`: the goal is a day away. `fight`: after a fight you won |
 | `always` | It always comes |
-| `must` | You can neither travel nor camp before you have chosen. One choice must then cost nothing. Without `must`, a beat is over once you travel on |
+| `must` | One choice must cost nothing, so that it can always be answered (see “Every decision is answered”) |
 | `any` | It may also come after the answer was told |
 | `if` | Conditions |
 | `goal`, `choices`, `art`, `line`, `passage` | As in a step |

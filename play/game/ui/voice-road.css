@@ -5,11 +5,19 @@
 .rv-line.snd { color: var(--muted); }
 /* in the panel beside a sheet: it takes the place of the word "Schools", and the signs of the schools are as small as in the strip of the map */
 .rv-side .meinfo.says { align-self: stretch; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; padding: 1px 0 2px; } .rv-side .meinfo.says .who { margin: 0; }
-.rv-side .meinfo.says .rv-line { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-right: -4px; }
+.rv-side .meinfo.says .rv-line { flex: 1; align-content: center; margin-right: -4px; }   /* no flex box: the mark of the source stands behind the last word, not on a line of its own */
 .rv-side .meinfo.says .schools { gap: 5px; } .rv-side .meinfo.says .sbadge { width: 24px; height: 24px; box-shadow: inset 0 0 0 1px var(--sc, var(--accd)); } .rv-side .meinfo.says .sbadge .ic { font-size: 15px; }
 /* on the map: one row under the strip, from the picture on. What else hangs there moves down by that row */
 .rv-strip > .rv-line { position: absolute; left: 10px; top: calc(100% + 7px); white-space: nowrap; font-size: 16px; line-height: 22px; text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 2px #000; }
 .rv-strip > .rv-line b { display: inline; margin-right: 9px; font-size: 10.5px; }
 .rv-strip:has(> .rv-line) .wv-chips { top: calc(100% + 37px); } .rv-strip:has(> .rv-line) ~ .rv-said { top: 160px; } .rv-strip:has(> .rv-line):has(.wv-chips) ~ .rv-said { top: 212px; }
+/* a follower speaks in a bubble to the left of the panel; its tip points at their tile, which is lit (run-view.js sets left, top, and --tip) */
+.rv-bub { position: absolute; z-index: 40; pointer-events: auto; width: max-content; max-width: 310px; box-sizing: border-box; padding: 11px 18px 13px; font-size: 18px; line-height: 1.28; background: #1d222b; box-shadow: inset 0 0 0 1px var(--acc), 0 12px 34px rgba(0, 0, 0, .7), 0 0 0 1px #0c0e12; }
+.rv-bub b { margin-bottom: 4px; font-size: 11px; color: var(--acc2); } .rv-bub .tl { float: left; margin: 2px 13px 0 -4px; }
+.rv-bub::after { content: ''; position: absolute; left: calc(100% - 7px); top: calc(var(--tip, 50%) - 7px); width: 14px; height: 14px; transform: rotate(45deg); background: #1d222b; box-shadow: inset -1px 1px 0 var(--acc); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.rv-side .fslot.speaks::after { content: ''; position: absolute; inset: 0; z-index: 2; box-shadow: inset 0 0 0 3px var(--title); pointer-events: none; }
+/* on the map: their picture before the line. What hangs below moves down by what the picture is higher than the line */
+.rv-strip > .rv-line.fol { display: flex; align-items: center; gap: 9px; top: calc(100% + 5px); } .rv-strip > .rv-line.fol b { margin: 0; } .rv-strip > .rv-line.fol .tl { flex: none; }
+.rv-strip:has(> .rv-line.fol) .wv-chips { top: calc(100% + 49px); } .rv-strip:has(> .rv-line.fol) ~ .rv-said { top: 172px; } .rv-strip:has(> .rv-line.fol):has(.wv-chips) ~ .rv-said { top: 224px; }
 /* where a character is chosen: under what is said of them, what they say themselves */
 .rv-choice .chead .hsay { display: block; font-size: 16px; color: var(--muted); }
