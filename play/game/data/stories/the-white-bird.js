@@ -12,8 +12,8 @@ module.exports = {
   measure: { form: 'store', name: 'Water you can drink', unit: 'skin', from: 6, most: 8, zero: 'stays' },
   facts: ['You have [{measure}] skins of water. Outside the towns every well has turned to salt.', 'With [3] skins or more at the end, you keep your wits.'],
   rules: [
-    { on: 'road', fx: [['measure', -1, 'a dry day']], say: 'At each place that is no town, you drink [1] skin of water.' },
-    { on: 'town', fx: [['measure', 2, 'a well in a town']], say: 'Each time you come to a town, you fill [2] skins.' },
+    { on: 'road', fx: [['measure', -1, 'a dry day']], say: 'At each place that is no town, you drink [1] skin of water.', g: { on: ['win', 'yield'], fx: [['measure', -1, 'you fought in the sun']], say: 'Each fight costs you [1] skin of water.' } },
+    { on: 'town', fx: [['measure', 2, 'a well in a town']], say: 'Each time you come to a town, you fill [2] skins.', g: { fx: [['measure', 3, 'a well that is not salt']], say: 'At each market, keeper, and job you fill [3] skins.' } },
     { terms: { openDraw: 1 }, say: 'A wind blows on you alone. You start each fight with [1] more card in your hand, except the last one.' },
     { say: 'If you learn what makes the bird fall off before you reach {water}, you draw [2] more cards at the start of the last fight.' },
   ],

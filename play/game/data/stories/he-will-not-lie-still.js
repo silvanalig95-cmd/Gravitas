@@ -12,7 +12,7 @@ module.exports = {
   measure: { form: 'store', name: 'Strength of the oxen', unit: 'strength', from: 7, most: 8, zero: 'fell' },
   facts: ['The oxen have [{measure}] strength. If it falls to [0], he is buried where they fall.', 'With [3] or more at the end, there is time to build a wall around him.'],
   rules: [
-    { on: 'road', if: 'flag:loaded', fx: [['measure', -1, 'he got heavier']], say: 'He gets heavier. At each place that is no town, the oxen lose [1] strength, once he is on the sledge.' },
+    { on: 'road', if: 'flag:loaded', fx: [['measure', -1, 'he got heavier']], say: 'He gets heavier. At each place that is no town, the oxen lose [1] strength, once he is on the sledge.', g: { on: ['road', 'town'], say: 'He gets heavier. At each step that is no fight and no camp, the oxen lose [1] strength, once he is on the sledge.' } },
     { on: 'camp', if: 'flag:loaded', fx: [['measure', 1, 'the oxen rested'], ['body', -3]], say: 'Each time you camp with him, the oxen gain [1] strength, and he walks: you lose [3] Health.' },
     { if: 'flag:loaded', terms: { fear: 3 }, say: 'Enemies see what lies on your sledge. They begin each fight with [3] **Fear**, except the last one.' },
     { say: 'If you learn why he walks before you reach {head}, you draw [2] more cards at the start of the last fight.' },

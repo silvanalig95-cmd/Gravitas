@@ -35,7 +35,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, listOf = l => l.lengt
 // One person for the whole run, out of nine. The rival holds cards of one school at first, adds one with every lord you beat, and takes one of those you leave in each stretch.
 // What a card is in the rival’s hand: the card itself where it has an enemy wording, and else its likeness r4m_<id> (fight.js)
 const plainFx = K => { const go = l => (l || []).some(e => ['hit', 'guard', 'hex', 'hexFlat', 'bleed'].includes(e[0]) || (e[0] === 'if' && (go(e[2]) || go(e[3])))); return go(K.fx); };
-const usable = id => { const K = card(id); return !!K && !K.enemy && !K.bound && K.type !== 'burden' && K.school !== 'trophy' && (!!K.foeText || plainFx(K)); };
+const usable = id => { const K = card(id); return !!K && !K.enemy && !K.fuse && !K.bound && K.type !== 'burden' && K.school !== 'trophy' && (!!K.foeText || plainFx(K)); };
 const foeCard = c => card(c.id).foeText ? c.id : 'r4m_' + c.id + (c.up && card(c.id).up ? '+' : '');
 const harm = id => { const go = l => (l || []).reduce((t, e) => { const n = x => typeof x === 'number' ? x : Array.isArray(x) ? x[0] : 0; return Math.max(t, e[0] === 'hit' ? n(e[1]) * (e[2] && e[2].times ? n(e[2].times) || 1 : 1) : e[0] === 'if' ? Math.max(go(e[2]), go(e[3])) : 0); }, 0); return go(card(id).fx); };
 // which of the cards you leave the rival takes. A card is judged by the rival’s own wish, then by the rarer one, then by its name, so that the same offer always gives the same answer
@@ -133,7 +133,7 @@ MORE.dealt.push(S => { const R = R4(S), y = yearOf(S), n = S.g.n; if (!y) return
   if (y === 'penny' && n > 1 && !S.g.trial /* 4E deals two lands to choose from */) { const x = Math.ceil(S.me.coin / RULES.year.coin); if (x) { Run.apply(S, [['coin', -x]], []); told('coin', -x); } }
   if (n === RULES.year.turns) { const l = Object.keys(YEARS).filter(k => k !== y && { tides: 'g4-tide', winter: 'g4-walls' }[k] !== S.g.extra /* 4E: the rule of this stretch does the same already */); R.year = { id: pick(dice(S.g.seed, 'r4 the year turns'), l), was: y }; } });
 MORE.mend.push(S => yearOf(S) === 'nights' ? 0 : 1);
-MORE.again.push((S, s) => { if (yearOf(S) !== 'nights' || s.r4did) return false; const l = S.last || {}; s.r4did = l.sheet === 'deck' ? { why: l.why } : { label: l.label || null }; return true; });
+MORE.again.push((S, s) => { if (yearOf(S) !== 'nights' || s.r4did) return false; const l = S.last || {}; s.r4did = l.sheet === 'deck' ? { why: l.why } : l.sheet === 'cards' ? { why: 'remove' } /* EXPANSION 6b: cards were traded; it could be done twice */ : { label: l.label || null }; return true; });
 MORE.lay.push((S, M) => { const y = yearOf(S), s = S.g.steps[S.g.at]; if (M.g === 'start' && (S.g.n === 1 || S.g.n === RULES.year.turns) && y) M.year = { id: y, name: YEARS[y].name, rule: YEARS[y].rule, line: YEARS[y].line, turns: S.g.n > 1 }; if (!y) return;
   if (y === 'penny' && M.kind === 'shop') for (const o of M.offers || []) if (o.price) o.price = Math.max(1, Math.round(o.price * RULES.year.price));
   if (M.g === 'camp') { if (y === 'hungry') for (const o of M.options) o.fx = o.fx.map(e => e[0] === 'heal' ? ['heal', Math.ceil(e[1] / 2)] : e); const did = s && s.r4did; if (did) { M.text = 'There is time for one more thing.'; for (const o of M.options) if (did.label ? o.label === did.label : o.fx[0] && o.fx[0][0] === did.why) Object.assign(o, { off: 'You have done this tonight.', need: null }); } else if (y === 'nights') M.text = M.text.replace('one thing', 'two things'); } });

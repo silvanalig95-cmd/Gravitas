@@ -54,10 +54,10 @@ function lay(v, H) { const K = root.Kit, R = root.Run, X = root.X4E, Fight = roo
 
   // ---- what the lord makes ready: three orders, and whose hands each of them is in ----
   const ready = l => l && l.length ? `<div class="gterm g4ready"><span class="t-label">The lord makes ready</span><ul>${l.map(x => `<li class="${x.undone ? 'undone' : x.past ? 'past' : ''}"><span>${K.rich(x.text)}</span><i>${x.undone ? `Not carried out: you slew ${esc(low(x.foe))}` : x.past ? `${esc(x.foe)} got away with it` : `Slay ${esc(low(x.foe))} to stop this`}</i></li>`).join('')}</ul></div>` : '';
-  const rule = r => r ? `<div class="gterm shape"><span class="t-label">A rule of this stretch: ${esc(r.name)}</span><p>${K.rich(r.rule)}</p></div>` : '';
+  const rule = r => r ? `<div class="gterm shape"><span class="t-label">A rule of this stretch: ${esc(r.name)}</span>${r.rule.split('\n').map(x => `<p>${K.rich(x)}</p>`).join('') /* EXPANSION 6b: a line for each effect */}</div>` : '';
 
   // ---- on the strip: the rule beside the name of the shape, what they call you, and what is on its way to you ----
-  const where = T => T.rule ? ` · <span class="term gshape"${K.tip({ h: T.rule.name, k: 'The rule of this stretch', t: clean(T.rule.rule) })}>${esc(T.rule.name)}</span>` : '';
+  const where = T => T.rule ? ` · <span class="term gshape"${K.tip({ h: T.rule.name, k: 'The rule of this stretch', t: clean(T.rule.rule).split('\n') /* 6b */ })}>${esc(T.rule.name)}</span>` : '';
   const strip = T => (T.names || []).length || (T.later || []).length ? `<div class="gjobs g4names"><span class="t-label">${(T.names || []).length ? 'They call you' : 'On its way'}</span>${(T.names || []).map(N => `<b class="term"${K.tip({ h: N.name, k: 'What they call you', t: clean(N.rule) })}>${sign(N.sign)}</b>`).join('')}${(T.later || []).map(x => `<b class="term"${K.tip({ card: x.id, up: true, t: `It comes to you after ${plural(x.wins, 'more win')}.` })}>${ic('hourglass')}</b>`).join('')}</div>` : '';
   const lord = T => (T.lord || []).concat((T.ready || []).filter(x => !x.undone).map(x => clean(x.text)));
 

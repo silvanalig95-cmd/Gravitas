@@ -13,7 +13,7 @@ module.exports = {
   measure: { form: 'store', name: 'Pieces of cursed gold', unit: 'piece', from: 5, most: 14, zero: 'kept' },
   facts: ['You carry [{measure}] pieces of cursed gold.', { say: 'With [10] pieces or more at the end, the curse leaves a mark on you.' }],
   rules: [
-    { on: 'win', if: 'measure>=1', fx: [['measure', 1, 'the gold has grown']], say: 'After each fight you win, you carry [1] piece more.' },
+    { on: 'win', if: 'measure>=1', fx: [['measure', 1, 'the gold has grown']], say: 'After each fight you win, you carry [1] piece more.', g: { on: 'slain', say: 'For each enemy you kill, you carry [1] piece more. For one you let go, you do not.' } },
     { if: 'measure>=8', terms: { extraHit: 1 }, say: 'With [8] pieces or more, each attack of the enemy deals [1] more damage.' },
     { say: 'If you learn what ends the curse before you reach {seer}, you draw [2] more cards at the start of the last fight.' },
   ],

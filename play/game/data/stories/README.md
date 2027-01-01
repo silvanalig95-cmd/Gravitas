@@ -176,6 +176,23 @@ known no more clues are offered.
 | `learnable` | How many cards of your deck the companion could still learn |
 | `alive:foe` | This rival of the road is alive |
 
+## The Gauntlet (`g`)
+
+The same story is told in the Gauntlet, where there is no map (`../../x6b.js`, `design/gauntlet/GAUNTLET.md`). Its places lie on the road: one stands in the place of a step of this stretch or of a later one. Its scenes, choices, answers,
+and ends are the same. Only what speaks of days, of roads, or of entering a town needs a second form.
+
+`g: { … }` on anything that is written as `{ … }` (a rule, a step, a choice, an end, the head): what stands in it is laid over the first form. `g: false`: this does not exist in the Gauntlet. A rule that has nothing but `g` exists only there.
+`{chapel}, {chapel.days} away` becomes `{chapel}, in the next stretch` by itself, and "on the map" nothing of this is seen.
+
+| Key | What it is |
+|---|---|
+| `on` | There are more moments in the Gauntlet: `slain` (you killed the enemy), `let` (it broke, and you let it go), `long` (the fight lasted longer than 4 rounds), `strong` (a stronger enemy is killed), `trade` (each time you paid for something at a market or a keeper), `stretch` (a new stretch begins). `town` is a market, a keeper, or somebody with a job. `road` is every other step without a fight, `renown` a stronger enemy or a lord you beat. `camp`, `win`, and `yield` are the same |
+| `once: true` | A rule that counts once in each stretch |
+| `most: 3` | Of a step with several places: so many of them come at first, the last of `at` always as the last one. If you have not enough by then, more of them come |
+| `later` | As on the map. Without it, no decision can be put off: "Walk on" is offered only where not one of the choices can be paid |
+
+A rule should be a reason to fight or to trade differently, and not a tax on walking. `check-stories.js` reads both forms. In the Gauntlet's it also refuses a rule, a choice, or a change that speaks of days, towns, inns, or the map.
+
 ## Ends
 
 `closed: { when: 'measure<3', title, name, rule, life, changes: ['…'], fx: [[…]] }`. Three of them. The conditions must leave no gap and fit no two ends at once; `when: 'named'` is an end that only a choice

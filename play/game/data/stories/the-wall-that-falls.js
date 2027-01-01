@@ -17,7 +17,7 @@ module.exports = {
   facts: ['The builders have sworn to wall in whoever brings them bread. Jelva does not believe you.', { if: 'measure>0', say: 'There are [{measure}] loaves in her basket.' }, { if: 'measure=0', say: 'Her basket is empty. She has no bread to bring.' }],
   rules: [
     { on: 'camp', if: 'measure>0', fx: [['measure', -1, 'eaten at the fire'], ['heal', 2]], say: 'After each camp you both eat [1] of her loaves, and you heal [2] more Health.' },
-    { on: 'town', if: 'measure>0', fx: [['measure', -1, 'given away in {here}']], say: 'In each town or village she gives [1] loaf away.' },
+    { on: 'town', if: 'measure>0', fx: [['measure', -1, 'given away in {here}']], say: 'In each town or village she gives [1] loaf away.', g: { say: 'At each market, keeper, and job she gives [1] loaf away.' } },
     { say: 'If you learn why the wall falls before you reach {wall}, you draw [2] more cards at the start of the last fight.' },
   ],
   first: 'wall',

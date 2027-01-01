@@ -66,7 +66,7 @@ module.exports = {
         { say: 'Drink with him, and say nothing', does: ['You pay [4] coin', 'You heal [6] Health'], fx: [['coin', -4], ['heal', 6]] },
       ] },
     { id: 'wounded', when: 'road', any: true, goal: 'A man lies in the ditch with an open leg. You know him. He tried to kill you once.', choices: [
-      { say: 'Bind his leg', does: ['It takes the whole day. You lose [5] Health', 'Good-Deeds learns **A Good Friend at Need**'], fx: [['body', -5], teach('q4-friend-at-need', 'in a ditch')] },
+      { say: 'Bind his leg', does: ['It takes the whole day. You lose [5] Health', 'Good-Deeds learns **A Good Friend at Need**'], g: { does: ['It takes long. You lose [5] Health', 'Good-Deeds learns **A Good Friend at Need**'] }, fx: [['body', -5], teach('q4-friend-at-need', 'in a ditch')] },
       { say: 'Take his purse', does: ['You gain [16] coin', '**Shame** is added to your deck'], fx: [['coin', 16], ['burden', 'shame']] },
       { say: 'Walk past him', does: ['You lose [1] Nerve'], fx: [['nerve', -1]] },
     ] },

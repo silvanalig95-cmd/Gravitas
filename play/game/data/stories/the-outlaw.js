@@ -12,7 +12,7 @@ module.exports = {
   measure: { form: 'scales', name: 'What is said of you', sides: ['For you', 'Against you'] },
   facts: ['Your name is cleared if “For you” is higher than “Against you” at the end.'],
   rules: [
-    { on: 'renown', fx: [['weigh', 'a', 'you gained Renown']], say: 'When you gain Renown, “For you” rises by [1].' },
+    { on: 'renown', fx: [['weigh', 'a', 'you gained Renown']], say: 'When you gain Renown, “For you” rises by [1].', g: { on: 'let', once: true, fx: [['weigh', 'a', 'you let somebody live']], say: 'The first enemy you let go in each stretch speaks for you: “For you” rises by [1].' } },
     { on: 'yield', fx: [['weigh', 'b', 'you yielded in a fight']], say: 'When you yield in a fight, “Against you” rises by [1].' },
     { say: 'If you learn how the fire began before you reach {court}, you draw [2] more cards at the start of the last fight.' },
   ],

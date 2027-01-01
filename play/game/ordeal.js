@@ -40,24 +40,30 @@ const PLACES = { town: s => s.kind === 'town', village: s => s.kind === 'town' &
 const WHEN = ['start', 'night', 'camp', 'town', 'road', 'half', 'near', 'fight'], ON = ['road', 'town', 'camp', 'yield', 'win', 'renown'];
 
 function attach(E, api) {
-  const D = E.D, Fight = E.Fight, L = E.LIVING, all = () => D.stories || {}, st = id => all()[id] || null;
-  const has = S => !!(S && S.map && S.map.ordeal && Object.keys(all()).length), on = S => has(S) && fits(S), O = S => S.map.ordeal, nowOf = S => on(S) ? O(S).now : null;
-  const W = S => E.worldOf(S), site = (S, id) => W(S).sites[id], moves = S => S.map.moves, dice = (S, k) => rng(mix(mix((S.seed >>> 0) || 1, 88001), O(S).n * 971 + k));
-  const hook = (k, a, b) => { if (api.ordealHook) api.ordealHook(k, a, b); }, landName = (S, id) => (W(S).lands[site(S, id).land] || {}).name || 'that land', stepOf = N => st(N.i).steps[N.s];
+  // ==== EXPANSION 6b begin: the ground a story is played on ====
+  // Without E.ground it is the map, and everything is as it was. The Gauntlet (x6b.js) hands in a ground of its own, and the same stories are read by the same rules there. What it says:
+  //   stories() the stories in the form they have there · site(S, id) { kind, sub, name } of a place · at(S) where you stand: a part of the story, or '@' on the road · moves(S), day(S) · far(S, id) how far a place is, in words · away(S, id) the same as a number
+  //   casting(S, X) what places the parts get · trouble(S) what goes on in the land · fight(S, q, more) a fight of a story is begun · later, hunted, shut, empty, rounds: what those effects do there
+  const GR = E.ground || null, hereAt = S => GR ? GR.at(S) : S.map.at, dayOf = S => GR ? GR.day(S) : S.map.day;
+  const D = E.D, Fight = E.Fight, L = GR ? null : E.LIVING, all = () => GR ? GR.stories() : D.stories || {}, st = id => all()[id] || null;
+  const has = S => !!(S && (GR ? S.g && S.g.ordeal : S.map && S.map.ordeal) && Object.keys(all()).length), on = S => has(S) && fits(S), O = S => GR ? S.g.ordeal : S.map.ordeal, nowOf = S => on(S) ? O(S).now : null;
+  const W = S => E.worldOf(S), site = (S, id) => GR ? GR.site(S, id) : W(S).sites[id], moves = S => GR ? GR.moves(S) : S.map.moves, dice = (S, k) => rng(mix(mix(((GR ? S.g.seed : S.seed) >>> 0) || 1, 88001), O(S).n * 971 + k));
+  // ==== EXPANSION 6b end ====
+  const hook = (k, a, b) => { if (api.ordealHook) api.ordealHook(k, a, b); }, landName = (S, id) => GR /* 6b */ ? site(S, id).name : (W(S).lands[site(S, id).land] || {}).name || 'that land', stepOf = N => st(N.i).steps[N.s];
 
   // A run may have been saved with a story that has been changed or taken out since. What no longer fits is let go, and the next one comes: nothing stands still because of it
-  function fits(S) { const o = O(S), N = o.now, X = N && st(N.i), form = m => !m ? '' : m.l ? 'collection' : m.a ? 'scales' : 'n', again = () => { o.next = { at: S.map.moves + 1 }; };
+  function fits(S) { const o = O(S), N = o.now, X = N && st(N.i), form = m => !m ? '' : m.l ? 'collection' : m.a ? 'scales' : 'n', again = () => { o.next = { at: moves(S) + 1 }; };
     if (N && !(X && X.steps[N.s] && Object.keys(X.cast || {}).every(k => N.c[k] != null) && form(N.m) === form(start(X.measure)) && (!X.truth || X.truth.of[N.t]))) { o.now = null; o.picks = []; if (o.ask && !o.ask.two) o.ask = null; again(); }
     if (o.ask && o.ask.two ? !o.ask.two.every(st) : o.ask && !beatOf(o.ask)) { o.ask = null; if (!o.now) again(); } if (o.later.some(x => !(st(x.s) && (st(x.s).after || {})[x.id]))) o.later = o.later.filter(x => st(x.s) && (st(x.s).after || {})[x.id]); return true; }
 
   // ---- where the parts of a story are ----
-  const siteOf = (S, k) => { const N = nowOf(S); if (k === 'here') return S.map.at; if (!N) return null; if (k === 'least' && N.c.least == null) return leastOf(S, N); return N.c[k] != null ? N.c[k] : null; };
+  const siteOf = (S, k) => { const N = nowOf(S); if (k === 'here') return hereAt(S); if (!N) return null; if (k === 'least' && N.c.least == null) return leastOf(S, N); return N.c[k] != null ? N.c[k] : null; };
   const nameOf = (S, id) => site(S, id).name || landName(S, id);   // a shrine has no name of its own: the land is said
   // the days to a site as the character walks them now; the rules of a story count
-  const away = (S, id) => { if (id == null) return null; if (id === S.map.at) return 0; const r = api.roads ? api.roads(S, id) : null; if (r && r.quick) return r.quick.days; const w = E.wayBetween(S, S.map.at, id, true); return w ? w.days : null; };
+  const away = (S, id) => { if (id == null) return null; if (GR) return GR.away(S, id); /* 6b */ if (id === S.map.at) return 0; const r = api.roads ? api.roads(S, id) : null; if (r && r.quick) return r.quick.days; const w = E.wayBetween(S, S.map.at, id, true); return w ? w.days : null; };
   const isLost = (S, id) => { if (site(S, id).kind !== 'town' || !L || !L.closed(S, id)) return false; const g = L.gateNews(S, id); return !!g && g.state !== 'shut'; };
   // fills the parts from the run: a place of its kind, so many days from where the story begins (or from another part). Null where the run cannot fill one of them
-  function casting(S, X, k, wide) { const c = {}, used = new Set([S.map.at]), r = rng(mix(mix((S.seed >>> 0) || 1, 88500 + moves(S)), k || 0)), G = W(S);
+  function casting(S, X, k, wide) { if (GR) return GR.casting(S, X); /* 6b */ const c = {}, used = new Set([S.map.at]), r = rng(mix(mix((S.seed >>> 0) || 1, 88500 + moves(S)), k || 0)), G = W(S);
     for (const [key, q] of Object.entries(X.cast || {})) { const fit = PLACES[q.place]; if (!fit) return null; const from = q.from ? c[q.from] : S.map.at, d = E.reckon(S, from).d; let found = null;
       for (const [a, b] of wide ? TUNE.widen.concat(TUNE.wide) : TUNE.widen) { const lo = Math.max(1, q.days[0] - a), hi = q.days[1] + b, l = G.sites.filter(s => fit(s) && !used.has(s.id) && d[s.id] >= lo && d[s.id] <= hi && !(s.kind === 'town' && L && L.closed(S, s.id)) && !(O(S).map || {})[s.id] && !(q.apart && Object.values(c).some(o => E.reckon(S, o).d[s.id] < q.apart)));
         if (l.length) { found = one(r, l); break; } }
@@ -66,13 +72,13 @@ function attach(E, api) {
 
   // ---- words: {part}, {part.days}, {part.land}, {here}, {measure}, {answer}, {learned} are filled in ----
   function fill(S, t) { const N = nowOf(S); return String(t || '').replace(/\{([a-z]+)(?:\.([a-z]+))?\}/g, (all0, k, f) => { if (k === 'measure') return N && N.m ? String(size(N.m)) : ''; if (k === 'answer') return N && known(N) ? says(S, answerOf(N)) : 'Not known yet.'; if (k === 'learned') return cardNames(friendCards(S, f)); const id = siteOf(S, k); if (id == null) return all0;
-      return f === 'days' ? plural(away(S, id) || 0, 'day') : f === 'land' ? landName(S, id) : nameOf(S, id); }); }
+      return f === 'days' ? GR /* 6b */ ? GR.far(S, id) : plural(away(S, id) || 0, 'day') : f === 'land' ? landName(S, id) : nameOf(S, id); }); }
   const cardName = c => (Fight.CARDS[c.id || c] || { name: c.id || c }).name, cardNames = l => { const n = (l || []).map(cardName); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0] || 'nothing'; };
 
   // ---- the measure: a person with Health, a store that shrinks, a collection that grows, scales with two sides ----
   const start = m => !m ? null : m.form === 'collection' ? { l: [] } : m.form === 'scales' ? { a: [], b: [] } : { n: m.from, max: m.most || m.from }, size = m => m.l ? m.l.length : m.a ? m.a.length - m.b.length : m.n;
-  function note(S, words, n, side) { const N = nowOf(S); N.log.push([S.map.day, S.map.at, words, n || 0].concat(side ? [side] : [])); if (N.log.length > 60) N.log.shift(); }
-  function change(S, n, words, out) { const N = nowOf(S), m = N.m; if (!m || m.n == null) return 0; const was = m.n; m.n = Math.max(0, Math.min(m.max, m.n + n)); const d = m.n - was; if (!d) return 0; note(S, fill(S, words), d); const X = st(N.i).measure; if (out) out.push({ say: `${X.name}: ${d > 0 ? '+' : '−'}${Math.abs(d)}, ${fill(S, words)}.`, ordeal: 1 }); if (!m.n && X.zero) N.over = X.zero; return d; }
+  function note(S, words, n, side) { const N = nowOf(S); N.log.push([dayOf(S), hereAt(S), words, n || 0].concat(side ? [side] : [])); if (N.log.length > 60) N.log.shift(); }
+  function change(S, n, words, out) { const N = nowOf(S), m = N.m; if (!m || m.n == null) return 0; const was = m.n; m.n = Math.max(0, Math.min(m.max || Infinity /* EXPANSION 6b: what begins at 0 and has no `most` grows without an end; it never grew */, m.n + n)); const d = m.n - was; if (!d) return 0; note(S, fill(S, words), d); const X = st(N.i).measure; if (out) out.push({ say: `${X.name}: ${d > 0 ? '+' : '−'}${Math.abs(d)}, ${fill(S, words)}.`, ordeal: 1 }); if (!m.n && X.zero) N.over = X.zero; return d; }
 
   // ---- somebody who walks with you and learns: the companion of a story, or afterwards a follower with cards of their own (fight.js, terms.friend) ----
   const active = S => { const N = nowOf(S), q = N && st(N.i).companion; return q ? { q, l: N.m.l, plays: q.plays, rest: N.rest || 0, story: true } : null; };
@@ -91,24 +97,24 @@ function attach(E, api) {
   // ---- conditions ----
   function value(S, q) { const N = nowOf(S), m = S.me; switch (q.word) { case 'measure': return N && N.m ? size(N.m) : 0; case 'side': return N && N.m && N.m[q.of] ? N.m[q.of].length : 0; case 'truth': return N ? N.t : null; case 'known': return !!N && known(N); case 'knew': return !!(N && N.knew); case 'flag': return N ? (q.op ? N.flag[q.of] || 0 : !!N.flag[q.of]) : false;
     case 'served': return N ? served(N) : 0; case 'lost': return N ? lost(N) : 0; case 'coin': return m.coin; case 'health': return Math.round(100 * m.body / m.max); case 'followers': return m.followers.length; case 'room': return E.room(S); case 'trait': return m.traits.includes(q.of); case 'hero': return m.hero === q.of;
-    case 'watch': return watching(S); case 'learnable': return deckCards(S).length; case 'alive': return alive(S, q.of); case 'at': return N ? Object.keys(N.c).find(k => N.c[k] === S.map.at) || null : null; } return null; }
+    case 'watch': return watching(S); case 'learnable': return deckCards(S).length; case 'alive': return GR /* 6b */ ? true : alive(S, q.of); case 'at': return N ? Object.keys(N.c).find(k => N.c[k] === hereAt(S)) || null : null; } return null; }
   const holds = (S, t) => parse(t).every(q => { const v = value(S, q), r = q.op ? compare(v, q.op, q.n) : !!v; return q.not ? !r : r; });
   const watching = S => { const N = nowOf(S); return !!(N && N.flag.watch) || (api.campWork ? api.campWork(S) : []).some(r => r.on === 'watch' || r.opts.some(o => o.id === 'watch' && o.off)); };
 
   // ---- a round of places that each need something (story.round): what each was given, and which got too little ----
   const round = N => st(N.i).round || null, stops = N => { const q = round(N); return q ? q.at.concat(N.flag.more ? arr(q.more) : []) : []; }, need = (N, k) => N.flag['enough:' + k] || round(N).need, waiting = N => stops(N).filter(k => N.gave[k] == null);
   const served = N => stops(N).filter(k => (N.gave[k] || 0) >= need(N, k)).length, lost = N => stops(N).filter(k => N.gave[k] != null && N.gave[k] < need(N, k)).length;
-  function leastOf(S, N) { const l = stops(N); if (!l.length) return null; const n = k => (N.gave[k] || 0) - need(N, k), low = Math.min(...l.map(n)); if (low >= 0) return S.map.at; const least = l.filter(k => n(k) === low), here = least.find(k => N.c[k] === S.map.at); return here ? N.c[here] : least.map(k => N.c[k]).sort((a, b) => (away(S, a) || 0) - (away(S, b) || 0))[0]; }
+  function leastOf(S, N) { const l = stops(N); if (!l.length) return null; const n = k => (N.gave[k] || 0) - need(N, k), low = Math.min(...l.map(n)); if (low >= 0) return GR /* 6b */ ? N.c[l[l.length - 1]] : S.map.at; const least = l.filter(k => n(k) === low), here = GR ? null : least.find(k => N.c[k] === S.map.at); return here ? N.c[here] : least.map(k => N.c[k]).sort((a, b) => (away(S, a) || 0) - (away(S, b) || 0))[0]; }
 
   // ---- the rules that hold while a story lasts: { on | days | terms, if, fx, say } ----
-  const rules = S => { const N = nowOf(S); return N ? st(N.i).rules || [] : []; };
-  function befalls(S, ev, out, times) { const N = nowOf(S); if (!N) return; for (const r of rules(S)) for (let i = times == null ? 1 : times; i > 0; i--) if (arr(r.on).includes(ev) /* EXPANSION 4A: one moment, or several */ && nowOf(S) === N && !S.over && (!r.if || holds(S, r.if))) run(S, r.fx, out, null, {}); }
+  const rules = S => { const N = nowOf(S); return N ? (st(N.i).rules || []).filter(r => r.say /* EXPANSION 6b: a rule that is only for the Gauntlet has no words here */) : []; };
+  function befalls(S, ev, out, times) { const N = nowOf(S); if (!N) return; for (const r of rules(S)) for (let i = times == null ? 1 : times; i > 0; i--) if (arr(r.on).includes(ev) /* EXPANSION 4A: one moment, or several */ && nowOf(S) === N && !S.over && (!r.if || holds(S, r.if)) && (!r.once || !GR || GR.once(S, r)) /* 6b */) run(S, r.fx, out, null, {}); }
 
   // ---- beginning ----
   function begin(S, id, how) { const o = O(S), X = st(id); if (!X) return false; o.n++; const c = casting(S, X, o.n * 13 + 1) || casting(S, X, o.n * 13 + 2) || casting(S, X, o.n * 13 + 3, true); if (!c) { o.n--; return false; } const r = dice(S, 1), beats = X.beats || [], drawn = beats.filter(q => !q.always); while (drawn.length > TUNE.draw) drawn.splice(Math.floor(r() * drawn.length), 1);
-    const N = o.now = { i: id, t: X.truth ? one(r, answers(X)) : null, s: X.first, d0: S.map.day, m0: moves(S), w0: 0, c, r: beats.filter(q => q.always || drawn.includes(q)).map(q => q.id), seen: [], out: [], m: start(X.measure), log: [], gave: {}, rest: 0, up: 0, flag: {}, mv: moves(S), ev: 'start' };
+    const N = o.now = { i: id, t: X.truth ? one(r, answers(X)) : null, s: X.first, d0: dayOf(S), m0: moves(S), w0: 0, c, r: beats.filter(q => q.always || drawn.includes(q)).map(q => q.id), seen: [], out: [], m: start(X.measure), log: [], gave: {}, rest: 0, up: 0, flag: {}, mv: moves(S), ev: 'start' };
     o.how = how; o.next = null; o.ask = null; o.done = null; show(S); N.w0 = Math.min(...goals(S).map(g => g.days || 99)); hook('begin', id, how); after(S); return true; }
-  function ordealOn(S, q) { if (!S || !S.map || S.map.ordeal || S.g || S.over || !Object.keys(all()).length) return false; q = q || {}; S.map.ordeal = { v: 1, recent: [].concat(...arr(q.recent)).filter(id => st(id)), n: 0, how: null, hist: [], marks: [], now: null, next: { at: moves(S) + 2 }, ask: null, picks: [], later: [], done: null, map: {}, kept: {}, friend: null, left: [] };
+  function ordealOn(S, q) { if (!S || GR || !S.map || S.map.ordeal || S.g || S.over || !Object.keys(all()).length) return false; q = q || {}; S.map.ordeal = { v: 1, recent: [].concat(...arr(q.recent)).filter(id => st(id)), n: 0, how: null, hist: [], marks: [], now: null, next: { at: moves(S) + 2 }, ask: null, picks: [], later: [], done: null, map: {}, kept: {}, friend: null, left: [] };
     if (q.late) return true; if (q.id && begin(S, q.id, 'opening')) return true;
     const l = Object.values(all()).filter(X => X.kind === 'opening' && arr(X.hero).includes(S.me.hero) && casting(S, X, 1, true)), fresh = l.filter(X => !O(S).recent.includes(X.id)), r = dice(S, 5);
     if (l.length && begin(S, one(r, fresh.length ? fresh : l).id, 'opening')) return true; const c0 = pool(S, 1), c = c0.length ? c0 : pool(S, 1, true); if (c.length) begin(S, one(r, c).id, 'happen'); return true; }
@@ -118,7 +124,7 @@ function attach(E, api) {
   const kindOf = X => X.kind === 'opening' ? X.later : X.kind;
   function pool(S, least, wide) { const o = O(S), last = o.hist[o.hist.length - 1], had = new Set(o.hist.map(h => h.s)), may = X => kindOf(X) && (!(X.needs || {}).when || holds(S, X.needs.when)) && casting(S, X, 3, wide), l0 = Object.values(all()), l1 = l0.filter(X => !had.has(X.id) && may(X)), l = l1.length || !last || l0.some(X => kindOf(X) && !had.has(X.id)) ? l1 : (more => more.some(X => X.id !== last.s) ? more.filter(X => X.id !== last.s) : more)(l0.filter(X => X.again && may(X))), kind = X => !last || kindOf(X) !== last.k, fresh = X => !o.recent.includes(X.id);
     for (const f of [X => kind(X) && fresh(X), kind, fresh]) { const m = l.filter(f); if (m.length >= (least || 1)) return m; } return l; }
-  const trouble = S => new Set((L && L.landNews ? L.landNews(S, site(S, S.map.at).land) : []).map(x => x.kind));
+  const trouble = S => GR ? new Set(GR.trouble(S)) /* 6b */ : new Set((L && L.landNews ? L.landNews(S, site(S, S.map.at).land) : []).map(x => x.kind));
   // How the next one comes: you choose from two (after an end that you decided yourself, and always after the opening), it happens to you (an inner crisis, or a trouble in the land where you stand), or it
   // grows out of an earlier one. Never the same way twice in a row while another way is open
   function nextOne(S) { const o = O(S), r = dice(S, 40 + o.hist.length), l0 = pool(S, 2), l = l0.length ? l0 : pool(S, 2, true), near = trouble(S), grow = l.filter(X => (X.grows || []).some(g => o.left.includes(g))), happen = l.filter(X => X.kind === 'inner' || ((X.needs || {}).trouble || []).some(k => near.has(k))), pick = l.filter(X => X.kind !== 'inner');
@@ -132,18 +138,18 @@ function attach(E, api) {
     clue: (S, N, e, out, id, o) => clue(S, id, (o.out || {})[N.t], out),
     answer: (S, N, e, out) => { N.known = 1; out.push({ say: `${st(N.i).truth.ask} ${says(S, N.t)}`, ordeal: 1 }); hook('clue', 'answer'); },
     measure: (S, N, e, out) => change(S, e[1] === 'all' ? -N.m.n : e[1], e[2], out),
-    weigh: (S, N, e, out) => { N.m[e[1]].push([S.map.day, fill(S, e[2])]); note(S, fill(S, e[2]), 1, e[1]); out.push({ say: `${st(N.i).measure.sides[e[1] === 'a' ? 0 : 1]}: ${fill(S, e[2])}.`, ordeal: 1 }); },
+    weigh: (S, N, e, out) => { N.m[e[1]].push([dayOf(S), fill(S, e[2])]); note(S, fill(S, e[2]), 1, e[1]); out.push({ say: `${st(N.i).measure.sides[e[1] === 'a' ? 0 : 1]}: ${fill(S, e[2])}.`, ordeal: 1 }); },
     sell: (S, N, e, out) => { const n = e[1] === 'all' ? N.m.n : Math.min(e[1], N.m.n); change(S, -n, e[3], out); E.apply(S, [['coin', n * e[2]]], out); },
-    give: (S, N, e, out) => { const k = e[3] || stops(N).find(k => N.c[k] === S.map.at); if (!k) return; const n = Math.min(e[1], N.m.n); N.gave[k] = (N.gave[k] || 0) + n; if (e[2]) N.flag['enough:' + k] = e[2]; if (n) change(S, -n, `for {${k}}`, out); },
-    learn: (S, N, e, out) => { const q = e[1] || {}, f = friend(S); if (!f) return; const r = dice(S, 300 + S.map.day), C = q.from === 'school' ? Object.values(Fight.CARDS).filter(K => learnable(K, f.q) && K.school === f.q.of && (K.tier || 0) <= 2 && !knows(f.l, K.id)).map(K => ({ id: K.id })) : deckCards(S), l = []; const n = Math.min(q.n || 1, C.length); while (l.length < Math.max(TUNE.pick, n) && C.length) l.push(C.splice(Math.floor(r() * C.length), 1)[0]); if (l.length) O(S).picks.push({ what: 'learn', l, n, how: q.how || null }); },
+    give: (S, N, e, out) => { const k = e[3] || stops(N).find(k => N.c[k] === hereAt(S)); if (!k) return; const n = Math.min(e[1], N.m.n); N.gave[k] = (N.gave[k] || 0) + n; if (e[2]) N.flag['enough:' + k] = e[2]; if (n) change(S, -n, `for {${k}}`, out); },
+    learn: (S, N, e, out) => { const q = e[1] || {}, f = friend(S); if (!f) return; const r = dice(S, 300 + (GR ? 31 * moves(S) : 0) + dayOf(S)), C = q.from === 'school' ? Object.values(Fight.CARDS).filter(K => learnable(K, f.q) && K.school === f.q.of && (K.tier || 0) <= 2 && !knows(f.l, K.id)).map(K => ({ id: K.id })) : deckCards(S), l = []; const n = Math.min(q.n || 1, C.length); while (l.length < Math.max(TUNE.pick, n) && C.length) l.push(C.splice(Math.floor(r() * C.length), 1)[0]); if (l.length) O(S).picks.push({ what: 'learn', l, n, how: q.how || null }); },
     forget: (S, N, e) => { const f = friend(S), n = Math.min(e[1] || 1, f ? f.l.length : 0); if (n) O(S).picks.push({ what: 'forget', l: f.l.slice(-TUNE.pick), n }); },
     rests: (S, N, e) => { N.rest = Math.max(N.rest, e[1]); },
     harder: (S, N, e) => { N.up += e[1]; },
     flag: (S, N, e) => { N.flag[e[1]] = e[2] == null ? 1 : e[2]; },
-    later: (S, N, e) => { const r = dice(S, 500 + S.map.day); O(S).later.push({ s: N.i, id: e[1], at: moves(S) + e[2][0] + Math.floor(r() * (e[2][1] - e[2][0] + 1)) }); },
-    hunted: (S, N, e, out) => { const c = api.waysCause && api.waysCause(S, e[1], e[2] || {}, true); out.push({ say: c ? 'Somebody will come after you for this.' : 'You are known for this.', ordeal: 1 }); },
+    later: (S, N, e) => { if (GR) return GR.later(S, N, e); /* 6b */ const r = dice(S, 500 + S.map.day); O(S).later.push({ s: N.i, id: e[1], at: moves(S) + e[2][0] + Math.floor(r() * (e[2][1] - e[2][0] + 1)) }); },
+    hunted: (S, N, e, out) => { if (GR) return GR.hunted(S, N, e, out); /* 6b */ const c = api.waysCause && api.waysCause(S, e[1], e[2] || {}, true); out.push({ say: c ? 'Somebody will come after you for this.' : 'You are known for this.', ordeal: 1 }); },
     joins: (S, N, e, out) => { const o = O(S), id = e[1], m = S.me; if (E.room(S) <= 0 && m.followers.length) { const go = m.followers.slice().reverse().find(f => !(D.followers[f] || {}).stays); if (go) E.apply(S, [['unfollow', go]], out); } m.followers.push(id); E.refresh(S); o.friend = { id, s: N.i, l: N.m.l, plays: e[2] || 1 }; out.push({ k: 'follower', id }); },
-    shut: (S, N, e, out) => { const land = site(S, siteOf(S, e[1])).land; for (const s of W(S).sites) if (s.land === land && PLACES.village(s) && !(O(S).map[s.id] || []).includes('gone')) O(S).map[s.id] = ['shut', N.i]; out.push({ say: `The villages of ${W(S).lands[land].name} are shut to you.`, ordeal: 1 }); },
+    shut: (S, N, e, out) => { if (GR) return GR.shut(S, N, e, out); /* 6b */ const land = site(S, siteOf(S, e[1])).land; for (const s of W(S).sites) if (s.land === land && PLACES.village(s) && !(O(S).map[s.id] || []).includes('gone')) O(S).map[s.id] = ['shut', N.i]; out.push({ say: `The villages of ${W(S).lands[land].name} are shut to you.`, ordeal: 1 }); },
   };
   const LASTS = ['clue', 'answer', 'measure', 'weigh', 'sell', 'give', 'rests', 'harder', 'flag', 'later', 'joins', 'shut'];   // these need a story that lasts
   function run(S, fx, out, id, o) { for (const e of fx || []) { if (S.over) return; const N = nowOf(S); if (!FX[e[0]]) E.apply(S, [e], out); else if (N || !LASTS.includes(e[0])) FX[e[0]](S, N, e, out, id, o || {}); } }
@@ -159,17 +165,18 @@ function attach(E, api) {
   function teachCard(S, id, how, out) { const f = friend(S); if (!f || !Fight.CARDS[id] || knows(f.l, id)) return false; f.l.push({ id }); if (f.story) note(S, fill(S, `${cardName(id)}${how ? ', ' + how : ''}`), 1); out.push({ say: `${f.q.name} has learned ${cardName(id)}.`, ordeal: 1, card: id }); hook('learn', id); return true; }
   FX.teach = (S, N, e, out) => { teachCard(S, e[1], e[2], out); };
   // empty: ['empty', part]: that place is abandoned for the rest of the run
-  FX.empty = (S, N, e, out) => { const id = siteOf(S, e[1]); if (id == null || O(S).map[id]) return; O(S).map[id] = ['gone', N.i, 1]; out.push({ say: `${nameOf(S, id)} is abandoned.`, ordeal: 1 }); };
+  FX.empty = (S, N, e, out) => { if (GR) return; /* 6b: the words of the choice say it, and nobody comes back there */ const id = siteOf(S, e[1]); if (id == null || O(S).map[id]) return; O(S).map[id] = ['gone', N.i, 1]; out.push({ say: `${nameOf(S, id)} is abandoned.`, ordeal: 1 }); };
   LASTS.push('teach', 'empty');
   // ==== EXPANSION 4A end ====
   // the fight of a choice: { foe, name, lvl, terms, last, each: { per, term, n }, hold, late, win, yield }
   function toFight(S, o, more) { const q = o.fight, N = nowOf(S), t = Object.assign({}, q.terms); if (typeof t.deck === 'string') t.deck = friendCards(S, t.deck).map(c => ((D.held || {}).as || {})[c.id] || (D.held || {}).other).filter(id => Fight.CARDS[id]);   // deck: the id of a companion. Whoever comes for you plays what the companion learned, in the cards of an enemy that do the same
     let lvl = E.levelNow(S) + (q.lvl || 0); if (q.last && N) { t.noYield = true; lvl += N.up + Math.min(TUNE.laterMost, O(S).hist.length); if (N.knew) t.openDraw = TUNE.knew; } if (N) laterTerms(S, q, t);
+    if (GR) return GR.fight(S, { q, terms: t, name: q.name ? fill(S, q.name) : null, up: lvl - E.levelNow(S) }, more);   // 6b
     S.pending = { n: { type: 'fight', foe: q.foe, name: q.name ? fill(S, q.name) : null, lvl: Math.max(0, lvl), terms: t, asked: true, pays: q.hold ? NOTHING : null, ordeal: Object.assign({ last: !!q.last, win: q.win || null, yield: q.yield || null }, q.hold ? { hold: q.hold } : null, q.late ? { late: q.late } : null, more) } }; E.advance(S); }
 
   // ---- what stands open now: cards to choose from, a beat, the choice of the next story, or the step ----
   const beatOf = a => { const X = st(a.s); return X ? (a.x ? (X.after || {})[a.b] : (X.beats || []).find(q => q.id === a.b)) || null : null; };
-  const here = (S, N, q) => q.each ? waiting(N).some(k => N.c[k] === S.map.at) : !q.at || arr(q.at).some(k => siteOf(S, k) === S.map.at);
+  const here = (S, N, q) => q.each ? waiting(N).some(k => N.c[k] === hereAt(S)) : !q.at || arr(q.at).some(k => siteOf(S, k) === hereAt(S));
   function open(S) { if (!on(S)) return null; const o = O(S), N = o.now; if (o.picks.length) return { k: 'pick', p: o.picks[0] }; if (o.ask && o.ask.two) return { k: 'next', two: o.ask.two }; if (o.ask) { const q = beatOf(o.ask); if (q) return { k: 'beat', q, id: q.id || o.ask.b, x: o.ask.x }; } if (N) { const q = stepOf(N); return { k: 'step', q, id: N.s, here: here(S, N, q) }; } return null; }
   const optsOf = (S, X) => !X || X.k === 'pick' || X.k === 'next' || (X.k === 'step' && !X.here) ? [] : (X.q.choices || []).filter(o => !o.if || holds(S, o.if));
   function whyNot(S, o) { const N = nowOf(S), fx = o.fx || [], sum = f => fx.reduce((n, e) => n + (f(e) || 0), 0), coin = sum(e => e[0] === 'coin' && e[1] < 0 ? -e[1] : 0), body = sum(e => e[0] === 'body' && e[1] < 0 ? -e[1] : 0), nerve = sum(e => e[0] === 'nerve' && e[1] < 0 ? -e[1] : 0);
@@ -200,23 +207,23 @@ function attach(E, api) {
     const c = optsOf(S, X)[i]; if (!c || whyNot(S, c)) return false; S.last = { ordeal: X.id, choice: i, say: c.say }; hook('choice', `${o.ask ? o.ask.s : N.i}/${X.id}/${c.say}`); S.note = out; const beat = X.k === 'beat', step = N && N.s; if (beat) o.ask = null;
     run(S, c.fx, out, X.id, c); if (S.over) return true;
     if (c.fight) { toFight(S, c, beat ? { to: null, over: c.to || null } : { to: c.to || 'next', step }); return true; }
-    if (c.to) go(S, c.to); else if (!beat && N && N.s === step) { if (X.q.each) { const k = waiting(N).find(k => N.c[k] === S.map.at); if (k) N.gave[k] = 0; } else go(S, 'next'); }
+    if (c.to) go(S, c.to); else if (!beat && N && N.s === step) { if (X.q.each) { const k = waiting(N).find(k => N.c[k] === hereAt(S)); if (k) N.gave[k] = 0; } else go(S, 'next'); }
     after(S); return true; }
 
   // ---- the steps. go(S, to): the id of a step, 'next', 'end' (the first end whose condition holds), or 'end:<id>'; or one of these for each answer ----
   function go(S, to) { const N = nowOf(S); if (!N) return; if (to === 'next') to = stepOf(N).next; if (to && typeof to === 'object') to = to[N.t] || to.any; if (/^end/.test(to)) return finish(S, to.slice(4) || null); if (!st(N.i).steps[to]) throw new Error(`${N.i}: no step "${to}"`); N.s = to; N.told = 0; show(S); hook('step', `${N.i}/${to}`); }
-  const show = S => { for (const g of goals(S)) E.learn(S, g.site, 2); };   // the goal is on the map
+  const show = S => { if (GR) return GR.show(S); /* 6b */ for (const g of goals(S)) E.learn(S, g.site, 2); };   // the goal is on the map
   function settle(S) { for (let guard = 0; guard < 20; guard++) { const N = nowOf(S); if (!N) return; if (N.over) return finish(S, N.over); const q = stepOf(N), X = st(N.i);
       if (arr(q.at).includes('least') && N.c.least == null) { N.c.least = leastOf(S, N); show(S); }
       if (q.each) { if (N.m.n > 0 && waiting(N).length) return; for (const k of waiting(N)) N.gave[k] = 0; go(S, 'next'); continue; }
       if (!here(S, N, q)) return;
-      if (q.tells) { const b = (X.beats || []).find(b => b.always && !N.seen.includes(b.id) && (!b.if || holds(S, b.if))); if (b) { if (!O(S).ask) offer(S, b); return; } if (!N.told) { N.told = N.past = 1; N.knew = known(N) ? 1 : 0; N.known = 1; if (!N.knew) note(S, says(S, N.t), 0); hook('tells', N.t, N.knew); } }   // here the answer is told. The beats that always come have come before
+      if (q.tells) { const b = GR ? null /* 6b: there, what happens on the way does not wait at a door */ : (X.beats || []).find(b => b.always && !N.seen.includes(b.id) && (!b.if || holds(S, b.if))); if (b) { if (!O(S).ask) offer(S, b); return; } if (!N.told) { N.told = N.past = 1; N.knew = known(N) ? 1 : 0; N.known = 1; if (!N.knew) note(S, says(S, N.t), 0); hook('tells', N.t, N.knew); } }   // here the answer is told. The beats that always come have come before
       if (q.choices) return; go(S, 'next'); } }
 
   // ---- the end: what was done on the way decides which. It leaves a mark on the character for the rest of the run ----
   function finish(S, id) { const o = O(S), N = o.now, X = st(N.i), key = id || Object.keys(X.ends).find(k => X.ends[k].when !== 'named' && holds(S, X.ends[k].when)), Y = X.ends[key], out = S.note = S.note || []; if (!Y) throw new Error(`${N.i}: no end "${id}"`);
-    const passage = passageOf(S, Y), facts = arr(Y.changes).map(t => fill(S, t)), rule = fill(S, Y.rule), life = fill(S, Y.life); if (X.companion) o.kept[X.companion.id] = N.m.l; for (const k of stops(N)) o.map[N.c[k]] = [(N.gave[k] || 0) >= need(N, k) && !Y.none ? 'fed' : 'gone', N.i];
-    run(S, Y.fx, out, null, {}); if (S.over) return; o.marks.push({ s: N.i, e: key, d: S.map.day, name: Y.name || null, rule: rule || null, life }); o.hist.push({ s: N.i, k: o.how === 'opening' ? 'opening' : kindOf(X) || X.kind, e: key, t: N.t, d0: N.d0, d1: S.map.day, m: moves(S) - N.m0 }); if (X.leaves) o.left.push(X.leaves);
+    const passage = passageOf(S, Y), facts = arr(Y.changes).map(t => fill(S, t)), rule = fill(S, Y.rule), life = fill(S, Y.life); if (X.companion) o.kept[X.companion.id] = N.m.l; if (GR) GR.rounds(S, N, stops(N).map(k => (N.gave[k] || 0) >= need(N, k) && !Y.none), out); else /* 6b */ for (const k of stops(N)) o.map[N.c[k]] = [(N.gave[k] || 0) >= need(N, k) && !Y.none ? 'fed' : 'gone', N.i];
+    run(S, Y.fx, out, null, {}); if (S.over) return; o.marks.push({ s: N.i, e: key, d: dayOf(S), name: Y.name || null, rule: rule || null, life }); o.hist.push({ s: N.i, k: o.how === 'opening' ? 'opening' : kindOf(X) || X.kind, e: key, t: N.t, d0: N.d0, d1: dayOf(S), m: moves(S) - N.m0 }); if (X.leaves) o.left.push(X.leaves);
     const r = dice(S, 700 + o.hist.length); o.now = null; o.ask = null; o.done = { id: X.id, title: X.title, end: fill(S, Y.title), facts, passage, at: moves(S) }; o.next = { at: moves(S) + TUNE.quiet[0] + Math.floor(r() * (TUNE.quiet[1] - TUNE.quiet[0] + 1)) }; hook('end', `${X.id}/${key}`, moves(S) - N.m0); }
 
   // ---- beats: when one of them comes ----
@@ -230,7 +237,7 @@ function attach(E, api) {
   // a goal that has been lost in the meantime (a town sacked or left empty) is looked for anew
   function recast(S) { const N = nowOf(S), X = st(N.i); for (const g of goals(S)) { const q = X.cast[g.part]; if (!q || g.site === S.map.at || !isLost(S, g.site)) continue; const d = E.reckon(S, S.map.at).d, used = new Set(Object.values(N.c)), l = W(S).sites.filter(s => PLACES[q.place](s) && !used.has(s.id) && s.id !== S.map.at && d[s.id] >= 1 && d[s.id] < 40 && !L.closed(S, s.id)).sort((a, b) => d[a.id] - d[b.id]); if (!l.length) continue; N.c[g.part] = l[0].id; E.learn(S, l[0].id, 2); const say = `${g.name} is lost. Go to ${nameOf(S, l[0].id)} instead`; note(S, say, 0); (S.note = S.note || []).push({ say: say + '.', ordeal: 1 }); } }
   // after each step of the run, when nothing is open: the story goes on
-  function after(S) { if (!on(S) || !E.idleNow(S)) return; const o = O(S); if (o.now) { recast(S); settle(S); } if (o.now) return events(S); if (o.ask || o.picks.length) return;
+  function after(S) { if (GR) { if (nowOf(S)) settle(S); return; } /* 6b: when something comes is the Gauntlet’s own to say */ if (!on(S) || !E.idleNow(S)) return; const o = O(S); if (o.now) { recast(S); settle(S); } if (o.now) return events(S); if (o.ask || o.picks.length) return;
     const g = o.map[S.map.at]; if (g && g[0] === 'gone' && !g[2]) { g[2] = 1; if ((st(g[1]) || { after: {} }).after.gone) { o.ask = { b: 'gone', s: g[1], x: 1 }; return; } }
     const k = o.later.findIndex(x => x.at <= moves(S)); if (k >= 0) { const x = o.later.splice(k, 1)[0]; o.ask = { b: x.id, s: x.s, x: 1 }; return; }
     if (o.next && moves(S) >= o.next.at) nextOne(S); }
@@ -250,13 +257,17 @@ function attach(E, api) {
   function slew(S, foe) { const R = rival(S, foe); if (R && R.x !== 'dead') Object.assign(R, { x: 'dead', s: S.map.at, t: null, j: null, q: 1, c: 0, l: R.l.concat([[S.map.day, 'you', S.map.at, null, 1]]) }); }
   function openFight(S, n) { const r = E.openFight(S, n), q = n && n.ordeal; if (q && S.fight) { if (S.fight.foe.id !== n.foe) { Fight.begin(S, n.foe, n.lvl, termsFor(S, n, n.terms, n.foe)); if (n.name) S.fight.foe.name = n.name; } S.ctx.ordeal = q; } return r; }   // the enemy of a story is who it says, whatever the law of a land makes of others
   function termsFor(S, n, extra, foe) { const more = nowOf(S) && !(n.ordeal && n.ordeal.last) ? rules(S).filter(r => r.terms && (!r.if || holds(S, r.if))).map(r => r.terms) : [], t = E.termsFor(S, n, more.length ? Object.assign({}, ...more, extra) : extra, foe) || {}, f = friend(S);
-    if (f) t.friend = { id: f.q.id, name: f.q.name, of: f.q.of, l: f.l.map(c => Object.assign({}, c)), plays: f.plays + (f.story && n.ordeal && n.ordeal.last && f.l.length >= (f.q.more || 99) ? 1 : 0), learns: !f.q.fixed /* EXPANSION 4A: whoever learns only what the story teaches */, rest: !!f.rest }; return t; }
-  function fightOver(S) { const F = S.fight, q = (S.ctx || {}).ordeal, how = F && F.done, got = F && F.friend && F.friend.got, foe = F && F.foe.id, called = F && F.foe.name, was = renown(S), ok = E.fightOver(S); if (!ok || !on(S) || S.over) return ok; const o = O(S), N = o.now, M = [S.modal].concat(S.queue).find(m => m && m.kind === 'result' && m.out), out = M ? M.out : S.note = S.note || [], won = E.won(how);
-    if (N && N.rest > 0) N.rest--; if (got) learnCard(S, got, `in the fight against ${String(called).replace(/^The /, 'the ')}`, out); if (how === 'slain') slew(S, foe);
+    if (f) t.friend = friendTerm(f, n.ordeal && n.ordeal.last); return t; }
+  function friendTerm(f, last) { return { id: f.q.id, name: f.q.name, of: f.q.of, l: f.l.map(c => Object.assign({}, c)), plays: f.plays + (f.story && last && f.l.length >= (f.q.more || 99) ? 1 : 0), learns: !f.q.fixed /* EXPANSION 4A: whoever learns only what the story teaches */, rest: !!f.rest }; }
+  function fightOver(S) { const F = S.fight, q = (S.ctx || {}).ordeal || (GR ? GR.asked(S) : null) /* 6b */, how = F && F.done, got = F && F.friend && F.friend.got, foe = F && F.foe.id, called = F && F.foe.name, rounds = F && F.round /* 6b */, was = renown(S), ok = E.fightOver(S); if (!ok || !on(S) || S.over) return ok; const o = O(S), N = o.now, M = [S.modal].concat(S.queue).find(m => m && m.kind === 'result' && m.out), out = M ? M.out : S.note = S.note || [], won = E.won(how);
+    if (how === 'slain' && !GR) slew(S, foe); fought(S, { q, how, got, called, out, M, won, rounds, renown: renown(S) - was }); after(S); return ok; }
+  // what a fight does to a story: for both grounds (6b)
+  function fought(S, { q, how, got, called, out, M, won, rounds, renown }) { const N = O(S).now;
+    if (N && N.rest > 0) N.rest--; if (got) learnCard(S, got, `in the fight against ${String(called).replace(/^The /, 'the ')}`, out);
     const held = !S.over && heldOut(S, q, how, M);   // EXPANSION 4A
-    if (how === 'yield') befalls(S, 'yield', out); else if (won) befalls(S, 'win', out); { const n = renown(S) - was; if (n > 0) befalls(S, 'renown', out, n); }
+    if (how === 'yield') befalls(S, 'yield', out); else if (won) befalls(S, 'win', out); if (renown > 0) befalls(S, 'renown', out, renown); if (GR && !S.over) GR.fought(S, how, rounds, out);   // 6b: moments that only the Gauntlet has
     if (q && !S.over) { const fx = how === 'yield' ? q.yield : held && !held.stood ? null : q.win; run(S, fx, out, null, {}); if (nowOf(S) === N && N) { if (held && held.to) go(S, held.to); else if (q.over && how !== 'yield') go(S, q.over); else if (q.to && N.s === q.step && (how !== 'yield' || q.yield)) go(S, q.to); } }
-    if (N && nowOf(S) === N && won) N.ev = 'fight'; after(S); return ok; }
+    if (N && nowOf(S) === N && won) N.ev = 'fight'; }
   function sight(S, id) { const o = E.sight(S, id), m = on(S) && O(S).map[id]; if (o && m && m[0] !== 'fed') o.gate = { state: m[0] === 'gone' ? 'empty' : 'shut', text: m[0] === 'gone' ? 'Abandoned. No services.' : 'Shut to you for the rest of the run.' }; return o; }
   if (L) { const gone0 = L.gone, closed0 = L.closed; L.gone = S => gone0(S) || !!(on(S) && (O(S).map[S.map.at] || [])[0] === 'gone'); L.closed = (S, id) => closed0(S, id) || !!(on(S) && O(S).map[id] && O(S).map[id][0] !== 'fed'); }
 
@@ -264,7 +275,8 @@ function attach(E, api) {
     ordealMarks: S => !on(S) ? [] : O(S).marks.map(m => ({ id: m.s, title: (st(m.s) || {}).title || m.s, end: m.e, day: m.d, name: m.name, rule: m.rule, life: m.life })),
     ordealIds: S => !on(S) ? [] : O(S).hist.map(h => h.s).concat(O(S).now ? [O(S).now.i] : []),
     ordealFits: (S, id) => on(S) && !!st(id) && !!casting(S, st(id), 1, true) };
-  return { advance, travel, daysOf, camp, meet, next, openFight, termsFor, fightOver, sight, api: attached }; }
+  return { advance, travel, daysOf, camp, meet, next, openFight, termsFor, fightOver, sight, api: attached, nextOne: GR ? nextOne : null,
+    inner: GR ? { O, st, nowOf, stepOf, beatOf, begin, pool, kindOf, open, optsOf, whyNot, holds, known, rules, befalls, offer, settle, goals, waiting, stops, siteOf, nameOf, fill, active, friend, friendTerm, fought, change, arr, one, dice, run } : null };   /* 6b */ }
 
 const out = { attach, parse, compare, WORDS, PLACES: Object.keys(PLACES), WHEN, ON, TUNE };
 if (NODE) module.exports = out; else root.Ordeal = out;

@@ -14,13 +14,13 @@ const s1 = n => n > 0 ? '+' + n : '' + n;
 const RULES = {
   favour: [0, 30, 50],                         // what 1 and 2 points of a realm's favour take off every price of one market or keeper, in hundredths. A point lost makes them as much dearer
   fame: { n: 2, fear: 4, guard: 6 },           // 1 point of Renown: in so many of your next fights the enemy starts with this much Fear. A point lost: with this much Guard
-  day: n => 4 + 2 * n,                         // a day that passes: the Guard the lord of this stretch gains
+  day: n => n <= 2 ? 4 : n <= 4 ? 6 : 8,       // a day that passes: the Guard the lord of this stretch gains (by the grade of the stretch, as in x6b.js: HERE.day)
   flood: .12,                                  // the part of a lord's Health that the water, or a company you paid, takes before the fight
   kit: { rough: 3, clear: 3, watch: 2.5 },     // a sure foot: Guard at the start of a fight. Nobody stops you: Fear of the first enemy of a stretch. A watch: so many points of camp risk are 1 Health at a rest
   swims: 2,                                    // for each crossing so many steps of the road without a fight
   // ---- how often ----
   day1: .54,                                    // how often a market has a day of its own
-  beside: .9, place: { event: .4, doors: .3, stall: .5, job: .34 },   // how often somebody stands beside a market without an offer of the day, and takes the place of another step of the road
+  beside: .9, place: { event: .25, doors: .2, stall: .3, job: .2 },   // how often somebody stands beside a market without an offer of the day, and takes the place of another step of the road
   who: { stranger: 6, person: 3.4, join: .8, post: .7, seat: 1.5, parting: 1.5, name: .6 },   // who it is. The seat of a lord, and what stands where you left the land, only in the stretch after the one you beat them in, a name only once you have one
   again: .75, wait: 1,                         // how often somebody who remembers you comes first, and how many stretches lie between at least
   sizes: [['village', 4], ['town', 4], ['city', 2]], state: .18,   // what kind of place a market stands in, and how often a state of the land (war, fever, hunger, a fair) can be seen in its day
@@ -50,7 +50,7 @@ const TURNS = [
   { id: 'load', was: 'A load of goods to carry', now: 'The same load: a card in your deck. It can be used up in a fight, sold to a trader, or brought to a keeper who asks for it', is: e => law(e, 'hload'), to: e => [['card', 'load_' + e[2]]], line: /^A load of \*\*\w+\*\*$/m, say: e => `**A Load of ${LOADS[e[2]]}** in your deck` },
   { id: 'salt', was: 'No Dread is added to your deck until you have left the next land', now: 'No Dread is added to your deck until you have beaten a lord', is: e => e[0] === 'carry' && e[1] === 'noDread', to: () => [['g6salt']], line: /^\*\*Dread\*\* is not added to your deck until you have left the next land you enter$/m, say: () => 'No **Dread** is added to your deck until you have beaten the next lord' },
   { id: 'gate', was: 'The next enemy that bars your way lets you pass', now: 'The enemy in your next fight plays no card in round 1', is: e => e[0] === 'carry' && e[1] === 'noGate', to: () => [['carry', 'gateIdle', true]], line: /^The guard of the next crossing lets you pass without a fight$/m, say: () => '_Your next fight:_ the enemy plays no card in round 1' },
-  { id: 'days', was: 'Days pass', now: 'The lord of this stretch gains Guard for the last fight: 4, and 2 more for each stretch', is: e => law(e, 'p4wait'), to: () => [['g6day', 1]], line: /^You stay (?:for )?\[\d+\] days?$/m, say: (e, c) => `The lord of this stretch starts the fight with [${RULES.day(c.n || 1)}] **Guard** more` },
+  { id: 'days', was: 'Days pass', now: 'The lord of this stretch gains Guard for the last fight: 4, later 6, then 8', is: e => law(e, 'p4wait'), to: () => [['g6day', 1]], line: /^You stay (?:for )?\[\d+\] days?$/m, say: (e, c) => `The lord of this stretch starts the fight with [${RULES.day(c.n || 1)}] **Guard** more` },
   { id: 'behind', was: 'Whoever is after you falls days behind', now: 'Whoever is after you goes home', is: e => law(e, 'kbehind'), to: () => [['g6home']], line: /^Whoever is after you falls \[\d+\] days? behind$/m, say: () => 'Whoever is after you goes home' },
   { id: 'anotherlaw', was: 'The other law of the land holds', now: 'The lord of this stretch starts the fight with less Health', is: e => e[0] === 'w4law', to: () => [['g6lord', { part: RULES.flood, why: 'The water was here first' }]], line: /^The other law of this land holds from now on$/m, say: () => 'The lord of this stretch starts the last fight with [12]% less **Health**' },
   // three of the partings of the lands (run.js, LAND: parting), whose effects ask for the land they belong to
@@ -188,16 +188,15 @@ const HUNT = {
 };
 
 // ==== WHAT STAYS OUT, AND WHY ====
-const ORDEAL = 'Comes with an Ordeal', WANTS = 'Not finished in the Journey either: no run can draw it (its `wants`)';
+const ORDEAL = 'Comes with an Ordeal';
 const OUT = {
-  followers: { annik: ORDEAL, 'q4-jelva': ORDEAL, 'q4-corrin': ORDEAL, 'q4-good-deeds': ORDEAL },
-  gear: { 'outriders-boots': WANTS },
-  gearWants: WANTS,
+  followers: {},
   foes: {},
   asks: { 'pedlar.hold': 'He keeps a thing for you for 15 days. There are no days here, and he is not met twice with the same ware' },
   offers: {},
+  gear: {},
   // what can be done about the state of a town (data/deeds.js, by kind). Those of your name come up here
-  deeds: { war: 'Needs a war that holds a land: with the states of a land, part 6b', fever: 'Needs a fever that holds a land: with the states of a land, part 6b', harvest: 'Needs a hunger that holds a land: with the states of a land, part 6b', fair: 'Needs a fair: with the states of a land, part 6b', realm: 'A commission: fights in one realm by a day. Here it is a job that somebody has for you' },
+  deeds: { realm: 'A commission: fights in one realm by a day. Here it is a job that somebody has for you' },
   // the kinds of places and choices of the map, each with why it is not laid out here as it is there. Whatever has a version here says which
   families: {
     crossings: 'A toll, a guard, or a ford at the border of two lands. Here the next step is given. In their place stand the man with the ledger (g4-toll, data/x4e.js) and the rope of the wardens',
@@ -206,8 +205,8 @@ const OUT = {
     market: 'Goods are bought in one land and sold in another. Here a trader now and then has a load, and another one buys it',
     rivals: 'The 9 travellers of the map, who race you to a place. Here one rival holds cards against you for the whole run (x4f.js)',
     acts: 'A bounty, a raid, a border given up, and a price on your head hold at a place of the map until a day. Here a job pays for a fight, and somebody may come after you',
-    writ: 'A commission: fights in one realm by a day. Here it is a job', lenders: 'Whoever opens a gate for you at a deed of a land: with the states of a land, part 6b',
-    camp: 'Camping where you like, and the risk of it. Here the camp is a step of the stretch', work: 'The work of followers: part 6b', troubles: 'War, fever, hunger, and a fair, and what can be done about them: part 6b',
+    writ: 'A commission: fights in one realm by a day. Here it is a job', lenders: 'Whoever opens a gate for you at a deed of a land. Here a deed is done at one step, and what shuts it on the map costs something instead (x6b.js, DEEDS: soft)',
+    camp: 'Camping where you like, and the risk of it. Here the camp is a step of the stretch', work: 'A follower who keeps a holding. The rest of their work is in (x6b.js, WORK)', troubles: 'How a war, a fever, or a hunger walks from land to land. Here it holds one stretch (x6b.js, STATES)',
   },
 };
 

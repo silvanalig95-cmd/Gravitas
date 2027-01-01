@@ -10,13 +10,13 @@ module.exports = {
   measure: { form: 'store', name: 'Places that fell ill', unit: 'place', from: 0 },
   facts: ['[{measure}] places have fallen ill since you were there.', 'If [3] or more are ill at the end, people will remember who brought it.'],
   rules: [
-    { on: 'town', if: '!flag:clean', fx: [['measure', 1, 'you came to {here}']], say: 'Each town and village you enter falls ill.' },
+    { on: 'town', if: '!flag:clean', fx: [['measure', 1, 'you came to {here}']], say: 'Each town and village you enter falls ill.', g: { on: 'trade', fx: [['measure', 1, 'you bought something']], say: 'Each time you buy something at a market or from a keeper, [1] more place falls ill.' } },
     { terms: { extraBody: -8 }, say: 'It takes your enemies as well. In each fight before the last one, the enemy starts with [8] less Health.' },
     { say: 'If you learn what carries it before you reach {healer}, you draw [2] more cards at the start of the last fight.' },
   ],
   first: 'healer',
   steps: {
-    healer: { goal: 'Go to the healer in {healer}. Enter as few towns and villages as you can on the way.', at: 'healer', tells: true, next: { you: 'you', coat: 'coat', boy: 'boy' },
+    healer: { goal: 'Go to the healer in {healer}. Enter as few towns and villages as you can on the way.', g: { goal: 'Go to the healer in {healer}. Wherever you buy something on the way, people fall ill.' }, at: 'healer', tells: true, next: { you: 'you', coat: 'coat', boy: 'boy' },
       passage: { text: 'These breathed death in every place, and upon everybody who came near them. Their very clothes kept the infection, and their hands would infect the things they touched. It was impossible to know these people, nor did they themselves know that they were infected. They would go about the streets to the last, till on a sudden they would sweat, grow faint, sit down at a door, and die.',
         original: 'These breathed death in every place, and upon everybody who came near them; nay, their very clothes retained the infection, their hands would infect the things they touched … Now it was impossible to know these people, nor did they sometimes, as I have said, know themselves to be infected. … for oftentimes they would go about the streets to the last, till on a sudden they would sweat, grow faint, sit down at a door and die.', source: DEFOE } },
     you: { goal: 'You carry it yourself. The healer can shut you in with it until one of you is dead.', at: 'healer',

@@ -71,6 +71,7 @@
 .gv .gv-sum .tk { flex: none; width: 112px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0d0f13f0; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #5d4d2f; cursor: help; } .gv .gv-sum.tight .tk { height: 62px; }
 .gv .gv-sum .tk > b { height: 40px; display: inline-flex; align-items: center; gap: 8px; font: 800 42px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); } .gv .gv-sum .tk > b .ic { font-size: 21px; }
 .gv .gv-sum .tk small { font: 600 8.5px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-top: 5px; }
+.gv .gv-sum .tk.hxt { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #7d5bb0; } .gv .gv-sum .tk.hxt > b { color: #d9c6f7; } .gv .gv-sum .tk.hxt small { color: #b9a3dc; }   /* Hex: in its purple, as on the Health bar */
 .gv .gv-sum .tk.quiet > b { color: #6d7684; } .gv .gv-sum .tk.quiet .ic { color: #6d7684; }
 .gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
 .gv .gv-sum .to { flex: none; width: 9px; height: 9px; margin: 0 3px 0 7px; border-left: 2px solid #a08350; border-bottom: 2px solid #a08350; transform: rotate(45deg); }
@@ -335,3 +336,5 @@
 .gv .gv-foeform .ic { font-size: 12px; } .gv .gv-foeform .nm { font-weight: 700; letter-spacing: .02em; } .gv .gv-foeform.wolf { background: #24150f; box-shadow: inset 0 0 0 1px #6b3a26; } .gv .gv-foeform.wolf .nm { color: #ecd9cf; } .gv .gv-foeform.wolf > .ic { transform: scaleX(-1); }
 .gv .gv-foeform .cl { display: inline-flex; align-items: center; gap: 4px; } .gv .gv-foeform .cl .w, .gv .gv-foeform .nx { color: var(--muted); font-weight: 400; } .gv .gv-foeform .cl b { font: 800 16px/1 var(--numc); font-feature-settings: 'lnum' 1; } .gv .gv-foeform.up { animation: gv-claim .5s; }
 /* ==== WOLFSKIN B end ==== */
+/* the part of a loss that Hex takes */
+.gv .gv-side .lose .hx { color: var(--hex); white-space: nowrap; } .gv .gv-side .lose .hx .ic { margin-right: 3px; } .gv .gv-side .lose .hl { color: var(--good); white-space: nowrap; } .gv .gv-side .lose .hl + .ls, .gv .gv-side .lose .ls + .hl { margin-left: 9px; }

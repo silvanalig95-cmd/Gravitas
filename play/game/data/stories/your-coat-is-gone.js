@@ -12,8 +12,8 @@ module.exports = {
   measure: { form: 'store', name: 'Words you still know', unit: 'word', from: 8, most: 9, zero: 'wolf' },
   facts: ['You know [{measure}] words. As long as you know any, you can hide under a hood and speak.', 'If you know [4] words or more when you find your clothes, they still fit you.'],
   rules: [
-    { on: 'win', fx: [['measure', -1, 'you won a fight with your teeth']], say: 'After each fight you win, you forget [1] word.' },
-    { on: 'town', fx: [['measure', 1, 'people talked near you']], say: 'Each time you come to a town, you remember [1] word.' },
+    { on: 'win', fx: [['measure', -1, 'you won a fight with your teeth']], say: 'After each fight you win, you forget [1] word.', g: { on: 'slain', fx: [['measure', -1, 'you killed somebody with your teeth']], say: 'For each enemy you kill, you forget [1] word. For one you let go, you do not.' } },
+    { on: 'town', fx: [['measure', 1, 'people talked near you']], say: 'Each time you come to a town, you remember [1] word.', g: { say: 'At each market, keeper, and job you remember [1] word.' } },
     { terms: { edge: 2 }, say: 'You fight with your teeth. Your attacks deal [2] more damage, except in the last fight.' },
     { say: 'If you learn who took your clothes before you reach {court}, you draw [2] more cards at the start of the last fight.' },
   ],
@@ -95,6 +95,6 @@ module.exports = {
     wolf: { when: 'named', title: 'You stayed a wolf', name: 'Ran Wild in the Wood', rule: 'You heal [3] more Health each night in camp. Every price at a service is [15]% higher.', life: 'Went into the wood, and is still seen there.',
       passage: { text: 'Your kin and your friends came together to ask for news of you, when it was known that you were gone. Many people searched the wood on many a day, but nobody could find you, nor learn where you had gone.',
         original: 'His kinsfolk and acquaintance came together to ask of his tidings, when this absence was noised abroad. Many a man, on many a day, searched the woodland, but none might find him, nor learn where Bisclavaret was gone.', source: LAY },
-      changes: ['You gain the trait **Ran Wild in the Wood**: each night in camp heals [3] more Health', 'You pay no toll at a crossing, because nobody stops you', 'Every price at a service is [15]% higher, because of your teeth'], fx: [['trait', 'ran-wild']] },
+      changes: ['You gain the trait **Ran Wild in the Wood**: each night in camp heals [3] more Health', 'You pay no toll at a crossing, because nobody stops you', 'Every price at a service is [15]% higher, because of your teeth'], fx: [['trait', 'ran-wild']], g: { changes: ['You gain the trait **Ran Wild in the Wood**: each night in camp heals [3] more Health', 'Every price at a service is [15]% higher, because of your teeth'] } },
   },
 };

@@ -256,6 +256,8 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .bar s { background: #d9cdb4; transition: width .5s .28s ease-out; }
 .bar i { background: #93322a; box-shadow: inset -1px 0 0 var(--edge); transition: width .28s ease-out; } .bar.me i { background: #3d7046; }
 .bar u { background: #4a1815; box-shadow: inset 2px 0 0 #efe2c6, inset -1px 0 0 var(--edge); transition: left .28s ease-out, width .28s ease-out; text-decoration: none; }
+.bar u.hx { background: #7d4cb8; box-shadow: inset 2px 0 0 #e3cfff, inset -1px 0 0 var(--edge); }
+.bar u.hl { background: #7cc486; box-shadow: inset 2px 0 0 #e2f6e0, inset -1px 0 0 var(--edge); }
 .bar em { position: absolute; top: -4px; bottom: -8px; width: 4px; margin-left: -2px; background: var(--acc2); box-shadow: 0 0 0 1px var(--edge), 0 0 0 2px #07080a; transition: left .28s ease-out; }
 .bar em .lab .bat, .bar em .lab .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .03em; }
 .bar em .lab { position: absolute; top: calc(100% + 1px); left: 0; padding: 3px 0 0 8px; border-left: 0; font: 600 10px/1.2 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--acc2); white-space: nowrap; }

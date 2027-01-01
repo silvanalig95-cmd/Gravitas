@@ -13,8 +13,8 @@ module.exports = {
   measure: { form: 'store', name: 'Sheep', unit: 'sheep', units: 'sheep', from: 3, most: 8 },
   facts: [{ if: 'measure>0', say: 'You drive [{measure}] sheep. The dragon eats sheep first, and people after them.' }, { if: 'measure=0', say: 'You have no sheep left. The dragon eats people when there are no sheep.' }],
   rules: [
-    { on: ['road', 'town'], if: 'flag:led,measure=0', fx: [['body', -5]], say: 'The dragon is hungry and you have no sheep. At each place you come to, it takes [5] of your Health.' },
-    { on: ['road', 'town'], if: 'flag:led,measure>0', fx: [['measure', -1, 'eaten near {here}']], say: 'The dragon walks behind you on the girdle. At each place you come to, it eats [1] sheep.' },
+    { on: ['road', 'town'], if: 'flag:led,measure=0', fx: [['body', -5]], say: 'The dragon is hungry and you have no sheep. At each place you come to, it takes [5] of your Health.', g: { say: 'The dragon is hungry and you have no sheep. At each step that is no fight and no camp, it takes [5] of your Health.' } },
+    { on: ['road', 'town'], if: 'flag:led,measure>0', fx: [['measure', -1, 'eaten near {here}']], say: 'The dragon walks behind you on the girdle. At each place you come to, it eats [1] sheep.', g: { say: 'The dragon walks behind you on the girdle. At each step that is no fight and no camp, it eats [1] sheep.' } },
     { if: 'flag:led', terms: { fear: 6 }, say: 'Your enemies see what walks behind you. In each fight before the last one, the enemy starts with [6] Fear.' },
     { if: '!flag:led', say: 'If you learn why the lot fell on you before you reach {lake}, you draw [2] more cards at the start of the last fight.' },
   ],
