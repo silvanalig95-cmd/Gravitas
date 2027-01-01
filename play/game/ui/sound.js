@@ -13,7 +13,7 @@
 // - Playing a card makes no sound. What the card does is heard: the blow, the Guard, the hex. The harder a blow, the louder and the deeper.
 // - A sound means one thing. The same thing never sounds twice at once (GAP), and nothing waits for a sound.
 // - Every file is made as loud as its kind should be (LEVEL), and the silence before it is cut off, so a take needs no work by hand.
-// - Ambience is always there and quiet. It changes to another take of its own when one has ended, if there is one.
+// - Ambience is always there and quiet: noticed a little, never in front. A single sound that stands out of it (a bell, a dog, the crack of a log) is held down (HOLD). It changes to another take of its own when one has ended, if there is one.
 // - The music is a thing of its own (ui/music.js): it is told where the player is (look) and how loud it may be (level), and changes seldom.
 // - What the designer has switched off in the Art Studio is not in the list; a sound that is meant to be silent stands there without a take, and has no kin.
 // - Several effects at once are never a blast (the designer's rule, 31 December): the desk below lets at most three sound together, lets the later ones of
@@ -47,7 +47,7 @@
   const INSIDE = { city: 'amb-town', town: 'amb-town', village: 'amb-village', rest: 'amb-tavern', shrine: 'amb-shrine', ferry: 'amb-marsh', pass: 'amb-mountain' };
 
   // ---- loudness, in decibels below the loudest a computer can play: the loudest moment of an effect, the mean of ambience
-  const LEVEL = { sfx: -15, amb: -33 }, GAP = 90, SOFT = new Set(['card-draw', 'button', 'guard-up', 'weaken', 'stronger', 'hex', 'bleed', 'rally', 'coin-in', 'coin-out', 'heal', 'dread', 'sheet']);
+  const LEVEL = { sfx: -15, amb: -39 }, HOLD = 5 /* a single moment of ambience is at most so many times as loud as its mean: 14 decibels */, GAP = 90, SOFT = new Set(['card-draw', 'button', 'guard-up', 'weaken', 'stronger', 'hex', 'bleed', 'rally', 'coin-in', 'coin-out', 'heal', 'dread', 'sheet']);
   const PLAIN = { button: .35, 'card-draw': .4, sheet: .5, steps: .6, shuffle: .55, 'coin-out': .7, door: .7, gear: .7, quill: .7, campfire: .6, 'guard-up': .7, bell: .75, horn: .75, ferry: .6, raven: .75 }, STEADY = new Set(['bell', 'heal', 'horn', 'you-die', 'foe-dies', 'won', 'fight-begins', 'upgrade', 'low-health']);
   const kindOf = id => id.startsWith('amb-') ? 'amb' : 'sfx', db = v => Math.pow(10, v / 20);
 
@@ -63,9 +63,8 @@
       const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .18; lim.connect(ctx.destination);
       master = ctx.createGain(); master.connect(lim); for (const n of ['sfx', 'amb']) { bus[n] = ctx.createGain(); bus[n].connect(master); } level(0); }
     if (ctx.state === 'suspended' && !doc.hidden) ctx.resume().then(() => stage()).catch(() => {}); else stage(); }
-  // While a line is spoken (ui/voices.js, which calls this when a voice begins and ends) ambience and music step back; effects stay as they are.
-  const BEHIND = .4;
-  function level(t) { const low = root.GameVoice && root.GameVoice.now ? BEHIND : 1; if (tune()) tune().level(set.off ? 0 : set.all * set.all * set.mus * set.mus * low); if (!ctx) return; const go = (g, v) => g.gain.setTargetAtTime(v, ctx.currentTime, t == null ? .05 : t || .001); go(master, set.off ? 0 : set.all * set.all); for (const n of ['sfx', 'amb']) go(bus[n], set[n] * set[n] * (n === 'sfx' ? 1 : low)); }
+  // Nothing steps back while a line is spoken: music and ambience keep their level (the user, 1 January).
+  function level(t) { if (tune()) tune().level(set.off ? 0 : set.all * set.all * set.mus * set.mus); if (!ctx) return; const go = (g, v) => g.gain.setTargetAtTime(v, ctx.currentTime, t == null ? .05 : t || .001); go(master, set.off ? 0 : set.all * set.all); for (const n of ['sfx', 'amb']) go(bus[n], set[n] * set[n]); }
 
   // A file is read once: where its sound begins and ends, and how loud it is. Of the long ones only the last few are kept.
   const LONG = 5;
@@ -76,13 +75,15 @@
   function heard(c, rate) { const f = (x, b0, b1, b2, a1, a2) => { const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = x[i], o = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = o; y[i] = o; } return y; };
     let K = Math.tan(Math.PI * 1681.97 / rate), Q = .7072, V = 1.5849, B = 1.2587, a = 1 + K / Q + K * K; const y = f(c, (V + B * K / Q + K * K) / a, 2 * (K * K - V) / a, (V - B * K / Q + K * K) / a, 2 * (K * K - 1) / a, (1 - K / Q + K * K) / a);
     K = Math.tan(Math.PI * 38.1355 / rate); Q = .5003; a = 1 + K / Q + K * K; return f(y, 1, -2, 1, 2 * (K * K - 1) / a, (1 - K / Q + K * K) / a); }
-  function measure(buf, kind) { const raw = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), ch = kind === 'sfx' ? raw.map(c => heard(c, buf.sampleRate)) : raw, n = buf.length, rate = buf.sampleRate, win = Math.max(1, Math.round(rate * .02)), hop = kind === 'sfx' ? 1 : 7, W = Math.ceil(n / win), rms = new Float32Array(W); let peak = 0, sum = 0, most = 0;
-    for (let w = 0; w < W; w++) { let s = 0, m = 0; const end = Math.min(n, (w + 1) * win); for (const c of ch) for (let i = w * win; i < end; i += hop) { const v = c[i]; s += v * v; m++; const r = raw[ch.indexOf(c)][i], a = r < 0 ? -r : r; if (a > peak) peak = a; } const q = m ? s / m : 0; sum += q; rms[w] = Math.sqrt(q); if (rms[w] > most) most = rms[w]; }
+  function measure(buf, kind) { const raw = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), ch = kind === 'sfx' ? raw.map(c => heard(c, buf.sampleRate)) : raw, n = buf.length, rate = buf.sampleRate, win = Math.max(1, Math.round(rate * .02)), hop = kind === 'sfx' ? 1 : 3, W = Math.ceil(n / win), rms = new Float32Array(W), tops = new Float32Array(W); let peak = 0, sum = 0, most = 0;
+    for (let w = 0; w < W; w++) { let s = 0, m = 0; const end = Math.min(n, (w + 1) * win); for (const c of ch) for (let i = w * win; i < end; i += hop) { const v = c[i]; s += v * v; m++; const r = raw[ch.indexOf(c)][i], a = r < 0 ? -r : r; if (a > peak) peak = a; if (a > tops[w]) tops[w] = a; } const q = m ? s / m : 0; sum += q; rms[w] = Math.sqrt(q); if (rms[w] > most) most = rms[w]; }
     if (peak < 1e-4) return null;   // an empty take
     let a = 0, z = W - 1; while (a < z && rms[a] < most * .03) a++; while (z > a && rms[z] < most * .006) z--;
     if (most < 1e-5) return null;
-    const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), loud = kind === 'sfx' ? most : Math.sqrt(sum / W);
-    return { buf, from, len: Math.max(.03, to - from), gain: Math.min(db(LEVEL[kind]) / loud, .95 / peak * (kind === 'sfx' ? 1.3 : 1)) }; }
+    const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), mean = Math.sqrt(sum / W); let loud = most, hold = null;
+    // ambience: where a single sound stands out, how far it is turned down, 20 milliseconds at a time; it is down a little before, and comes up again slowly
+    if (kind !== 'sfx') { const g = tops.map(x => x > HOLD * mean ? HOLD * mean / x : 1); hold = g.map((x, w) => Math.min(x, w ? g[w - 1] : 1, w + 1 < W ? g[w + 1] : 1, w + 2 < W ? g[w + 2] : 1)); for (let w = 1; w < W; w++) hold[w] = Math.min(hold[w], hold[w - 1] * 1.04); let q = 0; for (let w = 0; w < W; w++) q += (rms[w] * hold[w]) ** 2; loud = Math.sqrt(q / W); peak = Math.min(peak, HOLD * mean); hold = hold.every(x => x === 1) ? null : hold.slice(a, z + 1); }
+    return { hold, buf, from, len: Math.max(.03, to - from), gain: Math.min(db(LEVEL[kind]) / loud, .95 / peak * (kind === 'sfx' ? 1.3 : 1)) }; }
 
   // ---- the desk: what is heard when several things happen at once ----------------------------------------------------------------------------
   // How much a sound matters: an end 3, a blow or a spell 2, what comes of it 1, the table 0. Of what is due together the one that matters more is heard.
@@ -115,7 +116,7 @@
   function hush(secs) { const v = line.voice; line.voice = null; line.id = null; clearTimeout(line.next); if (!v || !ctx) return; v.dead = true; const t = ctx.currentTime; for (const p of v.parts) { p.g.gain.cancelScheduledValues(t); p.g.gain.setTargetAtTime(0, t, secs / 3); try { p.s.stop(t + secs * 1.6); } catch (e) { /* it has ended */ } } }
   function run(id, anew) { if (line.id === id && !anew) return; hush(anew ? 1.2 : FADE); if (!id) return; line.id = id; const v = line.voice = { parts: [], dead: false }; let n = 0;
     // The end of one round lies over the beginning of the next, so a take need not be made to go round. The next round is the next take.
-    const round = (f, at) => { if (v.dead) return; const over = Math.min(4, f.len / 4), s = ctx.createBufferSource(), g = ctx.createGain(), end = at + f.len, next = turn(id); s.buffer = f.buf; s.connect(g); g.connect(bus.amb); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(f.gain, at + (n ? over : Math.min(FADE, f.len / 3))); g.gain.setValueAtTime(f.gain, Math.max(at + over, end - over)); g.gain.linearRampToValueAtTime(0, end); s.start(at, f.from, f.len);
+    const round = (f, at) => { if (v.dead) return; const over = Math.min(4, f.len / 4), s = ctx.createBufferSource(), g = ctx.createGain(), end = at + f.len, next = turn(id); s.buffer = f.buf; let to = s; if (f.hold && f.hold.length > 1) { const h = ctx.createGain(); try { h.gain.setValueCurveAtTime(f.hold, at, f.len); s.connect(h); to = h; } catch (e) { to = s; } } to.connect(g); g.connect(bus.amb); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(f.gain, at + (n ? over : Math.min(FADE, f.len / 3))); g.gain.setValueAtTime(f.gain, Math.max(at + over, end - over)); g.gain.linearRampToValueAtTime(0, end); s.start(at, f.from, f.len);
       n++; const part = { s, g }; v.parts.push(part); v.file = f.file; s.onended = () => { v.parts = v.parts.filter(p => p !== part); };
       // timers stand still with the page out of sight: the time of the sound itself says when the next round is due. The next take is read some seconds before.
       const again = () => { if (v.dead) return; const left = end - over - ctx.currentTime; if (left > 13) { line.next = setTimeout(again, (left - 12) * 1000); return; }

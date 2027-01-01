@@ -274,7 +274,7 @@ mark for review, flag for removal. What is flagged is not heard again in this si
 without it the two buttons are grey and say why.
 
 **Sound levels** (`sound.js`, `panel`): All, Effects, Ambience, Music, Voices, always in this order; a kind without a recording is greyed and says "none yet". The panel opens with S, with
-the button in the corner, and from the menu, also in a fight, where the fight hears no keys meanwhile. While a voice is heard, ambience and music go down to 40 percent.
+the button in the corner, and from the menu, also in a fight, where the fight hears no keys meanwhile. While a voice is heard, ambience and music keep their level.
 
 **A line outside of a fight** (run-view.js, the block EXPANSION 3V; `voice-road.css`; chosen by `../voice-road.js`). One line in one fixed place, without a box: in the panel at the
 right, beside your character's picture, where the word "Schools" stands otherwise, and on the map under the strip with your name. It lies over no picture and no number, takes no clicks,

@@ -21,14 +21,14 @@
   try { const k = JSON.parse(root.localStorage.getItem(KEY) || 'null'); if (k) { if (typeof k.vol === 'number' && k.vol >= 0 && k.vol <= 1) set.vol = k.vol; set.off = !!k.off; } } catch (e) { /* no store here */ }
   const keep = () => { try { root.localStorage.setItem(KEY, JSON.stringify(set)); } catch (e) { /* it lasts as long as the page */ } };
   const markOf = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) >>> 0; return h.toString(36); };   // Fight.voiceKey
-  // the level for all sound and the switch for all sound are kept by ui/sound.js, which also lets ambience and music step back while a voice is heard (level)
-  const main = () => (root.GameSound && root.GameSound.set) || {}, all = () => main().all == null ? 1 : main().all, loud = () => (set.vol * all()) ** 2, silent = () => set.off || !loud() || !!main().off, behind = () => { if (root.GameSound && root.GameSound.level) root.GameSound.level(.12); };
+  // the level for all sound and the switch for all sound are kept by ui/sound.js. Music and ambience keep their level while a voice is heard
+  const main = () => (root.GameSound && root.GameSound.set) || {}, all = () => main().all == null ? 1 : main().all, loud = () => (set.vol * all()) ** 2, silent = () => set.off || !loud() || !!main().off;
 
   let now = null, next = null, last = '';   // { who, text, file, seconds, player, from, end }: the line that is spoken, and the one that waits
   const left = () => !now ? 0 : now.player && now.from ? Math.max(0, now.seconds - now.player.currentTime) * 1000 : now.seconds * 1000;
   function hush(p) { try { p.pause(); p.removeAttribute('src'); p.load(); } catch (e) { /* it was silent */ } }
-  function ended(l) { if (now !== l) return; clearTimeout(l.end); clearInterval(l.fade); now = null; hush(l.player); const n = next; next = null; if (n) start(n); behind(); }
-  function start(l) { if (silent()) return; now = l; const p = l.player = new root.Audio(); behind(); p.preload = 'auto'; p.volume = loud();
+  function ended(l) { if (now !== l) return; clearTimeout(l.end); clearInterval(l.fade); now = null; hush(l.player); const n = next; next = null; if (n) start(n); }
+  function start(l) { if (silent()) return; now = l; const p = l.player = new root.Audio(); p.preload = 'auto'; p.volume = loud();
     p.addEventListener('playing', () => { l.from = true; }); p.addEventListener('ended', () => ended(l)); p.addEventListener('error', () => ended(l));
     l.end = setTimeout(() => ended(l), l.seconds * 1000 + 3000);   // a player that hangs holds nobody up
     p.src = l.file; const q = p.play(); if (q && q.catch) q.catch(() => ended(l)); }   // before the first click or key a page may not be heard
