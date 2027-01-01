@@ -2,8 +2,8 @@
 //   EditionLook.paint(ed, g, w, h, id) works on the painting of a card once it is drawn, with blend modes alone (a page opened from the disk may not read a picture's points, and filters are slow)
 //   EditionLook.layers(ed, K)        the moving light over the painting, and what lies on the border
 //   EditionLook.words(ed)            its name and what it means, for the explanation beside the card
-// Every edition moves in a way of its own (MOVES below): light runs round the gold, the moon passes through mist, a heart beats, a candle flickers, colours flow on oil, motes hang before a full painting, water plays, a slit
-// of the true painting crosses the negative, gold leaf falls, and the shards of the broken one flash in turn. And on each the light follows the pointer. Only transform and opacity move. It can be turned off in the menu (Animations in a fight: "Special cards shimmer"),
+// Every edition moves in a way of its own (MOVES below): a bar of light crosses the gold, the moon passes through mist, a heart beats, a candle flickers, colours flow on oil, motes hang before a full painting, water plays, a slit
+// of the true painting crosses the negative, gold leaf falls, and the shards of the broken one flash in turn. Nothing changes on a card when the pointer is on it. Only transform and opacity move. It can be turned off in the menu (Animations in a fight: "Special cards shimmer"),
 // and it stands still where the system asks for little movement. Colours of border and words: ui/editions.css.
 (function (root) {
   'use strict';
@@ -101,7 +101,7 @@
   const bits = (n, id, f) => Array.from({ length: n }, (_, i) => { const d = k => num(id + '/' + k + i); return `<i style="${f(d, i)}"></i>`; }).join(''), box = (cls, h) => `<b class="ed-m ${cls}">${h}</b>`;
   const star = (n, id, x0, x1, y0, y1) => bits(n, id, (d, i) => `left:${n2(x0 + d('x') * (x1 - x0))}%;top:${n2(y0 + (i + d('y')) / n * (y1 - y0))}%;--ei:${n2(d('t'))};--ek:${n2(.6 + d('k') * .8)}`);
   // light goes round the stone: the facets of one side and one step light up together, the inner steps after the outer ones and the other way round
-  const facets = (() => { let h = null; return () => { if (h) return h; const by = {}; for (const f of CUT.facets) if (f.tri !== 2) (by[f.k + '/' + f.way] = by[f.k + '/' + f.way] || []).push(f); h = Object.values(by).flatMap(l => l.map((f, i) => `<i style="clip-path:polygon(${f.p.map(([x, y]) => n2(x * 100) + '% ' + n2(y * 100) + '%').join(',')});--ei:${n2(((f.k === 1 ? 8 - f.way : f.way) / 8 + f.k * .21 + i * .05) % 1)}"></i>`)).join(''); return h; }; })();
+  const facets = (() => { let h = null; return () => { if (h) return h; const by = {}; for (const f of CUT.facets) if (f.tri !== 2) (by[f.k + '/' + f.way] = by[f.k + '/' + f.way] || []).push(f); h = Object.values(by).flatMap(l => l.map((f, i) => `<i style="clip-path:polygon(${f.p.map(([x, y]) => n2(x * 100) + '% ' + n2(y * 100) + '%').join(',')});--ei:${n2((((f.way * 3) % 8) / 8 + f.k * .37 + i * .19) % 1)}"></i>`)).join(''); return h; }; })();
   const MOVES = {
     gilded: id => box('ed-stars', star(6, id, 8, 92, 4, 62)),
     moonlit: id => box('ed-mist', '<i></i><i></i>') + box('ed-stars', star(7, id, 6, 94, 3, 40)),
@@ -113,12 +113,10 @@
     negative: () => box('ed-slit', '<i><b>%P</b></i>'),   // %P: the painting once more, as it was painted (kit.js puts it there)
     dust: id => box('ed-leaf', bits(14, id, (d, i) => `left:${n2(d('x') * 96)}%;--ei:${n2((i + d('t')) / 14)};--ek:${n2(.55 + d('k') * .75)};--ew:${n2(d('w') * 44 - 22)}px`)),
     shattered: () => box('ed-flash', '<canvas></canvas><canvas></canvas><canvas></canvas>') };
-  const TWINKLE = [[14, 38], [88, 9], [205, 96], [9, 186], [203, 236], [64, 296], [150, 10], [206, 30], [10, 262]], RING = { gilded: 1, moonlit: 1, oil: 1, shattered: 1 };
+  const TWINKLE = [[14, 38], [88, 9], [205, 96], [9, 186], [203, 236], [64, 296], [150, 10], [206, 30], [10, 262]];
   function layers(ed, K) { const id = String(K && K.id), n = Math.floor(num(id + '/fleck') * KINDS), moves = doc && MOVES[ed] ? MOVES[ed](id) : '';
-    return { frame: ed === 'full' ? () => '<i class="ed-cast"></i>' : frame, stones: ed === 'full' ? () => '' : stones, over: `${ed === 'full' ? '' : '<i class="ed-l ed-a"></i>'}${moves}<i class="ed-l ed-b"></i>`,
-      rim: (RING[ed] ? '<b class="ed-ring"><i></i></b>' : '') + ((ed === 'dust' || ed === 'full') && doc ? `<i class="ed-dust${ed === 'full' ? ' bare' : ''}"${ed === 'full' ? '' : ` style="background-image:${flecks(n)}"`}>${TWINKLE.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;--ei:${i}"></i>`).join('')}</i>` : '') }; }
-  // the light under the pointer: where it stands on the card, from 0 to 1 (one listener for the whole page, once a frame)
-  if (doc) { let on = null, at = null; doc.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.cw'), f = c && c.querySelector('.fF .ed-b') ? c : null; if (on && on !== f) on.style.removeProperty('--px'); on = f; if (!f) return; const first = !at; at = e; if (first) root.requestAnimationFrame(() => { const e = at; at = null; if (!on || !on.isConnected) return; const r = on.getBoundingClientRect(); on.style.setProperty('--px', Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)).toFixed(3)); on.style.setProperty('--py', Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)).toFixed(3)); }); }, { passive: true }); }
+    return { frame: ed === 'full' ? () => '<i class="ed-cast"></i>' : frame, stones: ed === 'full' ? () => '' : stones, over: `${ed === 'full' ? '' : '<i class="ed-l ed-a"></i>'}${moves}`,
+      rim: ((ed === 'dust' || ed === 'full') && doc ? `<i class="ed-dust${ed === 'full' ? ' bare' : ''}"${ed === 'full' ? '' : ` style="background-image:${flecks(n)}"`}>${TWINKLE.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;--ei:${i}"></i>`).join('')}</i>` : '') }; }
   const words = ed => LIST()[ed] ? { name: LIST()[ed].name, text: 'A special edition of this card. It looks different and plays the same.' } : null;
   root.EditionLook = { paint, layers, style, words, flecks };
 })(window);

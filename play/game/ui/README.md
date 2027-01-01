@@ -197,7 +197,14 @@ no room kept.
 
 `Kit.fit(box, { w, h, minW, minH })` returns `{ w, h, z }`: the size to lay out in and the scale to draw at. A box larger than the design
 gives the screen the room; from one and a half times the design it is drawn larger in half steps; a smaller box shrinks the whole screen.
-Style the screen's root with the width, the height and `transform: scale(z)`. `Kit.zoom` is the last scale.
+Give the result to `Kit.scaled(root, fit)`, which sets the width, the height, and the scale of the screen's root (below). `Kit.zoom` is the last scale.
+
+### Drawing the screen at another size (`K.fit`, `K.scaled`)
+
+A screen is laid out at its design size and drawn larger or smaller to fill the window. `K.fit` says the size and the factor, and **`K.scaled(element, fit)` applies them: use it for every root, never
+`transform: scale()` by hand.** It sets the CSS property `zoom`, where the browser has it. With `transform`, Firefox first rounds a thin line to whole pixels of the screen and then shrinks the finished picture: at a
+Windows scaling of 125% a golden border lost a side here and there, mostly the right one. With `zoom` every line is rounded at the size it is really drawn. `zoom` does not change what
+`getBoundingClientRect` says in pixels of the window, so what is measured is still divided by the factor.
 
 ## FightView
 
@@ -415,6 +422,11 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   Two strangers on one sheet stand side by side, each over their own offer (`.gpair.g6two`). A market says its day in one line under its name (`today`); a day with an offer, or a stranger, is a band above the stands (`band`), with the offer as a button. The ways around a pursuer are buttons on the sheet of the fight (`ways`).
   In a run of the Gauntlet the words of gear, followers, and traits are read through `KIT` (`lay` puts a getter on them), so every place that shows them says what they do here.
 
+- **The market and everybody who sells** (`marketSheet`, `marketFit`, `brief` in `gauntlet-view.js`; `.gmk` in `gauntlet-view.css`): a sheet has up to five stands with cards, gear, followers, and deeds, and
+  nothing may be left out to make room. So there is a list of layouts from roomy to tight (`M4`: one stand with cards, several, or none), and `marketFit` takes the first in which the sheet does not
+  have to scroll, or the one that scrolls least. An offer is one row: sign, name, what it does, price, button. The buttons of neighbours stand on one line, because the text above them takes the room that is left over.
+- **The strip at the top gives way**: its signs shrink from 36 to 21 pixels, and the name of the stretch goes on two lines, before anything lies over anything else.
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies
@@ -587,7 +599,7 @@ Now and then a card has a rare look, as other card games print golden and shiny 
 The designer's rules (30 December): they come every now and then, never so often that a hand looks like a rainbow; most are earned in special moments and not found by luck; and every chance stays the same for the whole run, whatever you own already.
 
 - Which card has one is a rule (`editions.js`, no page; the numbers stand in `RULES`):
-  - **By luck**: one in 60 cards offered (rewards, shops, spoils). One in 25 enemies and one in 6 lords carry one on their Signature card, and the trophy keeps it.
+  - **By luck**: one in 55 cards offered (rewards, shops, spoils). One in 16 enemies and one in 5 lords carry one on their Signature card, and the trophy keeps it. So about one fight in eight shows one, with the enemy or among the cards offered after it.
   - **By the last blow**: your card that kills the enemy in the last fight of an Ordeal always becomes one, and a card that kills a lord does in 1 of 3 cases (`F.blow` in `fight.js`, `Editions.blow`). An enemy that dies of Bleed at the end of a round, or by a companion's card, leaves none.
   - **By events**: an upgrade may carry a look (`['upgrade', { n: 1, ed: 'blood' }]`), and so may a card that is given (`['card', id, { ed: 'gilded' }]`). The option names the look. Today: the Quenching Trough, the Bone-Fire, the Vigil of Arms, the Sleeper in the Chalk, the Ice Standard, and the Thief-Taker's Rope.
   - **By a stranger**: the Limner in a town paints over a card of your choice (`['edition', { n: 1 }]`; each card is shown in the look it would get).
@@ -598,7 +610,7 @@ The designer's rules (30 December): they come every now and then, never so often
   the border and the words get their colours from `.fF.ed-<id>`; the moving light lies in two layers over the painting (`.ed-a` goes by itself, `.ed-b` crosses once when the pointer comes).
 - In the other nine editions the stones of the rarity do not hang under the line as on a plain card, they are inlaid in the border: its two lines part before each stone, run round it at an even distance, and close again (`EditionLook.layers(ed, K).frame(tier)` draws the outer line, `.stones(tier)` the inner one and the stones; where each stone lies stands in `SET`). A stone lies exactly in the middle between the two lines, or its setting looks tilted. The edition tints the stones a little (`--tint`, `--tn` in `ui/editions.css`); in Shattered the great stone is cracked.
 - Full painting is the one edition with a frame of its own (`EditionLook.layers(ed, K).frame`): a briar cast in old gold on black iron, whose thorns reach a little over the painting (`ui/frame-full-0.png` to `-4.png`, one for each rarity, with its stones, round which the inner edge of the metal runs; computed as a relief by `design/cards/make-frame.py`), and the painting ends at its inner edge. Behind the words one layer takes only what is brighter than itself down to its own tone (`mix-blend-mode: darken`), and a plain shade lies over it. So a white painting is darkened much, a dark one hardly, and no list of how bright each painting is has to be kept.
-- **Each edition has a movement of its own** (`MOVES` in `ui/editions.js`, `.ed-m` and `.ed-ring` in `ui/editions.css`), which is always there and calm: Gilded has a band of warm light and glints of gold; Moonlit has mist and stars; Blood has a heartbeat and drops that run; Woodcut has the flicker of a candle; Oil Slick has colours that flow; Full Painting has motes and light on its thorns; Beryl is a cut stone of green and blue, whose facets show the painting a little moved, and light goes round them; Negative has a slit through which the painting is seen as it was painted; Gold Dust has leaves of gold that fall; Shattered has shards that catch the light one after another. A light follows the pointer over every edition (`--px`, `--py`).
+- **Each edition has a movement of its own** (`MOVES` in `ui/editions.js`, `.ed-m` in `ui/editions.css`), which is always there and calm. It stays within the painting or glints in one place: nothing travels round the border of a card, because the eye would follow it. Gilded has a band of warm light and glints of gold; Moonlit has mist and stars; Blood has a heartbeat and drops that run; Woodcut has the flicker of a candle; Oil Slick has colours that flow; Full Painting has motes and light on its thorns; Beryl is a cut stone of green and blue, whose facets show the painting a little moved, and which glint here and there; Negative has a slit through which the painting is seen as it was painted; Gold Dust has leaves of gold that fall; Shattered has shards that catch the light one after another. **Nothing on a card answers the pointer**: a light that followed it was taken out again, because it lay over the painting (the designer, 1 January).
 - Only `transform` and `opacity` move. A card drawn anew goes on where it was (`--et`). The menu can turn it off ("Special cards shimmer"), and it stands still where the system asks for little movement (on Windows: animation effects turned off).
 - A new edition: a line in `LIST` (`editions.js`), a painting in `P` (`ui/editions.js`), its colours in `ui/editions.css`. `node editions.test.js <game folder>` checks how often they come, that the words stand where they stand on a plain card, and that all of them stop when turned off.
 

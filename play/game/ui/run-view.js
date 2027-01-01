@@ -577,11 +577,11 @@ function start(el, opts) {
   // where your favour changes the price, the usual price stands struck through beside it
   const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
   let keeperLine = () => '';   // what a keeper is like and what they take: the block KEEPERS below
-  function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div>`;
+  function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em${o.price && /^Costs \d+ coin\.?$/.test(o.off) ? ' class="dear"' : ''}>${esc(o.off)}</em>` : ''}</div>`;
     if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up, ed: o.ed }, S)}${buy('Buy')}</div>`;
     if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}${buy('Buy')}</div>`;
     const G = givesOf(o);
-    const once = o.perVisit && !o.taken ? `<span class="once"${K.tip({ h: 'Once per visit', t: 'You can take this offer once on each visit.' })}>Once per visit</span>` : '';
+    const once = o.perVisit && !o.taken ? `<span class="once"${K.tip({ h: 'Once per visit', t: 'You can take this offer once on each visit.' })}>Once<i> per visit</i></span>` : '';
     return `<div class="offer${o.off ? ' off' : ''}${o.taken ? ' taken' : ''}"><div class="svc"><h4>${esc(o.label || 'An offer')}</h4>${told(o.text)}${G.asks}${once}</div>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}${buy('Take it')}</div>`; }
 
   // ------------------------------------------------------------------------------------------------ the end of a run
@@ -685,7 +685,7 @@ function start(el, opts) {
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   const workSheets = {};   // THE WORK (added line): the sheets the player opens for a follower: 'send' and 'held' (work-view.js)
-  function render() { if (K.lookAt) K.lookAt(S); if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
+  function render() { if (K.lookAt) K.lookAt(S); if (fight) return; const f = K.scaled(rv, K.fit(el, DESIGN));
     // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
     const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : workSheets[ui.sheet] && onMap() ? workSheets[ui.sheet]() : ui.sheet === 'menu' ? menuSheet() : ui.sheet === 'works' ? worksSheet() : ui.sheet === 'sounds' ? soundsSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
@@ -702,7 +702,7 @@ function start(el, opts) {
   // the character as a sheet. Over a fight it lies in a layer of its own, because these screens are put away while a fight is on;
   // the fight is told that something lies over it (pause), and takes no keys and no clicks until the sheet is gone.
   let over0 = null; const pauseFight = b => { if (fight && fight.pause) fight.pause(b); };
-  const fitTo = box => { const f = K.fit(el, DESIGN); box.style.width = f.w + 'px'; box.style.height = f.h + 'px'; box.style.transform = `scale(${f.z})`; };
+  const fitTo = box => K.scaled(box, K.fit(el, DESIGN));
   function character(on) { if (!S || S.over) return false; const now = fight ? !!over0 : ui.sheet === 'character'; if (on == null) on = !now; if (on === now) return now; K.tip.hide();
     if (fight) { if (on) { over0 = doc.createElement('div'); over0.className = 'rv rv-float'; fitTo(over0); over0.innerHTML = characterSheet(true); el.appendChild(over0); K.paint(over0);
         over0.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c && (c.dataset.close !== 'veil' || e.target === c)) character(false); }); pauseFight(true); } else { over0.remove(); over0 = null; pauseFight(false); } }
@@ -1043,7 +1043,7 @@ function start(el, opts) {
         while (lv < Z.length - 1 && ((x1 - x0) * Z[lv] > m.clientWidth - 190 * f.z || (y1 - y0) * Z[lv] > m.clientHeight - 170 * f.z)) lv++; mapView.look((x0 + x1) / 2, (y0 + y1) / 2, lv); }; }
     { const named = h => h.replace(/(data-do="journal"[^>]*>)Journal/, '$1Ledger'), strip0 = strip, side0 = side, over0 = over; strip = () => named(strip0()); side = () => named(side0()); over = () => here() ? LG.over(over0()) : over0(); }
     { const plain = render; render = () => { if (fight) return plain(); const leaf = here() && ui.sheet === 'ledger' && !ui.fault, first = here() && planMode() === 'journal', was = rv.dataset.leaf || '', now = leaf ? LG.leafNow() : first ? 'tidings' : ''; if (leaf || first) LG.keep(); rv.dataset.leaf = now; rv.classList.toggle('ledgered', !!now);
-        if (leaf) { const f = fitted(); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`; if (S.over) plain(); else rv.className = 'rv onmap ledgered'; const h = LG.html(); if (S.over) { rv.insertAdjacentHTML('beforeend', h); rv.classList.add('ledgered'); } else rv.innerHTML = h; K.paint(rv); LG.after(was !== now); return; }
+        if (leaf) { K.scaled(rv, fitted()); if (S.over) plain(); else rv.className = 'rv onmap ledgered'; const h = LG.html(); if (S.over) { rv.insertAdjacentHTML('beforeend', h); rv.classList.add('ledgered'); } else rv.innerHTML = h; K.paint(rv); LG.after(was !== now); return; }
         plain(); if (first) { const l = rv.querySelector('.rv-plan.list'), i = rv.querySelector('.rv-plan.item'); if (l) { const P = planRows('journal'), a = l.outerHTML, b = i ? i.outerHTML : ''; l.remove(); if (i) i.remove(); rv.insertAdjacentHTML('afterbegin', LG.tidings(P, a, b)); rv.classList.add('ledgered'); K.paint(rv); LG.after(was !== now); } } }; }
     { const act0 = act; act = d => { if (!here() || fight || ui.moving || ui.fault) return act0(d); const r = LG.act(d === 'journal' && S.over ? 'ledger:chronicle' : d); if (!r) return act0(d); K.tip.hide(); if (r === 'map') { const id = +String(d).split(':')[1], s = R.world(S).sites[id]; ui.sheet = null; render(); if (mapView && s) mapView.look(s.x, s.y, Math.min(1, mapView.levels.length - 1)); return; } render(); }; }
     // a key is heard here before the page hears it: the leaves are turned, and the lists gone through, on every leaf

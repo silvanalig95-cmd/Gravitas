@@ -14,7 +14,7 @@
 // The dice are read from the run's own (S.seed) and never move them: the same run deals the same cards with or without this file.
 (function (root) {
   'use strict';
-  const RULES = { card: 1 / 60, foe: 1 / 25, boss: 1 / 6, last: 1, lord: 1 / 3, suit: .7 };   // how often: a card offered, an enemy, a lord; the card that ends the last fight of an Ordeal, the card that kills a lord; how often it is one that fits the card, where one fits
+  const RULES = { card: 1 / 55, foe: 1 / 16, boss: 1 / 5, last: 1, lord: 1 / 3, suit: .7 };   // how often: a card offered, an enemy, a lord; the card that ends the last fight of an Ordeal, the card that kills a lord; how often it is one that fits the card, where one fits
   const schools = K => K.schools || [K.school], of = (...l) => K => schools(K).some(s => l.includes(s)), says = r => K => r.test(`${K.name} ${K.text || ''}`), either = (...l) => K => l.some(f => f(K));
   const LIST = {
     gilded: { name: 'Gilded', suits: either(of('faith', 'company', 'oath'), says(/\b(gold|crown|king|lord|saint)/i), K => K.tier === 3) },

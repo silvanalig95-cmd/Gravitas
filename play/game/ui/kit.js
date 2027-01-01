@@ -868,12 +868,17 @@ function sheet(o) { return `<div class="kit-veil${o.cls ? ' ' + o.cls : ''}"${o.
 // ---------------------------------------------------------------------------------------------------------------- fitting a screen
 // A screen is designed for w × h points and for anything larger. In a larger box it is given the room, and from one and a half times the
 // design it is drawn larger in half steps, so pictures stay at whole multiples. In a smaller box it is shrunk as a whole, down from minW × minH.
-// Returns the size to lay out in, and the scale to draw it at: style the screen's root with width, height and transform: scale(z).
+// Returns the size to lay out in, and the scale to draw it at. scaled(el, f) gives the screen's root both.
 function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.minW || o.w, mh = o.minH || o.h, cw = box.clientWidth || o.w, ch = box.clientHeight || o.h;
   const z = cw >= o.w && ch >= o.h ? Math.max(1, Math.floor(Math.min(cw / o.w, ch / o.h) * 2) / 2) : Math.min(1, cw / mw, ch / mh);
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
+// The root is laid out at its scale (zoom), not drawn and then shrunk (transform). A browser sets every line to whole points of the screen when it lays a page out;
+// shrunk afterwards, a line one point thick covers a little less than a point, and Firefox leaves some of them out: gold borders with one side missing (1 January 2027).
+// The empty translation keeps what a transformed root is to its children: the frame that fixed and absolute boxes stand in.
+const ZOOMS = !!(root.CSS && root.CSS.supports && root.CSS.supports('zoom', '.5'));
+function scaled(el, f) { const s = el.style; s.width = f.w + 'px'; s.height = f.h + 'px'; if (ZOOMS) { s.zoom = f.z === 1 ? '' : f.z; s.transform = 'translate(0)'; } else s.transform = `scale(${f.z})`; return f; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, lookAt, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
+const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, lookAt, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit, scaled,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { kept: IMGS.size, pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place

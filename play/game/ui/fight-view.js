@@ -712,7 +712,7 @@ function mount(el, S, opts) {
   // ------------------------------------------------------------------------------------------------ drawing the screen
   // With no argument the screen is the state. During an action it is given the numbers to show instead.
   function render(pre) { const F = S.fight; if (st.drag) endDrag(false, true); st.hov = null; st.lift = 0; V = pre || snap(); st.peak.n = st.peak.round === V.round ? st.peak.n : 0; L = layout(); st.P = F.done ? null : X.forecast(S); if (!F.ask) st.sel = [];
-    gv.style.width = L.W + 'px'; gv.style.height = L.H + 'px'; gv.style.transform = L.z === 1 ? '' : `scale(${L.z})`; gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask); gv.classList.toggle('askhand', !!F.ask && !sheetAsk() && (F.ask.do !== 'pick' || !!F.ask.opts[0].hand)); gv.style.setProperty('--chosen', JSON.stringify(askWord()));
+    K.scaled(gv, { w: L.W, h: L.H, z: L.z }); gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask); gv.classList.toggle('askhand', !!F.ask && !sheetAsk() && (F.ask.do !== 'pick' || !!F.ask.opts[0].hand)); gv.style.setProperty('--chosen', JSON.stringify(askWord()));
     drop.style.cssText = `left:12px;top:50px;width:${L.W - 24}px;height:${L.htop - 58}px`;
     const bh = bgHtml(); if (st.bg !== bh) back.innerHTML = st.bg = bh;   // the ground is kept from one render to the next
     main.innerHTML = topHtml() + meHtml() + foeHtml() + fdeckHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
