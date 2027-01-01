@@ -232,6 +232,35 @@ public sealed partial class Voices : IAsyncDisposable
 
     private static string Plain(string list) => list.ReplaceLineEndings("").Replace(",}};", "}};");
 
+    /// <summary>
+    /// Whether the list that is there serves the game as well as the right one would. It may still name recordings of lines that are
+    /// no longer said, as long as their files are there: the game never asks for them. Otherwise a computer on which the game is
+    /// only played would write the list anew whenever a line was reworded, and its next sync would clash with the one that makes the recordings.
+    /// </summary>
+    private bool Serves(string listed, string right)
+    {
+        if (Plain(listed) == Plain(right)) return true;
+        try
+        {
+            if (Listed(listed) is not { } now || Listed(right) is not { } should) return false;
+            foreach ((string id, JsonNode? of) in now)
+            {
+                if (!IdShape().IsMatch(id) || of is not JsonObject marks) return false;
+                foreach ((string mark, JsonNode? seconds) in marks)
+                    if (should.At(id).At(mark) is { } said ? J.AsNumber(said) != J.AsNumber(seconds) : !mark.All(char.IsAsciiLetterOrDigit) || !There(Path.Combine(KeptOf(id), mark + ".opus"))) return false;
+            }
+            return should.All(s => s.Value is JsonObject of && of.All(m => now.At(s.Key).At(m.Key) != null));
+        }
+        catch (ArgumentException) { return false; }   // a speaker stands there twice, as after a sync that kept both sides
+    }
+
+    private static JsonObject? Listed(string list)
+    {
+        const string before = "window.GRAVITAS_VOICES = ";
+        string text = Plain(list).Trim();
+        return text.StartsWith(before, StringComparison.Ordinal) && text.EndsWith(';') ? J.Parse(text[before.Length..^1]).At("speakers") as JsonObject : null;
+    }
+
     /// <summary>Tells the game which recordings there are: for each speaker, on one line, the marks and how many seconds each lasts.</summary>
     private void WriteManifest()
     {
@@ -246,8 +275,8 @@ public sealed partial class Voices : IAsyncDisposable
         }
         string text = "window.GRAVITAS_VOICES = {\"v\":1,\"speakers\":{\n" + string.Concat(lines.Select(l => l + ",\n")) + "}};\n";
         bool was = File.Exists(ManifestFile);
-        // A file that says the same in other lines is left alone: a change nobody made would stand in the way of the next sync.
-        if (was ? Plain(File.ReadAllText(ManifestFile)) != Plain(text) : lines.Count > 0) J.WriteFile(ManifestFile, text);
+        // A file that serves as well is left alone: a change nobody made would stand in the way of the next sync.
+        if (was ? !Serves(File.ReadAllText(ManifestFile), text) : lines.Count > 0) J.WriteFile(ManifestFile, text);
         Changed(ManifestFile, ref manifestRead);
     }
 

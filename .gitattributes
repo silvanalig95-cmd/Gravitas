@@ -10,3 +10,5 @@ art/studio/app/** -text
 *.ogg binary
 *.opus binary
 *.mp3 binary
+# The list of voice recordings has one speaker on each line, and the Studio puts it right at its next start: when two computers changed it, git keeps both sides instead of asking.
+sound/voices/manifest.js merge=union
