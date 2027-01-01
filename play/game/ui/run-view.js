@@ -74,7 +74,7 @@ function start(el, opts) {
     return `<span class="tl t${o.dim ? ' dim' : ''}"${K.tip(Object.assign({ rvTrait: id, t: o.t }, c ? { card: c } : null))}><span class="sq">${ic('trait')}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(G.name)}</span></span>`; };
   const schoolTile = (id, t) => { const G = D.schools[id]; return G ? `<span class="tl s sc-${esc(id)}"${K.tip({ rvSchool: id, t })}><span class="sq">${ic(schoolIc(id))}</span><span class="cap">${esc(G.name)}</span></span>` : ''; };
   const group = (head, body, cls, tip) => `<span class="grp${cls ? ' ' + cls : ''}"><span class="gh"${K.tip(tip)}>${head}</span><span class="gbody">${body || '<span class="nil">Nothing</span>'}</span></span>`;
-  const CARRY = { noGate: 'The next enemy lets you pass', gateIdle: 'A slow start for your next enemy', noHeal: 'No healing', noDread: 'No Dread' };
+  const CARRY = { noGate: 'The next enemy lets you pass', gateIdle: 'Next enemy: no card in round 1', noHeal: 'No healing', noDread: 'No Dread' };
   // one thing of the list Run.gives returns
   function tile(it) { const n = it.n, sg = K.signed, val = (sym, kc, num, cap, word) => box(`v ${kc}${it.bad ? ' bad' : ''}`, `${ic(sym)}<b>${num}</b>`, cap, { h: cap, t: it.text, words: word && gl(word) ? [word] : undefined });
     const sign = (sym, cap, cls, tag) => box(`i${cls ? ' ' + cls : ''}${it.bad ? ' bad' : ''}`, ic(sym), esc(cap), { h: cap, t: it.text }, tag);

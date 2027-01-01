@@ -25,9 +25,11 @@ bot in `play/game/gauntlet.test.js`.
 - **Places.** Stretches 1 and 2: heath and ferry, and the places that fit at any time (market town, pilgrim road, old road, standing stones).
   Stretches 3 and 4: garrison, fallen hall, battlefield and mine, and those that fit at any time. From stretch 5: ice road, catacomb, and all but
   the early ones. A place that belongs to the time is twice as likely. Never the same place twice in a row, nor one of the last two where there is a choice.
+  <!-- EXPANSION 6a (added line) --> A lord of the later stretches who has a seat only in an early place is met there late, and nobody else is: Lagvar Half-Tide at the ferry.
 - **Lords.** The hardest lord of stretch 1 has stage 2, of stretches 2 and 3 stage 3. No lord comes again before every lord that fits has been met as often.
 - What a stretch holds is drawn from the seed of the run and the number of the stretch, so the same seed deals the same chain, whatever you do. Four things
   follow what you do: the enemy or lord you passed by, the hardship and prize of a stake, and the cards you are offered.
+  <!-- EXPANSION 6a (added line) --> So does whoever remembers you or is after you (THE PEOPLE OF THE ROAD, below). Where nobody does, the same seed deals the same people.
 
 ### Shapes of a stretch (`SHAPES`)
 
@@ -266,10 +268,10 @@ Health does not come back by itself.
   for each stretch: upgrade a card, remove a card or a Burden, upgrade two random cards for a fifth of your Health,
   trade a card for 1 of 3 others, sell a card, throw dice for coin, or eat well (2 more maximum Health). So
   neither an upgrade nor a removal is certain. If you do not choose a card after all, the night is still yours.
-- **Everybody you pay is a person.** The 49 keepers of the map (`design/world/living/KEEPERS.md`) stand here too, each with their own offers, temper and payment. What
-  belongs to the map (news, Favour, errands) is replaced for each of them in `data/road.js`. Where the map's keeper asks for fresh news, the
+- **Everybody you pay is a person.** The <!-- EXPANSION 6a: was 49 --> 74 keepers of the map (`design/world/living/KEEPERS.md`) stand here too, each with their own offers, temper and payment. What
+  belongs to the map (news, Favour, errands) is replaced for each of them in `data/road.js`, and for everybody by one table (THE PEOPLE OF THE ROAD, below). Where the map's keeper asks for fresh news, the
   same person asks for Nerve here. The Mess Sergeant tells you how the lord of the stretch fights; the Chapman and the Bath-Keeper show you its hidden steps. Nobody comes again within five meetings, and who knows you asks 10% less.
-  <!-- EXPANSION 3K (added lines) --> Of the 24 newer tempers, 18 are met here: those that need a map, a realm, Renown or somebody after you are not dealt, a Crooked keeper stands only by the road alone, and
+  <!-- EXPANSION 3K, changed by 6a --> All 39 tempers are met here. Ten that spoke of the map, a realm, or Renown have a rule of their own (`data/x6a.js`, `TEMPERS`). A Crooked keeper stands only by the road alone, and
   whoever has to sell Health never has a temper that could keep you from it.
 - **The market** has 2 or 3 stands side by side, each with its keeper and 2 to 4 offers. A trader stands there in 85% of all markets, a healer in 60%, and one who
   works on your deck in 70%.
@@ -285,7 +287,7 @@ Health does not come back by itself.
   money now and pay back more; beat the lord in few rounds. They pay coin, a card, gear, an upgrade, a removal, Health, or maximum Health. Whoever you let down never
   asks again; whoever you kept your word to pays 25% more coin. What you have promised stands in the strip at the top and on the sheet of the fight it is about.
 - **A promise is a payment here too.** Some keepers take one instead of coin: it is a job for the next fight, and if it is broken, Guilt goes into your deck.
-- Gear that does something only on the map is not offered (`Run.D.mapOnly`, 8 pieces). The laws of the lands do not hold here: a stretch has conditions in their place.
+- <!-- changed by EXPANSION 6a --> Gear that did something only on the map does something else here, and the piece says what. The laws of the lands do not hold here: a stretch has conditions in their place.
 
 ### Who hands out jobs (16)
 
@@ -338,6 +340,126 @@ No two of ten runs in a row have the same rival and the same Year. What takes a 
 (for the next fight: the first attack of each side in a round deals 4 more, or Guard cards give 3 more on both sides, or 5, 7, 9 coin), the beginning *Bodvik’s Other Shirt* (three two-sided cards), the bargain *Your Wounds, in Good Hands* (you heal up to 7 of what each fight
 cost you, and the next lord has as much more Health), and the unfinished card *A Dog, or Something Like One* (7 plays), which attacks in one round and guards in the next and becomes *Rauka*.
 <!-- WOLFSKIN B end -->
+
+<!-- EXPANSION 6a begin -->
+## THE PEOPLE OF THE ROAD
+
+Everything the Journey has comes up here as well: as it is, or in a second form, or not at all with a reason. The rules are in `play/game/x6a.js`, the words, numbers, and tables in
+`play/game/data/x6a.js`. Strangers, days, people, pursuers, followers, and gear are read from the lists of the Journey, so whoever is new there is met here too.
+
+**Nothing makes a stretch longer.** What comes in takes the place of something: a stranger that of an event, doors, a job, or a keeper by the road; a pursuer that of an ordinary fight. A day, and a
+stranger beside the market, lie on the sheet of the market. There are at most 2 meetings in a stretch. In a run begun without what lasts a whole run (`plain`) there is none of it.
+
+A rare event is likelier here than on the map (`TIER_W` in `gauntlet.js`):
+a run of the Gauntlet draws an event or two of the road where a run of the Journey draws dozens, and with the map's weights the rarest would come up less than once in 15,000 stretches.
+Every window has a way on: where all its choices are closed, `lay()` adds *Go on*.
+
+| What | How many | How it comes here | How often (40 runs of 8 stretches) |
+|---|---|---|---|
+| Strangers | 60 | As a step of the road, or beside a market. Two who have one thing each to offer stand on one sheet, and you have time for one. Five remember what you did: they come in a later stretch, before anybody else | about 1 in 2 stretches |
+| People of the road | 18 | A step of the road, with what they ask and give. Whoever you helped gives you one thing for nothing the next time. Whoever you wronged wants it back with more, or your word for it, or a fight | 1 in 4 to 5 stretches |
+| Who wants to come along | 10 | A follower who has heard of you, for coin | 1 in 30 stretches |
+| The seat of a lord | 4 choices | In the stretch after the lord: whom you leave the land to | 1 in 15 stretches |
+| The end of a land | 12 | In the stretch after the lord, in the place of the seat: the last choice each kind of land has in the Journey | 1 in 15 stretches |
+| Wardens on the road | 4 choices | A rope across the road: pay, say your name (after 3 lords), ride with them, or fight. Nobody walks past | 1 in 30 stretches |
+| Your name | 2 | A challenger (after 2 lords), or a town that pays you to go (after 2 Foul deeds) | 1 in 50 stretches |
+| A day at the market | 68 | Its name and its rule stand under the name of the market, its offer above the stands | half of the markets |
+| Pursuers | 9 | Somebody you killed had kin, a promise was broken, a grave was opened. You are told once. In one of the next two stretches he or she stands in the place of a fight | every second run that gives a cause |
+
+### Somebody is after you
+
+What sends somebody: a lord, a kin, a rival, or a holy man you killed; a promise or a debt you did not keep; a Foul choice; a hand laid on the dead or on what is holy. The chance is small for each
+deed (`RULES.hunt.p`), never two at a time, and 2 stretches lie between one and the next. Each of the nine has a way around the fight beside the fight: coin for those who take it, more with their level;
+a beating for Cynewulf; for Uthe, a grave that is closed again; and for the three who take no coin something harder (Will or Presence 4 and a point of Nerve, or 10 Health). Whoever you pay
+does not come back. A win pays 1 trophy more.
+
+### The table of translations (`TURNS`)
+
+One table for strangers, days, people, keepers, services, events, and doors. The sheet says what happens here, never what would happen on the map.
+
+| In the Journey | Here |
+|---|---|
+| Sites of the map are shown | The hidden steps of this stretch are shown, and those of the next from 3 sites on. Seats of lords, and sites held by enemies: you are told how the lord of this stretch fights |
+| You carry fresh news | The hidden steps of this stretch are shown |
+| The favour of a realm rises or falls | Every price at one market or keeper is 30% lower for 1 point, and 50% lower for 2. At a market it is this one, else the next. For a point lost every price at the next one is 30% higher |
+| Every keeper of this town asks less today | Every price at this market is lower, or at the next one |
+| Your Renown rises or falls | In your next 2 fights for each point, the enemy starts with 4 Fear. For a point lost, the enemy starts with 6 Guard |
+| A load of goods to carry | The same load: a card in your deck. It can be used up in a fight, sold to a trader, or brought to a keeper who asks for it |
+| No Dread is added to your deck until you have left the next land | No Dread is added to your deck until you have beaten a lord |
+| The next enemy that bars your way lets you pass | The enemy in your next fight plays no card in round 1 |
+| Days pass | The lord of this stretch gains Guard for the last fight: 4, and 2 more for each stretch |
+| Whoever is after you falls days behind | Whoever is after you goes home |
+| The other law of the land holds | The lord of this stretch starts the fight with less Health |
+| A shop opens with 3 things at half price | Every price at the next market or keeper is 50% lower |
+| You leave a card under the stone and take one of those there | The same |
+| The lots of a garrison are drawn | The same |
+| You may take all 3 pieces of a harness | You may take 1 of the 3 |
+
+What an offer is paid with, and when it is free:
+
+| In the Journey | Here |
+|---|---|
+| Fresh news | 1 Nerve: you tell what you have seen |
+| A promise: an errand of the town | A promise about your next fight. Broken, it adds 1 Guilt to your deck |
+| A load of goods | The same. The offer is there when you carry such a load |
+| Nothing, while the realm favours you | Nothing, while you carry a job |
+
+What gear, followers, and traits do all the time (`KIT`):
+
+| In the Journey | Here |
+|---|---|
+| The risk of an attack in camp is lower or higher | A rest in camp heals more Health, or less |
+| Paths, fords, and passes take a day fewer | You start every fight with 3 Guard |
+| Ways over land take a day fewer | You draw 1 card more in round 1 of the fight with a lord |
+| Every way takes 1 day | You draw 1 card more in round 1 of every fight |
+| No toll at a crossing | The first enemy of each stretch starts with 3 Fear |
+| Coin when the favour of a realm rises | Coin when you keep a job or a promise |
+| You carry a light | You see what waits at the next hidden step of the road |
+| The law of a mine | Left out: that law does not hold here |
+| You can go off the road | You see what waits at the next hidden step of the road |
+| You know the kind of every site near you | You see what waits at every hidden step of the road |
+| Something for you when you first enter a town | The same when you come to a market |
+| You are told of sites there | The hidden steps of this stretch are shown |
+| He grows with the towns you enter | He grows with the markets you come to |
+| Fen-Water for every ford, ferry, and bridge | Fen-Water at the start of each stretch |
+| After 3 crossings he brings something up | After 6 steps of the road without a fight |
+| You cannot make camp | You cannot rest in camp. The other things can be done there |
+| The favour of the realm falls when he joins you | Every price at the next market or keeper is 30% higher |
+| She goes home after the first lord you fight | After the third |
+| A city you enter with her | A market of a city |
+
+Ten tempers have a rule of their own here (`TEMPERS`), four memories of a keeper as well (`MEMORIES`). A keeper who asked for a day's wait asks for 2 won fights.
+
+### What else is new at a keeper's
+
+- **Somebody for hire** now and then lies among the offers: the ten people of `HIRES4`, in the place of something that was drawn.
+- **A load.** A trader sometimes sells one (3 in 10), and buys the one you carry. Six keepers have an offer that is paid with a load. It is on the menu when you carry one.
+- **A pardon** at a shrine, while somebody is after you: 26 coin, and the pursuer goes home.
+- **Wishes** of the six followers of expansion 4D can be granted: a market of a city, three nights in camp, a pay at a keeper's, a piece of gear, two beasts let go, a lord.
+
+### What stays out, and why (`OUT`)
+
+- **Crossings.** A toll, a guard, or a ford at the border of two lands. Here the next step is given. In their place stand the man with the ledger (*What you leave behind*, above) and the rope of the wardens.
+- **Caches.** A place of the map that is found and dug up. Gear and coin without a price: here somebody guards them.
+- **The board of errands.** The errands of a town lead to another place. Here somebody on the road has a job for you.
+- **Trade in goods.** Goods are bought in one land and sold in another. Here a trader now and then has a load, and another one buys it.
+- **The travellers who race you.** The 9 travellers of the map, who race you to a place. Here one rival holds cards against you for the whole run (x4f.js).
+- **The acts of the realms.** A bounty, a raid, a border given up, and a price on your head hold at a place of the map until a day. Here a job pays for a fight, and somebody may come after you.
+- **The Writ.** A commission: fights in one realm by a day. Here it is a job.
+- **Whoever opens a gate for you** at a deed of a land: with the states of a land, part 6b.
+- **Camping where you like**, and the risk of it. Here the camp is a step of the stretch.
+- **The work of followers**: part 6b.
+- **War, fever, hunger, and a fair**, and what can be done about them: part 6b.
+- **Four followers**: each comes with an Ordeal.
+- **Eight pieces of gear** that no run of the Journey can draw either (their `wants` is not built).
+- **One thing the Pedlar does**: he keeps a thing for you for 15 days. There are no days here, and he is not met twice with the same ware.
+- **Two offers of a trade that no keeper has**, in the Journey either.
+
+### For whoever adds something
+
+`node play/game/full-set.test.js` takes every list of the data and proves that each entry, and each offer, can come up here. Something new fails it until it has its way in. Then either its effects are already
+in the table, or the table gets a row, or `OUT` gets a line with the reason. `node play/game/x6a.test.js` tests what is told in this chapter.
+<!-- EXPANSION 6a end -->
 
 ## Not built yet
 

@@ -397,6 +397,10 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   A toll sets them one under the other (`.g4way`). How you begin and where you stand are columns on the sheet of the fight itself (`picks`). What you take from the dead, a name, and the dear card stand under the result of the fight in the place of the draft (`part`), the six cards on the table too (`.g4table`,
   with what each does in the lord's hand under it). Their height stays the same after a click. The rule of a stretch stands beside its number in the strip, on the first sheet, and on the sheet of each fight; the names they call you are signs in the strip.
 
+- **The people of the road** (`x6a-view.js`, `x6a-view.css`; `X6AView.lay(v)`, `.modal`, `.band`, `.today`, `.ways`, called from `gauntlet-view.js` as `V6A`). Every meeting is the sheet of an event (`modal`), with the person whole at the right and the place in the window where there is no person.
+  Two strangers on one sheet stand side by side, each over their own offer (`.gpair.g6two`). A market says its day in one line under its name (`today`); a day with an offer, or a stranger, is a band above the stands (`band`), with the offer as a button. The ways around a pursuer are buttons on the sheet of the fight (`ways`).
+  In a run of the Gauntlet the words of gear, followers, and traits are read through `KIT` (`lay` puts a getter on them), so every place that shows them says what they do here.
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies

@@ -5,7 +5,7 @@
 //   Done for every keeper, without a word here:
 //     a promise      is a job without pay (gauntlet.js, `word`): your next fight is to go the way the keeper asks, and if it does not, Guilt is added to your deck
 //     fresh news     is what you have seen: it costs 1 Nerve to tell it
-//     a load         does not exist: the offer is left out
+//     a load         is a card in your deck: the offer is on the menu when you carry one (EXPANSION 6a: before that it was left out)
 //     free 'favour'  is free 'job': it costs nothing while you carry a job
 //   Named here, under the keeper's id:
 //     want, wants    what they take, where the words of data/keepers.js speak of the map

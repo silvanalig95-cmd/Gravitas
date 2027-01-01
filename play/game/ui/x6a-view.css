@@ -1,0 +1,19 @@
+/* Gravitas: the people and things of the Journey in the Gauntlet (expansion 6, part A). The look is that of ui/gauntlet-view.css; only what is new stands here. */
+/* a market: its day, and somebody beside it */
+.rv-sheet.shop .g6today { margin: 6px 0 0; font-size: 16px; line-height: 1.35; max-width: 860px; } .g6today b { color: var(--acc); } .g6today i { color: var(--mut); }
+.g6band { display: flex; gap: 18px; align-items: center; margin-top: 10px; padding: 8px 12px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); border-left: 3px solid var(--acc); }
+.g6band > header { flex: 1 1 0; min-width: 0; display: flex; gap: 14px; align-items: center; } .g6band > header > div { min-width: 0; } .g6band h4 { margin: 1px 0 0; font: 600 17px/1.2 'Cinzel', serif; letter-spacing: .03em; }
+.g6band .fl { margin: 3px 0 0; font-size: 15px; line-height: 1.25; } .g6band p { margin: 3px 0 0; } .g6band .gsort { width: 46px; height: 46px; flex: none; } .g6band .gsort .ic { font-size: 26px !important; }
+.g6offers { flex: 0 0 auto; display: grid; gap: 8px; width: 560px; } .g6offers.n2 { grid-template-columns: 1fr 1fr; width: 640px; } .g6offers.n3 { grid-template-columns: repeat(3, 1fr); width: 800px; } .g6offers.n4 { grid-template-columns: repeat(4, 1fr); width: 880px; }
+.rv.gaunt .g6offers .offer { margin: 0; flex-direction: column; align-items: stretch; gap: 5px; padding: 8px 12px; } .g6offers .offer > .gives { display: none; }
+.g6offers .offer .buy { width: auto; grid-template-columns: 1fr 112px; align-items: center; gap: 4px 10px; text-align: left; } .g6offers .offer .buy .btn { padding-left: 6px; padding-right: 6px; } .g6offers .offer .buy em { grid-column: 1 / -1; }
+.rv.gaunt .g6offers.n1 .offer { flex-direction: row; align-items: center; gap: 14px; } .g6offers.n1 .offer > .svc { flex: 1 1 0; min-width: 0; } .g6offers.n1 .offer .buy { flex: 0 0 210px; }
+/* somebody waits on the road */
+.g6says { margin: 10px 0 0; font: italic 400 18px/1.35 'EB Garamond', serif; } .g6free { margin: 8px 0 0; color: var(--acc); font-size: 16px; }
+.g6one1 { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); min-width: 0; }
+.g6one1 > header { display: flex; gap: 18px; align-items: flex-start; } .g6one1 > header > div { min-width: 0; } .g6one1 h4 { margin: 4px 0 0; font: 600 20px/1.2 'Cinzel', serif; letter-spacing: .03em; } .g6one1 .fl { margin: 8px 0 0; font-size: 17px; line-height: 1.35; } .g6one1 .opts { margin: auto 0 0; display: block; } .g6one1 .opts > .opt { width: 100%; height: auto; }
+.g6two > .foot { justify-content: center; margin: 0; }
+/* the ways around a fight with somebody who is after you */
+.g6ways { margin-top: 12px; } .g6ways .opts { margin-top: 6px; } .g6ways .opts > .opt { width: 100%; }
+/* A result with three pieces under it, where the picture had to give way: the words on top keep their height, and the sheet scrolls. */
+.rv-sheet.result.joined.flat > .ehead { flex-shrink: 0; }

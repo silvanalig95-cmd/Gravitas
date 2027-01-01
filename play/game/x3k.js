@@ -19,11 +19,12 @@ const MARK = 3;   // S.map.folk of a run that has these people
 function attach(E) {
   const { D, Fight, api, dice, mix32, hash, kept, keep, today, seller, keyOf, plainOf, defOf } = E;
   const TU = id => (D.keepers.TEMPERS || {})[id] || {}, deck = S => S.me.deck.map(c => Fight.def(c)), count = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
-  const m0 = (S, key) => (kept(S).mood || {})[key] || {}, mood = (S, key) => { const k = keep(S); return k.mood[key] || (k.mood[key] = {}); }, taken = (S, m) => m.d === today(S) ? m.n || 0 : 0, here = S => S.map ? S.map.at : 'road';
-  const dayOf = X => X.town && X.town.day && D.days ? D.days.DAYS.find(d => d.id === X.town.day.id) || null : null, flat = X => !!(dayOf(X) || {}).flat;
-  const temperOf = (S, X, kp) => !kp ? null : flat(X) || (!S.map && TU(kp.temper).map) ? 'fair' : kp.temper, fare = S => !!E.law(S).fare;
+  const m0 = (S, key) => (kept(S).mood || {})[key] || {}, mood = (S, key) => { const k = keep(S); return k.mood[key] || (k.mood[key] = {}); }, taken = (S, m) => m.d === today(S) ? m.n || 0 : 0, here = S => S.map ? S.map.at : S.g && api.X6 && api.X6.day ? 'road:' + S.g.at /* EXPANSION 6a: one market, not the whole stretch */ : 'road';
+  const X6 = api.X6 || {}, notHere = id => !!TU(id).map && !(X6.temper && X6.temper[id]);   // EXPANSION 6a (added line): the tempers that stay on the map. Without x6a.js all that ask for it
+  const dayOf = X => X.g ? X6.day ? X6.day(X) : null /* EXPANSION 6a */ : X.town && X.town.day && D.days ? D.days.DAYS.find(d => d.id === X.town.day.id) || null : null, flat = X => !!(dayOf(X) || {}).flat;
+  const temperOf = (S, X, kp) => !kp ? null : flat(X) || (!S.map && notHere(kp.temper)) ? 'fair' : kp.temper, fare = S => !!E.law(S).fare;
   const wounds = S => S.me.deck.filter(c => c.id === 'wound').length, trait = (S, t) => deck(S).some(K => (K.traits || []).includes(t)), trophies = S => S.me.deck.filter(E.isTrophy).length;
-  const fine = S => Object.values(S.me.gear).map(id => D.gear[id]).find(g => g && g.tier >= 2) || null, renown = S => api.renown && S.map ? api.renown(S) : 0;
+  const fine = S => Object.values(S.me.gear).map(id => D.gear[id]).find(g => g && g.tier >= 2) || null, renown = S => !S.map && X6.fame ? X6.fame(S) /* EXPANSION 6a */ : api.renown && S.map ? api.renown(S) : 0;
   const favour = S => { const R = S.map && E.realmAt(E.worldOf(S), S.map.at); return R ? (E.favourDoes || E.favourNow)(S, R.id) : 0; };
   const sold = S => { const s = kept(S).sold; return s && s.at === here(S) && s.d === today(S) ? s.by : []; };
   // the offers of one keeper on a sheet, without the plain one the safeguard has put there: no temper touches that one
@@ -46,7 +47,7 @@ function attach(E) {
     superstitious: (S, t) => { const n = S.me.deck.length; return [n % 2 ? t.by : -t.by, `${n} cards`]; },
     forgetful: (S, t, c) => [c.o && c.o.again === 1 ? -t.less : 0],
   };
-  const run = (S, X, o, kp) => { const id = temperOf(S, X, kp), t = TU(id), key = keyOf(X, kp); return PCT[id] ? PCT[id](S, t, { X, o, kp, key, m: m0(S, key) }) : [t.pct || 0]; };
+  const run = (S, X, o, kp) => { const id = temperOf(S, X, kp), t = TU(id), key = keyOf(X, kp), own = !S.map && X6.pctOf ? X6.pctOf(S, id, t, { X, o, kp, key, m: m0(S, key) }) : null; return own ? own /* EXPANSION 6a */ : PCT[id] ? PCT[id](S, t, { X, o, kp, key, m: m0(S, key) }) : [t.pct || 0]; };
   const pctOf = (S, X, o, kp) => run(S, X, o, kp)[0];
 
   // ---- the line under the keeper's name: { pct, text }, with the number as it stands now ----
@@ -58,9 +59,9 @@ function attach(E) {
     neighbourly: (S, t, c) => sold(S).some(x => x.key === c.key) ? 'They ask less now.' : '',
     unimpressed: (S, t) => { const n = renown(S); return n < t.at ? `Your **Renown** is ${n}.` : null; },
   };
-  function now(S, kp) { const X = S && S.modal; if (!kp || !X || !X.offers || (!S.map && TU(kp.temper).map)) return null; if (fare(S)) return null; if (flat(X)) return { pct: 0, text: `Not today: ${dayOf(X).name.replace(/^./, c => c.toLowerCase())}.` };
+  function now(S, kp) { const X = S && S.modal; if (!kp || !X || !X.offers || (!S.map && notHere(kp.temper))) return null; if (fare(S)) return null; if (flat(X)) return { pct: 0, text: `Not today: ${dayOf(X).name.replace(/^./, c => c.toLowerCase())}.` };
     const t = TU(kp.temper), key = keyOf(X, kp), c = { X, kp, key, m: m0(S, key) }; if (SAID[kp.temper]) { const s = SAID[kp.temper](S, t, c); if (s != null) return s ? { pct: 0, text: s } : null; }
-    if (!PCT[kp.temper] || ['forgetful', 'talkative', 'slow', 'hurried', 'crooked'].includes(kp.temper)) return null; const [n, why] = run(S, X, null, kp);
+    if ((!PCT[kp.temper] && !(!S.map && X6.pctOf && X6.pctOf(S, kp.temper, t, c)) /* EXPANSION 6a */) || ['forgetful', 'talkative', 'slow', 'hurried', 'crooked'].includes(kp.temper)) return null; const [n, why] = run(S, X, null, kp);
     return { pct: n, text: `${kp.temper === 'drinker' ? 'Today' : 'Now'} ${n ? `${Math.abs(n)}% ${n < 0 ? 'less' : 'more'}` : 'the usual price'}${why ? ': ' + why : ''}.` }; }
 
   // ---- what else moves a price today ----
@@ -70,8 +71,8 @@ function attach(E) {
   // ---- what is not for sale, what costs nothing, and what a cheat has done to one thing ----
   const gift = (S, X, o, kp) => !!kp && !o.staple && temperOf(S, X, kp) === 'grieving' && !m0(S, keyOf(X, kp)).gift && (o.price > 0 || (o.pay && ['trophy', 'card', 'news', 'debt', 'load'].includes(o.pay.k)));
   function limit(S, X, o, kp) { if (!kp || o.staple || fare(S)) return null; const id = temperOf(S, X, kp), t = TU(id), m = m0(S, keyOf(X, kp));
-    if (id === 'hurried' && taken(S, m)) return 'Sells you only 1 thing a day.'; if (id === 'grieving' && m.gift) return 'Sells nothing more. Tomorrow somebody else works here.';
-    if (id === 'unimpressed' && renown(S) < t.at && mine(S, X, kp).indexOf(o) >= t.shows) return `Not before your Renown is ${t.at}.`; return null; }
+    if (id === 'hurried' && taken(S, m)) return 'Sells you only 1 thing a day.'; if (id === 'grieving' && m.gift) return S.map ? 'Sells nothing more. Tomorrow somebody else works here.' : 'Sells nothing more.' /* EXPANSION 6a */;
+    if (id === 'unimpressed' && renown(S) < t.at && mine(S, X, kp).indexOf(o) >= t.shows) return !S.map && X6.notYet ? X6.notYet(t.at) /* EXPANSION 6a */ : `Not before your Renown is ${t.at}.`; return null; }
   const trap = o => o.price > 0 && !o.pay && !o.staple && plainOf(o) !== 'heal';   // never the plain way to Health
   const bad = (S, X, kp) => { const id = o => mix32(hash(String(o.label || o.ware + o.id)), mix32(S.map ? S.map.run : S.g.seed, hash(String(keyOf(X, kp))))), l = mine(S, X, kp).filter(trap); return l.length ? l.reduce((a, b) => id(b) < id(a) ? b : a) : null; };
   const mark = (S, X, o, kp) => kp && temperOf(S, X, kp) === 'crooked' && S.me.attr.wits >= TU('crooked').wits && bad(S, X, kp) === o ? '**Debt** in your deck [+1!]' : null;
@@ -98,7 +99,7 @@ function attach(E) {
     if (id === 'grieving') { m.gift = 1; k.gone[key] = d; }
     if (id === 'talkative') E.apply(S, S.map ? [['reveal', { n: 1, within: t.within }]] : [['law', 'kahead']], out);
     if (trapped) { E.apply(S, [['burden', 'debt', 1]], out); out.push({ say: 'It was the bad one. A Debt comes with it.' }); }
-    if (id === 'smuggler' && raw.ware) behind(S, -1, out); }
+    if (id === 'smuggler' && raw.ware) { if (S.map) behind(S, -1, out); else if (X6.smuggled) X6.smuggled(S, out); /* EXPANSION 6a */ } }
   function behind(S, n, out) { const w = S.map && S.map.ways, h = w && w.h; if (!h) return false; h.g = Math.max(0, h.g + n); const X = (D.ways.HUNTERS || []).find(x => x.id === h.i) || {}; if (X.never) h.g = Math.min(h.g, D.ways.TUNE.chase.lost - 1); const v = api.hunter && api.hunter(S); if (v) out.push({ say: `${v.by} ${v.sex === 'n' ? 'are' : 'is'} now ${count(v.days, 'day')} behind you.` }); return true; }
   function enter(S, key, X) { const m0_ = m0(S, key), d = today(S); if (m0_.s === d) return; const m = mood(S, key); if (m.s != null && m.b !== m.s) m.miss = (m.miss || 0) + 1; m.s = d; for (const o of X.offers || []) if (o.again && !o.used) delete o.again; }
 
@@ -122,7 +123,7 @@ function attach(E) {
       if (!doors.length || doors.some(safe)) continue; const x = doors[0], p = picks[x.id]; p.temper = deal(dies(x.id), defOf(p.id), comp(p, x.id), Object.assign({ soft: true }, o), new Set(l.filter(y => y !== x).map(y => picks[y.id].temper))); } }
   // on the road: only what makes sense there, and nothing that could keep you from the one who sells Health
   function road(S, p, offers, o) { const at = (o && o.at) || [], alone = at.includes('lone'), r = dice(mix32(mix32(S.g.seed, S.g.n), hash('temper ' + p.id)));
-    return deal(r, defOf(p.id), offers, { new4: true /* EXPANSION 4D */, two: !alone, soft: !!(o && o.heal), may: id => !TU(id).map && !(TU(id).stall && !alone) }, new Set()); }
+    return deal(r, defOf(p.id), offers, { new4: true /* EXPANSION 4D */, two: !alone, realm: !!X6.temper, soft: !!(o && o.heal), may: id => !notHere(id) /* EXPANSION 6a */ && !(TU(id).stall && !alone) }, new Set()); }
 
   // ---- offers that need more than a line of effects: why one cannot be taken now, and what its number is now ----
   const law = (o, id) => (o.fx || []).find(e => e[0] === 'law' && e[1] === id), per = (S, a) => a.of === 'any' ? deck(S).filter(K => K.type === 'burden').length : S.me.deck.filter(c => c.id === a.of).length;
