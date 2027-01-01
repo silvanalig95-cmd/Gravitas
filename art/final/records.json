@@ -106964,6 +106964,516 @@
       ],
       "saved": "png"
     },
+    "figure/people-cinder": {
+      "seed": 105851753,
+      "prompt": "dark_fantasy_illustration A full-length view of a wiry young man with skin like cracked black charcoal, a dull red glow deep in the cracks along his neck and forearms, short ash-grey hair, a scorched leather apron over a torn shirt, both bare hands held out before him with thin smoke rising from the fingers, on a burnt field of black stubble and grey ash, with the charred posts of a house behind him under a dark brown smoky sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Young, short of time, and aware of it. The only warm light comes out of his own skin. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a wiry young man with skin like cracked black charcoal, a dull red glow deep in the cracks along his neck and forearms, short ash-grey hair, a scorched leather apron over a torn shirt, both bare hands held out before him with thin smoke rising from the fingers",
+      "setting": "on a burnt field of black stubble and grey ash, with the charred posts of a house behind him under a dark brown smoky sky",
+      "mood": "Young, short of time, and aware of it. The only warm light comes out of his own skin.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-cinder",
+      "painted": "2027-01-01T10:48:07Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 13,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        10,
+        755,
+        1132
+      ],
+      "saved": "png"
+    },
+    "figure/people-fair": {
+      "seed": 1464402290,
+      "prompt": "dark_fantasy_illustration A full-length view of a tall slender woman of the elves seen from the side and half from behind, a calm beautiful face turned over her shoulder, a long pale green gown, her whole back open and hollow like a rotten tree trunk with dark bark edges and nothing inside, between black alder trunks on a wet forest floor strewn with last year's leaves, with a pale green mist behind her under a dusk sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Friendly, exact, and wrong. A cold green evening light from behind the trees. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a tall slender woman of the elves seen from the side and half from behind, a calm beautiful face turned over her shoulder, a long pale green gown, her whole back open and hollow like a rotten tree trunk with dark bark edges and nothing inside",
+      "setting": "between black alder trunks on a wet forest floor strewn with last year's leaves, with a pale green mist behind her under a dusk sky",
+      "mood": "Friendly, exact, and wrong. A cold green evening light from behind the trees.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-fair",
+      "painted": "2027-01-01T10:43:17Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-giant": {
+      "seed": 916315817,
+      "prompt": "dark_fantasy_illustration A full-length view of a stooped old giant three times the height of the low farmhouse roof beside his hip, long arms hanging to his knees, green moss grown into his grey beard, a coat sewn from many cowhides, a whole oak house door held on his left arm as a shield, standing in a snowed-in farmyard among low stone walls and one small bare tree, with a river of grey ice far behind him under a heavy blue-grey winter sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Old, slow, and near the end of his kind. Cold blue snow light from the side. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a stooped old giant three times the height of the low farmhouse roof beside his hip, long arms hanging to his knees, green moss grown into his grey beard, a coat sewn from many cowhides, a whole oak house door held on his left arm as a shield",
+      "setting": "standing in a snowed-in farmyard among low stone walls and one small bare tree, with a river of grey ice far behind him under a heavy blue-grey winter sky",
+      "mood": "Old, slow, and near the end of his kind. Cold blue snow light from the side.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-giant",
+      "painted": "2027-01-01T10:42:04Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-hob": {
+      "seed": 3420612281,
+      "prompt": "dark_fantasy_illustration A full-length view of a tiny old house spirit no taller than a man's knee, a wrinkled brown face with a long nose and tufted ears, a grown man's shirt cut down and belted with string, bare feet, a birch broom over one shoulder with a small cloth bundle tied to its handle, on the worn doorstep of an empty farmhouse, with a tall wooden door standing open on darkness behind him and dead leaves on the threshold, under a grey-gold autumn evening. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Offended, proud, and without a home. Low gold light from one side. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a tiny old house spirit no taller than a man's knee, a wrinkled brown face with a long nose and tufted ears, a grown man's shirt cut down and belted with string, bare feet, a birch broom over one shoulder with a small cloth bundle tied to its handle",
+      "setting": "on the worn doorstep of an empty farmhouse, with a tall wooden door standing open on darkness behind him and dead leaves on the threshold, under a grey-gold autumn evening",
+      "mood": "Offended, proud, and without a home. Low gold light from one side.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-hob",
+      "painted": "2027-01-01T10:48:41Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-knocker": {
+      "seed": 749639295,
+      "prompt": "dark_fantasy_illustration A full-length view of a dwarf miner, broad and only chest-high, with slate-grey skin and a short grey beard, two round eyepieces of smoked horn before pale eyes, a wide leather brim on his cap with a small burning oil lamp at its front, a short iron hammer held low in one fist, at the timbered mouth of a mine gallery with black water standing on its floor behind him, under a low dull yellow evening sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Stubborn and owed money for a long time. The small lamp lights his face, the day is nearly gone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a dwarf miner, broad and only chest-high, with slate-grey skin and a short grey beard, two round eyepieces of smoked horn before pale eyes, a wide leather brim on his cap with a small burning oil lamp at its front, a short iron hammer held low in one fist",
+      "setting": "at the timbered mouth of a mine gallery with black water standing on its floor behind him, under a low dull yellow evening sky",
+      "mood": "Stubborn and owed money for a long time. The small lamp lights his face, the day is nearly gone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-knocker",
+      "painted": "2027-01-01T10:42:35Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-lowfolk": {
+      "seed": 1817494184,
+      "prompt": "dark_fantasy_illustration A full-length view of a lean rat-man standing upright, no taller than a boy, a long grey-furred snout and torn round ears under a deep brown hood, quick thin fingers, a long coat sewn all over with pockets, a bare tail behind his heels, a small knotted bundle held against his chest, in a narrow brick drain under a town with shallow black water along its middle, with a grated opening far behind him that lets in the orange light of a street fire. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Watchful and used to being blamed. Orange light from behind, the rest is wet and dark. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a lean rat-man standing upright, no taller than a boy, a long grey-furred snout and torn round ears under a deep brown hood, quick thin fingers, a long coat sewn all over with pockets, a bare tail behind his heels, a small knotted bundle held against his chest",
+      "setting": "in a narrow brick drain under a town with shallow black water along its middle, with a grated opening far behind him that lets in the orange light of a street fire",
+      "mood": "Watchful and used to being blamed. Orange light from behind, the rest is wet and dark.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-lowfolk",
+      "painted": "2027-01-01T10:45:46Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-moth": {
+      "seed": 373571312,
+      "prompt": "dark_fantasy_illustration A full-length view of a thin dust-white figure with a narrow human face, large dark eyes, and two long feathered feelers laid back over the head like hair, broad pale moth wings with brown eye marks folded round the shoulders like a cloak, one hand held out open towards a candle, in a dark empty barn, with the single candle burning on a barrel before it and pale dust hanging in the air behind. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Gentle, and unable to look away. One small warm flame in a great deal of dark. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a thin dust-white figure with a narrow human face, large dark eyes, and two long feathered feelers laid back over the head like hair, broad pale moth wings with brown eye marks folded round the shoulders like a cloak, one hand held out open towards a candle",
+      "setting": "in a dark empty barn, with the single candle burning on a barrel before it and pale dust hanging in the air behind",
+      "mood": "Gentle, and unable to look away. One small warm flame in a great deal of dark.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-moth",
+      "painted": "2027-01-01T10:46:41Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-quarried": {
+      "seed": 3167472445,
+      "prompt": "dark_fantasy_illustration A full-length view of a broad standing figure of rough grey stone in the shape of a person, the face worn smooth by weather with only two shallow hollows left for eyes, orange and grey lichen over the shoulders, deep chisel marks round the feet, thick arms hanging still, in a ring of old standing stones on a bare moor, with one gap in the ring behind it, under a violet evening sky with torn clouds. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Patient past all reason. Low violet light along the edges of the stone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a broad standing figure of rough grey stone in the shape of a person, the face worn smooth by weather with only two shallow hollows left for eyes, orange and grey lichen over the shoulders, deep chisel marks round the feet, thick arms hanging still",
+      "setting": "in a ring of old standing stones on a bare moor, with one gap in the ring behind it, under a violet evening sky with torn clouds",
+      "mood": "Patient past all reason. Low violet light along the edges of the stone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-quarried",
+      "painted": "2027-01-01T10:47:14Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-saltborn": {
+      "seed": 3769477803,
+      "prompt": "dark_fantasy_illustration A full-length view of a barefoot young woman with long dripping black hair and large round black eyes without any white, a coarse wet linen shift, a heavy grey sealskin folded over her left arm and held tight against her body, on black tidal rocks among brown seaweed, with a grey sea breaking behind her under a slate-green storm sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Homesick, and ready to run. Wet grey-green light off the sea. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a barefoot young woman with long dripping black hair and large round black eyes without any white, a coarse wet linen shift, a heavy grey sealskin folded over her left arm and held tight against her body",
+      "setting": "on black tidal rocks among brown seaweed, with a grey sea breaking behind her under a slate-green storm sky",
+      "mood": "Homesick, and ready to run. Wet grey-green light off the sea.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-saltborn",
+      "painted": "2027-01-01T10:45:14Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/people-tusked": {
+      "seed": 2255894708,
+      "prompt": "dark_fantasy_illustration A full-length view of a heavy grey-brown orc soldier with a broad flat nose and two thick tusks rising from his lower jaw, both tusks capped with bands of dull metal, a patched mail coat, a dented round shield hanging on his back, a long-handled axe resting on one shoulder, on a trampled muddy field beside a cold campfire, with a line of empty tents behind him under a low rust-red dawn sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Tired rather than angry, and not paid yet. Dull red light from the horizon. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a heavy grey-brown orc soldier with a broad flat nose and two thick tusks rising from his lower jaw, both tusks capped with bands of dull metal, a patched mail coat, a dented round shield hanging on his back, a long-handled axe resting on one shoulder",
+      "setting": "on a trampled muddy field beside a cold campfire, with a line of empty tents behind him under a low rust-red dawn sky",
+      "mood": "Tired rather than angry, and not paid yet. Dull red light from the horizon.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "figure/people-tusked",
+      "painted": "2027-01-01T10:44:20Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "figure/plague-doctor": {
       "seed": 1199392672,
       "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a leech, a spare stooping man of fifty-five with a short grey beard and red-rimmed eyes, in a close black leather cap and a long black waxed coat, a linen cloth pulled down from his mouth to his chin, holding up a squat glass jar of dark water with black leeches clinging inside it, in the open back of a canvas-covered wagon, with hanging knives, a bone saw and rolls of linen dim behind his shoulders, and rain falling in a dark blue-grey sky beyond. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Courteous, tired, and paid first. Cold wet daylight on the glass, and shadow under the canvas. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
