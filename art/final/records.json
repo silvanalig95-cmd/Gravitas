@@ -13224,58 +13224,6 @@
       ],
       "saved": "png"
     },
-    "card/e_snapshot": {
-      "seed": 937136420,
-      "prompt": "dark_fantasy_illustration A close view of a lean man in a padded grey jack and a round steel cap rising suddenly from behind a low field wall, facing the viewer, a crossbow held level in both hands, its curved steel bow spread wide like a pair of horns, on a green sheep hill, with yellow gorse at either side, under a bright blue windy sky with torn white cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. There was nobody there a moment ago. Clear, hard spring sunlight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a lean man in a padded grey jack and a round steel cap rising suddenly from behind a low field wall, facing the viewer, a crossbow held level in both hands, its curved steel bow spread wide like a pair of horns",
-      "setting": "on a green sheep hill, with yellow gorse at either side, under a bright blue windy sky with torn white cloud",
-      "mood": "There was nobody there a moment ago. Clear, hard spring sunlight.",
-      "model": "flux1-dev",
-      "files": {
-        "unet_name": "flux1-dev.safetensors",
-        "clip_name1": "t5xxl_fp16.safetensors",
-        "clip_name2": "clip_l.safetensors",
-        "vae_name": "ae.safetensors"
-      },
-      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
-      "loraStrength": 0.9,
-      "settings": {
-        "steps": 28,
-        "cfg": 1,
-        "guidance": 3.5,
-        "sampler_name": "euler",
-        "scheduler": "simple"
-      },
-      "paint": [
-        896,
-        1120
-      ],
-      "shot": "close",
-      "for": "card/e_snapshot",
-      "painted": "2026-12-29T09:58:23Z",
-      "keep": [
-        768,
-        960
-      ],
-      "original": [
-        896,
-        1120
-      ],
-      "whole": false,
-      "cut": {
-        "left": 30,
-        "right": 31,
-        "top": 0,
-        "bottom": 0
-      },
-      "kept": [
-        30,
-        38,
-        835,
-        1044
-      ],
-      "saved": "png"
-    },
     "card/e_snatch": {
       "seed": 2458784011,
       "prompt": "dark_fantasy_illustration An extreme close-up of a thin dirty hand in a ragged grey sleeve, spread wide and reaching out for a fat brown leather purse that hangs by its cord from a broad belt over a blue wool coat, in the press of a street, with dim coats and baskets close behind, in dull overcast daylight. It is seen from very near and is very large: it fills the middle of the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. One quick pull, and then a great many corners to run round. Dull grey street light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
