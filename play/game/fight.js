@@ -522,7 +522,7 @@ function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yi
 const TEMPERS = ['coward', 'order', 'bolts', 'bargains', 'stand'];
 // The chance in 100 that it gets away, by temper, and what moves it. rise: for every round in which it has tried. least and most: the chance is never less or more, unless a card says that it cannot get away
 RULES.fearUpTo = .6;
-RULES.flight = { base: { coward: 75, order: 55, bolts: 85, bargains: 40 }, rise: { coward: 15, order: 25, bolts: 15, bargains: 15 }, fear: 2, fearMost: 20, lost: 1, bleed: 2, bleedMost: 16, stalled: 25, block: 20, cost: 1, least: 5, most: 95 };
+RULES.flight = { base: { coward: 75, order: 55, bolts: 85, bargains: 40 }, rise: { coward: 15, order: 25, bolts: 15, bargains: 15 }, fear: 2, fearMost: 20, lost: 1, bleed: 2, bleedMost: 16, stalled: 25, block: 40, cost: 1, least: 5, most: 95 };
 // Which numbers of a broken enemy are halved: 'all' is the rule. 'damage' (its attacks alone) and 'none' are here for the simulator's comparisons
 RULES.dull = 'all';
 const temperOf = f => { const B = (FOES[f.id] || {}).broken; return B ? B.temper : 'bolts'; };   // an enemy that breaks only through a card of yours (Fear on the Dead) has no temper written for it: it runs

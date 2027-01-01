@@ -38,6 +38,20 @@ So a low number for such a thing is no reason to change it.
 | The Hunger (mythic card) | 2 Effort for 2 Health, upgraded also draws 1 card | also draws 1 card, upgraded 2 cards | −4.5 → −2.3, upgraded → −0.8 |
 | The Grey Horse's Bridle (uncommon, cursed) | 1 Health for every card left in hand | the first 2 cards left in hand cost nothing | −12.8 → −3.5 |
 
+### Block the way
+
+It takes 40% off the enemy's chance to get away, not 20% (the designer, 1 January: it should pay to invest the Effort). Measured on about 140 broken enemies for each row, the same fights each time:
+
+| The way is blocked | Enemies that got away |
+|---|---|
+| hardly ever | 45% |
+| every round, 20% off | 43% |
+| every round, 30% off | 35% |
+| every round, 40% off | 34% |
+| every round, 50% off | 30% |
+
+With 20% the Effort was wasted. 50% would leave little for the cards that hold an enemy (As He Runs, Nowhere to Run).
+
 ### Enemies
 
 The strength of an enemy stands in `design/cards/foe-hits.json`: `hit` shifts the damage of its attacks, `tough` multiplies its Health. Not aimed at the middle on purpose: an enemy that was hard stays among the harder ones of its rank.
