@@ -12,7 +12,7 @@ module.exports = {
   measure: { form: 'store', name: 'Dancers', unit: 'dancer', from: 4, most: 12 },
   facts: ['[{measure}] people dance behind you. If [6] or more reach the end, people will remember who led them.', { if: '!flag:over', say: 'The bridge at {bridge} is old. It carries no more than [7] of them.' }],
   rules: [
-    { on: 'town', fx: [['measure', 2, 'joined you in {here}']], say: 'In each town or village, [2] more people begin to dance.' },
+    { on: 'town', fx: [['measure', 2, 'joined you in {here}']], say: 'In each town or village, [2] more people begin to dance.', g: { say: 'At each market, keeper, and job, [2] more people begin to dance.' } },
     { on: 'camp', fx: [['measure', -1, 'danced until morning and died']], say: 'After each camp, [1] of the dancers is dead.' },
     { on: 'yield', fx: [['measure', -2, 'ran into the spears']], say: 'If you yield, [2] of them are killed.' },
     { terms: DANCE, say: 'In every second round of your fights, the first attack card of each side happens [2] times.' },
@@ -28,7 +28,7 @@ module.exports = {
         { say: 'Let them dance across', if: 'measure>7', does: ['More than [7] are too many. The boards break, and [5] of them drown', 'You go in after them. You lose [6] Health', 'Go on to the chapel in {chapel}'], fx: [['measure', -5, 'drowned at {bridge}'], ['body', -6], ['flag', 'over']], to: 'chapel' },
         { say: 'Carry them over in threes', does: ['You lose [5] Health', 'You lose [1] Nerve', 'Go on to the chapel in {chapel}'], fx: [['body', -5], ['nerve', -1], ['flag', 'over']], to: 'chapel' },
       ] },
-    chapel: { goal: 'Lead the dancers to the chapel in {chapel}. Every town on the way gives you more of them.', at: 'chapel', tells: true, next: { curse: 'curse', feigned: 'feigned', sorrow: 'sorrow' },
+    chapel: { goal: 'Lead the dancers to the chapel in {chapel}. Every town on the way gives you more of them.', g: { goal: 'Lead the dancers to the chapel in {chapel}. Wherever there are people on the way, more of them begin.' }, at: 'chapel', tells: true, next: { curse: 'curse', feigned: 'feigned', sorrow: 'sorrow' },
       passage: { text: 'Upon a bridge two hundred fanatics began to dance, and would not desist until a priest passed, who was carrying the Host to a person that was sick. Upon which, as if in punishment of their crime, the bridge gave way, and they were all drowned.',
         original: 'two hundred fanatics began to dance, and would not desist until a priest passed, who was carrying the Host to a person that was sick, upon which, as if in punishment of their crime, the bridge gave way, and they were all drowned.', source: HECKER } },
     curse: { goal: 'The priest who cursed them serves in this chapel. He says that a year is a year.', at: 'chapel',
@@ -85,7 +85,7 @@ module.exports = {
     ] },
     { id: 'father', when: 'road', any: true, goal: 'A man wants his daughter back. He has a rope with him, and a cart.', choices: [
       { say: 'Help him tie her', does: ['You lose [1] dancer', 'You gain [12] coin'], fx: [['measure', -1, 'taken home on a cart'], ['coin', 12]] },
-      { say: 'Let him walk beside her', does: ['He begins on the third day. You gain [1] dancer'], fx: [['measure', 1, 'a father who wanted his daughter back']] },
+      { say: 'Let him walk beside her', does: ['He begins on the third day. You gain [1] dancer'], g: { does: ['He begins to dance himself. You gain [1] dancer'] }, fx: [['measure', 1, 'a father who wanted his daughter back']] },
       { say: 'Tell him that she will die', does: ['You lose [1] Nerve', 'You heal [4] Health. He cooks for you'], fx: [['nerve', -1], ['heal', 4]] },
     ] },
   ],

@@ -13,8 +13,8 @@ module.exports = {
   facts: ['[{measure}] men are left.', 'If [20] or more come home, they will remember you for it.'],
   rules: [
     { terms: { edge: 1, extraBody: -6 }, say: 'Your men fight beside you. Your attacks deal [1] more damage, and enemies start with [6] less Health.' },
-    { on: 'camp', if: '!watch', fx: [['measure', -3, 'they did not wake up']], say: 'Each time you camp, [3] men freeze, unless a follower keeps watch and wakes them.' },
-    { on: 'win', fx: [['measure', -2, 'a fight in {here}']], say: 'Each fight you win costs you [2] men, and each time you yield costs you [6].' },
+    { on: 'camp', if: '!watch', fx: [['measure', -3, 'they did not wake up']], say: 'Each time you camp, [3] men freeze, unless a follower keeps watch and wakes them.', g: { say: 'When you camp, [3] men freeze, unless somebody keeps watch and wakes them.' } },
+    { on: 'win', fx: [['measure', -2, 'a fight in {here}']], say: 'Each fight you win costs you [2] men, and each time you yield costs you [6].', g: { on: 'long', fx: [['measure', -4, 'a long fight']], say: 'A fight that lasts longer than [4] rounds costs you [4] men. Each time you yield costs you [6].' } },
     { on: 'yield', fx: [['measure', -6, 'you yielded in {here}']], say: 'If you learn who led you here before {village}, you draw [2] more cards at the start of the last fight.' },
   ],
   first: 'village',

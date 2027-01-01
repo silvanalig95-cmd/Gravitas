@@ -12,7 +12,7 @@ module.exports = {
   measure: { form: 'person', name: 'Randal’s Health', unit: 'Health', from: 8, most: 12, zero: 'dead' },
   facts: ['Randal has [{measure}] Health. If it falls to [0], he dies on the road.', 'If he has [6] or more at the end, he lives.'],
   rules: [
-    { on: 'win', if: 'measure>=1', fx: [['measure', -1, 'a fight on the road']], say: 'After each fight you win, Randal loses [1] Health.' },
+    { on: 'win', if: 'measure>=1', fx: [['measure', -1, 'a fight on the road']], say: 'After each fight you win, Randal loses [1] Health.', g: { on: 'long', fx: [['measure', -2, 'a long fight']], say: 'A fight that lasts longer than [4] rounds costs Randal [2] Health.' } },
     { on: 'yield', if: 'measure>=1', fx: [['measure', -2, 'you yielded']], say: 'When you yield in a fight, Randal loses [2] Health.' },
     { on: 'camp', if: 'measure>=1', fx: [['measure', 1, 'he slept']], say: 'Each time you camp, Randal gains [1] Health.' },
     { say: 'If you learn who poisoned him before you reach {home}, you draw [2] more cards at the start of the last fight.' },

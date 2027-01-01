@@ -17,8 +17,8 @@ module.exports = {
   measure: { form: 'store', name: 'Sacks of grain', unit: 'sack', from: 6, most: 9 },
   facts: ['You have [{measure}] sacks of grain.', 'A village needs [3] sacks. A village that gets fewer is abandoned.'],
   rules: [
-    { days: 1, say: 'Each road takes [1] day more.' },
-    { on: 'camp', if: '!watch', fx: [['measure', -1, 'stolen in {here}']], say: 'When you camp, [1] sack is stolen, unless a follower keeps watch.' },
+    { days: 1, say: 'Each road takes [1] day more.', g: { terms: { foeGuard: 3 }, say: 'The cart is slow, and everybody hears it. Except in the last fight, each enemy starts with [3] Guard.' } },
+    { on: 'camp', if: '!watch', fx: [['measure', -1, 'stolen in {here}']], say: 'When you camp, [1] sack is stolen, unless a follower keeps watch.', g: { say: 'When you camp, [1] sack is stolen, unless somebody keeps watch.' } },
     { on: 'yield', fx: [['measure', -2, 'lost when you yielded']], say: 'When you yield in a fight, you lose [2] sacks.' },
     { say: 'If you learn what is wrong before you reach the first village, you draw [2] more cards at the start of the last fight.' },
   ],
@@ -89,11 +89,11 @@ module.exports = {
   ],
   ends: {
     fed: { when: 'lost=0', title: 'All of them have enough', name: 'Ate Last', rule: 'Maximum Health [-3]. You can lead [1] more follower.', life: 'Brought grain to every village on the list.',
-      changes: ['In each village you gave enough, you eat and rest for nothing', 'You gain the trait **Ate Last**: maximum Health [-3], and you can lead [1] more follower'], fx: [['trait', 'ate-last']] },
+      changes: ['In each village you gave enough, you eat and rest for nothing', 'You gain the trait **Ate Last**: maximum Health [-3], and you can lead [1] more follower'], fx: [['trait', 'ate-last']], g: { changes: ['For each village that got enough, one of your next camps heals all your Health', 'You gain the trait **Ate Last**: maximum Health [-3], and you can lead [1] more follower'] } },
     some: { when: 'lost>=1', title: 'Not enough for all', name: 'Short Rations', rule: 'Each night in camp heals [2] more Health.', life: 'Brought grain to the villages, and it was not enough for all.',
-      changes: ['In each village you gave enough, you eat and rest for nothing', 'Each village that got too little is abandoned. Its people may attack you there', 'You gain the trait **Short Rations**: each night in camp heals [2] more Health'], fx: [['trait', 'short-rations']] },
+      changes: ['In each village you gave enough, you eat and rest for nothing', 'Each village that got too little is abandoned. Its people may attack you there', 'You gain the trait **Short Rations**: each night in camp heals [2] more Health'], fx: [['trait', 'short-rations']], g: { changes: ['For each village that got enough, one of your next camps heals all your Health', 'People from a village that got too little come for you in the next stretch', 'You gain the trait **Short Rations**: each night in camp heals [2] more Health'] } },
     sold: { when: 'named', none: true, title: 'Sold', name: 'Sold', rule: 'The villages of {a.land} are shut to you.', life: 'Sold the grain that three villages needed.',
-      changes: ['The villages on your list are abandoned', 'The villages of {a.land} are shut to you for the rest of the run'], fx: [['shut', 'a']] },
+      changes: ['The villages on your list are abandoned', 'The villages of {a.land} are shut to you for the rest of the run'], fx: [['shut', 'a']], g: { rule: 'At the next market, only one of them trades with you.', changes: ['The villages on your list are abandoned', 'At the next market, only one of them trades with you'] } },
   },
   after: {
     gone: { must: true, goal: 'The people of {here} blame you for the grain that did not come.', choices: [

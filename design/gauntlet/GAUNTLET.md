@@ -387,7 +387,7 @@ One table for strangers, days, people, keepers, services, events, and doors. The
 | A load of goods to carry | The same load: a card in your deck. It can be used up in a fight, sold to a trader, or brought to a keeper who asks for it |
 | No Dread is added to your deck until you have left the next land | No Dread is added to your deck until you have beaten a lord |
 | The next enemy that bars your way lets you pass | The enemy in your next fight plays no card in round 1 |
-| Days pass | The lord of this stretch gains Guard for the last fight: 4, and 2 more for each stretch |
+| Days pass | The lord of this stretch gains Guard for the last fight: 4 in the first two stretches, 6 in the next two, then 8 |
 | Whoever is after you falls days behind | Whoever is after you goes home |
 | The other law of the land holds | The lord of this stretch starts the fight with less Health |
 | A shop opens with 3 things at half price | Every price at the next market or keeper is 50% lower |
@@ -460,6 +460,57 @@ Ten tempers have a rule of their own here (`TEMPERS`), four memories of a keeper
 `node play/game/full-set.test.js` takes every list of the data and proves that each entry, and each offer, can come up here. Something new fails it until it has its way in. Then either its effects are already
 in the table, or the table gets a row, or `OUT` gets a line with the reason. `node play/game/x6a.test.js` tests what is told in this chapter.
 <!-- EXPANSION 6a end -->
+
+<!-- EXPANSION 6b begin -->
+## THE STORIES AND THE STATES OF THE MAP
+
+The Ordeals, the leads, the states of a land, what can be done about them, and the work of followers are those of the map, read from the same data: `data/stories/`, `data/leads.js`, `data/troubles.js`, `data/deeds.js`, `data/work.js`. What is added to one of these lists
+comes into the Gauntlet by itself. The rules are in `play/game/x6b.js` (the Ordeals) and `play/game/x6b-land.js` (the rest), all numbers and all second wordings in `play/game/data/x6b.js`, the windows in `play/game/ui/x6b-view.js` and `.css`. `x6b.test.js` plays every story to each of its
+ends, and `full-set-6b.js` checks that everything of these lists comes up or stands there with the reason why not. Everything lies in the place of a step of the same kind. No stretch gets longer by it, and every sheet can be saved.
+
+**An Ordeal.** The first begins in the first stretch of half of all runs and in the second of the others, and four times out of five it is a story of this character. The next one begins two stretches after the end of the last, and you choose one of two. It lasts 2 to 4 stretches, 2.4 on average. One in eight is over within a stretch, and 3 of 100 take longer than four.
+- Its places stand on the strip with a golden flag, in the place of an event, a door, a job, a keeper, or a fight. A place that is far away on the map comes later. Where its last enemy is a boss, he may be the lord of the stretch.
+- What happens on its road comes in the place of an event, at most twice in a stretch, or before you camp, or in the place of a fight. A scene without which the story is not understood comes before a fight where the road has no other place for it, once in a stretch. An Ordeal has 2 or 3 such scenes, and 5 or 6 windows from its beginning to its end.
+- It has to be answered. "Walk on" is there only where you can pay for none of the choices, or where a step says that you may come back with more.
+- An enemy you let go tells you something: once in a stretch one wrong answer to the question of the story is ruled out.
+- Its rule is about how you fight and trade: not to kill, not to let anybody go, to win within 4 rounds, to buy little. What it did stands on the next sheet. The strip shows its picture and its number, the sheet of a fight its rule.
+- Nothing that was read comes up again: passages, rules, and what was learned are shown once, and again only by hovering over its picture on the strip.
+- The words that differ from the map are the field `g` in a story (`play/game/data/stories/README.md`).
+
+**A lead.** Somebody who sells, somebody with a job, or a man who dies tells you of a place (never more than one at a time, never one twice in a run). Two steps or more later stands somebody who knows more, and who wants coin, time, or something you can do. Then the place itself, with two or three things to do there.
+
+**The states of a land.** Each is a rule of one stretch, from the second on. All together they come in about 13 of 100 stretches, each of the first four in about 3. Its people stand among the enemies. What a clever player has of it:
+
+| State | What it costs | What it gives |
+|---|---|---|
+| War | Prices 15% higher. An enemy who gets away warns the lord: he has 5 or more Guard | Each enemy you slay leaves you arms: your attacks deal 1 more in this stretch, up to 2 |
+| Fever | Prices 25% higher. After the 4th round each round costs 2 Health, up to 12 | Each enemy has 20% less Health. A quick deck walks through |
+| Hunger | Prices 20% higher. A rest heals half. Whoever breaks pays no coin | Enemies who can break do so at 35% of their Health. A slow deck gets its cards without long fights |
+| The Fair | Half of your coin is gone when you camp | A market with prices 20% lower, and every fight can be raised. Spend all of it |
+| The Empty Seat | The lord is 2 levels higher and does not break, if anybody took the seat | Whoever broke last before the camp is the lord. You choose whom you meet, and what you have seen of the cards |
+
+At one step of a land with a state, and in 7 of 10 sieges, stand two of the deeds of the map: one of them is always open to you. Most cost coin or a fight, pay at once, and end the state. To go on costs nothing.
+
+**The work of followers.** The camp offers three things. If you have followers, one of them does one of the three (in a third of the camps two of them do, where there are two). You rest for half then. Before a lord a follower may also leave you: for a look at the next land, to get in first, to go ahead and buy. Then you meet the lord
+without that follower, and the card that belongs to him is gone for that fight. He is back when the next stretch begins.
+
+**What an effect of the map is here** (`HERE` in `data/x6b.js`, the one table for leads, deeds, and work):
+
+| On the map | Here |
+|---|---|
+| A day | The lord starts with more Guard: 2, and 2 more for each grade of the stretch |
+| Favour | At the next market or keeper everything costs 30% less, or 50% less for two points. A point lost: as much more |
+| Renown | The enemy starts your next 2 fights with 4 Fear, or your next 4 for two points. A point lost: with 6 Guard |
+| What holds for some fights | It holds for 4 at most |
+| Coin, maximum Health | Half |
+| All your Health | Half of your maximum Health |
+| Several cards to remove or to upgrade | One fewer |
+| A load | Its price in coin. Nothing where the follower who knows how is with you |
+| Foul, or a hunter | Somebody of those who hunt you stands in the next stretch in the place of a fight, 1 level higher |
+| Traits that speak of roads | `TRAITS`: *Old Paths* shows the hidden steps, *The Grey Mare* keeps the enemy from a card in round 1 of the first fight of each stretch, *Rearguard* leads one more follower |
+
+**What stays on the map:** seven deeds that need a realm, a town gate, or how well known you are; watching a camp, except when an Ordeal asks for it; keeping a holding. The reasons are in `OUT`.
+<!-- EXPANSION 6b end -->
 
 ## Not built yet
 

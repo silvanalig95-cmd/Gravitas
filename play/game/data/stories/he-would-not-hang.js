@@ -13,7 +13,7 @@ module.exports = {
   facts: ['The prisoner has [{measure}] Health. He walks in front of you, in irons.'],
   rules: [
     { terms: { extraBody: -8 }, if: 'measure>=1', say: 'The prisoner is struck at first. In each fight before the last one, the enemy starts with [8] less Health.' },
-    { on: 'win', if: 'measure>=1', fx: [['measure', -2, 'he was struck in a fight']], say: 'After each fight you win, the prisoner loses [2] Health.' },
+    { on: 'win', if: 'measure>=1', fx: [['measure', -2, 'he was struck in a fight']], say: 'After each fight you win, the prisoner loses [2] Health.', g: { on: 'long', fx: [['measure', -3, 'a long fight']], say: 'A fight that lasts longer than [4] rounds costs the prisoner [3] Health.' } },
     { on: 'yield', if: 'measure>=1', fx: [['measure', -4, 'you yielded']], say: 'When you yield in a fight, the prisoner loses [4] Health.' },
     { say: 'If you learn why the boards did not fall before you reach {court}, you draw [2] more cards at the start of the last fight.' },
   ],

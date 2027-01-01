@@ -11,7 +11,7 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.js', 'ui/living-view.css', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/voices.js', 'ui/music.js', 'ui/playing.js', 'ui/sound.js', 'data/strokes.js', 'ui/fight-shapes.js', 'ui/fight-fx.js', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
 for (const f of ['data/focus.js', 'data/kin.js', 'draft.js', 'gauntlet.js', 'data/x4e.js', 'x4e.js', 'ui/x4e-view.js', 'ui/x4e-view.css', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
 for (const f of ['data/x4f.js', 'x4f.js', 'ui/x4f-view.js', 'ui/x4f-view.css']) copy(path.join(here, f), f);   // EXPANSION 4F: the run of the Gauntlet
-for (const f of ['data/x6a.js', 'x6a.js', 'ui/x6a-view.js', 'ui/x6a-view.css']) copy(path.join(here, f), f);   // EXPANSION 6a: the people and things of the Journey in the Gauntlet
+for (const f of ['data/x6a.js', 'x6a.js', 'ui/x6a-view.js', 'ui/x6a-view.css', 'data/x6b.js', 'x6b.js', 'x6b-land.js', 'ui/x6b-view.js', 'ui/x6b-view.css']) copy(path.join(here, f), f);   // EXPANSION 6a: the people and things of the Journey in the Gauntlet
 copy(path.join(here, 'lines.js'), 'lines.js');   // further lines for one thing, dealt by the run
 copy(path.join(here, 'keepers.js'), 'keepers.js');   // KEEPERS (added line): the rules of keepers, days and strangers, which run.js reads when it loads
 for (const f of ['deeds.js', 'ui/deeds-view.js', 'ui/deeds-view.css']) copy(path.join(here, f), f);   // THE HAND (added line): deeds, loads, ties and Renown (its data is in data/game.js)

@@ -13,7 +13,7 @@ module.exports = {
   measure: { form: 'store', name: 'People who pray for you', unit: 'person', units: 'people', from: 0, most: 8 },
   facts: [{ if: 'measure>0', say: 'People who pray that you live: [{measure}]. You gave them money.' }, { if: 'measure=0', say: 'Nobody prays for you yet. People do, if you give them money.' }],
   rules: [
-    { on: 'town', if: 'coin<15', fx: [['coin', 14]], say: 'If you have less than [15] coin when you come to a town or village, you find [14] coin in the pocket.' },
+    { on: 'town', if: 'coin<15', fx: [['coin', 14]], say: 'If you have less than [15] coin when you come to a town or village, you find [14] coin in the pocket.', g: { say: 'If you have less than [15] coin when you come to a market, a keeper, or a job, you find [14] coin in the pocket.' } },
     { on: 'camp', fx: [['body', -3]], say: 'You may not wash, and you may not sleep in a bed. Each night in camp costs you [3] Health.' },
     { terms: { fear: 5 }, say: 'Whoever sees you is afraid. In each fight before the last one, the enemy starts with [5] Fear.' },
     { say: 'If you learn whose soul he is waiting for before you reach {oak}, you draw [2] more cards at the start of the last fight.' },

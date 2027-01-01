@@ -96,7 +96,7 @@ two sentences needs a `brief`.
 | Function | Gives |
 | --- | --- |
 | `Kit.val(icon, text, { label, tip, cls })` | A value with its symbol: `Kit.val('coin', 35)`. Explains itself if the icon is a glossary word |
-| `Kit.bar(cur, max, { lose, mark, me })` | A bar. `lose`: a hatched stretch about to go. `mark`: a point on it. `me`: green |
+| `Kit.bar(cur, max, { lose, hex, gain, mark, me })` | A bar. `lose`: a dark stretch about to go, `hex`: the part of it that Hex takes, purple, `gain`: what will be healed, light green. `mark`: a point on it. `me`: green |
 | `Kit.pips(n, max, { icon })`, `Kit.gems(n, max, { small })` | Counted things: dots, symbols, or Effort stones |
 | `Kit.shield(n, opts)`, `Kit.lozenge(n, opts)` | Guard in its shield, Effort in its lozenge |
 | `Kit.chip(icon, html, { tip, cls })` | A small plate for a status or a nature (`cls: 'tagc'` for a word alone) |
@@ -286,6 +286,17 @@ where no follower is shown, the follower's picture and name stand before the lin
 that character's description. The switch "Voice lines" in the menu covers all of them.
 <!-- EXPANSION 3V end -->
 
+**What a round would do to a Health bar** (`K.bar`'s `lose`, `hex`, `gain`; the designer, 1 January). Three parts stand on the bar, each in its full length, none taken off another: light green for what would be
+healed, purple for what Hex would take, dark red for every other loss. The bar's own colour and the green together end at the Health that is left after the round; what is lost stands beyond that. Beside the number stands the
+same in words: "6 + (the sign of Hex) 17 to lose", "6 to gain", and where the bar is short only the numbers. Attacks take their part of a short bar first, and Hex what is left, as in the round itself. Both sides read
+`Fight.forecast(S)`: it is `preview`, and where you would die in the round it counts on to the round's end as if you stood (`whatIf`), because Hex is taken after the attacks; `end` still says "dead". Yours are `lost`, `meHex`, `meHeal` (`taken` is the
+one less the other) and `meWhy` (what takes your Health, by its cause); the enemy's come from `Fight.ahead(S)`. Where you cannot see the enemy's cards, only Hex is shown.
+Every healing must be told (`say(S, 'heal', …)`), or neither the forecast nor the playing out of the round knows of it.
+In the middle row, "you lose" is the whole loss. What of it comes from Hex stands on a purple plate of its own beside it, other causes (Bleed, Doom, the Claim) on one further plate; its box lists them all.
+
+**The number on an enemy's card is what the card comes to.** An attack shows what it will deal by the forecast. Guard shows what the card gave, for it stands from the moment the card is laid down (`c.laid`, `c.gave`). A counted card (`['rage', 1]`) already
+counts for the cards to its right in the same round; where you annul it, they lose what it gave them, on the card and in the enemy's Guard (`recount` in fight.js).
+
 **A broken enemy** (`design/escape/ESCAPE.md`). No window opens. All of it stands where such things stand already:
 
 - The mark on the enemy's Health bar stays, and the words under it change from "Breaks at N" to "Broken". Its explanation lists the three ends
@@ -384,6 +395,8 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   What was taken is listed at the top at once.
 - A choice with a price, more than 5 cards, or more than 3 pieces of gear keeps its own sheet.
 - It must fit without scrolling at 1366x768 (`sheets.test.js` measures it at 1534x862 and 1366x768).
+- What the result says in sentences stands beside its tiles (`came()`, `.rv-came`), in two columns where there are more than a few, and the head never gives up height (`flex: none`), so that no sentence runs into the spoils.
+- Cards and gear stand one above the other. Where the window is too low for that, they stand side by side (`.abreast`), and only then a little smaller (`joinFit`): the first step that holds everything is taken.
 
 ## The Gauntlet's own sheets (gauntlet-view.js, gauntlet-view.css)
 

@@ -26,7 +26,7 @@ module.exports = {
   ],
   first: 'gather',
   steps: {
-    gather: { goal: 'The riders under the hill have your friend Corrin. Gather what can hold him, then wait outside {cross}.', at: ['smith', 'well', 'house', 'cross'], done: { smith: 'flag:iron', well: 'flag:water', house: 'flag:coat' }, later: 'at=cross,measure<3', next: 'gather',
+    gather: { goal: 'The riders under the hill have your friend Corrin. Gather what can hold him, then wait outside {cross}.', at: ['smith', 'well', 'house', 'cross'], done: { smith: 'flag:iron', well: 'flag:water', house: 'flag:coat' }, later: 'at=cross,measure<3', next: 'gather', g: { most: 3 },
       passage: { text: '“And once it fell upon a day, a cold day and a keen, when we were from the hunting come, that from my horse I fell. The Queen of Fairies caught me, in yon green hill to dwell. At the end of seven years we pay a tithe to hell. I am so fair and full of flesh, I fear it will be myself.”',
         original: 'And ance it fell upon a day, A cauld day and a snell, When we were frae the hunting come, That frae my horse I fell; The Queen o Fairies she caught me, In yon green hill to dwell. … Ay at the end of seven years We pay a tiend to hell; I am sae fair and fu o flesh, I’m feard it be mysel.', source: CHILD },
       choices: [

@@ -22,7 +22,7 @@ module.exports = {
   measure: { form: 'store', name: 'Chains on the coffin', unit: 'chain', from: 3, most: 5 },
   facts: ['[{measure}] chains hold the coffin shut.', 'In {church} you stay for three nights, and something comes on each of them.'],
   rules: [
-    { days: 1, say: 'The coffin is of stone. Each road takes [1] day more.' },
+    { days: 1, say: 'The coffin is of stone. Each road takes [1] day more.', g: { terms: { firstDraw: -1 }, say: 'The coffin is of stone, and you carry it. Except in the last fight, you draw [1] card fewer in round [1].' } },
     { on: 'yield', if: 'measure>=1', fx: [['measure', -1, 'you yielded']], say: 'Each time you yield in a fight, [1] chain breaks.' },
     { say: 'If you learn what she did before the third night, you draw [2] more cards at the start of the last fight.' },
   ],

@@ -14,6 +14,7 @@ module.exports = {
   rules: [
     { on: 'camp', fx: [['nerve', -1]], say: 'Each time you camp, you dream of the fire and lose [1] Nerve.' },
     { if: 'measure>=4', terms: { extraBody: 5 }, say: 'While [4] or more of them live, they pay others to kill you, and every enemy has [5] more Health.' },
+    { g: { on: 'strong', if: 'measure>=1', fx: [['measure', -1, 'he rode with them that night']], say: 'Each stronger enemy you kill on the road was one of the burners. Lords do not count.' } },
     { say: 'If you learn who told them before you reach {court}, you draw [2] more cards at the start of the last fight.' },
   ],
   first: 'court',

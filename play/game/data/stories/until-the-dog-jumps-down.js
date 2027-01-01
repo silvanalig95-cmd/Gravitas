@@ -13,6 +13,7 @@ module.exports = {
   rules: [
     { on: 'camp', fx: [['measure', -1, 'he got down to sleep']], say: 'Each time you camp, [1] rider gets down, and falls into dust.' },
     { on: 'yield', fx: [['measure', -1, 'thrown from the saddle']], say: 'Each time you yield in a fight, [1] rider is thrown, and falls into dust.' },
+    { g: { on: 'long', fx: [['measure', -1, 'he got down to breathe']], say: 'In each fight that lasts longer than [4] rounds, [1] rider gets down, and falls into dust.' } },
     { terms: { edge: 1, extraBody: -6 }, say: 'Your riders fight beside you. Your attacks deal [1] more damage, and enemies start with [6] less Health.' },
     { say: 'If you learn what the dog waits for before you reach {town}, you draw [2] more cards at the start of the last fight.' },
   ],
@@ -73,6 +74,6 @@ module.exports = {
     riding: { when: 'named', title: 'You are still riding', name: 'Never Got Down', rule: 'You pay no tolls. Each night in camp heals [2] less Health.', life: 'Is said to ride still, with a dog.',
       passage: { text: 'The dog has not yet alighted. And the story says that this king still holds on his course with his band in eternal wanderings, without stop or stay. Many assert that they have often seen the band.',
         original: 'The dog has not yet alighted. And the story says that this King Herla stills holds on his mad course with his band in eternal wanderings, without stop or stay. Many assert that they have often seen the band', source: MAP },
-      changes: ['You gain the trait **Never Got Down**: you pay no toll at a crossing', 'Paths, fords, and passes of 2 days or more take [1] day fewer', 'Each night in camp heals [2] less Health'], fx: [['trait', 'never-got-down']] },
+      changes: ['You gain the trait **Never Got Down**: you pay no toll at a crossing', 'Paths, fords, and passes of 2 days or more take [1] day fewer', 'Each night in camp heals [2] less Health'], fx: [['trait', 'never-got-down']], g: { rule: 'Your maximum Nerve is [1] higher. Each night in camp heals [2] less Health.', changes: ['You gain the trait **Never Got Down**', 'Your maximum Nerve rises by [1]', 'Each night in camp heals [2] less Health'], fx: [['trait', 'never-got-down'], ['nerveMax', 1]] } },
   },
 };

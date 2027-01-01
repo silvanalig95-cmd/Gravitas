@@ -50,6 +50,12 @@
 .rv .ask { display: inline-flex; align-items: center; gap: 5px; font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; padding: 5px 7px 4px; border: 1px solid var(--line); color: var(--muted); background: #14171c; cursor: help; white-space: nowrap; }
 .rv .ask .ic { font-size: 13px; } .rv .ask .rvmark { font-size: 11px; } .rv .ask.met { color: var(--good); border-color: var(--goodd); } .rv .ask.unmet { color: var(--bad); border-color: var(--badd); } .rv .ask.foul { color: #e58378; border-color: var(--badd); }
 .rv .gives.outs { margin-top: 16px; } .rv .say { margin: 10px 0 0; color: var(--muted); font-style: italic; }
+/* what came of it: the tiles at the left, the lines beside them, each with a small mark of its own; where the tiles leave no room, the lines stand under them */
+.rv-came { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; margin-top: 14px; } .rv-came > .gives.outs { margin: 0; flex: 0 1 auto; max-width: 100%; }
+.rv-came > .lines { flex: 1 1 320px; min-width: 0; columns: 2 330px; column-gap: 30px; } .rv-came > .gives.outs + .lines { padding-left: 24px; border-left: 1px solid var(--line); } .rv-sheet.joined .rv-came > .lines { contain: inline-size; }   /* the sheet is as wide as its cards, whatever the lines say */
+.rv-came .lines > p { margin: 0; padding: 3px 0 3px 17px; position: relative; break-inside: avoid; font-size: 16px; line-height: 1.3; font-style: normal; color: var(--text); } .rv-came .lines > p::before { content: ''; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; transform: rotate(45deg); background: var(--acc); opacity: .75; }
+.rv-sheet.joined.close:not(.two) .jhead { margin: 10px 0 4px; } .rv-sheet.joined.close:not(.two) .pick { margin-top: 2px; } .rv-sheet.joined.close:not(.two) .cardpick .cw { zoom: .92; }   /* the last few points of a low window */
+.rv-sheet.result > .ehead { flex: none; }   /* the head keeps the height of its words: it never runs into what stands under it */
 /* what opens from a tile (the kit draws it outside the screen, at the end of the page) */
 
 /* ---------- the side panel: who you are ---------- */
@@ -460,7 +466,8 @@
 /* its head is low, so that cards and gear stand on one screen without scrolling */
 .rv-sheet.joined.two:has(> .k-scene) { --sh: 128px; } .rv-sheet.joined.two.tight:has(> .k-scene) { --sh: 104px; } .rv-sheet.joined.two { padding-top: 18px; } .rv-sheet.two .jhead { margin: 10px 0 5px; }
 .rv-sheet.two.tight .cardpick .cw { zoom: .9; } .rv-sheet.two.tight .jhead { margin: 6px 0 3px; } .rv-sheet.two.tight .pick { padding-top: 6px; margin-top: 4px; } .rv-sheet.two.tight .cardpick { gap: 6px; } .rv-sheet.two.tight .of-gear .gears { margin-top: 6px; } .rv-sheet.two.tight > .foot { padding: 8px 30px 10px; }
-.rv-sheet.two.tighter .cardpick .cw { zoom: .76; } .rv-sheet.two.tighter .gear { padding-block: 7px; }
+.rv-sheet.two.abreast > .jparts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 30px; align-items: start; } .rv-sheet.two.abreast .of-gear .gears { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; } .rv-sheet.two.abreast .cardpick .cw { zoom: .9; } .rv-sheet.two.abreast .gear { padding-block: 8px; }
+.rv-sheet.two.tighter .cardpick .cw, .rv-sheet.two.abreast.tighter .cardpick .cw { zoom: .76; } .rv-sheet.two.tighter .gear { padding-block: 7px; }
 
 /* The Ordeal's page beside the map (ordeal-view.js). The panel covers the map's own exactly: as wide as that one (--bw), and in its size of type,
    whatever size the rest of these screens is drawn in (--bz takes their scale back). */
@@ -506,3 +513,6 @@
 /* the works that lines are taken from */
 .rv .works { width: min(1040px, 80vw); } .rv .works > p { margin: 0 0 16px; font: 16.5px/1.45 'Spectral', serif; color: var(--muted); }
 .rv .works ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; } .rv .works li { break-inside: avoid; padding: 7px 0; border-top: 1px solid var(--line); display: grid; gap: 1px; } .rv .works li b { font: 500 16px/1.3 'Spectral', serif; color: var(--title); } .rv .works li :is(span, i) { font: 14px/1.35 'Spectral', serif; color: var(--dim); }
+/* the box of a follower: who it is, beside the name */
+.kit-tip .fhead { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; } .kit-tip .fhead > :first-child { flex: none; } .kit-tip .fhead h4 { margin: 0 0 4px; }
+.rv .term.who { color: var(--title); }
