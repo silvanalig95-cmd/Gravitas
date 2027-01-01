@@ -75,7 +75,6 @@
    "Mind the boat. It is older than your church.": "short, more worried for the boat than for himself",
    "Nobody has held so firm against me today.": "breathing hard, grudging respect",
    "I want none of your pity.": "low, stiff, turning his face away",
-   "Give me another horse!": "dazed and hoarse, calling out as in an old dream",
    "I will not yield to kiss the ground.": "strained, stubborn, knees giving and voice not",
    "That was the pole. The water is worse.": "calm, instructive, the last words colder",
    "Sit down. You rock the boat.": "mild scolding, low, to a restless child",
@@ -92,7 +91,6 @@
    "This time nothing will save you.": "very quiet, certain, no hurry at all",
    "I will give your flesh to the beasts of the field.": "low and grim, spoken down at the water",
    "You shall be buried with the burial of an ass.": "contempt, dry, barely above a mutter",
-   "What do you mean, O sleeper? Arise.": "gently, bending over a drowsing passenger",
    "You breathe in vain.": "almost a whisper, with pity",
    "Do you not see death in my wrathful looks?": "very low, leaning closer, cold",
    "Who rows it now? Did you think of that?": "breathless, a real question, worried for the boat",
@@ -181,7 +179,6 @@
    "Fetch me the priest, for I die!": "hoarse, urgent, fear breaking through",
    "Road toll, paid in full.": "flat, putting the coins in the box",
    "Drag this off the road. It frightens custom.": "gruff order, wiping his hands",
-   "I fear you dare not fight.": "jeering, loud, to somebody who lies still",
    "The toll has gone up. You know why.": "flat and heavy, a pause, then lower"
   }
  },
@@ -215,9 +212,7 @@
    "Got it. Go, go!": "sharp excited whisper, urgent, dropping the politeness",
    "Run! Not that way, the other way!": "panicked, tumbling over itself, loud then breathless",
    "This is all the money I have now.": "pleading, quick, voice shaking, turning out his pockets",
-   "What’s that to you?": "hurt and defensive, too quick",
    "Tread on a worm and she will stir her tail.": "soft, but with a sudden mean edge",
-   "There is no thief without a receiver.": "weak, a rueful breath, blaming nobody",
    "I have nothing to say.": "quiet, closed, looking for his sister",
    "She said you would come this way. She is never wrong about a purse.": "low, proud of her, eyes on your belt"
   }
@@ -291,7 +286,6 @@
    "Fetch me the priest, for I die!": "hoarse, badly frightened, loud for a moment",
    "Served.": "one flat word, dry, done",
    "Make your mark here. Never mind. We will make it.": "slow official kindness, then impatience",
-   "I fear you dare not fight.": "thick sneer at somebody who cannot answer",
    "The writ still stands. So do we.": "heavy, dogged, unfolding the paper again"
   }
  },
@@ -345,7 +339,6 @@
    "Assessed.": "one clipped word, deeply satisfied",
    "Put a lien on whatever is left.": "brisk dictation to a clerk, no pity",
    "You strive against the stream.": "panting, scolding, proud of his spears",
-   "I do not love lies.": "icy, prim, tapping the ledger",
    "Behold, your own sword.": "gleeful, wheezy, astonished at himself",
    "I will take the boots too. I am that short.": "cold and shameless, eyeing them, confiding",
    "Count it out. Blood is not coin.": "snapped, disgusted, impatient for silver",
@@ -363,8 +356,7 @@
    "Kill me then, and let me go.": "exhausted, peevish, wanting it over",
    "Fetch me the priest, for I die!": "squealing whisper, terror of what he owes",
    "Entered as collected.": "dry, pen scratching, no feeling",
-   "Strip that. It all goes against the farm.": "businesslike, tired, pointing at things",
-   "I fear you dare not fight.": "safe again, spiteful, a little breathless"
+   "Strip that. It all goes against the farm.": "businesslike, tired, pointing at things"
   }
  },
  {
@@ -399,8 +391,7 @@
    "Scatter! Tell the King!": "high urgent yell to the others, running",
    "Let us fly now. We are not dealing with men.": "frightened, fast, tugging at the others",
    "The poor is hated even of his own neighbour.": "flat, very quiet, knowing it too well",
-   "Tread on a worm and she will stir her tail.": "through tears, spiteful, small",
-   "What have you done, you old wretch?": "shocked, outraged, voice cracking upward"
+   "Tread on a worm and she will stir her tail.": "through tears, spiteful, small"
   }
  },
  {
@@ -426,7 +417,6 @@
    "Are you in health, my friend?": "polite murmur, looking for the soft places",
    "Men must not walk too late.": "light warning, sing-song, very low",
    "There. You hardly felt it, did you?": "soft, craftsman's pride, close to the ear",
-   "Strangling is a very quiet death.": "conversational, thoughtful, chillingly mild",
    "Sit. It comes quicker if you sit.": "kind practical advice, slow, barely voiced",
    "Pray, and be sudden.": "short whisper, all the friendliness gone",
    "I owe you one. I keep it sharp.": "close and soft, thumb along the edge"
@@ -500,8 +490,7 @@
    "Kill me then, and let me go.": "rough, exhausted, no fight in it",
    "Fetch me the priest, for I die!": "hoarse cry, suddenly a frightened farm boy",
    "Listen to them. They would cheer a hanging.": "disgusted, quiet, listening to them",
-   "Sorry. It is the work.": "low, sincere, already turning away",
-   "I fear you dare not fight.": "thrown at the crowd, no heart in it"
+   "Sorry. It is the work.": "low, sincere, already turning away"
   }
  },
  {
@@ -685,7 +674,6 @@
    "From out of town, and you hit like that?": "raised eyebrow in it, truly surprised",
    "Nobody has held so firm against me today.": "candid praise, breathing carefully",
    "I want none of your pity.": "stiff, quiet, stung",
-   "Give me another horse!": "light-headed, calling across an old field",
    "I will not yield to kiss the ground.": "strained, jaw tight, holding his stance",
    "That one was for the reeve.": "neat and dry, tapping it off",
    "I have your measure now.": "quiet certainty, settling his feet",
@@ -756,7 +744,6 @@
    "Careful. I am paid on delivery, not on patience.": "tight, very quiet, patience running out",
    "Nobody has held so firm against me today.": "short of breath, revaluing you",
    "I want none of your pity.": "clipped, cold, hand waved off",
-   "Give me another horse!": "dazed bark, hoarse, not himself",
    "I will not yield to kiss the ground.": "grinding it out, low, refusing to go down",
    "Softened goods fetch the same.": "flat trade wisdom, no malice",
    "Hold still. Irons sit better so.": "workmanlike, steadying you with one hand",
@@ -772,7 +759,6 @@
    "I will give your flesh to the beasts of the field.": "cold mutter, irritated by the delay",
    "You shall be buried with the burial of an ass.": "toneless contempt, pricing the grave",
    "You breathe in vain.": "quiet, watching the breath run out",
-   "I will not hang an innocent man.": "unusually earnest, low, a rule he keeps",
    "Do you not see death in my wrathful looks?": "hushed, tilting up the hat brim",
    "Unpaid. All that way, and unpaid.": "sour disbelief, breath leaking away",
    "Another will take up the warrant. They always do.": "dull, certain, no comfort in it",
@@ -829,14 +815,12 @@
    "They never strike back on the scaffold.": "dumb surprise, slow, aggrieved",
    "Nobody has held so firm against me today.": "heavy panting, grudging",
    "I want none of your pity.": "low growl, turning his shoulder",
-   "Give me another horse!": "muffled, dazed, voice from an old battlefield",
    "I will not yield to kiss the ground.": "straining, low, one knee bending",
    "The city counts the strokes. Count that.": "heavy exhale, then dull satisfaction",
    "Hold still. You spoil the stroke.": "irritated craftsman, low",
    "It is some mercy when men kill with speed.": "quiet, he believes this one",
    "You trust in the staff of a broken reed.": "thick contempt, slow",
    "And you shall die like a poor rogue.": "dull, brutal, under the hood",
-   "It was the shortest I have ever given.": "honest puzzlement, weighing the axe",
    "Chin up. It goes cleaner.": "quiet and practical, tipping your chin",
    "Any last words? Keep them short.": "routine question, then dry impatience",
    "You speak bravely, but it shall not be so.": "slow shake of the hood, unimpressed",
@@ -905,7 +889,6 @@
    "That was the horse’s fault. Again.": "irritable, an old quarrel, breath short",
    "Nobody has held so firm against me today.": "surprised, breathing fast, reluctant praise",
    "I want none of your pity.": "stiff, turning his crest away",
-   "Give me another horse!": "furious command to a squire, really panicked",
    "I will not yield to kiss the ground.": "strained and proud, voice shaking slightly",
    "Mark that, heralds.": "ringing, over his shoulder, delighted",
    "Harder each time. It is my only trick.": "charming, modest, not modest at all",
@@ -968,7 +951,6 @@
    "Rise, and fall upon us.": "ringing call to a whole company, fearless",
    "Choose a man, and let him come down to me.": "carrying across the yard, unhurried",
    "Am I a dog, that you come to me with staves?": "deep offence, controlled",
-   "By what authority have you committed this massacre?": "grave accusation, each word weighed",
    "I hold you to answer for the death.": "solemn, cold, a hand raised",
    "You come to us just now at a bad time.": "civil, short, interrupted at duty",
    "Make yourself ready, for I will fight with you.": "firm courtesy, stepping into place",
@@ -976,9 +958,7 @@
    "The claim stands while I do.": "grunted, planted, immovable",
    "Careful. You strike at the King through me.": "stern warning, shocked at you",
    "Nobody has held so firm against me today.": "breathing deep, honest esteem",
-   "Why should this dead dog curse my lord the king?": "hot, sudden anger on another's behalf",
    "I want none of your pity.": "brief, upright, shaking his head",
-   "Give me another horse!": "shaken shout, blood in his eyes",
    "I will not yield to kiss the ground.": "ground out, back straightening again",
    "Thus judges God.": "low and solemn, believing it utterly",
    "The King’s right, proved on your body.": "strong, exultant, held in check",
@@ -1193,7 +1173,6 @@
    "Search my wound deeper.": "begging for it, soft and terrible",
    "Repent!": "one raw ecstatic cry",
    "Do you feel it? That is grace.": "close and tender, breath shaking",
-   "My punishment is greater than I can bear.": "breaking down, head low",
    "You strive against the stream.": "gentle correction, out of breath",
    "Behold, your own sword.": "lifted up in wonder, hoarse",
    "You bleed well. You have a calling.": "warm praise, brother to brother",
@@ -1209,7 +1188,6 @@
    "Fetch me the priest, for I die!": "sudden ordinary terror, hoarse",
    "Carry the penitent with us. For a while.": "weary tenderness, bending to lift you",
    "Another saved. Sing.": "joyful murmur, then a cracked call to sing",
-   "I fear you dare not fight.": "sad and gentle, no scorn in it",
    "Keep what you have taken and let me go free.": "stumbling, ashamed, voice dead tired"
   }
  },
@@ -1315,7 +1293,6 @@
    "Fetch me the priest, for I die!": "hoarse, frightened, no nurse left in it",
    "There. All better.": "light, quiet, drawing up the sheet",
    "I absolve you. Somebody should.": "solemn and soft, then a dry afterthought",
-   "I fear you dare not fight.": "mild reproach, very low",
    "I prayed for you after. It did not take.": "mild, dry, faint regret, rolling a sleeve"
   }
  },
@@ -1385,7 +1362,6 @@
    "A sour note. We sing on.": "wincing, then smooth again",
    "Nobody has held so firm against me today.": "breathing hard, deeply moved",
    "I want none of your pity.": "cool, plump dignity, a hand lifted",
-   "Give me another horse!": "confused roar, off the beat",
    "I will not yield to kiss the ground.": "strained, chanting himself upright",
    "Amen.": "one long low note of satisfaction",
    "The plate goes round. Give.": "pleasant, a brisk collector's word at the end",
@@ -1454,7 +1430,6 @@
    "The pain is nothing.": "flat, bored with it",
    "They ploughed upon my back. They made their furrows long.": "slow relish, eyes closed, remembering each one",
    "I want none of your pity.": "icy, immediate, backing from kindness",
-   "Give me another horse!": "cracked, lost for a moment, someone he was before",
    "I will not yield to kiss the ground.": "grinding whisper, standing by will alone",
    "That is contrition. Feel it.": "soft instruction, laying it on exactly",
    "The flesh learns. The flesh always learns.": "dry repetition, the second one lower",
@@ -1536,8 +1511,7 @@
    "Now I may well depart, for I have lived long enough.": "calm farewell, voice crumbling",
    "A martyr. The abbey wanted a new one.": "pleased murmur, dry and holy",
    "Rest. I shall see you venerated.": "soft promise, folding your hands",
-   "The worm is spread under you, and the worms cover you.": "chanted low, unmoved, a reading",
-   "The self same moment I could pray.": "thin and startled, longing in it"
+   "The worm is spread under you, and the worms cover you.": "chanted low, unmoved, a reading"
   }
  },
  {
@@ -1578,7 +1552,6 @@
    "There is witchcraft in it.": "hushed, eager, half believing it at last",
    "I was surprised and annoyed.": "prim understatement, spoken entirely straight",
    "I want none of your pity.": "curt, holding himself very upright",
-   "Give me another horse!": "disordered cry, wits knocked loose",
    "I will not yield to kiss the ground.": "rigid, thin, swaying",
    "You are put to the question. Answer.": "hard and level, then one short demand",
    "The brand finds the truth. It always has.": "reverent about the iron, dry",
@@ -1594,7 +1567,6 @@
    "I will give your flesh to the beasts of the field.": "distaste, delegating the work",
    "You shall be buried with the burial of an ass.": "prim and nasty, cost already struck out",
    "You breathe in vain.": "low, bored, noting the time",
-   "The devil trust you, for I do not.": "hissed, personal, first true feeling",
    "Do you not see death in my wrathful looks?": "leaning in with the iron, soft",
    "The book. Who will keep the book?": "fretting, small, fingers searching",
    "You prove my case. Only a witch could do this.": "gasping, proud of the argument",
@@ -1678,7 +1650,6 @@
    "Fetch me the priest, for I die!": "hoarse, afraid of the dark",
    "The road is held. Somebody report it.": "official, then calling to nobody",
    "Still no word from the ford.": "low, watching the road again",
-   "I fear you dare not fight.": "muttered, regretful, stepping back to post",
    "Keep what you have taken and let me go free.": "bargaining feebly, old hands raised"
   }
  },
@@ -1705,7 +1676,6 @@
    "I ran from worse than you.": "trying for hardness, voice giving out",
    "Give me a little water to drink, for I am thirsty.": "parched whisper, plain begging",
    "I have had worse from my own sergeant.": "dull and dry, almost a boast",
-   "My master left me, because three days ago I fell sick.": "wandering, bitter, talking to himself",
    "Not again. I am gone. I was never here.": "fast muttering, backing off, eyes everywhere",
    "O coward conscience, how you afflict me!": "disgusted at himself, near sobbing",
    "Is there food in the pack? Tell me there is food.": "frantic hands, voice shaking, begging the dead",
@@ -1818,7 +1788,6 @@
    "Strip it and shove off.": "brisk command, already wading",
    "Poor pickings. On to the next.": "disgruntled, kicking through the pack",
    "At night we divide the spoil.": "satisfied growl, among his own",
-   "I fear you dare not fight.": "contemptuous, loud, spitting",
    "Why do you go in such haste? Who chases you?": "roaring jeer, delighted, out of breath",
    "The sea gave us back. It does that with what it cannot keep down.": "slow, dark, spoken straight, no grin"
   }

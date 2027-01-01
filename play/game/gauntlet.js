@@ -32,7 +32,8 @@ if (node) require('./draft.js');   // the cards a run without a map offers. In t
 //   first(S), gate(S) lay a sheet before the first fight, and after a lord before the next stretch: true if one was laid · before(S, s) lays a sheet before a fight is announced: true if one was laid
 //   lay(S, M) every sheet of the mode as it is laid · again(S, s) a camp is over: true if it is laid once more · mend(S) a factor for what a beaten lord heals
 //   terms(S, s), lvl(S, s) what they add to a fight · pays(G, s, P) changes the pay P · win(S, s, l) changes what a win gives · sheet(S, s, M) changes the sheet of a fight · meet(S, s) lays the sheet of a step 'meet' · strip(S, T) what the page shows beside the steps
-const MORE = { fresh: [], watch: [], lord: [], dealt: [], first: [], gate: [], before: [], terms: [], lvl: [], pays: [], win: [], sheet: [], meet: [], strip: [], lay: [], again: [], mend: [] };
+const MORE = { fresh: [], watch: [], lord: [], dealt: [], first: [], gate: [], before: [], terms: [], lvl: [], pays: [], win: [], sheet: [], meet: [], strip: [], lay: [], again: [], mend: [], /* EXPANSION 6a */ tokens: [], turn: [], camp: [] };
+// EXPANSION 6a (x6a.js): tokens(S, s) what is known of the place of a market or a keeper (sound, size, state): who stands there is chosen by it · turn(S, o) an option or an offer of the Journey, as it is here · camp(S) Health more that a rest in camp heals
 // ==== EXPANSION 4F end ====
 
 // ---- the numbers of the mode ----
@@ -67,7 +68,8 @@ const RULES = {
   dearer: 9,                                            // each upgrade and each removal you buy makes the next of its kind cost this much more, for the whole run
   price: n => Math.min(2, 1.1 + .2 * (n - 1)),          // the prices of a market: a fifth more with each stretch, at most double
 };
-const BANDS = ['early', 'early', 'mid', 'late'], TIER_W = [5, 3, 1.5, .7, .25];
+// How likely an event of each rarity is. Flatter than on the map (5, 3, 1.5, .7, .25): a run here draws an event or two where a run there draws dozens, and a rare one would never come up
+const BANDS = ['early', 'early', 'mid', 'late'], TIER_W = [4, 3.2, 2.6, 2.2, 1.4];
 // A kind of place with a single enemy of its own borrows the others from its kin, so that no enemy is met twice in a stretch. Its own enemy is its lord.
 const KIN = { 'fallen-hall': ['old-road', 'battlefield'] };
 // Gear that does nothing, or half of what it says, where there is no map to walk on. It is never offered here (Run.drawGear asks D.mapOnly).
@@ -115,25 +117,27 @@ const SHAPES = {
 const depthW = (d, n) => n <= 2 ? { early: 2, any: 1 }[d] || 0 : n <= 4 ? { mid: 2, any: 1 }[d] || 0 : { late: 2, any: 1, mid: 1 }[d] || 0;
 // The place: early places first, then those of the middle, then late ones, and those marked `any` at all times. Never the same place twice in a row, nor one of the
 // last two where there is a choice. A place is chosen only if a lord waits there who was met no oftener than any other that fits: so none comes back before all have been met.
-function dealPlace(G, n, r, lords) { const fit = Object.keys(D.places).filter(k => depthW(D.places[k].depth, n) && k !== G.places[G.places.length - 1]).map(k => ({ k, lords: pools(k, n).lord })).filter(x => x.lords.length >= (lords || 1)); if (!fit.length) return null; const low = Math.min(...fit.flatMap(x => x.lords.map(id => G.lords[id] || 0)));
-  let l = fit.filter(x => x.lords.some(id => (G.lords[id] || 0) === low)); const fresh = l.filter(x => !G.places.slice(-2).includes(x.k)); if (fresh.length) l = fresh; const x = weighted(r, l, x => depthW(D.places[x.k].depth, n));
+// EXPANSION 6a (added): a lord too strong for the early stretches whose only seat is an early place could never be met. That place comes up again late, for this lord alone
+const only6 = (k, n) => n > 4 && !depthW(D.places[k].depth, n) ? pools(k, n).lord.filter(id => stage(id) > 3 && !Object.keys(D.places).some(q => depthW(D.places[q].depth, n) && pools(q, n).lord.includes(id))) : [];
+function dealPlace(G, n, r, lords) { const fit = Object.keys(D.places).filter(k => (depthW(D.places[k].depth, n) || only6(k, n).length) && k !== G.places[G.places.length - 1]).map(k => ({ k, lords: depthW(D.places[k].depth, n) ? pools(k, n).lord : only6(k, n) })).filter(x => x.lords.length >= (lords || 1)); if (!fit.length) return null; const low = Math.min(...fit.flatMap(x => x.lords.map(id => G.lords[id] || 0)));
+  let l = fit.filter(x => x.lords.some(id => (G.lords[id] || 0) === low)); const fresh = l.filter(x => !G.places.slice(-2).includes(x.k)); if (fresh.length) l = fresh; const x = weighted(r, l, x => depthW(D.places[x.k].depth, n) || 1);
   return { kind: x.k, lord: pick(r, x.lords.filter(id => (G.lords[id] || 0) === low)) }; }
 // the enemies an event can lead to by name, so that none of them stands in the same stretch twice
 const foesIn = fx => (fx || []).flatMap(e => e[0] === 'fight' ? [e[1]] : e[0] === 'chance' ? foesIn(e[2]).concat(foesIn(e[3])) : e[0] === 'test' ? foesIn(e[3]).concat(foesIn(e[4])) : e[0] === 'pick' ? e[1].flatMap(o => foesIn(o.fx)) : []);
 const foesOfEvent = e => uniq(e.options.flatMap(o => foesIn(o.fx)));
 // n events of one group ('door' or 'unknown') that fit the place and were not used in this run. Where too few fit, others of the group stand in for them.
 function dealEvents(G, r, group, n, family, taken) { const band = BANDS[G.grade], out = [];
-  const pool = wide => D.events.filter(e => !e.wants && !e.kinds /* EXPANSION 4c */ && e.options && e.options.length && e.group === group && !G.events.includes(e.id) && !foesOfEvent(e).some(f => taken.includes(f))).map(e => { const fits = e.fits || ['any'], d = e.depth || 'any'; return { e, w: ((wide || d === 'any' || d === band || (band === 'late' && d === 'mid') ? fits.includes(family) ? 2 : fits.includes('any') ? 1 : wide ? 1 : 0 : 0)) * (TIER_W[e.tier || 0] || 1) }; }).filter(x => x.w);
+  const pool = wide => D.events.filter(e => !e.wants && (!e.kinds || (MORE.turn.length > 0 && e.kinds.includes(G.kind))) /* EXPANSION 4c, 6a: in the land it is made for */ && e.options && e.options.length && e.group === group && !G.events.includes(e.id) && !foesOfEvent(e).some(f => taken.includes(f))).map(e => { const fits = e.fits || ['any'], d = e.depth || 'any'; return { e, w: ((wide || d === 'any' || d === band || (band === 'late' && d === 'mid') ? fits.includes(family) ? 2 : fits.includes('any') ? 1 : wide ? 1 : 0 : 0)) * (TIER_W[e.tier || 0] || 1) }; }).filter(x => x.w);
   while (out.length < n) { let l = pool(false); if (!l.length) l = pool(true); if (!l.length) break; const e = weighted(r, l, x => x.w).e; out.push(e.id); G.events.push(e.id); taken.push(...foesOfEvent(e).filter(f => f !== 'local')); } return out; }
 // The services behind a market: one that trades, one that heals, one that works on your deck, each there or not by its own odds, and never fewer than two. The place's own are likelier, then the common ones. None stood behind the last market.
 const HEAL = ['healer', 'rest'], CRAFT = ['smith', 'trainer', 'shrine'], SORTED = [['trader'], HEAL, CRAFT];
 // A service kept by a person (data/keepers.js) is dealt with that person: one met the fewest times in this run. `heal`: Health is to be had there for coin.
 const kept = id => !!(D.keepers && D.road && D.keepers.KEPT[id]);
 function dealService(G, r, services, sorts, heal) { const last = G.market || [], all = sorts.flatMap(s => Land.sorts[s]).filter(id => D.services[id] && (kept(id) || !heal) && (kept(id) || !last.includes(id))), own = sorts.flatMap(s => services[s] || []), common = sorts.map(s => Land.COMMON[s]).concat('tinker'); return weighted(r, all, id => (own.includes(id) ? 4 : common.includes(id) ? 2 : .8) * (kept(id) ? RULES.person : 1)); }
-function dealSellers(S, s, r, services) { const G = S.g, heal = (G.sick || 0) >= RULES.sick || !!s.heal /* 4E */; let sorts;
+function dealSellers(S, s, r, services) { const at6 = MORE.tokens.flatMap(f => f(S, s)) /* EXPANSION 6a */, G = S.g, heal = (G.sick || 0) >= RULES.sick || !!s.heal /* 4E */; let sorts;
   if (s.k === 'market') { const there = RULES.market.stands.map(p => r() < p || !!s.all /* 4E: every stand is there */); if (heal) there[1] = true; while (there.filter(Boolean).length < 2) there[Math.floor(r() * 3)] = true; sorts = SORTED.filter((x, i) => there[i]); }
   else sorts = [heal ? HEAL : SORTED[Math.floor(r() * 3)].concat(r() < .3 ? HEAL : [])];
-  s.services = sorts.map(l => dealService(G, r, services, l, heal && l === HEAL)); G.market = s.services.slice(); G.late = (G.late || []).slice(-4); s.people = s.services.map((id, i) => kept(id) ? Run.roadDeal(S, id, r, { met: G.met || (G.met = {}), late: G.late, at: [G.kind].concat(s.k === 'stall' ? 'lone' : 'market-town'), heal: heal && sorts[i] === HEAL }) : null); for (const p of s.people) if (p) G.late.push(p.id); }
+  s.services = sorts.map(l => dealService(G, r, services, l, heal && l === HEAL)); G.market = s.services.slice(); G.late = (G.late || []).slice(-4); s.people = s.services.map((id, i) => kept(id) ? Run.roadDeal(S, id, r, { met: G.met || (G.met = {}), late: G.late, at: [G.kind].concat(s.k === 'stall' ? 'lone' : 'market-town', at6 /* EXPANSION 6a */), heal: heal && sorts[i] === HEAL }) : null); for (const p of s.people) if (p) G.late.push(p.id); }
 const curesFor = (S, s) => s.services.some((id, i) => s.people[i] ? Run.roadOffers(s.people[i]).some(o => Run.plainOf(o) === 'heal') : (D.services[id].offers || []).some(o => Run.plainOf(o) === 'heal'));
 const dealMood = r => { const x = r(), M = RULES.mood; return x < M.cheap[0] ? 'cheap' : x < M.cheap[0] + M.dear[0] ? 'dear' : null; };
 // What the road brings next: nothing twice in a stretch, not what it brought last, and after two stretches without anybody who sells or mends, one that does
@@ -359,7 +363,7 @@ const NIGHTS = {
   feast: { w: 1, label: 'Eat all you have', sign: 'health', fx: () => [['max', 2]] } };
 // On a Siege the camp stands in the middle, and not on the night before the lord.
 const campAt = S => { const G = S.g, n = G.steps[G.at + 1]; return n && n.k === 'lord' ? { title: 'The night before', text: 'Tomorrow you fight the lord. There is time for one thing.' } : { title: 'Between two assaults', text: 'There is time for one thing, and there will be no other night like this one.' }; };
-function campSheet(S) { const m = S.me, k = m.kit || {}, things = Run.company.things(S), n = Math.min(Math.max(0, m.max - m.body), Math.ceil(m.max * RULES.camp.heal) + (k.camp || 0)), nerve = Math.min(RULES.camp.nerve, m.nerveMax - m.nerve), fx = (n > 0 ? [['heal', n]] : []).concat(nerve > 0 ? [['nerve', nerve]] : []);
+function campSheet(S) { const m = S.me, k = m.kit || {}, things = Run.company.things(S), n = Math.min(Math.max(0, m.max - m.body), Math.ceil(m.max * RULES.camp.heal) + (k.camp || 0) + MORE.camp.reduce((t, f) => t + (f(S) || 0), 0) /* EXPANSION 6a */), nerve = Math.min(RULES.camp.nerve, m.nerveMax - m.nerve), fx = (n > 0 ? [['heal', n]] : []).concat(nerve > 0 ? [['nerve', nerve]] : []);
   for (const G of things) if (G.night) { const id = (G.night.mend || []).find(b => Run.burdens(S, b).length); if (id) fx.push(['mend', id, 1]); }
   const rest = opt('Rest', fx, null, S.carry.noHeal ? { off: 'You cannot be healed until you have won your next fight.' } : fx.length ? null : { hint: 'Your Health and Nerve are full' }), s = S.g.steps[S.g.at];
   const night = (s && s.night) || ['hone', 'shed'], more = night.map(id => { const N = NIGHTS[id], fx = N.fx(S), no = (N.off && N.off(S)) || Run.idle(S, fx); return opt(N.label, fx, typeof N.hint === 'function' ? N.hint(S) : N.hint, Object.assign(off(no) || {}, N.need ? { need: N.need(S) } : null)); });
@@ -372,9 +376,9 @@ const restOf = (S, s) => { const M = restSheet(S); hook('rest', S, s, M); return
 const has = (o, f) => (o.fx || []).some(f), heals = o => !o.ware && Run.heals(o.fx), upgrades = o => has(o, e => e[0] === 'upgrade'), removes = o => has(o, e => e[0] === 'remove' && (e[1] || {}).burden !== 'only'), lifts = o => has(o, e => e[0] === 'mend' || (e[0] === 'remove' && (e[1] || {}).burden === 'only'));
 const sortOf = id => Land.sortOf(data(), id);
 // the offers of one service, with what your gear and followers change at a service of this sort. A sort that sells you nothing gives none
-const shut = (S, sort) => Run.company.things(S).some(G => (G.refuses || []).includes(sort)), shifted = (S, sort, l) => { const shift = Run.company.things(S).reduce((t, G) => t + ((G.sorts || {})[sort] || 0), 0); return shift ? l.map(o => o.price ? Object.assign(o, { price: Math.max(1, Math.ceil(o.price * (100 + shift) / 100)) }) : o) : l; };
+const shut = (S, sort) => Run.company.things(S).some(G => (G.refuses || []).includes(sort)) || S.me.traits.some(t => ((D.traits[t] || {}).shut || []).includes(sort)) /* EXPANSION 6a: a trait that closes a door, at a market too */, shifted = (S, sort, l) => { const shift = Run.company.things(S).reduce((t, G) => t + ((G.sorts || {})[sort] || 0), 0); return shift ? l.map(o => o.price ? Object.assign(o, { price: Math.max(1, Math.ceil(o.price * (100 + shift) / 100)) }) : o) : l; };
 function offersOf(S, id) { const sort = sortOf(id); if (!D.services[id] || shut(S, sort)) return [];
-  return shifted(S, sort, Run.serviceOffers(S, id).filter(o => !(o.fx && o.fx.some(e => (e[0] === 'gear' && D.mapOnly.includes(e[1])) || e[0] === 'reveal')))); }
+  return shifted(S, sort, Run.serviceOffers(S, id).map(o => MORE.turn.reduce((o, f) => f(S, o), o)) /* EXPANSION 6a */.filter(o => !(o.fx && o.fx.some(e => (e[0] === 'gear' && D.mapOnly.includes(e[1])) || e[0] === 'reveal')))); }
 // who stands there and what they have. A person's offers come from data/keepers.js, a place's own from data/sheet.js. In the third grade wares are one rarity better
 function standOf(S, s, i) { const id = s.services[i], p = (s.people || [])[i], V = D.services[id], sort = sortOf(id); if (!V) return null; const kp = p ? Run.roadKeeper(S, p) : null, l = shut(S, sort) ? [] : (p ? shifted(S, sort, Run.roadMenu(S, p, { lift: S.g.grade > 2 ? 1 : 0, word: () => makeWord(S, kp.name) })) : offersOf(S, id)).filter(o => usable(S, o));
   return l.length ? { sid: id, sort, keeper: kp, name: kp ? kp.name : V.name || 'A service', line: kp ? kp.line : V.line || '', who: kp ? kp.stand : V.who || null, offers: l } : null; }
@@ -384,7 +388,7 @@ function priced(S, s, l) { const G = S.g, by = RULES.price(G.n) * (s.mood ? RULE
 const byGear = l => l.sort((a, b) => (b.ware === 'gear') - (a.ware === 'gear')), usable = (S, o) => !(o.need && Run.lack(S, { need: Object.assign({}, o.need, { coin: undefined, nerve: undefined, body: undefined }) }));
 // A market: two or three who stand side by side, each with a few of their offers. What only this person has is always among them, and Health for coin where a healer sells it. The rest is by chance.
 function marketSheet(S, s) { const rnd = n => Math.floor(Fight.rand(S) * n), stands = s.services.map((id, i) => standOf(S, s, i)).filter(Boolean), offers = [], most = RULES.market.most; if (!stands.length) return null;
-  stands.forEach((T, i) => { const l = T.offers, n = Math.min(most, stands.length < 3 ? 3 + rnd(2) : T.sort === 'trader' ? 3 : 2 + rnd(2)), sure = o => o.own || o.staple || (HEAL.includes(T.sort) && Run.plainOf(o) === 'heal'), rest = l.filter(o => !sure(o)), out = l.filter(sure).slice(-n); while (out.length < n && rest.length) { const o = rest.splice(rnd(rest.length), 1)[0]; if (o.ware === 'card' && out.filter(x => x.ware === 'card').length > 1) continue; out.push(o); }
+  stands.forEach((T, i) => { const l = T.offers, n = Math.min(most, stands.length < 3 ? 3 + rnd(2) : T.sort === 'trader' ? 3 : 2 + rnd(2)), sure = o => o.own || o.staple || o.sure /* EXPANSION 6a */ || (HEAL.includes(T.sort) && Run.plainOf(o) === 'heal'), rest = l.filter(o => !sure(o)), out = l.filter(sure).slice(-n); while (out.length < n && rest.length) { const o = rest.splice(rnd(rest.length), 1)[0]; if (o.ware === 'card' && out.filter(x => x.ware === 'card').length > 1) continue; out.push(o); }
     for (const o of byGear(l.filter(o => out.includes(o)))) offers.push(Object.assign(o, { kp: i })); delete T.offers; });
   return { kind: 'shop', g: 'market', title: 'The market', line: s.mood ? MOOD[s.mood] : '', who: null, service: null, stands, offers: priced(S, s, offers) }; }
 // one keeper by the road, with all that is on the menu
@@ -397,9 +401,11 @@ function atMarket(S) { const out = []; for (const T of Run.company.things(S)) if
 const comes = (S, of, foe) => { const n = S.g.n, l = (of || []).filter(id => Fight.FOES[id] && stands(id, S.g.grade)), easy = l.filter(id => stage(id) <= (n > 1 ? 4 : 2)); return l.length ? pick(dice(S.g.seed, `of ${n} ${l.join()}`), easy.length ? easy : l) : (of || []).find(id => Fight.FOES[id]) /* EXPANSION 3A: the enemy the event names, also where it stands only later */ || foe; };   // `of`: who can come, where the event says so
 const fought = (e, foe, S) => { const { of, ...o } = e[2] || {}, id = e[1] === 'local' ? comes(S, of, foe) : e[1], x = Fight.FOES[id] ? extra(S, id, 'fight') : null, more = hook('terms', S, { k: 'event', foe: id }) /* 4E: the rule of the stretch holds here too */; return ['fight', id, x || more.length ? Object.assign({}, o, { terms: joined([withTerms(x, o.terms) || o.terms].concat(more)) }) : e[2] ? o : e[2]]; };
 const named = (fx, foe, S) => (fx || []).map(e => e[0] === 'fight' ? fought(e, foe, S) : e[0] === 'chance' ? [e[0], e[1], named(e[2], foe, S), named(e[3], foe, S)] : e[0] === 'test' ? [e[0], e[1], e[2], named(e[3], foe, S), named(e[4], foe, S)] : e[0] === 'pick' ? [e[0], e[1].map(o => Object.assign({}, o, { fx: named(o.fx, foe, S) }))].concat(e.slice(2)) : e);
+// EXPANSION 6a (added line): an event of the Journey as it is here: the options, and those that come when it remembers you
+const here6 = (S, e) => { const t = o => MORE.turn.reduce((o, f) => f(S, o), o), all = l => l.map(t); return Object.assign({}, e, { options: all(e.options) }, e.recalls ? { recalls: e.recalls.map(r => Object.assign({}, r, { options: all(r.options) })) } : null); };
 function roadSheet(S, s) { const evs = s.ids.map(id => D.events.find(e => e.id === id)).filter(Boolean); if (!evs.length) return false;
   if (s.k === 'doors') return Run.open(S, { doors: evs.map(e => Run.dealDoor(S, e)).filter(Boolean).map(d => Object.assign(d, { fx: named(d.fx, s.local, S) })), title: S.g.name, leave: true, reveal: !!(S.me.kit || {}).doors });
-  const e = evs[0]; return Run.open(S, { event: Object.assign({}, e, { options: e.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) }, e.recalls ? { recalls: e.recalls.map(r => Object.assign({}, r, { options: r.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) })) } : null /* EXPANSION 3A */), from: S.g.name }); }
+  const e = MORE.turn.length ? here6(S, evs[0]) : evs[0] /* EXPANSION 6a */; return Run.open(S, { event: Object.assign({}, e, { options: e.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) }, e.recalls ? { recalls: e.recalls.map(r => Object.assign({}, r, { options: r.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) })) } : null /* EXPANSION 3A */), from: S.g.name }); }
 
 // ---- going on ----
 const idle = S => !S.over && !S.modal && !S.fight && !S.pending;
@@ -424,7 +430,7 @@ function step(S) { const G = S && S.g; if (!G) return false; if (!G.jobs) Object
       if (S.last && S.last.sheet === 'deck') G.said = (S.note || []).slice(); if (MORE.again.some(f => f(S, s))) { lay(S, campOf(S, s)); continue; } /* EXPANSION 4F */ on(S); continue; }
     s.s = 1; if (s.k === 'camp') lay(S, campOf(S, s)); else if (s.k === 'rest') lay(S, restOf(S, s)); else if (s.k === 'meet') MORE.meet.some(f => f(S, s)); /* EXPANSION 4F */ else if (s.k === 'market' || s.k === 'stall') { atMarket(S); const m = s.k === 'market' ? marketSheet(S, s) : stallSheet(S, s); if (m) { hook('market', S, s, m) /* 4E */; lay(S, m); } } else if (s.k === 'job') { const m = jobSheet(S, s); if (m) lay(S, m); } else roadSheet(S, s); }
   return done; }
-const on = S => { S.g.at++; }, lay = (S, modal) => { for (const f of MORE.lay) f(S, modal); /* EXPANSION 4F */ S.modal = modal; };
+const on = S => { S.g.at++; }, lay = (S, modal) => { for (const f of MORE.lay) f(S, modal); /* EXPANSION 4F */ if (modal.kind === 'event' && modal.options && modal.options.every(o => o.off || Run.lack(S, o))) modal.options.push(opt('Go on', [], 'There is nothing to do here')); /* never a window without a way on, whatever closed its choices */ S.modal = modal; };
 // What a set or a pile gave more than 1 card is taken off again: one of the next fights that would pay cards pays coin
 const due = (G, s) => { if ((G.debt || 0) >= 1 && s.spoils === 'cards' && !s.twice) { G.debt = Math.round((G.debt - 1) * 100) / 100; s.spoils = s.alt && s.alt.spoils === 'coin' ? 'salve' : 'coin'; s.way = null; } };
 
@@ -444,8 +450,8 @@ function stripPlain(S) { const G = S.g, next = G.steps.findIndex((s, i) => i >= 
 
 // ==== EXPANSION 4F begin ====
 { const plain = strip; strip = function (S) { const T = plain(S); for (const f of MORE.strip) f(S, T); return T; }; }
-const extended = { MORE, least, stands, stage, dealt, roleOf, startSheet };
+const extended = { MORE, least, stands, stage, dealt, roleOf, startSheet, /* EXPANSION 6a */ makeWord, offersOf, priced, standOf, marketSheet, stallSheet, stripPlain, usable, here6, sortOf };
 // ==== EXPANSION 4F end ====
 const api = { ...extended, /* 4E */ EXTRAS, HOOK, hook, dealNew, placeNew, freeStep, notYet, dice, weighted, pick, plural, lay, on, opt, nameOf, due, startOf, fightSheet, dealRoad, dealSellers, dealEvents, dealMood, dealSpoils, dealWay, jobsFor, grown, joined, says: S => HOOK.says.flatMap(f => f(S) || []), SHAPES, HARDS, PRIZES, facts, makeStake, termsOf, lvlOf, comeBack, named, RULES, ORDERS, KIN, newRun, step, strip, level, points, idle, pools, foesOfEvent, isFight, dealStretch, extra, cardsOf, cardsText, JOBS, PAYS, NIGHTS, makeJob, jobWords, jobsNow, askerOf, paysOf };
-if (node) { module.exports = api; require('./x4e.js'); require('./x4f.js'); } else root.Gauntlet = api;   // x4e.js: what is new in a stretch (EXPANSION 4E). In the page it is loaded after this file, then x4f.js: what lasts the whole run (EXPANSION 4F)
+if (node) { module.exports = api; require('./x4e.js'); require('./x4f.js'); require('./x6a.js'); /* EXPANSION 6a: the people and things of the Journey */ } else root.Gauntlet = api;   // x4e.js: what is new in a stretch (EXPANSION 4E). In the page it is loaded after this file, then x4f.js: what lasts the whole run (EXPANSION 4F)
 })(typeof self !== 'undefined' ? self : this);

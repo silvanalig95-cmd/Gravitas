@@ -33497,7 +33497,7 @@
     "line": "Paid first. He has buried the ones who meant to pay after.",
     "trade": "A healer",
     "is": "a man",
-    "twist": "Good work for coin, and he buys what he sells: your blood, twice a visit, at a better price than anyone.",
+    "twist": "Good work for coin, and he buys what he sells: your blood, once, at a better price than anyone.",
     "wants": "Takes coin.",
     "standIn": "figure/plague-doctor"
    }
@@ -33805,7 +33805,7 @@
     "line": "She buys iron by weight and does not ask what it was.",
     "trade": "A smith",
     "is": "a woman",
-    "twist": "She buys cards: an attack card out of your deck for 5 coin, as often as you like.",
+    "twist": "She buys 1 attack card out of your deck for 5 coin.",
     "wants": "Takes coin.",
     "standIn": "figure/bruiser"
    }
@@ -33833,7 +33833,7 @@
     "line": "Three balls over the door, and a weight for every kind of grief.",
     "trade": "A trader",
     "is": "a man",
-    "twist": "He buys any card out of your deck for 6 coin, and lends 25 coin against a Debt.",
+    "twist": "He buys 1 card out of your deck for 6 coin, and lends 25 coin against a Debt.",
     "wants": "Buys cards. Lends against a Debt.",
     "standIn": "figure/magistrate"
    }
@@ -34141,7 +34141,7 @@
     "line": "Throw it in. The water has never minded, and it has never promised.",
     "trade": "A shrine",
     "is": "a woman",
-    "twist": "Everything for a third of the price, and it works half of the time. You may try as often as you have coin.",
+    "twist": "Everything for a third of the price, and it works half of the time. You get 1 try at each.",
     "wants": "Takes coin.",
     "standIn": "figure/herbwife"
    }

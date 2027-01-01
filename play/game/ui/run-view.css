@@ -12,7 +12,7 @@
 .rv .tl { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; width: 72px; flex: none; text-align: center; cursor: help; --tc: #4b5462; }
 .rv .tl .sq { position: relative; width: 54px; height: 54px; display: grid; place-items: center; align-content: center; background: #14171c; box-shadow: inset 0 0 0 1px var(--tc); color: var(--muted); overflow: hidden; }
 .rv .gives:has(.cd) .sq { margin: 11px 0; }
-.rv .tl .cap { font: 500 11.5px/1.15 'Spectral', serif; color: var(--cc, var(--muted)); max-width: 72px; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rv .tl .cap { font: 500 11.5px/1.15 'Spectral', serif; color: var(--cc, var(--muted)); max-width: 72px; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rv .tl .sq > .ic { font-size: 26px; }
 /* a symbol takes the colour of the tile, the slot or the plate it stands on, whatever colour the kit gives that symbol elsewhere */
 .rv .tl .ic, .rv .gslot .ic, .rv .fslot .ic, .rv .sbadge .ic, .rv .ask .ic, .rv .grp .gh .ic, .rv .stat .ic, .rv .attr .ic, .rv-side .trait .ic { color: inherit; }

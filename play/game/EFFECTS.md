@@ -601,3 +601,24 @@ What stands around the school: ten enemies (`design/cards/wolfskin-foes.js`), ni
 
 **On the map.** A follower's `wish.nights`: so many nights in camp, betrayed by a paid bed. A trait's `shut` (kinds of place that sell you nothing), `townHeal`, `lets` (Health for an enemy that got away or was let go). Gear with `saves.max`: what it costs after a fight in which it kept you alive. `school: 'wolf'` in an event's `need.card` and in `remove`.
 <!-- WOLFSKIN B end -->
+
+## Expansion 6, part A: effects of a run that stand in for the map
+
+Effects of `run.js`, not of a card. In the Gauntlet the table `TURNS` (`data/x6a.js`; `design/gauntlet/GAUNTLET.md`, THE PEOPLE OF THE ROAD) puts them in the place of an effect that needs the map. It is
+asked for every offer and every option (`Gauntlet.X6A.turn(S, o)`), and changes the words with the effects. Never write one of these into the data of the Journey: write the effect of the map, and give the
+table a row if it has none.
+
+| Effect | Does | Stands in for |
+|---|---|---|
+| `['g6see', { steps }]` `['g6see', { lord: true }]` | Shows what waits at the hidden steps of this stretch (`steps: 2`: and of the next); tells how the lord fights | `reveal`, `law knews` |
+| `['g6price', { pct, here }]` | Every price at this market (`here`), or at the next market or keeper, changes by `pct` hundredths | `law kfavour`, `law kword`, `law closing` |
+| `['g6name', n]` | In the next 2 fights for each point: n above 0, the enemy starts with 4 Fear; below 0, with 6 Guard | `law krenown` |
+| `['g6day', n]` | The lord of this stretch starts with 4 Guard more, and 2 more for each stretch | `law p4wait`, a day that passes |
+| `['g6lord', { part }]` `['g6lord', { foresee }]` | The lord of this stretch starts with so much less Health; you see the cards of the first rounds | `w4law`, what a song or a company tells |
+| `['g6home']` | Whoever is after you goes home | `law kbehind` |
+| `['g6salt']` | No Dread is added to your deck until you have beaten a lord | `carry noDread` |
+| `['g6pay', { trophy, tier, type, then }]` | You choose a trophy or a card and give it, and get `then` | `pay` of an offer, `law swap` |
+| `['g6unload', load]` | A load leaves your deck | `pay: { k: 'load' }` |
+| `['g6left', deed, a]` | A deed of the land you have left | `law lots` |
+| `['g6off', how]` | There is no fight with whoever is after you | |
+| `['g6took', kind, id, option, deed]` | Remembers whom you met and what you chose. Shows nothing | |

@@ -13,6 +13,7 @@ function slot(key, version, fits) { const read = () => { try { const s = JSON.pa
 
 // v: { S (get and set), ui, store, opts, el, rv, doc, fighting(), was: the functions of run-view.js, and its helpers }. Returns the functions that take their place.
 function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null, fight: () => '', win: () => null, start: () => '', says: () => [], title: () => null, modal: () => null, opts: o => o, begun: () => {}, ended: () => {}, wake: () => {} };   // EXPANSION 4F (added line): what lasts the whole run (ui/x4f-view.js)
+  const V6A = root.X6AView;   // EXPANSION 6a (added line): the people of the road (ui/x6a-view.js)
   const G = root.Gauntlet, K = root.Kit, R = root.Run, { ui, store, was, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing } = v, D_ = D, on = () => !!(v.S && v.S.g);
   if (!G) return was;
   let N4 = null;   // EXPANSION 4E: what is new in a stretch (ui/x4e-view.js), laid once the parts it uses are there. Every line that names N4 belongs to it
@@ -65,7 +66,7 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
   function fightSheet(M) { const X = M.stake, asks = N4 && M.cols;
     return sheet(`event gfight r-${M.role}${X ? ' staked' : ''}`, `<div class="gface">${K.plate('foe', M.foe, 268, 340)}</div><div class="gsay"><div class="ghead"><span class="t-label">${esc(M.from)}</span>${level(M.lvl)}</div><h3>${esc(M.title)}</h3><p class="fl">${esc(M.flavour || '')}</p>
       ${M.text ? `<div class="ghabit"><span class="t-label">How the enemy fights</span>${habit(M.text)}</div>` : ''}${(M.notes || []).map(n => `<div class="gterm${n.good ? ' good' : '' /* EXPANSION 4F */}"><span class="t-label">${esc(n.k)}</span><p>${K.rich(n.t)}</p></div>`).join('')}${termBox(M.term)}${(M.jobs || []).map(jobBox).join('')}${N4 ? N4.ready(M.ready) : ''}${X4.fight(M, v.S) /* EXPANSION 4F */}
-      <div class="gpays"><span class="t-label">If you win</span><div>${pays(M.pays, M.lvl)}${wins(M.win)}</div></div>${X ? stakeBox(X) + `<div class="foot two">${K.btn('Fight as it is', { quiet: true, attrs: 'data-do="choose:0"' })}${K.btn('Raise, and fight', { attrs: 'data-do="choose:1"' })}</div>` : asks ? N4.picks(M) : go('Fight')}</div>`); }
+      <div class="gpays"><span class="t-label">If you win</span><div>${pays(M.pays, M.lvl)}${wins(M.win)}</div></div>${X ? stakeBox(X) + `<div class="foot two">${K.btn('Fight as it is', { quiet: true, attrs: 'data-do="choose:0"' })}${K.btn('Raise, and fight', { attrs: 'data-do="choose:1"' })}</div>` : asks ? N4.picks(M) : V6A && M.g6 && M.options.length > 1 ? V6A.ways(M, () => was.modal()) + go('Fight') /* EXPANSION 6a */ : go('Fight')}</div>`); }
   // ---- two enemies side by side, of whom you choose one: two ways on, and the two lords ----
   const sides = l => `<div class="gtwo">${l.join('')}</div>`;
   const side = (foe, from, lvl, title, line, rest, label, j) => `<section class="gway"><div class="gface">${K.plate('foe', foe, 190, 246)}</div><div class="gsay"><div class="ghead"><span class="t-label">${esc(from)}</span>${level(lvl)}</div><h3>${esc(title)}</h3><p class="fl">${esc(line || '')}</p>${rest}<div class="foot">${K.btn(label, { attrs: `data-do="choose:${j}"` })}</div></div></section>`;
@@ -117,9 +118,10 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
   function marketSheet(M, h) { const off = R.offersOf(v.S), a = h.indexOf('<div class="shopbody">'), z = h.lastIndexOf('<div class="foot'); if (a < 0 || z < a) return h;
     const stand = (T, i) => { const l = off.map((o, j) => [o, j]).filter(([o]) => o.kp === i), cards = l.filter(([o]) => o.ware === 'card'), rest = l.filter(([o]) => o.ware !== 'card'), draw = l => l.map(([o, j]) => v.offer(o, j)).join('');
       return `<section class="gstand${N4 && N4.rain(M, i) ? ' gone' : ''}${cards.length ? ' c' + cards.length : ''}"><header>${face(T)}<div><h4>${esc(T.name)}</h4><p class="fl">${esc(said4(v.S, T.keeper) || T.line || '')}</p>${v.keeperLine(T.keeper)}</div></header><div class="goods">${cards.length ? `<div class="wcards">${draw(cards)}</div>` : ''}${rest.length ? `<div class="offers">${draw(rest)}</div>` : ''}</div></section>`; };
-    return h.slice(0, a).replace('>A service<', () => `>${esc(v.S.g.name)}<`).replace('rv-sheet shop', 'rv-sheet shop gmarket').replace('<p class="text"></p>', M.rain ? `<p class="text">${esc(M.line)}</p>` : '') + `<div class="gstands">${M.stands.map(stand).join('')}</div>` + h.slice(z); }
+    return h.slice(0, a).replace('>A service<', () => `>${esc(v.S.g.name)}<`).replace('rv-sheet shop', `rv-sheet shop gmarket${V6A && (M.day || M.stranger) ? ' g6m' : '' /* EXPANSION 6a */}`).replace('<p class="text"></p>', M.rain ? `<p class="text">${esc(M.line)}</p>` : V6A ? V6A.today(M, off) /* EXPANSION 6a */ : '') + (V6A ? V6A.band(M, off, v) : '') /* EXPANSION 6a */ + `<div class="gstands">${M.stands.map(stand).join('')}</div>` + h.slice(z); }
   function modal() { const M = v.S && v.S.modal; if (!on() || !M) return was.modal();
     if (M.g && M.g.slice(0, 3) === 'r4-') { const h = X4.modal(M, v.S, { sheet, side, sides, level, habit, outTiles, knows, said }); if (h) return h; }   // EXPANSION 4F (added line)
+    if (V6A && ((M.g && M.g.slice(0, 3) === 'g6-') || (M.g6 && M.kind === 'result' && !draftNow()))) return V6A.modal(M, v, () => was.modal());   // EXPANSION 6a (added line)
     if (ui.gheld) return draftSheet(ui.gheld); if (M.stands) return marketSheet(M, was.modal());
     if (M.g === 'job' && M.pic && K.final('figure/' + M.pic)) { const who = M.who; M.who = M.pic; try { return was.modal(); } finally { M.who = who; } }
     if (M.g === 'stall') return was.modal().replace('>A service<', () => `>${M.keeper ? esc(M.keeper.trade) + ' by the road' : 'By the road'}<`);
@@ -129,6 +131,7 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
     if (M.g === 'camp' || M.g === 'rest') h = h.replace('rv-sheet event', 'rv-sheet event gcamp').replace(/<button[^>]*class="opt[^>]*>/g, b => { const w = (M.signs || [])[n++]; return w ? b + `<span class="gsign">${w === 'camp' ? K.kind('camp') : ic({ health: 'body' }[w] || w)}</span>` : b; });
     return h; }
 
+  if (V6A) V6A.lay(v);   // EXPANSION 6a (added line)
   if (root.GauntletNew && root.X4E) N4 = root.GauntletNew.lay(v, { pays, wins, level, habit, termBox, side, sides, shapeBox });
   // ---- drawing: the picture of the place under everything, the strip over it ----
   function render() { X4.wake(on() ? v.S : null, D); if (on() && v.S.over) X4.ended(v.S); /* EXPANSION 4F */ if (on() && R.ALSO.wake) R.ALSO.wake(v.S); /* 4E: cards made in this run are made again after a load */ was.render(); if (v.fighting()) return; const { rv, S } = v; rv.classList.toggle('gaunt', on() && !S.over); if (!on() || S.over || ui.wait) return; const main = rv.querySelector('.rv-main'), s = S.g.steps[S.g.at], M = S.modal, won = s && (s.k === 'lord' || s.fell) && s.s === 2 && !(M && M.how === 'yield'), b = won && backdrop('screen/victory', 'full') || backdrop('place/' + S.g.kind, 'full');

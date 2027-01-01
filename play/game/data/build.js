@@ -254,7 +254,7 @@ data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, 
   const add = (a, b) => { const o = Object.assign({}, a); for (const k in b || {}) o[k] = [...new Set((o[k] || []).concat(b[k]))]; return o; }, hash = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) >>> 0; return h; };   // hash: voiceKey of fight.js
   for (const [id, own] of Object.entries(T.foes)) if (Object.values(VO.FOES[id] || {}).filter(Array.isArray).flat().every(t => t[0] === '*')) for (const t of Object.values(own).flat()) if (t[0] !== '*') broken.push(`voices-books.js, “${t}”: ${id} makes only sounds, and speaks no words.`);
   for (const id of Object.keys(foes)) { const v = VO.FOES[id], own = T.foes[id]; if (v && own) foes[id].voice = Object.assign({}, v, add(Object.fromEntries(Object.entries(v).filter(([, l]) => Array.isArray(l))), own)); }
-  data.voices.pools = Object.fromEntries(Object.entries(VO.POOLS).map(([n, P]) => [n, add(P, T.natures[n])])); data.voices.more = { heroes: T.heroes, followers: T.followers, names: T.names, notHe: T.notHe, books: [...old].map(hash) }; data.voices.credits = T.credits; }
+  data.voices.pools = Object.fromEntries(Object.entries(VO.POOLS).map(([n, P]) => [n, add(P, T.natures[n])])); data.voices.more = { heroes: T.heroes, followers: T.followers, names: T.names, notHe: T.notHe, alive: T.alive, books: [...old].map(hash) }; data.voices.credits = T.credits; }
 // ==== EXPANSION 3V end ====
 Object.assign(data, GRAVES);   // THE DEATHS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, CROWNS);   // THE REALMS (added line): handed to the run by the lines added after game.js is written

@@ -74,7 +74,7 @@ function start(el, opts) {
     return `<span class="tl t${o.dim ? ' dim' : ''}"${K.tip(Object.assign({ rvTrait: id, t: o.t }, c ? { card: c } : null))}><span class="sq">${ic('trait')}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(G.name)}</span></span>`; };
   const schoolTile = (id, t) => { const G = D.schools[id]; return G ? `<span class="tl s sc-${esc(id)}"${K.tip({ rvSchool: id, t })}><span class="sq">${ic(schoolIc(id))}</span><span class="cap">${esc(G.name)}</span></span>` : ''; };
   const group = (head, body, cls, tip) => `<span class="grp${cls ? ' ' + cls : ''}"><span class="gh"${K.tip(tip)}>${head}</span><span class="gbody">${body || '<span class="nil">Nothing</span>'}</span></span>`;
-  const CARRY = { noGate: 'The next enemy lets you pass', gateIdle: 'A slow start for your next enemy', noHeal: 'No healing', noDread: 'No Dread' };
+  const CARRY = { noGate: 'The next enemy lets you pass', gateIdle: 'Next enemy: no card in round 1', noHeal: 'No healing', noDread: 'No Dread' };
   // one thing of the list Run.gives returns
   function tile(it) { const n = it.n, sg = K.signed, val = (sym, kc, num, cap, word) => box(`v ${kc}${it.bad ? ' bad' : ''}`, `${ic(sym)}<b>${num}</b>`, cap, { h: cap, t: it.text, words: word && gl(word) ? [word] : undefined });
     const sign = (sym, cap, cls, tag) => box(`i${cls ? ' ' + cls : ''}${it.bad ? ' bad' : ''}`, ic(sym), esc(cap), { h: cap, t: it.text }, tag);
@@ -140,7 +140,7 @@ function start(el, opts) {
   // The choices of an event stand side by side: all of them in one row up to four, three to a row when there are five or six.
   // A choice that would stand taller than 420px in its column (conditions, steps of its own, cards to choose from) needs the width:
   // then two stand in a row, on the widest sheet. That is measured once the sheet is drawn.
-  const sideFit = rv => { const side = rv.querySelector('.opts.side'); if (side && !side.classList.contains('deep') && [...side.children].some(o => o.offsetHeight > 420)) { side.classList.add('deep'); side.style.setProperty('--n', Math.min(2, side.children.length)); } artFit(rv); };
+  let sideFit = rv => { const side = rv.querySelector('.opts.side'); if (side && !side.classList.contains('deep') && [...side.children].some(o => o.offsetHeight > 420)) { side.classList.add('deep'); side.style.setProperty('--n', Math.min(2, side.children.length)); } artFit(rv); };
   // The picture of a window (Kit.scene) is as much smaller as the window would otherwise stand too tall for the screen. Somebody stays in view at every size; a place that would
   // become too low a band lies beside the words only (flat), and gives way altogether in the end (none).
   // What came of a choice opens where the choice stood: the same upper edge, the same width, the same picture.
@@ -1058,14 +1058,25 @@ function start(el, opts) {
   // It takes the place of the word "Schools" and never lies over a picture or a number. The switch for voice lines in the menu covers it.
   if (root.VoiceRoad) { const VR = root.VoiceRoad.make({ Run: R, Fight: X, Land: root.Land, data: D }), on = () => { const v = voices(); return !v || v.on; }; let last = null;
     // A line that has a recording (ui/voices.js) is spoken when it appears, and stands until it has been said, also when the run has moved on. One that waits for its turn shows when its turn comes.
-    const GV = root.GameVoice, by = n => n.who === 'me' ? 'hero/' + S.me.hero : 'follower/' + n.who, heard = n => GV && n ? GV.state(by(n), n.text) : ''; let shown = null, said = null, wait = 0;
+    const GV = root.GameVoice, by = n => n.who === 'me' ? 'hero/' + S.me.hero : 'follower/' + n.who, heard = n => GV && n ? GV.state(by(n), n.text) : ''; let shown = null, said = null, run = null, wait = 0; const loaded = () => { if (S && S !== run) { run = S; const n = VR.now(S); said = n ? n.text : null; } };   // a line that stood in a run when it was loaded is read, and not spoken again
     const current = () => { let n = S && !S.over && on() ? VR.now(S) : null; if (!GV) return n; if (S && S.fight && !S.fight.done) return shown = null; if (n && said !== n.text) { said = n.text; GV.say(by(n), n.text); } if (S && !S.over && on() && shown && (!n || n.text !== shown.text) && heard(shown) === 'spoken' && (!n || heard(n) === 'waits')) { clearTimeout(wait); wait = setTimeout(again, 200); return shown; } return shown = n; };
-    const again = () => { for (const p of rv.querySelectorAll('.rv-line')) { const h = line(); if (h) p.outerHTML = h; else p.remove(); } };
-    const line = () => { const n = current(); if (!n) return ''; const sound = /^\*.*\*$/.test(n.text), F = n.who !== 'me' && D.followers[n.who], fresh = last !== n.text; last = n.text;
-      return `<p class="rv-line${sound ? ' snd' : ''}${fresh ? ' new' : ''}">${F ? `<b>${esc(F.name.replace(/^The /, ''))}</b>` : ''}${esc(sound ? n.text.slice(1, -1) : `“${n.text}”`)}</p>`; };
-    { const settle0 = settle; settle = () => { if (S && !S.over && !(S.fight && !S.fight.done)) { try { VR.look(S); } catch (e) { if (root.console) root.console.warn(e); } } settle0(); }; }
-    { const side0 = side; side = () => { const h = side0(), l = line(); return l ? h.replace(/<div class="meinfo">([\s\S]*?)<div class="t-label">Schools<\/div>/, (all, name) => `<div class="meinfo says">${name}${l}`) : h; }; }
-    { const strip0 = strip; strip = () => { const h = strip0(), l = line(); return l ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${l}`) : h; }; }
+    const again = () => { const was = shown, n = current(); if (n && was && n.text === was.text) return; if (rv.querySelector('.rv-line.fol') || (n && n.who !== 'me')) return render(); for (const p of rv.querySelectorAll('.rv-line')) { const h = line(); if (h) p.outerHTML = h; else p.remove(); } };
+    // A follower speaks beside their own picture (the user, 1 January), never in your character's place. Beside a sheet it is a speech bubble to the left of the panel: its tip points at their tile, which is lit, and it goes
+    // after VoiceRoad.STAND (not while the pointer is on it or on the tile, nor while it is still being spoken). On the map, where no follower is shown, their picture stands before the line.
+    let heldBy = null, gone = 0; const fol = n => n && n.who !== 'me' && D.followers[n.who];
+    const clear = () => { const p = rv.querySelector('.rv-bub'), n = shown; if (!p || !heldBy) return; if (p.matches(':hover') || (rv.querySelector('.rv-side .fslot.speaks') || p).matches(':hover') || (n && heard(n) === 'spoken')) { gone = setTimeout(clear, 400); return; } heldBy.over = true; p.remove(); for (const t of rv.querySelectorAll('.fslot.speaks')) t.classList.remove('speaks'); };
+    const beside = (h, n) => { if (!heldBy || heldBy.text !== n.text || heldBy.S !== S) { clearTimeout(gone); heldBy = { text: n.text, S }; gone = setTimeout(clear, root.VoiceRoad.STAND); } if (heldBy.over) return h; const i = S.me.followers.indexOf(n.who), at = h.indexOf('<div class="fols'); let k = -1;
+      return (i < 0 || at < 0 ? h : h.slice(0, at) + h.slice(at).replace(/<span class="fslot full/g, x => ++k === i ? x + ' speaks' : x)) + line(true, i < 0).replace('class="rv-line', 'class="rv-bub rv-line'); };
+    // where the bubble stands: its tip at the height of the tile, and its body where it lies over the fewest buttons
+    const place = () => { const b = rv.querySelector('.rv-bub'), a = rv.querySelector('.rv-side'); if (!b || !a) return; const t = a.querySelector('.fslot.speaks') || a.querySelector('.fols') || a, R0 = rv.getBoundingClientRect(), z = R0.width / rv.offsetWidth || 1, q = e => { const r = e.getBoundingClientRect(); return { l: (r.left - R0.left) / z, t: (r.top - R0.top) / z, r: (r.right - R0.left) / z, b: (r.bottom - R0.top) / z }; };
+      const A = q(a), T = q(t), y = Math.min((T.t + T.b) / 2, A.b - 30), w = b.offsetWidth, H = b.offsetHeight, left = A.l - 15 - w, tops = [y - H / 2, y - H + 20, y - 20].map(x => Math.round(Math.max(8, Math.min(x, rv.offsetHeight - H - 8)))), over = [...rv.querySelectorAll('.rv-main button, .rv-main .btn, .rv-main [data-do]')].map(q);
+      const cost = x => over.reduce((n, o) => n + Math.max(0, Math.min(o.r, left + w) - Math.max(o.l, left)) * Math.max(0, Math.min(o.b, x + H) - Math.max(o.t, x)), 0), top = tops.reduce((m, x) => cost(x) < cost(m) ? x : m); b.style.left = Math.round(left) + 'px'; b.style.top = top + 'px'; b.style.setProperty('--tip', Math.round(Math.max(14, Math.min(H - 14, y - top))) + 'px'); };
+    { const fit0 = sideFit; sideFit = el => { const x = fit0(el); if (el === rv) place(); return x; }; }
+    const line = (named, face) => { const n = current(); if (!n) return ''; const sound = /^\*.*\*$/.test(n.text), F = fol(n), fresh = last !== n.text; last = n.text;
+      return `<p class="rv-line${F ? ' fol' : ''}${sound ? ' snd' : ''}${fresh ? ' new' : ''}">${F && face ? K.tile('follower', n.who, { size: 34 }) : ''}${F && named ? `<b>${esc(F.name.replace(/^The /, ''))}</b>` : ''}${esc(sound ? n.text.slice(1, -1) : `“${n.text}”`)}</p>`; };
+    { const settle0 = settle; settle = () => { if (S && !S.over && !(S.fight && !S.fight.done)) { try { loaded(); VR.look(S, !!ui.od); } catch (e) { if (root.console) root.console.warn(e); } } settle0(); }; }
+    { const side0 = side; side = () => { const h = side0(), n = current(); if (fol(n)) return beside(h, n); const l = line(); return l ? h.replace(/<div class="meinfo">([\s\S]*?)<div class="t-label">Schools<\/div>/, (all, name) => `<div class="meinfo says">${name}${l}`) : h; }; }
+    { const strip0 = strip; strip = () => { const h = strip0(), l = line(true, true); return l ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${l}`) : h; }; }
     { const visit = Math.floor(Math.random() * 720), choice0 = choice; choice = () => { const h = choice0(), V = (X.VOICES.more || {}).heroes || {}, P = (V[ui.hero] || {}).pick || [], l = on() && P.length ? P[visit % P.length] : null; if (l && GV) GV.say('hero/' + ui.hero, l, 'at once'); return l ? h.replace(/(<p class="hline">[^<]*)(<\/p>)/, (all, a, z) => `${a}<span class="hsay">“${esc(l)}”</span>${z}`) : h; }; }
     render();
   }
@@ -1076,8 +1087,10 @@ function start(el, opts) {
     { const settle0 = settle; settle = () => { if (S && S.map && !S.over && !(S.fight && !S.fight.done)) { if (!S.map.ordeal && R.ordealOn && !S.gauntlet) R.ordealOn(S, { recent: root.OrdealView.recent(), late: true }); if (S.modal || S.pending) { OV.read(); ui.od = null; } else OV.look(); if (R.ordealIds) root.OrdealView.keep(S.seed, R.ordealIds(S)); } settle0(); }; }
     { const strip0 = strip; strip = () => { const h = strip0(), p = here() && !ui.moving ? OV.plate() : ''; return p ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${p}`) : h; }; }
     { const marks0 = marks; marks = () => { const l = marks0(); return here() && !planMode() ? OV.marks(l) : l; }; }
+    // a decision cannot be put off once you are there, so the map tells of it before you go
+    { const told0 = describe; describe = s => { const out = told0(s); if (here() && s && s.id !== S.map.at && R.ordealAsks && R.ordealAsks(S).includes(s.id)) (out.rows = out.rows || []).unshift(['Your Ordeal', `<span class="term"${K.tip({ h: 'Your Ordeal', t: ['A decision waits for you here. Once you have arrived, you have to choose before you can travel on or camp.'] })}>A decision waits here</span>`]); return out; }; }
     { const sig0 = sigOf; sigOf = () => sig0() + '|' + OV.sig(); }
-    { const act0 = act; act = d => { if (String(d).indexOf('ordeal:') !== 0) return act0(d); K.tip.hide(); if (!here()) return; const did = OV.act(String(d).slice(7)); if (!did) return; if (did === 'draw') return render(); ui.said = null; if (!S.modal && (S.note || []).length) sayNote(''); heard(); settle(); }; }
+    { const act0 = act; act = d => { if (String(d).indexOf('ordeal:') !== 0) return act0(d); K.tip.hide(); if (!here()) return; const did = OV.act(String(d).slice(7)); if (!did) return; if (did === 'draw') return ui.od ? render() : settle(); ui.said = null; if (!S.modal && (S.note || []).length) sayNote(''); heard(); settle(); }; }
     doc.addEventListener('keydown', e => { if (e.key !== 'Escape' || !ui.od || ui.sheet || fight || !here()) return; act('ordeal:close'); });
     render(); }
   // ==== THE ORDEAL end ====

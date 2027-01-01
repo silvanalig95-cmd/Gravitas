@@ -22,7 +22,6 @@
       "There’s nothing for it now but to fight for life or death.": "calm, grim, drawing breath before the rush",
       "I will die fighting.": "flat statement, no heroics, jaw set",
       "There’s blood upon your face.": "low, curt, noticing more than he lets on",
-      "In your service I am wounded.": "through his teeth, a dry reminder of the bill",
       "It was a rough night.": "hoarse, short, rubbing his neck in grey light",
       "Up, and let us be going.": "quick, quiet order, boot against the bedroll",
       "Give me bread to eat, and clothes to put on.": "level, unashamed, the price of an honest man"
@@ -80,15 +79,13 @@
       "All is not lost for us if we stand together.": "urgent, breaking, convincing himself as well",
       "Everything seems doomed to go against us in this quest.": "small, honest, wishing somebody would deny it",
       "Though I should die with you, I will not deny you.": "solemn, trembling, chin up",
-      "In your service I am wounded.": "gasped, proud and frightened together",
       "We drink our water for money. Our wood is sold to us.": "offended on principle, pulling off his boots",
       "How goes the night, boy?": "low, playing the captain to a younger one",
       "Up, and let us be going.": "hoarse whisper, up too fast, still pale",
       "I have seen your face. You are still alive.": "rushed joy, close to tears",
       "And I only am escaped alone to tell you.": "toneless, lips dry, it has not sunk in",
       "Where you go, I will go. Where you lodge, I will lodge.": "clear, formal, learned by heart and meant",
-      "I will follow you wherever you go.": "quick, shining, out before he thought",
-      "You have come down to see the battle.": "blurted, awed, trying to sound grown up"
+      "I will follow you wherever you go.": "quick, shining, out before he thought"
     }
   },
   {
@@ -148,7 +145,6 @@
       "The labourer is worthy of his hire.": "blunt, fair, not greedy about it",
       "Though I should die with you, I will not deny you.": "thick with feeling, embarrassed to have said it",
       "Were there no graves, that you have taken us away to die?": "bitter, low, a countryman’s hard joke",
-      "In your service I am wounded.": "grunted, more surprised than complaining",
       "Up, and let us be going.": "rough whisper, hauling somebody up by the arm",
       "I have seen your face. You are still alive.": "slow wonder, voice cracking on the end",
       "And I only am escaped alone to tell you.": "hollow, staring past them, the names unsaid",
@@ -210,7 +206,6 @@
     "lines": {
       "Could you not watch one hour?": "growled reproach, more tired than angry",
       "Do run out and see what our dog is barking at.": "low, sharp, already listening past the fire",
-      "You have come down to see the battle.": "blunt, unimpressed, looking at their clean boots",
       "Love me, love my dog.": "plain condition, not open to argument"
     }
   },
@@ -374,7 +369,6 @@
     },
     "lines": {
       "The labourer is worthy of his hire.": "good-natured, firm, wiping his palms on leather",
-      "You have come down to see the battle.": "slow, puzzled, resting the hammer on his shoulder",
       "It is a cold coal to blow at.": "rueful, tired, blowing once and giving up"
     }
   },
@@ -482,7 +476,6 @@
       "Though I should die with you, I will not deny you.": "solemn, quiet, an oath and no ornament",
       "A friend is not known but in need.": "breathless, moved, glad to be there",
       "At least we’ll die with harness on our back.": "dry good humour, standing up straight for it",
-      "In your service I am wounded.": "stiffly said, ashamed of the fuss",
       "The night is long that never finds the day.": "slow, gentle, encouraging the younger ones",
       "Could you not watch one hour?": "mild reproach, saddened more than cross",
       "Is it well with you?": "soft, earnest, searching their face"

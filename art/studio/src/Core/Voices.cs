@@ -137,8 +137,10 @@ public sealed partial class Voices : IAsyncDisposable
         bool list = Changed(ListFile, ref listRead);
         if (list) ReadList();
         if (Changed(ChangesFile, ref changesRead)) changes = J.ReadFile(ChangesFile) as JsonObject ?? [];
-        if (Changed(ChosenList, ref chosenRead)) { chosen = J.ReadFile(ChosenList) as JsonObject ?? []; references.Clear(); }
+        bool voices = Changed(ChosenList, ref chosenRead);
+        if (voices) { chosen = J.ReadFile(ChosenList) as JsonObject ?? []; references.Clear(); }
         if (Changed(ManifestFile, ref manifestRead) || list) foreach (Speaker s in speakers) ReadKept(s, HaveOf(s.Id));
+        if (list || voices) HonourRemovals();
     }
 
     private void ReadList()
@@ -267,7 +269,7 @@ public sealed partial class Voices : IAsyncDisposable
         Reference? found = null;
         JsonNode? of = chosen.At(s.Id);
         string file = ChosenFile(s.Id);
-        if (There(file)) found = new Reference(file, MarkOf(File.ReadAllBytes(file)), of.Str("by") != "program", (int)of.Num("take", 0), of.Str("voice") ?? "", of.Str("sample") ?? "");
+        if (There(file) && of.Str("by") != Nobody) found = new Reference(file, MarkOf(File.ReadAllBytes(file)), of.Str("by") != "program", (int)of.Num("take", 0), of.Str("voice") ?? "", of.Str("sample") ?? "");
         else if (J.AsWhole(HaveOf(s.Id).Records.At("chosen")) is { } n && HaveOf(s.Id).Clips.TryGetValue((int)n, out Take? clip) && Path.Combine(TakesOf(s.Id), $"voice-{n}.flac") is var mine && There(mine))
             found = new Reference(mine, MarkOf(File.ReadAllBytes(mine)), false, clip.N, clip.Record.Str("voice") ?? "", clip.Record.Str("sample") ?? "");
         return references[s.Id] = found;
@@ -514,7 +516,7 @@ public sealed partial class Voices : IAsyncDisposable
                 ["id"] = id, ["name"] = s.Name, ["group"] = s.Group, ["kind"] = s.Kind, ["pic"] = PictureOf(s), ["look"] = s.Look, ["room"] = s.Room, ["lower"] = s.Lower,
                 ["voice"] = description, ["voice0"] = description != s.Voice || changes.At("voices").At(id) != null ? s.Voice : null, ["sample"] = sample,
                 ["ref"] = r == null ? null : new JsonObject { ["t"] = r.Mark, ["you"] = r.ByYou, ["n"] = r.N, ["here"] = h.Clips.Values.Any(c => c.Record.Str("clip") == r.Mark), ["voice"] = r.Description, ["differs"] = r.Description.Length > 0 && r.Description != description },
-                ["clips"] = clips, ["clipsWait"] = line.Count(j => j.Id == id && j.Mark == null), ["error"] = errors.GetValueOrDefault(id), ["lines"] = lines,
+                ["clips"] = clips, ["clipsWait"] = line.Count(j => j.Id == id && j.Mark == null), ["error"] = errors.GetValueOrDefault(id), ["aside"] = AsideLines(id), ["lines"] = lines,
             });
         }
     }

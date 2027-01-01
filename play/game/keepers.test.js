@@ -236,6 +236,13 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   say(pairs > 200 && same / pairs < .06, `next to each other, 2 places have the same person for a trade in ${(100 * same / pairs).toFixed(1)} of 100 cases (${pairs} pairs)`);
   say([...late].every(id => now.has(id)) && ![...late].some(id => old.has(id)), `the ${late.size} people who came later stand in new runs, and in no run begun before them`); }
 
+// ---- 10. nothing for nothing, again and again (the designer, 1 January: the well-keeper took cards out of the deck as often as one had coin) ----
+// More than once in a visit: only what cures a Burden or teaches a card, for its price each time, and what is paid for with a trophy or a card. Everything else is taken once, until the place has new offers.
+{ const cures = o => (o.price > 0 || (o.fx || []).some(e => e[0] === 'body' && e[1] < 0)) && (o.fx || []).every(e => e[0] === 'mend' || e[0] === 'cards' || (e[0] === 'body' && e[1] < 0)), bad = [], all = [];
+  for (const k of K.KEEPERS) for (const o of [...(k.menu || []), k.own]) if (o && o.fx) all.push([k.name, o]); for (const [id, V] of Object.entries(R.D.services)) for (const o of V.offers || []) if (o.fx) all.push([id, o]); for (const [id, T] of Object.entries(K.TRADES)) for (const o of Object.values(T.offers)) if (o.fx) all.push([id, o]);
+  for (const [who, o] of all) if (!o.once && !o.ware && !o.pay && !R.heals(o.fx) && !cures(o)) bad.push(`${who}: ${o.label}`);
+  say(all.length > 100 && !bad.length, `of ${all.length} offers, none gives something for good as often as you like${bad.length ? ': ' + bad.join(', ') : ''}`); }
+
 // ---- EXPANSION 3K (added line): the tempers that do more than move a price, and the people who came with them ----
 require('./x3k.test.js')(say, Math.min(WORLDS, 12));
 console.log(bad ? `keepers.test: ${bad} of ${done} checks FAILED.` : `keepers.test: all ${done} checks passed.`); process.exit(bad ? 1 : 0);

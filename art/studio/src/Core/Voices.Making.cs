@@ -32,6 +32,8 @@ public sealed partial class Voices
         public int Misses { get; set; }
         public int Sendings { get; set; }
         public bool Unanswered { get; set; }
+        /// <summary>The speaker's voice and lines were removed while ComfyUI had this in hand: what comes of it is not wanted any more.</summary>
+        public bool Dropped { get; set; }
         public JsonObject Record { get; set; } = [];
         public string ErrorKey => Mark == null ? Id : Id + "/" + Mark;
         public string Prefix => $"gravitas-voices/{Id.Replace('/', '-')}/{Mark ?? "voice"}-{Take}";
@@ -169,7 +171,7 @@ public sealed partial class Voices
 
     private int AddClips(Speaker s, bool first, int count, int attempt = 1)
     {
-        int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), (int)HaveOf(s.Id).Records.Num("last", 0)), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(count, MostTakes - top));
+        int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), HighestOf(s.Id, "last")), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(count, MostTakes - top));
         double seconds = WordsIn(WordsOf(s).Sample) * .4 + .5;
         line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds, Asked = count > 1, Attempt = attempt }));
         errors.Remove(s.Id);
@@ -179,7 +181,7 @@ public sealed partial class Voices
     /// <summary>Numbers are never used twice: with the same number the same recording would come again.</summary>
     private Job NewJob(Speaker s, Line l, int attempt = 1)
     {
-        int top = Math.Max(HaveOf(s.Id).Takes.TryGetValue(l.Mark, out SortedDictionary<int, Take>? of) ? of.Keys.Last() : 0, HaveOf(s.Id).Kept.GetValueOrDefault(l.Mark)?.N ?? 0);
+        int top = Math.Max(HaveOf(s.Id).Takes.TryGetValue(l.Mark, out SortedDictionary<int, Take>? of) ? of.Keys.Last() : 0, Math.Max(HaveOf(s.Id).Kept.GetValueOrDefault(l.Mark)?.N ?? 0, HighestOf(s.Id, "lines")));
         foreach (Job j in line) if (j.Mark == l.Mark && j.Id == s.Id) top = Math.Max(top, j.Take);
         errors.Remove(s.Id + "/" + l.Mark);
         return new Job { Id = s.Id, Mark = l.Mark, Take = Math.Min(MostTakes, top + 1), Seconds = l.Seconds, Attempt = attempt };
@@ -398,6 +400,7 @@ public sealed partial class Voices
             }
             lastArrival = now;
             line.Remove(job);
+            if (job.Dropped) return;
             failuresInRow = 0;
             done++;
             unnoted = true;
@@ -455,6 +458,7 @@ public sealed partial class Voices
 
     private void Fail(Job job, string why)
     {
+        if (job.Dropped) return;
         line.Remove(job);
         errors[job.ErrorKey] = why;
         unnoted = true;
@@ -537,6 +541,7 @@ public sealed partial class Voices
             }
             (job.PromptId, job.Handed) = (id, DateTime.UtcNow);
             job.Sendings++;
+            if (job.Dropped) return true;
             // The line was emptied while it was on its way: it is made all the same, and kept.
             if (!line.Contains(job)) line.Insert(0, job);
             return true;

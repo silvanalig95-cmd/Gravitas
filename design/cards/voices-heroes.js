@@ -624,10 +624,22 @@ const FIGHT = 'start hurt blow wins dies rival hunted again lord gate dead beast
 const ROAD = 'first hundred village town city healer rest smith trader trainer shrine crossing cache known camp hunger fever war lordfell joins leaves back lost gear card burden coin low kept unkept'.split(' ');
 const COMPANY = 'joins camp low back leaves'.split(' ');
 
+// What an enemy may say when it has won and you live: you yielded, it took half of your coin and let you go. All other lines for 'wins' are said over the dead, and are left out then
+// (the designer, 1 January: a line must fit the moment). A new line for 'wins' counts as one for the dead until it stands here.
+const ALIVE = [
+  'Nothing against you.', 'You should have turned round.', 'I did tell you.', 'You are a man of ill luck.', 'Now you know.', '*It has what it came for.*', '*It passes over you and goes on.*',
+  'Road toll, paid in full.', 'Served.', 'Entered as collected.', 'Listen to them. They would cheer a hanging.', 'Sorry. It is the work.', 'Still undefeated. It says so right there.',
+  'Nobody from out of town. As agreed.', 'Mark it down, my lord. A thief, as promised.', 'Safe road to you. What is left of it.', 'Is there food in the pack? Tell me there is food.',
+  'Nothing against you. Winter is coming.', 'I will drink to you. With your coin.', 'The county stands.', 'Write to the kings. Ironwall holds.', 'Judgement by default. Next.',
+  'Dress the line. Clean the blades. Again tomorrow.', 'See what is in the pockets.', 'Go with God. I will see to your purse.', 'Now. Let us see what is in the scrip.',
+  'Nothing against you. I count by the head.', 'Another. It will not buy back the orchard.', 'What I have done was in payment of an old score.', 'Told you to stand still.',
+  'A pleasure. Truly.', 'You could have put it down.', 'Fall in. We have a long road yet.', 'Did you want this? No? Then I shall.', 'Leave it. Leave it! Good dogs.', 'A long way, for that.',
+  'Gently with that one. That one is money.', 'You are now paid for what you have done.', 'Settled in full.', 'Up. Lean on me. There is a door they will open.', 'The parish thanks you.'];
+
 // Both, sorted for the game: { heroes: { id: { pick, fight, to, road } }, followers, foes: { id: { occasion: [] } }, natures, names, notHe, credits, bad }
 // FOES: voices.js. GROUPS: { lords, gates, grave, known: [enemy ids] }, which build.js makes. ids: the characters of the build. A row that names what does not exist stands in `bad`.
 const HEROES = ['sworn', 'sellsword', 'penitent', 'huntsman', 'executioner', 'crone', 'sergeant', 'deserter', 'boundswalker', 'stonekeeper'];
-function sort(FOES, GROUPS, ids) { const ALL = [...new Set(HEROES.concat(ids || []))], out = { heroes: {}, followers: {}, foes: {}, natures: {}, names: NAMES, notHe: NOT_HE }, bad = [], put = (o, id, occ, t) => { const a = ((o[id] = o[id] || {})[occ] = o[id][occ] || []); if (!a.includes(t)) a.push(t); };
+function sort(FOES, GROUPS, ids) { const ALL = [...new Set(HEROES.concat(ids || []))], out = { heroes: {}, followers: {}, foes: {}, natures: {}, names: NAMES, notHe: NOT_HE, alive: ALIVE }, bad = [], put = (o, id, occ, t) => { const a = ((o[id] = o[id] || {})[occ] = o[id][occ] || []); if (!a.includes(t)) a.push(t); };
   for (const [h, H] of Object.entries(OWN)) out.heroes[h] = JSON.parse(JSON.stringify(H));
   for (const L of LINES) for (const u of L.use.split(';')) { const [occ, ...who] = u.trim().split(/\s+/), road = occ.startsWith('road.'); if (!who.length) bad.push(`“${L.text}”: nobody says it (${u}).`);
     for (const w of who.flatMap(w => w === 'all' ? ALL : w.startsWith('f:@') ? (GROUPS[w.slice(3)] || (bad.push(`“${L.text}”: no group ${w}.`), [])).map(id => 'f:' + id) : [w])) {
@@ -638,4 +650,4 @@ function sort(FOES, GROUPS, ids) { const ALL = [...new Set(HEROES.concat(ids || 
         if (occ === 'pick') H.pick.push(L.text); else if (occ.startsWith('to.')) { if (!FOES[occ.slice(3)]) bad.push(`“${L.text}”: no enemy ${occ}.`); put(H, 'to', occ.slice(3), L.text); } else if (o.startsWith('lands.')) put(H.road, 'lands', o.slice(6), L.text);
         else { if (!(road ? ROAD : FIGHT).includes(o)) bad.push(`“${L.text}”: “${occ}” is no occasion.`); put(H, road ? 'road' : 'fight', o, L.text); } } } }
   out.credits = Object.entries(SOURCES).map(([id, s]) => Object.assign({ id, lines: LINES.filter(l => l.source === id).length }, s)).filter(s => s.lines); out.bad = bad; return out; }
-module.exports = { OWN, LINES, NAMES, NOT_HE, FOE, FIGHT, ROAD, COMPANY, HEROES, sort };
+module.exports = { OWN, LINES, NAMES, NOT_HE, ALIVE, FOE, FIGHT, ROAD, COMPANY, HEROES, sort };

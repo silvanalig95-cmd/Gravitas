@@ -756,7 +756,7 @@ choose between two stories (always after an opening, and after an end that you d
 three runs comes again, as long as the pool has another.
 
 **For the page.** Nothing opens by itself. `ordealNow(S)` says what to show: `{ id, title, goal, where, facts, choices, ask, holds, over, art, line, passage }` (`passage`: `{ text, original, source }`, up to 90 words from a real work, or null), with `rules`, `truth`, `measure`, and `log` for a hover; `ordealDo(S, i)` takes choice `i`;
-`ordealOff(S)` says why nothing can be taken now. Where `holds` is true, `travel` and `camp` answer false until the player has chosen. `ordealMarks(S)` lists the marks for the character's sheet, `ordealIds(S)` the stories of this run, and
+`ordealOff(S)` says why nothing can be taken now. Where `holds` is true, `travel` and `camp` answer false until the player has chosen: that is so for every decision, except where none of its choices can be paid (`leave: 'none'`) and where a step says that you may come back with more (`leave: 'later'`). `ordealAsks(S)` lists the sites where a decision waits. `ordealMarks(S)` lists the marks for the character's sheet, `ordealIds(S)` the stories of this run, and
 `ordealOn(S, { late: true, recent })` begins the Ordeals of a run that was saved before there were any. What the page gets never differs with an answer that is still hidden (`ordeal.test.js` plays every answer against the others).
 
 **A companion** (`terms.friend` in `fight.js`) has cards of their own beside your deck. `Fight.friendPlay(S, i)` plays one for no Effort, `Fight.friendNo(S, i)` says why not, `fight.friend` holds their cards; events `friend` and `friendlearns`.

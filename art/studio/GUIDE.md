@@ -319,6 +319,12 @@ deletes the clip. When a voice changes, the lines of that speaker count as missi
 the new ones are made. A voice you set or confirmed is never replaced by itself. If an update changes the description of one
 you have not, that voice and its lines are made again with what is missing.
 
+**To start a character over,** type the name into the field at the top of the list on the left (Enter opens the first one
+found) and press **Remove the voice and all lines**. Voice and lines are out of the game at once, count as missing, and
+are made anew with what is missing, in another voice. The description stays; change it first if the voice was wrong
+because of it. Nothing is erased: **Bring back the removed voice** on the same page undoes the last removal. After a
+sync the other computer leaves the removed voice out as well.
+
 **If a line does not suit you,** press **Make again** beside it: the new recording takes the place of the old one. **Take out**
 removes it from the game, and it counts as missing. **Hear the doubtful lines** in a group and **Listen through** on the page of
 a speaker play one line after another: K leaves it as it is, N has another made, Space halts, and the arrow keys go back

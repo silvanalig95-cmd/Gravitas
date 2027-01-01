@@ -435,6 +435,9 @@ writes, and `Core/OpusFile.cs` writes what the game plays. No other program is n
   which has a line for each speaker so that git can join two computers' work. The default voice goes to `design/voices/chosen/<speaker>.flac` and `chosen.json`.
 - `VoiceSound.Measure` finds a cut end, distortion, silence, a length that does not fit the words, something said twice, and a pitch far from that of the
   clip. A doubtful line is made again by itself, twice at most, and the best is used. There is no speech recogniser: the simple ones for Windows are further programs with models of their own.
+- **Remove the voice and all lines** (`Core/Voices.Removing.cs`, `POST /api/voice-remove`, back with `voice-bring-back`) moves a speaker's takes, lines, and default voice to
+  `sound/takes/voices-removed/<speaker>`, the last removal of each speaker. `chosen.json` then says `"by": "nobody"`, when it was, and the highest numbers
+  given out, until there is a new voice: another computer that has takes of its own puts them aside too, and no number is given out twice.
 - While voices are made, `Studio.HeldBack` keeps the pictures in the program's own line.
 - `setup/` puts the add-on and the model into ComfyUI (`Set Up Voices.cmd`, `Set-Up-Voices.ps1`, `look.py`); `voices.json` names one version of each, and the
   sum of every file of the model. Only packages that are missing are installed, and no package that is there may change.

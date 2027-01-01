@@ -26,6 +26,7 @@ function attach(E) {
   const { D, Fight, api, mix32, dice } = E, push0 = E.push, shopSheet0 = E.shopSheet, serviceOffers0 = E.serviceOffers, offersOf0 = E.offersOf, buy0 = E.buy, next0 = E.next, fits0 = E.fits, pickCard0 = E.pickCard, fightOver0 = E.fightOver, sight0 = E.sight;
   const KD = () => D.keepers || null, DD = () => D.days || null, SD = () => D.strangers || null, on = S => !!(S && S.map && KD() && D.land), road = S => !!(S && !S.map && S.g && KD() && D.road), open = S => on(S) || road(S), today = S => S.map ? S.map.day : S.g.n, world = S => E.worldOf(S);
   let TK = null;   // EXPANSION 3K (added line): the tempers (x3k.js), attached at the end of this function
+  const X6 = api.X6 || (api.X6 = {});   // EXPANSION 6a (added line): what x6a.js lays over these rules in the Gauntlet. Empty without it, and then nothing below that asks it changes
   const markOf = S => S.map.folk || 0;   // EXPANSION 3K (added line): what of `since` a run knows: 0, 2, or 3
   const note = (k, id) => { if (api.keepHook) api.keepHook(k, id); };   // for whoever counts (sim.js)
 
@@ -160,7 +161,7 @@ function attach(E) {
   const seller = (X, o) => X.keeper || (X.stands && o && o.kp != null && X.stands[o.kp] ? X.stands[o.kp].keeper : null), keyOf = (X, kp) => X.key || (kp ? 'r:' + kp.id : null);
   const sortAt = X => X.keeper ? X.keeper.sort : D.land ? D.land.sortOf(D, X.service) : null;
   const hires = o => !o.ware && (o.fx || []).some(e => e[0] === 'follower');
-  function dayShift(S, X, o) { const d = X.town && X.town.day && dayDef(X.town.day.id), sort = sortAt(X); if (!d || !d.prices || !sort) return null; let n = 0; for (const x of d.prices) if (x.sorts.includes(sort) && (!x.hire || hires(o))) n += x.pct; return n ? { pct: n, name: d.name } : null; }
+  function dayShift(S, X, o) { const d = X.g /* EXPANSION 6a: a market of the Gauntlet has its day on the sheet, and the trade is that of the stand */ ? X6.day && X6.day(X) : X.town && X.town.day && dayDef(X.town.day.id), sort = X.g ? X.stands && o.kp != null ? X.stands[o.kp].sort : null : sortAt(X); if (!d || !d.prices || !sort) return null; let n = 0; for (const x of d.prices) if (x.sorts.includes(sort) && (!x.hire || hires(o))) n += x.pct; return n ? { pct: n, name: d.name } : null; }
   // { price: what the keeper asks today, plain: the same on a day like any other, why: what moved it today, free: why it costs nothing }
   // base (EXPANSION 3K): before the temper and before the keeper knew you, which stands struck through beside the price; mood: what those two did to it, in words
   function priceOf(S, X, o) { let p = o.price || 0, free = null; const kp = seller(X, o), mood = [], pc = n => `${n > 0 ? '+' : ''}${n}%`, site = X.town ? X.town.site : S.map ? S.map.at : null;
@@ -172,7 +173,7 @@ function attach(E) {
     const base = p, m = kp && !o.staple ? TK ? TK.pctOf(S, X, o, kp) : KD().TEMPERS[kp.temper].pct : 0; if (m) { p = pct(p, m); mood.push(`${kp.temperName}: this price ${pc(m)}`); }
     if (kp && kp.temper !== 'grasping' && knows(S, keyOf(X, kp))) { p = pct(p, -KD().KNOWN); mood.push(`Knows you: this price ${pc(-KD().KNOWN)}`); }
     if (o.free && freeNow(S, o.free, site)) { free = o.free; p = 0; }
-    const plain = p, why = [], d = dayShift(S, X, o), l = S.map ? landShift(S, X, o) : null; if (d) { p = pct(p, d.pct); why.push(`${d.name}: this price ${d.pct > 0 ? '+' : ''}${d.pct}%`); } if (l) { p = pct(p, l.pct); why.push(`${l.name}: this price ${l.pct > 0 ? '+' : ''}${l.pct}%`); }
+    const plain = p, why = [], d = dayShift(S, X, o), l = S.map ? landShift(S, X, o) : X6.shift ? X6.shift(S, X, o) /* EXPANSION 6a */ : null; if (d) { p = pct(p, d.pct); why.push(`${d.name}: this price ${d.pct > 0 ? '+' : ''}${d.pct}%`); } if (l) { p = pct(p, l.pct); why.push(`${l.name}: this price ${l.pct > 0 ? '+' : ''}${l.pct}%`); }
     if (TK) for (const x of TK.shifts(S, X, o, kp)) { p = pct(p, x.pct); why.push(`${x.name}: this price ${pc(x.pct)}`); }
     return { price: p, plain, base, mood: mood.join('\n'), why: why.join('\n'), free }; }
   // ---- what is paid that is not coin ----
@@ -185,6 +186,7 @@ function attach(E) {
     if (pay.k === 'trophy') return { k: 'trophy', text: P.tier ? `${an(rare(P.tier))} trophy or better` : 'A trophy', off: S.me.deck.some(c => fits(S, c, P)) ? null : P.tier ? `You have no ${rare(P.tier)} trophy in your deck.` : 'You have no trophy in your deck.' };
     if (pay.k === 'card') { const what = `${P.tier ? rare(P.tier) + ' ' : ''}${P.type ? P.type + ' ' : ''}card`; return { k: 'card', text: an(what) + (P.tier ? ' or better' : ' of yours'), off: S.me.deck.some(c => fits(S, c, P)) ? null : `You have no ${what} to give.` }; }
     if (pay.k === 'news') { const n = newsOf(S); return { k: 'news', text: 'Fresh news', off: n.fresh ? null : n.text }; }
+    if (pay.k === 'load' && !S.map && X6.load) return X6.load(S, pay);   // EXPANSION 6a (added line)
     if (pay.k === 'load') return { k: 'load', text: api.landHook ? api.landHook.pay.text(pay.type) : 'A load', off: api.landHook ? api.landHook.pay.off(S, pay.type) : 'You carry no load.' };
     if (pay.k === 'debt') return { k: 'debt', text: 'A Debt in your deck', off: null };
     if (pay.k === 'errand' || pay.k === 'word') return { k: 'promise', text: 'A promise', off: null };
@@ -208,6 +210,7 @@ function attach(E) {
       if (promised(r) && !r.used) o.text = (r.text || '') + promiseLine(S, r);
       if (!o.off) o.off = (pay && pay.off) || (promised(r) ? promiseFull(S) : null) || wearIdle(S, r);
       if (TK) { const t = TK.live(S, r); if (t) o.text = `${o.text || ''}\n> ${t}`; if (!o.off) o.off = TK.idle(S, r) || TK.limit(S, X, r, kp); o.mark = TK.mark(S, X, r, kp); const w = o.used || o.taken ? null : TK.way(S, X, r, o, kp, z[j].off || TK.idle(S, r)); if (w) o.way = w; }
+      if (X6.off && !S.map && !o.off) o.off = X6.off(S, X, r);   // EXPANSION 6a (added line)
       return o; }); }
   const fxOf = o => o.ware === 'card' ? [['card', o.id, o.ed ? { ed: o.ed } : undefined]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || [];   // EXPANSION 3K (added line)
   function buy(S, j) { const X = S.modal; if (!X || X.kind !== 'shop' || !open(S)) return buy0(S, j); const o = offersOf(S)[j], raw = X.offers[j]; if (!o || o.off) return false; const kp = seller(X, raw), gift = !!(TK && TK.gift(S, X, raw, kp)), pay = raw.pay && !E.law(S).fare && !gift ? raw.pay : null, slow = TK && TK.later(S, X, raw, kp), who = kp ? kp.id : X.service;
@@ -215,13 +218,14 @@ function attach(E) {
     if (slow) { const out = []; S.me.coin -= o.price; if (o.once || o.ware) raw.used = true; else if (o.perVisit) raw.taken = true; E.apply(S, TK.delayed(fxOf(o)), out); S.note = out; S.last = { sheet: 'service', service: X.service || null, offer: j, label: o.label || null, ware: o.ware || null, id: o.id || null, price: o.price }; if (!S.over && S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } }   // EXPANSION 3K: it comes later
     else if (!buy0(S, j)) return false; if (S.over) return true;
     if (pay && pay.k === 'purse') { const n = S.me.coin; S.me.coin = 0; S.note.push({ k: 'coin', n: -n }); }
-    if (pay && pay.k === 'news') spendNews(S); if (pay && pay.k === 'debt') E.apply(S, [['burden', 'debt', 1]], S.note); if (pay && pay.k === 'load' && api.landHook) api.landHook.pay.take(S, pay.type); if (raw.risk) E.apply(S, raw.risk, S.note);
+    if (pay && pay.k === 'news') spendNews(S); if (pay && pay.k === 'debt') E.apply(S, [['burden', 'debt', 1]], S.note); if (pay && pay.k === 'load' && !S.map && X6.unload) X6.unload(S, pay.type); else /* EXPANSION 6a */ if (pay && pay.k === 'load' && api.landHook) api.landHook.pay.take(S, pay.type); if (raw.risk) E.apply(S, raw.risk, S.note);
     if (kp && o.price > 0 && kept(S).paid[keyOf(X, kp)] == null) keep(S).paid[keyOf(X, kp)] = today(S);
     if (TK) TK.bought(S, X, raw, kp);   // EXPANSION 3K (added line)
+    if (X6.bought && !S.map && !S.over) X6.bought(S, X, raw, kp);   // EXPANSION 6a (added line)
     note('take', who + ' | ' + (o.label || o.ware)); return true; }
   // the sheets a purchase laid come before the sheet it was made on
   const behind = (S, X) => { const i = S.queue.indexOf(X); if (i >= 0 && S.queue.length > 1) { S.queue.splice(i, 1); S.queue.push(X); } };
-  E.DEEDS.kpaid = (S, out, j) => { const X = S.queue.find(m => m && m.kind === 'shop'), o = X && X.offers && X.offers[j]; if (!o) return; if (o.once || o.ware) o.used = true; else if (E.heals(o.fx)) o.taken = true; if (TK) TK.bought(S, X, o, seller(X, o), out); behind(S, X); note('take', (X.keeper ? X.keeper.id : X.service) + ' | ' + (o.label || o.ware)); };
+  E.DEEDS.kpaid = (S, out, j) => { const X = S.queue.find(m => m && m.kind === 'shop'), o = X && X.offers && X.offers[j]; if (!o) return; if (o.once || o.ware) o.used = true; else if (E.heals(o.fx)) o.taken = true; if (TK) TK.bought(S, X, o, seller(X, o), out); if (X6.bought && !S.map) X6.bought(S, X, o, seller(X, o)); /* EXPANSION 6a */ behind(S, X); note('take', (X.keeper ? X.keeper.id : X.service) + ' | ' + (o.label || o.ware)); };
 
   // ---- rules the game lacked: something that comes later, an upgrade that wears off, favour moved, news carried ----
   E.DEEDS.klater = (S, out, a) => { if (!a || !a.fx) return; const n = a.n || 1; keep(S).later.push({ n, fx: a.fx }); out.push({ say: `What is still to come arrives after you have won ${n} more ${n === 1 ? 'fight' : 'fights'}.` }); };
@@ -273,7 +277,7 @@ function attach(E) {
     out.push({ say: a.steps ? 'You know now what waits on the road.' : 'You know now how the lord of this stretch fights.' }); };
   const RD = () => D.road, nameless = o => o.replace(/^\*\*A Promise\*\*.*(?:\n|$)/m, '');
   function personOf(S, id, sex) { const k = keep(S), N = k.names || (k.names = {}), r = dice(mix32(S.g.seed, hash('person ' + id))), keys = Object.keys(STOCK); if (!N[id]) { const had = Object.values(N); let n = null; for (let i = 0; i < 40 && (!n || had.includes(n)); i++) n = given(r, keys[Math.floor(r() * keys.length)], sex); N[id] = n; } return N[id]; }
-  function toRoad(o) { if (o.ware) return o; const p = o.pay && o.pay.k; if (p === 'load' || (o.fx || []).some(e => e[0] === 'reveal' || (e[0] === 'law' && (e[1] === 'knews' || e[1] === 'kfavour')))) return null;
+  function toRoad(o) { if (X6.toRoad) return X6.toRoad(o); /* EXPANSION 6a: the one table of translations (data/x6a.js) */ if (o.ware) return o; const p = o.pay && o.pay.k; if (p === 'load' || (o.fx || []).some(e => e[0] === 'reveal' || (e[0] === 'law' && (e[1] === 'knews' || e[1] === 'kfavour')))) return null;
     if (p === 'news') return Object.assign({}, o, { pay: null, text: '**Nerve** [-1]\n' + o.text, need: Object.assign({}, o.need, { nerve: 1 }), fx: [['nerve', -1]].concat(o.fx || []) });
     if (p === 'errand') return Object.assign({}, o, { pay: { k: 'word' }, text: nameless(o.text || '') }); return o.free === 'favour' ? Object.assign({}, o, { free: 'job' }) : o; }
   E.DEEDS.kroad.road = true;
@@ -287,9 +291,9 @@ function attach(E) {
     const low = Math.min(...l.map(k => met[k.id] || 0)); l = l.filter(k => (met[k.id] || 0) === low); const def = pickW(r, l, t) || l[0]; if (!def) return null; met[def.id] = (met[def.id] || 0) + 1;
     const from = (def.from || []).slice(), drawn = [], temper = def.tempers[Math.floor(r() * def.tempers.length)]; for (let i = 0; i < (def.n || 0) && from.length; i++) drawn.push(from.splice(Math.floor(r() * from.length), 1)[0]); personOf(S, def.id, def.sex);
     const p = { sid, id: def.id, temper, drawn, graft: [] }; if (o && o.heal && !plains(roadOffers(p)).has('heal')) p.graft.push('heal'); if (TK) p.temper = TK.road(S, p, roadOffers(p), o); return p; }
-  function roadKeeper(S, p) { const def = defOf(p.id), T = KD().TEMPERS[p.temper], W = RD().ROAD[p.id] || {}; return { id: def.id, sort: def.sort, name: `${personOf(S, def.id, def.sex)} the ${def.title}`, line: W.line || def.line, pic: def.pic, stand: def.stand || null, want: W.want || def.want, wants: W.wants || def.wants, temper: p.temper, temperName: T.name, temperText: (T.road || T).text, trade: KD().TRADES[def.sort].name, known: knows(S, 'r:' + def.id) }; }
+  function roadKeeper(S, p) { const def = defOf(p.id), T = KD().TEMPERS[p.temper], W = RD().ROAD[p.id] || {}; return { id: def.id, sort: def.sort, name: `${personOf(S, def.id, def.sex)} the ${def.title}`, line: W.line || def.line, pic: def.pic, stand: def.stand || null, want: W.want || def.want, wants: W.wants || def.wants, temper: p.temper, temperName: T.name, temperText: (X6.temper && X6.temper[p.temper] /* EXPANSION 6a */ || T.road || T).text, trade: KD().TRADES[def.sort].name, known: knows(S, 'r:' + def.id) }; }
   // the menu, dealt: wares by the run's own dice, `lift` rarities higher; and for a promise the job it is (o.word gives it: gauntlet.js). An offer nobody can be asked for now is left out
-  function roadMenu(S, p, o) { const out = [], seen = new Set(), lift = (o && o.lift) || 0; for (const x of roadOffers(p)) { const y = x.ware && lift ? Object.assign({}, x, { tier: x.tier.map((n, i) => Math.max(n, Math.min(i ? 3 : 2, n + lift))) }) : x; let d; D.services['~keeper'] = { offers: [y] }; try { d = serviceOffers0(S, '~keeper')[0]; } finally { delete D.services['~keeper']; } if (!d) continue;
+  function roadMenu(S, p, o) { const out = [], seen = new Set(), lift = ((o && o.lift) || 0) + (X6.temper ? KD().TEMPERS[p.temper].lift || 0 : 0) /* EXPANSION 6a: a smuggler */; for (const x of roadOffers(p)) { const y = x.ware && lift ? Object.assign({}, x, { tier: x.tier.map((n, i) => Math.max(n, Math.min(i ? 3 : 2, n + lift))) }) : x; let d; D.services['~keeper'] = { offers: [y] }; try { d = serviceOffers0(S, '~keeper')[0]; } finally { delete D.services['~keeper']; } if (!d) continue;
       if (x.ware) { if (seen.has(d.ware + d.id)) continue; seen.add(d.ware + d.id); for (const k of ['pay', 'cut', 'risk']) if (x[k]) d[k] = x[k]; }
       if (d.pay && d.pay.k === 'word') { const J = o && o.word ? o.word() : null; if (!J) continue; d.fx = [['job', J.job]].concat(d.fx || []); d.text = (d.text || '') + `\n> ${J.text}`; }
       if (x.own) d.own = true; if (x.staple || plainOf(x)) d.plain = plainOf(x); out.push(d); } return out; }
@@ -305,7 +309,8 @@ function attach(E) {
   // Runs begun before (S.map.folk below 4) keep the people, the tempers, the strangers and the days they had, and nobody in them remembers anything new.
   const NEW4 = 4, new4 = S => !!S && !!KD() && (S.map ? markOf(S) >= NEW4 : !!S.g), U4 = id => KD().TEMPERS[id] || {}, MEM = id => (KD().MEMORIES || {})[id] || null, T3 = TK, p4 = S => { const k = keep(S); return k.p4 || (k.p4 = {}); }, seen4 = S => kept(S).p4 || {};
   const mood0 = (S, key) => (kept(S).mood || {})[key] || {}, mood4 = (S, key) => { const k = keep(S); return k.mood[key] || (k.mood[key] = {}); }, site4 = S => S.map ? S.map.at : null, coins = n => `${n} coin`;
-  const dayHere = S => { if (!S.map) return null; const d = kept(S).day[S.map.at]; return d && d.d === today(S) && d.id ? dayDef(d.id) : null; }, fare4 = S => !!E.law(S).fare, low4 = S => S.me.body * 2 <= S.me.max;
+  const at4 = (S, kp) => S.map ? S.map.at : 'k:' + kp.id;   // EXPANSION 6a (added line): on the road it is the person, and not the place, that remembers
+  const dayHere = S => { if (!S.map) return X6.dayHere ? X6.dayHere(S) /* EXPANSION 6a */ : null; const d = kept(S).day[S.map.at]; return d && d.d === today(S) && d.id ? dayDef(d.id) : null; }, fare4 = S => !!E.law(S).fare, low4 = S => S.me.body * 2 <= S.me.max;
   // healing: whatever gives Health or takes a Wound away. No temper, no memory and no day of this block keeps it from you
   const cures = o => !!o && (!!o.staple || !!o.heals || E.heals(o.fx) || (o.fx || []).some(e => e[0] === 'mend' && e[1] === 'wound'));
   const noDearer = (S, o) => cures(o) && fare4(S);   // where every service takes a card, a higher price would ask for a rarer card: no new temper and no memory does that to healing
@@ -328,11 +333,11 @@ function attach(E) {
     'p4-bargain': (S, c) => c.old('hag'), 'p4-paid': (S, c) => c.old('dear'),
     'p4-nothing': (S, c, t) => (c.m.wait || 0) >= t.visits && !OWN_WAY.includes(c.kp.temper) && !(c.day && c.day.ownOnly) && c.X.offers.some(o => o.own && !cures(o) && !o.used) && c.X.offers.some(o => plainly(o) && !o.own && !o.used) };
   function recalls(S, X, kp, key, purse) { if (!KD().MEMORIES || !new4(S) || fare4(S)) return null; const m = mood0(S, key), day = dayHere(S), c = { X, kp, key, m, purse, day, site: site4(S), old: k => m.f && m.f[k] != null && m.f[k] < today(S) };
-    for (const id in KD().MEMORIES) { const t = MEM(id); if ((t.map && !S.map) || (t.bad && day && day.pardon) || !CALLS[id] || !CALLS[id](S, c, t)) continue; return { d: today(S), id, say: mix32(S.map ? S.map.run : S.g.seed, hash(id + key) + today(S)) % t.said.length }; } return null; }
-  const memOf = (S, X, kp) => { if (!kp || !new4(S)) return null; const key = keyOf(X, kp), m = mood0(S, key).mem; if (m && m.d === today(S)) return !m.id ? null : m.used || !(({ 'p4-lost': seen4(S).lost, 'p4-helped': seen4(S).helped })[m.id] || {})[site4(S)] ? m : Object.assign({}, m, { used: true }); return S.map ? null : recalls(S, X, kp, key); };
+    for (const id in KD().MEMORIES) { const t = MEM(id), call = (!S.map && X6.calls && X6.calls[id]) || CALLS[id] /* EXPANSION 6a */; if ((t.map && !S.map && !X6.calls) || (t.bad && day && day.pardon) || !call || !call(S, c, t)) continue; return { d: today(S), id, say: mix32(S.map ? S.map.run : S.g.seed, hash(id + key) + today(S)) % t.said.length }; } return null; }
+  const memOf = (S, X, kp) => { if (!kp || !new4(S)) return null; const key = keyOf(X, kp), m = mood0(S, key).mem; if (m && m.d === today(S)) return !m.id ? null : m.used || !(({ 'p4-lost': seen4(S).lost, 'p4-helped': seen4(S).helped })[m.id] || {})[at4(S, kp)] ? m : Object.assign({}, m, { used: true }); return S.map ? null : recalls(S, X, kp, key); };
   const open4 = (S, X, kp) => { const m = memOf(S, X, kp); return m && !m.used ? m.id : null; };   // the memory that still waits for your first purchase
   // for the sheet: the flag beside the temper, its rule, and what the keeper says in place of the usual line. used: it has done what it does, and the flag stays until you leave
-  function memoryNow(S, kp) { const X = S && S.modal; if (!kp || !X || !X.offers) return null; const m = memOf(S, X, kp); if (!m) return null; const t = MEM(m.id); return { id: m.id, name: t.name, text: t.text, say: t.said[m.say], used: !!m.used, bad: !!t.bad }; }
+  function memoryNow(S, kp) { const X = S && S.modal; if (!kp || !X || !X.offers) return null; const m = memOf(S, X, kp); if (!m) return null; const t = MEM(m.id); return { id: m.id, name: t.name, text: !S.map && X6.memory && X6.memory[m.id] ? X6.memory[m.id].text /* EXPANSION 6a */ : t.text, say: t.said[m.say], used: !!m.used, bad: !!t.bad }; }
 
   // ---- the tempers ----
   const PCT4 = {
@@ -349,13 +354,14 @@ function attach(E) {
     if (id === 'p4-single' && dearest(S, X, kp) !== o) return 'Sells only the dearest thing.'; if (id === 'p4-merciful' && !low4(S)) return 'Not while your Health is above half.';
     if (id === 'p4-ambitious' && m.amb !== today(S)) { const top = dearest(S, X, kp, true); if (top && top !== o) return 'Sells the dearest thing first.'; }
     if (id === 'p4-sharp' && S.me.nerve < t.nerve) return `Costs ${t.nerve} Nerve as well.`; if (open4(S, X, kp) === 'p4-nothing' && o.own) return 'Buy something else first.';
-    if (day && day.most) { const b = seen4(S).bell; if (b && b.at === S.map.at && b.d === today(S) && b.n >= day.most) return `You have bought ${day.most} things here today.`; }
-    if (day && day.ownOnly && day.ownOnly.includes(sortAt(X)) && !o.own) return 'Not today. The shutters are down.'; return null; }
+    if (day && day.most && S.map) { const b = seen4(S).bell; if (b && b.at === S.map.at && b.d === today(S) && b.n >= day.most) return `You have bought ${day.most} things here today.`; }
+    if (day && day.ownOnly && day.ownOnly.includes(S.map ? sortAt(X) : kp.sort /* EXPANSION 6a */) && !o.own) return 'Not today. The shutters are down.'; return null; }
   // the second way to pay. `off`: what stands in the way beside coin
   function way4(S, X, raw, o, kp, off) { const p = o.price, id = temper4(S, X, kp), t = U4(id), coin = S.me.coin; if (!kp || raw.staple || raw.pay || raw.p4 || !(p > 0) || fare4(S)) return null;
     const half = Math.ceil(p / 2), and = n => n ? ` + ${n} coin` : '', poor = n => n > coin ? `Costs ${n} coin as well.` : null, pays = n => n ? [`You pay ${n} **coin**`] : [], rar = n => (api.RARITY || [])[n] || 'Rare';
     if (id === 'p4-single' && dearest(S, X, kp) === raw) return { k: 'card', tier: t.tier, rest: 0, name: `or ${article(rar(t.tier))} card`, tip: [`You give 1 ${rar(t.tier)} card of your choice or better`], off: off || (S.me.deck.some(c => fits(S, c, { why: 'leave', tier: t.tier })) ? null : `You have no ${rar(t.tier)} card to give.`) };
     if (id === 'p4-carefree') return p <= coin || coin * 100 < p * t.part || !coin ? null : { k: 'purse', rest: coin, name: `or all your coin: ${coin}`, tip: [`You pay ${coin} **coin** in place of ${p}`], off };
+    if (!S.map && id === 'p4-vain') return null; if (!S.map && id === 'p4-unhurried') return X6.waits ? { k: 'wait', rest: half, wins: X6.waits, name: `or ${half} coin, after ${X6.waits} won fights`, tip: [`It comes to you after you have won ${X6.waits} more fights`].concat(pays(half)), off: off || (half > coin ? `Costs ${half} coin.` : null) } : null;   // EXPANSION 6a (added line)
     if (id === 'p4-vain') { const rest = Math.max(0, p - t.upTo), r = api.renown ? api.renown(S) : 0; return { k: 'renown', rest, name: 'or 1 Renown' + and(rest), tip: ['Your **Renown** [-1]'].concat(pays(rest)), off: off || (r < 1 ? 'You have no Renown.' : null) || poor(rest) }; }
     if (id === 'p4-unhurried') return { k: 'wait', rest: half, days: t.days, name: `or ${half} coin and ${t.days} days`, tip: [`You wait here: ${t.days} days pass`].concat(pays(half)), off: off || (half > coin ? `Costs ${half} coin.` : null) };
     if (id === 'p4-evenhanded' && raw.ware) { const card = raw.ware === 'card', K = card ? Fight.CARDS[raw.id] : D.gear[raw.id], tier = (K && K.tier) || 0, any = card ? S.me.deck.some(c => fits(S, c, { why: 'leave', tier })) : swaps(S, tier).length, what = `${rar(tier)} ${card ? 'card' : 'piece'}`;
@@ -367,7 +373,8 @@ function attach(E) {
   const freed = (S, X, o, kp) => { if (!kp || asked4 || !plainly(o) || open4(S, X, kp) !== 'p4-helped') return false; asked4 = true; try { return priceOf(S, X, o).price <= MEM('p4-helped').upTo; } finally { asked4 = false; } };
   if (T3) TK = Object.assign({}, T3, {
     pctOf(S, X, o, kp) { const id = temper4(S, X, kp); if (o && o.p4) return 0; if (PCT4[id]) { const n = PCT4[id](S, U4(id), ctx4(S, X, o, kp))[0]; return n > 0 && noDearer(S, o) ? 0 : n; } return T3.pctOf(S, X, o, kp) + (o && o.x2 ? U4('p4-thorough').more : 0); },   // x2: work done twice stays dearer on a day that changes the temper
-    now(S, kp) { const a = T3.now(S, kp), X = S && S.modal; if (a || !kp || !X || !X.offers || !SAID4[kp.temper] || fare4(S) || temper4(S, X, kp) !== kp.temper) return a; const r = SAID4[kp.temper](S, U4(kp.temper), ctx4(S, X, null, kp)); return r ? { pct: r[0], text: r[1] } : null; },
+    now(S, kp) { if (S && !S.map && X6.now && kp && S.modal && S.modal.offers) { const own = X6.now(S, S.modal, kp); if (own !== undefined) return own; }   // EXPANSION 6a (added line)
+      const a = T3.now(S, kp), X = S && S.modal; if (a || !kp || !X || !X.offers || !SAID4[kp.temper] || fare4(S) || temper4(S, X, kp) !== kp.temper) return a; const r = SAID4[kp.temper](S, U4(kp.temper), ctx4(S, X, null, kp)); return r ? { pct: r[0], text: r[1] } : null; },
     shifts(S, X, o, kp) { const l = T3.shifts(S, X, o, kp); if (!kp || o.staple) return l; const id = open4(S, X, kp), t = id && MEM(id), day = dayHere(S);
       if (t && (id !== 'p4-poor' || S.me.coin < t.below) && (t.less || (t.more && !noDearer(S, o)))) l.push({ pct: t.more || -t.less, name: t.name }); if (day && day.own && o.own) l.push({ pct: day.own, name: day.name }); return l; },
     gift: (S, X, o, kp) => T3.gift(S, X, o, kp) || freed(S, X, o, kp),
@@ -379,24 +386,25 @@ function attach(E) {
       if (w.k === 'card') { payDeck(S, X, { k: 'card', tier: w.tier }, o, 'Paid with a card', (w.rest ? [['coin', -w.rest]] : []).concat(fxOf(o), raw.risk || [], late)); return true; }
       if (w.k === 'gear') { S.modal = { kind: 'event', title: 'Paid with gear', text: 'Choose 1 piece of your gear to give.', options: swaps(S, w.tier).map(id => ({ label: D.gear[id].name, fx: [['law', 'p4geared', { id, j, rest: w.rest }]] })).concat([{ label: 'Keep it all', fx: [] }]) }; S.queue.unshift(X); return true; }
       if (!['purse', 'renown', 'wait'].includes(w.k)) return T3.take(S, j);
+      if (w.k === 'wait' && !S.map) { const fx = T3.delayed(fxOf(o)).map(e => e[0] === 'law' && e[1] === 'klater' ? ['law', 'klater', Object.assign({}, e[2], { n: e[2].n === 1 ? w.wins : e[2].n })] : e), out = []; S.me.coin -= w.rest; raw.used = true; E.apply(S, fx.concat(raw.risk || []), out); S.note = out; const k = keep(S); if (key && k.paid[key] == null) k.paid[key] = today(S); TK.bought(S, X, raw, kp, out); return true; }   // EXPANSION 6a (added line)
       X.free = j; let ok; try { ok = api.buy(S, j); } finally { delete X.free; } if (!ok) return false; const say = [], k = keep(S); if (key && k.paid[key] == null) k.paid[key] = today(S);
       if (w.rest) E.apply(S, [['coin', -w.rest]], say); if (w.k === 'renown' && api.fame) api.fame(S, -1, 'a favour called in at a counter', say); if (w.k === 'wait' && E.pass) { E.pass(S, w.days, say); say.push({ say: `${w.days} days have passed.` }); }
       S.note = say.concat(S.note || []); return true; },
     enter(S, key, X) { if (!S.map || !new4(S)) return T3.enter(S, key, X); const kp = X.keeper, day = dayHere(S), was = mood0(S, key), first = was.s !== today(S);
-      if (day && day.mood && U4(day.mood).name) Object.assign(kp, { temper: day.mood, temperName: U4(day.mood).name, temperText: U4(day.mood).text });   // every keeper is of this temper today
+      if (day && day.mood && U4(day.mood).name) Object.assign(kp, { temper: day.mood, temperName: U4(day.mood).name, temperText: (!S.map && X6.temper && X6.temper[day.mood] /* EXPANSION 6a */ || U4(day.mood)).text });   // every keeper is of this temper today
       if (first && was.s != null) mood4(S, key).wait = was.b === was.s ? 0 : (was.wait || 0) + 1;
       T3.enter(S, key, X); wants(S, X, kp); const m = mood4(S, key), purse = m.purse; if (first) m.purse = S.me.coin; if (first || !(m.mem && m.mem.id)) m.mem = recalls(S, X, kp, key, first ? purse : 0) || { d: today(S), id: null }; },
     // what follows a purchase: a memory is spent, a new one is made, and the temper has its due
     bought(S, X, raw, kp, out) { if (raw.p4) return; if (!kp || S.over || !new4(S)) return T3.bought(S, X, raw, kp, out); const key = keyOf(X, kp), id = temper4(S, X, kp), best = id === 'p4-ambitious' && !cures(raw), mem = open4(S, X, kp), free = freed(S, X, raw, kp), d = today(S), pay = paidNow; paidNow = null;
       T3.bought(S, X, raw, kp, out); const o = out || S.note || (S.note = []); if (raw.staple) return; const m = mood4(S, key), q = p4(S), t = mem && MEM(mem), f = m.f || (m.f = {});
       const spend = () => { m.mem = Object.assign({}, m.mem && m.mem.d === d && m.mem.id ? m.mem : recallsAs(S, X, kp, key, mem), { used: true }); };
-      if (mem === 'p4-helped' ? free : t && !['p4-poor', 'p4-spoils'].includes(mem)) { spend(); if (mem === 'p4-lost') (q.lost = q.lost || {})[site4(S)] = 1; if (mem === 'p4-helped') (q.helped = q.helped || {})[site4(S)] = 1; if (mem === 'p4-bargain') delete f.hag; if (mem === 'p4-paid') delete f.dear; if (mem === 'p4-lord') { m.lord = 1; E.apply(S, [['reveal', { n: t.sites, within: t.within }]], o); } if (mem === 'p4-nothing') m.wait = 0; }
+      if (mem === 'p4-helped' ? free : t && !['p4-poor', 'p4-spoils'].includes(mem)) { spend(); if (mem === 'p4-lost') (q.lost = q.lost || {})[at4(S, kp)] = 1; if (mem === 'p4-helped') (q.helped = q.helped || {})[at4(S, kp)] = 1; if (mem === 'p4-bargain') delete f.hag; if (mem === 'p4-paid') delete f.dear; if (mem === 'p4-lord') { m.lord = 1; if (!S.map && X6.lordSaw) X6.lordSaw(S, o); else /* EXPANSION 6a */ E.apply(S, [['reveal', { n: t.sites, within: t.within }]], o); } if (mem === 'p4-nothing') m.wait = 0; }
       if (raw.pay && ['trophy', 'gear', 'load'].includes(raw.pay.k)) f.loot = d;
       if (pay && pay.base > 0) { const own = pay.own;   // what the temper alone took off: a memory or an old acquaintance is no haggling, and a mercy is none either
         if (!['p4-obliging', 'p4-merciful', 'p4-ambitious'].includes(id) && pay.price > 0 && pay.base >= 8 && (own <= -MEM('p4-bargain').by || (id === 'haggler' && own < 0))) { f.hag = d; delete f.dear; } else if (!(t && t.bad) && (pay.price >= MEM('p4-paid').from || pay.price * 100 >= pay.base * (100 + MEM('p4-paid').by))) { f.dear = d; delete f.hag; } }
       m.wait = 0; if (best) m.amb = d; if (id === 'p4-obliging' && pay && pay.price > 0) { const u = q.due && q.due.n ? q.due : (q.due = { n: 0, by: kp.name.split(' the ')[0], site: site4(S) }); u.n += pay.price; u.site = site4(S); }
       if (id === 'p4-sharp' && !cures(raw)) E.apply(S, [['nerve', -U4(id).nerve]], o);
-      const day = dayHere(S); if (day && day.most && !cures(raw)) { const b = q.bell && q.bell.at === S.map.at && q.bell.d === d ? q.bell : (q.bell = { at: S.map.at, d, n: 0 }); b.n++; } },
+      const day = dayHere(S); if (day && day.most && S.map && !cures(raw)) { const b = q.bell && q.bell.at === S.map.at && q.bell.d === d ? q.bell : (q.bell = { at: S.map.at, d, n: 0 }); b.n++; } },
     live(S, o) { const a = T3.live(S, o); if (a) return a; const X = S.modal, kp = X && X.kind === 'shop' && X.offers ? seller(X, o) : null, id = kp ? temper4(S, X, kp) : null, L = k => (o.fx || []).find(e => e[0] === 'law' && e[1] === k);
       if (L('p4half')) return `Now [+${Math.floor((S.me.max - S.me.body) / 2)}]`; if (L('p4table')) { const p = L('p4table')[2]; return `Now [+${p.base + p.each * S.me.followers.length}]`; } if (L('p4lords')) return `Now [+${Math.min(L('p4lords')[2].most, S.stats.bosses || 0)}]`;
       return id === 'p4-sharp' && !o.p4 && !cures(o) ? '**Nerve** [-1] as well' : null; },
@@ -429,7 +437,7 @@ function attach(E) {
   { const deal1 = dealMenu; dealMenu = function (S, site, sid) { const l = deal1(S, site, sid); if (!new4(S)) return l; const p = siteKeepers(S, site).picks[sid], r = dice(mix32(mix32(S.map.run, site), hash(sid) + 4409)); let out = shape(l, p.temper);
       for (const [sort, o, some] of KD().HIRES4 || []) { const hit = r() * some < 1, who = o.fx[0][1]; if (!hit || sort !== p.sort || S.me.followers.includes(who) || out.some(hires)) continue; if (out.length >= MAX) { let i = out.length - 1; while (i >= 0 && (out[i].own || out[i].staple || out[i].p4 || plainOf(out[i]))) i--; if (i < 0) break; out = out.slice(0, i).concat(out.slice(i + 1)); } out.push(Object.assign({}, o)); break; }
       return out; };
-    const road1 = roadMenu; roadMenu = function (S, p, o) { return shape(road1(S, p, o), p.temper); }; }
+    const road1 = roadMenu; roadMenu = function (S, p, o) { const l = shape(road1(S, p, o), p.temper); return X6.menu ? X6.menu(S, p, l, { wants, hires, plainOf, MAX }) /* EXPANSION 6a */ : l; }; }
   // somebody with you who wants to be paid, or to have a piece of yours: it stands on the menu where it can be done
   function wants(S, X, kp) { const l = X.offers; for (let i = l.length - 1; i >= 0; i--) if (l[i].p4 === 'wish') l.splice(i, 1); for (const f of S.me.followers) { const G = D.followers[f], w = G && G.wish; if (!w || ((S.me.co || {})[f] || {}).wish) continue; const one = { price: 0, once: true, p4: 'wish', gives: [{ k: 'law', id: 'p4wish', text: G.text.split('\n').pop(), sym: 'companion', tag: 'A wish' }] };
       if (w.pay && kp.sort === 'rest') l.push(Object.assign({ label: `What ${G.name.replace(/^The /, 'the ')} is owed`, text: 'His card is upgraded\nThe damage of each of your **attacks** [+1] while he is with you', pay: { k: 'p4coin', n: w.pay }, need: { coin: w.pay }, fx: [['coin', -w.pay], ['law', 'p4wish', f]] }, one));
@@ -465,7 +473,7 @@ function attach(E) {
     p4swap(S, out) { asks(S, 'Yours for one of his', 'Choose 1 piece of your gear. You lose it, and may take 1 of 3 others for the same slot.', swappable(S).map(id => ({ label: D.gear[id].name, hint: `${api.RARITY[D.gear[id].tier || 0]}, for the ${api.SLOTS[D.gear[id].slot]} slot`, fx: [['law', 'p4swapped', id]] }))); },
     p4swapped(S, out, id) { const G = D.gear[id], t = G.tier || 0; if (!E.loseGear(S, id, out)) return; const l = api.drawGear(S, { n: 4, tier: [t, Math.min(3, t + 1)], slot: G.slot }).filter(x => x !== id).slice(0, 3); if (l.length) ahead(S, { kind: 'gear', title: 'Yours for one of his', ids: l }); },
     p4trade(S, out, a) { asks(S, 'One out of the book', `Choose 1 follower. They stay here, and you may take on 1 of ${a.n} others.`, leavers(S).map(f => ({ label: D.followers[f].name, fx: [['law', 'p4traded', { id: f, n: a.n }]] }))); },
-    p4traded(S, out, a) { const pool = Object.values(D.followers).filter(G => (G.tier || 0) <= 1 && G.id !== a.id && !G.of && !G.ordeal && !G.stays && !G.loan && !(G.wish && !new4(S)) && !(G.wish && !S.map) && !S.me.followers.includes(G.id) && !(api.workNo && api.workNo(S, G.id))), l = []; E.apply(S, [['unfollow', a.id]], out);
+    p4traded(S, out, a) { const pool = Object.values(D.followers).filter(G => (G.tier || 0) <= 1 && G.id !== a.id && !G.of && !G.ordeal && !G.stays && !G.loan && !(G.wish && !new4(S)) && !(G.wish && !S.map && !X6.menu /* EXPANSION 6a: here a wish can be granted too */) && !S.me.followers.includes(G.id) && !(api.workNo && api.workNo(S, G.id))), l = []; E.apply(S, [['unfollow', a.id]], out);
       while (l.length < a.n && pool.length) l.push(pool.splice(Math.floor(Fight.rand(S) * pool.length), 1)[0]); if (l.length) asks(S, 'One out of the book', 'Choose who goes with you.', l.map(G => ({ label: G.name, hint: G.text, fx: [['follower', G.id]] })).concat([{ label: 'Nobody', fx: [] }])); },
     p4geared(S, out, a) { const X = S.queue.find(m => m && m.kind === 'shop'), raw = X && X.offers[a.j]; if (!raw || !E.loseGear(S, a.id, out)) return; mood4(S, keyOf(X, seller(X, raw))).f = Object.assign(mood0(S, keyOf(X, seller(X, raw))).f || {}, { loot: today(S) }); E.apply(S, [['coin', -a.rest]].concat(fxOf(raw), raw.risk || [], [['law', 'kpaid', a.j]]), out); },
     p4wish(S, out, f) { if (api.wishDone) api.wishDone(S, f, out); },

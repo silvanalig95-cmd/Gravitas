@@ -28,7 +28,6 @@
       "Why have you disquieted me, to bring me up?": "dull ache, woken yet never sleeping",
       "The morning comes, and also the night.": "watchman's answer, slow and old",
       "Our bones are dried, and our hope is lost.": "plain despair, reported without complaint",
-      "He swears to his own hurt, and does not change.": "proud and bitter, about himself",
       "That was done to me at dusk. The same wound.": "noting it, faint wonder, touching the place",
       "Again. They always try that, about now.": "weary, almost patient with you",
       "Your might is sufficient, as many shall find to their cost.": "hollow respect, breathless",
@@ -129,7 +128,6 @@
       "Nay, but I will die here.": "calm, final, his back against the wall",
       "We have watched for a nation that could not save us.": "slow bitterness, eyes to the south",
       "I want none of your pity.": "rough, short, pushing the hand away",
-      "Give me another horse!": "hoarse, confused, from younger days",
       "I will not yield to kiss the ground.": "slow heave, stone against stone",
       "That is how we hold a wall with no men.": "quiet, hard, a trick he is not proud of",
       "Carry that back down the road.": "heavy order, sending news home",
@@ -227,8 +225,7 @@
       "Shall I have no company?": "childlike, searching the dark stalls",
       "Kill me then, and let me go.": "broken, wanting only not to be asked again",
       "Fetch me the priest, for I die!": "high, wild, a monk calling for a priest",
-      "Now. Let us see what is in the scrip.": "panting, eager, kneeling over the bag",
-      "I fear you dare not fight.": "weak little taunt, voice wobbling"
+      "Now. Let us see what is in the scrip.": "panting, eager, kneeling over the bag"
     }
   },
   {
@@ -267,7 +264,6 @@
       "Nobody has held so firm against me today.": "panting, grinning in spite of himself",
       "You have sown much, and bring in little.": "slow, looking over the poor field, bleak",
       "I want none of your pity.": "gruff, gentle, pushing your hand off",
-      "Give me another horse!": "bellowed over imagined surf, wild",
       "I will not yield to kiss the ground.": "hauling himself up, groaning, stubborn",
       "That one I learned at sea.": "heavy breath, no pride taken",
       "All my life I did that for a living.": "quiet disgust, looking at the axe",
@@ -350,7 +346,6 @@
       "I call this a scratch and not a wound.": "brittle, brushing it off too fast",
       "Search my wound deeper.": "low, wanting it, ashamed of wanting it",
       "At least we’ll die with harness on our back.": "bitter old war-song line, cracked",
-      "In your service I am wounded.": "quiet accusation of a dead commander",
       "My hands remember. I wish they did not.": "dull horror at the ease of it",
       "I was good at this. They all were.": "flat, then grief on the last words",
       "You strive against the stream.": "mechanical, patient, eyes empty",
@@ -368,8 +363,7 @@
       "Shall I have no company?": "hushed, listening for the humming boy",
       "Kill me then, and let me go.": "simple, tired, unafraid at last",
       "Fetch me the priest, for I die!": "rough breath, faith and fear together",
-      "I walked away once. I should have, this time.": "disgusted, soft, wiping his hands",
-      "I fear you dare not fight.": "empty, hardly aware he says it"
+      "I walked away once. I should have, this time.": "disgusted, soft, wiping his hands"
     }
   },
   {
@@ -407,7 +401,6 @@
       "Blood on my deck. Mine. That is new.": "surprise, then cold interest, low",
       "Nobody has held so firm against me today.": "fast breath, bright-eyed respect",
       "I want none of your pity.": "snapped, wiping her mouth",
-      "Give me another horse!": "wild shout, not where she is",
       "I will not yield to kiss the ground.": "fierce through her teeth, pulling up on the chain",
       "Dues. Everybody pays them.": "one flat word, then a shrug of law",
       "Weigh that against your purse.": "hard wit, straight-faced",
@@ -469,7 +462,6 @@
       "You were taught. By somebody cheap.": "grunted insult, exact, half impressed",
       "What devil shoved you under my feet?": "growling, amazed, shoving you off",
       "Search my wound deeper.": "rumbled dare, not looking at the blood",
-      "You sometimes speak differently from what you think.": "slow, sardonic, breathing hard",
       "I’ll fight till from my bones my flesh is hacked.": "deep roar of stubbornness",
       "Such a one am I to fear, or none.": "proud growl, drawing himself up tall",
       "That was the mill.": "grim, hammering it home, naming the loss",
@@ -486,7 +478,6 @@
       "There’s death in your face already.": "low, unhappy to recognise it",
       "Your death shall bury what your life conceals.": "dark, slow, a secret sinking with you",
       "Is it not so that your friends are now failing you?": "hard and quiet, he knows that loneliness",
-      "Why do you go in such haste? Who chases you?": "dry shout after you, not hurrying",
       "You whet a knife to kill yourself.": "grim pity, leaning on the long sword",
       "Enough. I will not die for a reeve’s purse.": "sudden disgust, throwing the job down",
       "Put the sword in with me. It is all there is.": "low request, laying a hand on the blade",
@@ -508,7 +499,6 @@
       "Be sure your sin will find you out.": "solemn, faintly preaching, tired of it",
       "Have you found me, O my enemy?": "bleak surprise, rising from a fire",
       "It was in your power to have killed me like the others.": "low, puzzled, owing you something he resents",
-      "Why do you not ask me anything?": "awkward, gruff, wanting to be asked",
       "Do not trouble yourself about me. I have no hurt.": "through the teeth, breath short, waving help away"
     }
   },
@@ -540,7 +530,6 @@
       "That is my good arm, you sow’s get.": "spat, vicious, all politeness gone",
       "What devil shoved you under my feet?": "hissed, staggering, disgusted",
       "Search my wound deeper.": "low, daring, not blinking",
-      "You sometimes speak differently from what you think.": "dry aside through clenched teeth",
       "I’ll fight till from my bones my flesh is hacked.": "harsh, low, stubborn as bone",
       "Such a one am I to fear, or none.": "cool pride, chin raised",
       "Between the bones. It is always between the bones.": "teaching a novice, soft, repeating the rule",
@@ -557,7 +546,6 @@
       "There’s death in your face already.": "quiet, she has seen it on fish and men",
       "Your death shall bury what your life conceals.": "low, pleased with a well-kept secret",
       "Is it not so that your friends are now failing you?": "cool observation, looking behind you",
-      "Why do you go in such haste? Who chases you?": "mock concern, light and quick",
       "You whet a knife to kill yourself.": "dry warning, eyes on your grip",
       "Take it! Take it and choke.": "furious, flung at your feet, backing off",
       "Eels. They never made this noise.": "faint wonder, listening to herself",
@@ -579,7 +567,6 @@
       "Be sure your sin will find you out.": "dry saying of her mother's, meant",
       "Have you found me, O my enemy?": "low, startled, hand to the knife",
       "It was in your power to have killed me like the others.": "suspicious, still working out why you did not",
-      "Why do you not ask me anything?": "teasing, dry, a bit lonely",
       "I am true as steel, as all men know.": "proud, plain, chin up",
       "All that you meet are thieves.": "curt warning, eyes on the road behind",
       "Now I will pay you for your pains.": "cold, low, the blade already loose"
@@ -616,7 +603,6 @@
       "This is most improper.": "shocked in earnest, very proper",
       "What devil shoved you under my feet?": "one coarse word slipping out, offended",
       "Search my wound deeper.": "smooth invitation, not quite steady",
-      "You sometimes speak differently from what you think.": "silky, amused, a brow raised",
       "I’ll fight till from my bones my flesh is hacked.": "sudden steel under the silk, low",
       "Such a one am I to fear, or none.": "light, proud, turning the wrist",
       "You came twice. One should never come twice.": "patient fencing master's rule, twice stated",
@@ -634,7 +620,6 @@
       "Your death shall bury what your life conceals.": "hushed, discreet, he will tell nobody",
       "I fear you dare not fight.": "disappointed, very gentle, a last courtesy",
       "Is it not so that your friends are now failing you?": "sad, delicate, looking politely away",
-      "Why do you go in such haste? Who chases you?": "calling lightly after you, amused",
       "You whet a knife to kill yourself.": "soft warning, one fencer to another",
       "The bout is yours. My compliments.": "breathless bow, honour in it, quite sincere",
       "How rude of me. To go first.": "whispered apology, faint embarrassment",
@@ -657,7 +642,6 @@
       "Be sure your sin will find you out.": "light warning, quoting his grandmother",
       "Have you found me, O my enemy?": "pleasantly startled, rising to bow",
       "It was in your power to have killed me like the others.": "quiet gratitude, uneasy at the debt",
-      "Why do you not ask me anything?": "hurt, playful, truly a little lonely",
       "Behold my sword. What do you see at the point?": "smooth threat, unhurried, enjoying it",
       "How have you slept, my lord?": "courteous, faintly mocking"
     }
@@ -690,7 +674,6 @@
       "Fool. You have cut the wrong thread.": "sharp contempt, real alarm beneath",
       "What devil shoved you under my feet?": "startled into rough speech, breath lost",
       "Search my wound deeper.": "cold, academic interest in the wound",
-      "You sometimes speak differently from what you think.": "dry remark, finding you transparent",
       "I’ll fight till from my bones my flesh is hacked.": "low and savage, no scholar in it",
       "Such a one am I to fear, or none.": "stately, scornful, hair blown back",
       "There. Now it draws.": "soft, intent, watching it pull",
@@ -709,7 +692,6 @@
       "There’s death in your face already.": "clinical, soft, noting the hour",
       "Your death shall bury what your life conceals.": "dark murmur, closing a book on it",
       "Is it not so that your friends are now failing you?": "unkind precision, quietly said",
-      "Why do you go in such haste? Who chases you?": "mild, amused, not stirring a step",
       "You whet a knife to kill yourself.": "a proverb delivered as a footnote",
       "Keep the purse. The thread stays with me.": "clipped, stepping back, hands closed tight",
       "Do not untie them all at once.": "urgent warning, weak, meaning it",
@@ -729,8 +711,7 @@
       "Do I find you here, you old sinner?": "ironic, looking up from her knots",
       "Be sure your sin will find you out.": "slow, schoolmistress, meaning it",
       "Have you found me, O my enemy?": "sharp breath, caught reading",
-      "It was in your power to have killed me like the others.": "puzzled by you, disliking the puzzle",
-      "Why do you not ask me anything?": "cool invitation, nearly eager"
+      "It was in your power to have killed me like the others.": "puzzled by you, disliking the puzzle"
     }
   },
   {
@@ -761,7 +742,6 @@
       "That is my burying arm. Use the other.": "breathless practicality, rolling the shoulder",
       "What devil shoved you under my feet?": "startled cross, a kitchen voice",
       "Search my wound deeper.": "steady, grim, letting you see it",
-      "You sometimes speak differently from what you think.": "frank, tired, not fooled",
       "I’ll fight till from my bones my flesh is hacked.": "hard, rough, the burned house in it",
       "Such a one am I to fear, or none.": "quiet strength, planting the staff",
       "I told you to put it down.": "stern, sorry, like a mother",
@@ -778,7 +758,6 @@
       "There’s death in your face already.": "hushed nurse's knowledge, eyes softening",
       "Your death shall bury what your life conceals.": "low, solemn, she has heard confessions",
       "Is it not so that your friends are now failing you?": "gentle, seeing you are alone",
-      "Why do you go in such haste? Who chases you?": "called after you, concerned and stern",
       "You whet a knife to kill yourself.": "frank warning, hand held out",
       "Enough. There is work, and I am tired.": "dropped flat, exhausted, turning to go",
       "There is a child at the mill. Bring bread.": "urgent, plain, a task handed over",
@@ -798,8 +777,7 @@
       "Do I find you here, you old sinner?": "dry warmth, near a scolding",
       "Be sure your sin will find you out.": "serious, gentle, meaning it for your good",
       "Have you found me, O my enemy?": "caught kneeling, weary, not afraid",
-      "It was in your power to have killed me like the others.": "honest wonder, grateful and troubled",
-      "Why do you not ask me anything?": "kind, direct, making room on the bench"
+      "It was in your power to have killed me like the others.": "honest wonder, grateful and troubled"
     }
   },
   {
@@ -825,12 +803,10 @@
     "lines": {
       "You sleep on your left side. I have watched you.": "near a whisper, simple, chilling",
       "You walk loud. Everything has heard you.": "soft reproof from a hunter",
-      "Softly, there he has been!": "breathed, one finger lifted, to herself",
       "Hm.": "short closed hum, faintly interested",
       "Good. You are awake now.": "level, approving, nearly warm",
       "What devil shoved you under my feet?": "a quick hiss of breath, then flat annoyance",
       "Search my wound deeper.": "barely voiced, eyes steady",
-      "You sometimes speak differently from what you think.": "slow remark, watching your breath instead",
       "I’ll fight till from my bones my flesh is hacked.": "low and even, like a promise to the snow",
       "Such a one am I to fear, or none.": "calm statement, no pride in it",
       "You had started to breathe easy.": "soft, explaining what she waited for",
@@ -847,7 +823,6 @@
       "There’s death in your face already.": "whispered, she knows that look from deer",
       "Your death shall bury what your life conceals.": "soft as snow covering a track",
       "Is it not so that your friends are now failing you?": "noting it, eyes on the empty trees",
-      "Why do you go in such haste? Who chases you?": "dry whisper, walking, not running",
       "You whet a knife to kill yourself.": "low observation, faint pity",
       "Not worth the skin.": "flat verdict, already turned away",
       "Turn me north.": "plain small request, eyes open",
@@ -868,7 +843,6 @@
       "Be sure your sin will find you out.": "slow, quiet, a hard northern truth",
       "Have you found me, O my enemy?": "one breath of surprise, instantly still",
       "It was in your power to have killed me like the others.": "low, thoughtful, she would not have done it",
-      "Why do you not ask me anything?": "dry, puzzled by talkers and by silence",
       "Ah, fool, you had better flee in time.": "low growl, contempt more than anger",
       "Yesterday I chased a wonderful white deer in the forest.": "quiet wonder, looking past you into the trees"
     }
@@ -902,7 +876,6 @@
       "Mark him down. He had a wife at home.": "brisk duty first, then it catches him",
       "What devil shoved you under my feet?": "bellowed, stumbling, a barrack curse",
       "Search my wound deeper.": "steady before the men, not looking down",
-      "You sometimes speak differently from what you think.": "dry, narrow-eyed, he has judged recruits",
       "I’ll fight till from my bones my flesh is hacked.": "roared so the three can hear it",
       "Such a one am I to fear, or none.": "blunt, chin up, coat straight",
       "In turn, and together. That is all it is.": "teaching it again, calm and measured",
@@ -919,7 +892,6 @@
       "There’s death in your face already.": "low, he has seen it on sixty faces",
       "Your death shall bury what your life conceals.": "grave, taking his helmet half off",
       "Is it not so that your friends are now failing you?": "pained, he knows exactly what that is",
-      "Why do you go in such haste? Who chases you?": "parade shout after you, then dry",
       "You whet a knife to kill yourself.": "frank warning, one soldier to another",
       "Hold! Fall back. I will not lose another.": "desperate roar, then naked truth",
       "Dismissed. You are all dismissed.": "formal, gentle, twice, letting them go",
@@ -941,7 +913,6 @@
       "Be sure your sin will find you out.": "stern, tired, he counts his own too",
       "Have you found me, O my enemy?": "startled, up at once, coat straight",
       "It was in your power to have killed me like the others.": "slow, respectful, it troubles him",
-      "Why do you not ask me anything?": "gruff invitation to talk, patient",
       "I am sore hurt, but yet I shall not fail you.": "strained, breath catching, stubborn",
       "What the devil trade are you of? Where are you bound?": "rough, curious, half a laugh"
     }
@@ -972,7 +943,6 @@
       "Yes. More of that.": "long breath out, almost grateful",
       "What devil shoved you under my feet?": "thick rumble, puzzled that he still stumbles",
       "Search my wound deeper.": "deep, slow, sincerely asking you to",
-      "You sometimes speak differently from what you think.": "dull suspicion, words arriving late",
       "I’ll fight till from my bones my flesh is hacked.": "low as millstones, no heat in it",
       "Such a one am I to fear, or none.": "slow, huge, not boasting",
       "Now you owe as well.": "quiet, sorry, the axe dragging",
@@ -989,7 +959,6 @@
       "There’s death in your face already.": "envious, soft, bending to look",
       "Your death shall bury what your life conceals.": "low, earth closing over each word",
       "Is it not so that your friends are now failing you?": "dull, he was left as well",
-      "Why do you go in such haste? Who chases you?": "slow boom behind you, not running",
       "You whet a knife to kill yourself.": "bleak approval, very quiet",
       "Oh. There it is.": "small sound of recognition, amazed, tender",
       "Leave the stone off. Let it rain in.": "soft request, longing for the rain",
@@ -1010,7 +979,6 @@
       "Be sure your sin will find you out.": "like stone sliding, solemn",
       "Have you found me, O my enemy?": "startled up from the ditch, hoarse",
       "It was in your power to have killed me like the others.": "slow accusation, he had wanted you to",
-      "Why do you not ask me anything?": "lonely, vast, waiting for a voice",
       "I have been snowed on with the snow, and beaten with the rain. Long have I been dead.": "slow, empty of feeling, each word far from the next",
       "I am never hungry, nor thirsty, nor cold.": "flat, almost puzzled, stating a small fact",
       "Be at peace. I do not eat you.": "low and even, meant kindly, not sounding so"
@@ -1048,7 +1016,6 @@
       "I have done you better service than to be slighted thus.": "wounded dignity, quite convinced of it",
       "What devil shoved you under my feet?": "startled out of sweetness, quick and nasty",
       "Search my wound deeper.": "wincing, playful, making it a game",
-      "You sometimes speak differently from what you think.": "smiling tease, wagging a finger",
       "I’ll fight till from my bones my flesh is hacked.": "low, ugly, cheerfulness suddenly dropped",
       "Such a one am I to fear, or none.": "lightly, bragging a little, wiping his lip",
       "There. Better out than in.": "soothing, patting your back as you retch",
@@ -1065,7 +1032,6 @@
       "There’s death in your face already.": "sorrowful cluck, pleased underneath",
       "Your death shall bury what your life conceals.": "hushed, conspiratorial, stroking your sleeve",
       "Is it not so that your friends are now failing you?": "sorry for you, moving closer",
-      "Why do you go in such haste? Who chases you?": "laughing call, all concern",
       "You whet a knife to kill yourself.": "mild warning, he can lend you a better one",
       "A misunderstanding! Here, take it, take it all.": "high quick laugh, coins spilling, voice thin",
       "I never touched that well. You must tell them.": "urgent whisper, lying or not, desperate",
@@ -1087,7 +1053,6 @@
       "Be sure your sin will find you out.": "mild, smiling, said to a child",
       "Have you found me, O my enemy?": "caught out, laughing too quickly",
       "It was in your power to have killed me like the others.": "thoughtful, sweet, wondering what you want",
-      "Why do you not ask me anything?": "gently hurt, leaning in close",
       "Good boy, wink at me, and say that you did not see me.": "sly half whisper, a coin already between the fingers",
       "Look, sir, I bleed.": "light and wounded, surprised to find it true",
       "For me it is enough that you are my friend.": "warm, easy, a little too smooth"
@@ -1124,7 +1089,6 @@
       "Go on. I am awake.": "hoarse, inviting it, standing still",
       "What devil shoved you under my feet?": "one crack of anger, quickly grey again",
       "Search my wound deeper.": "numb, watching it bleed",
-      "You sometimes speak differently from what you think.": "flat, tired of talk",
       "I’ll fight till from my bones my flesh is hacked.": "low, dragging, she means every word",
       "Such a one am I to fear, or none.": "quiet pride, all she has left",
       "That one is from my mother.": "heavy, thinking of the kitchen table",
@@ -1143,7 +1107,6 @@
       "There’s death in your face already.": "soft recognition, she saw it on him",
       "Your death shall bury what your life conceals.": "slow, grim, tired of all secrets",
       "Is it not so that your friends are now failing you?": "empty, with something like fellow feeling",
-      "Why do you go in such haste? Who chases you?": "calling without heat, walking",
       "You whet a knife to kill yourself.": "dull, half hoping",
       "Good. Now I can lie down.": "long breath, voice already sinking",
       "Is it dark yet? Tell me it is dark.": "small, blurred, like a child put to bed",
@@ -1164,8 +1127,7 @@
       "Be sure your sin will find you out.": "slow, sleepless certainty",
       "Have you found me, O my enemy?": "starting up, voice rough, not asleep",
       "We will requite you all the evil which you did.": "low vow, counting it over",
-      "It was in your power to have killed me like the others.": "troubled, the first doubt in weeks",
-      "Why do you not ask me anything?": "worn, angry under it, wanting his name said"
+      "It was in your power to have killed me like the others.": "troubled, the first doubt in weeks"
     }
   },
   {
@@ -1193,13 +1155,10 @@
       "Good girl. That is the one. That is the one.": "warm praise, scratching her ears",
       "The prey is now before my hand.": "hushed, very still, hand raised",
       "Fear, and the pit, and the snare, are upon you.": "low, slow, no threat in the voice at all",
-      "Softly, there he has been!": "whispered over a wet print, eager",
       "Mind the bitch! She is worth more than you.": "panicked shout, then a hard growl",
       "Back! Back, and round.": "sharp dog commands, clipped, practised",
-      "Why have you slain my hounds?": "stricken, unbelieving, near to weeping",
       "What devil shoved you under my feet?": "roared, scrambling up from the mud",
       "Search my wound deeper.": "grunted, he minds the dogs' cuts more",
-      "You sometimes speak differently from what you think.": "slow, he trusts a nose before a word",
       "I’ll fight till from my bones my flesh is hacked.": "thick, stubborn, wading forward",
       "Such a one am I to fear, or none.": "plain gruffness, wet and unmoved",
       "They have the taste of it now.": "quiet, concerned, reading their ears",
@@ -1216,7 +1175,6 @@
       "There’s death in your face already.": "hushed, hat pushed back",
       "Your death shall bury what your life conceals.": "low, thinking of the wet ground",
       "Is it not so that your friends are now failing you?": "gentle, he has never had any himself",
-      "Why do you go in such haste? Who chases you?": "long call across the reeds, then a chuckle",
       "You whet a knife to kill yourself.": "mild, shaking his head",
       "Off! Off! Heel, all of you. We are going home.": "huge voice, twice, then exhausted",
       "Somebody feed them.": "weak, urgent, only one thing matters",
@@ -1237,8 +1195,7 @@
       "I have long sought you.": "long breath, wet boots, simple truth",
       "Be sure your sin will find you out.": "slow, plain, he believes it as weather",
       "Have you found me, O my enemy?": "surprised, hushing a growl beside him",
-      "It was in your power to have killed me like the others.": "scratching his head, uneasy, grateful",
-      "Why do you not ask me anything?": "mild offence, he would have told you"
+      "It was in your power to have killed me like the others.": "scratching his head, uneasy, grateful"
     }
   },
   {
@@ -1271,7 +1228,6 @@
       "This is most improper.": "dry reproach, straightening his collar",
       "What devil shoved you under my feet?": "breath knocked out, one rough oath, controlled",
       "Search my wound deeper.": "even, brow lifted, not hiding it",
-      "You sometimes speak differently from what you think.": "tolerant, amused, long used to liars",
       "I’ll fight till from my bones my flesh is hacked.": "low, unexpectedly hard under the calm",
       "Such a one am I to fear, or none.": "cool, stating a business fact",
       "I do hate it when they make me.": "sighing, wiping the blade",
@@ -1289,13 +1245,11 @@
       "There’s death in your face already.": "quiet, disappointed for the price",
       "Your death shall bury what your life conceals.": "low, he does not need to know",
       "Is it not so that your friends are now failing you?": "sympathetic, making use of it",
-      "Why do you go in such haste? Who chases you?": "easy call, no effort in it",
       "You whet a knife to kill yourself.": "dry caution, hand held out for it",
       "Enough. They are not paying me for this.": "fair-minded, stepping back, blade down",
       "It was a good price, too. Round.": "rueful, faint, admiring the figure",
       "I was going to stop after you. One always says that.": "wry, short of breath, laughing at himself",
       "Kill me then, and let me go.": "civil even now, tired",
-      "I am come to perform my dreadful promise.": "weak, ironic, someone else's words turned round",
       "I was worst to him whom I loved best.": "private, low, no business in it",
       "As it is won with blood, lost be it so.": "reasonable, fading, closing the bargain",
       "Gently with that one. That one is money.": "quick quiet order to the men",
@@ -1312,8 +1266,7 @@
       "I have long sought you.": "frank, tired, three counties in it",
       "Be sure your sin will find you out.": "reasonable, as if naming the weather",
       "Have you found me, O my enemy?": "rising from supper, courteous, alert",
-      "It was in your power to have killed me like the others.": "thoughtful, honestly wanting to know",
-      "Why do you not ask me anything?": "easy, filling a cup, a real question"
+      "It was in your power to have killed me like the others.": "thoughtful, honestly wanting to know"
     }
   },
   {
@@ -1352,7 +1305,6 @@
       "He taught me that parry. He was slow with it too.": "catch of pain, fond, then sorrow",
       "What devil shoved you under my feet?": "barked in the saddle, mastered at once",
       "Search my wound deeper.": "upright, gritted, refusing to bend",
-      "You sometimes speak differently from what you think.": "courteous doubt, eyes narrowed",
       "I’ll fight till from my bones my flesh is hacked.": "deep, battle-worn, wholly without boast",
       "Such a one am I to fear, or none.": "proud and still, reins gathered",
       "And round again.": "rhythmic, turning the horse, short",
@@ -1370,7 +1322,6 @@
       "There’s death in your face already.": "lower, helmet off, respectful",
       "Your death shall bury what your life conceals.": "solemn, burying it with you",
       "Is it not so that your friends are now failing you?": "bitter understanding, he stands alone too",
-      "Why do you go in such haste? Who chases you?": "ringing across the field, then steady",
       "You whet a knife to kill yourself.": "grave rebuke, hand out for the blade",
       "My lord is dead. Then there is nowhere to ride to.": "lost, slow, looking round for the hall",
       "We will flee upon horses.": "hollow order to nobody",
@@ -1393,8 +1344,7 @@
       "Do I find you here, you old sinner?": "dry, stiff, trying a lighter word",
       "Be sure your sin will find you out.": "grave belief, bare-headed",
       "Have you found me, O my enemy?": "startled, turning from the horse, on guard",
-      "It was in your power to have killed me like the others.": "slow and troubled, honour pricked",
-      "Why do you not ask me anything?": "stiff, lonely, permitting you to speak"
+      "It was in your power to have killed me like the others.": "slow and troubled, honour pricked"
     }
   },
   {
@@ -1427,7 +1377,6 @@
       "That is an ill-advised thing to do.": "mild disapproval, colder under it",
       "What devil shoved you under my feet?": "startled, sharp, manners slipping for a moment",
       "Search my wound deeper.": "low, amused, still watching you",
-      "You sometimes speak differently from what you think.": "delighted, she collects such moments",
       "I’ll fight till from my bones my flesh is hacked.": "very quiet, unexpected iron",
       "Such a one am I to fear, or none.": "cool, light, a fact for your list",
       "You always step back. The girl at the inn told me.": "confiding, casual, explaining the thrust",
@@ -1445,7 +1394,6 @@
       "There’s death in your face already.": "hushed, noting the colour of it",
       "Your death shall bury what your life conceals.": "low, greedy for it, a secret going",
       "Is it not so that your friends are now failing you?": "quietly, she could name each of them",
-      "Why do you go in such haste? Who chases you?": "playful, already sure of the answer",
       "You whet a knife to kill yourself.": "murmured, observant, taking a sip",
       "You were never here. Neither was I.": "cool agreement, smoothing her glove",
       "One more question.": "weak, eager, breath running out on it",
@@ -1465,8 +1413,7 @@
       "Do I find you here, you old sinner?": "warm, wry, raising her cup",
       "I have long sought you.": "frank for once, tired of inns",
       "Have you found me, O my enemy?": "taken aback, enjoying it",
-      "It was in your power to have killed me like the others.": "slow, keenly curious, no smile at all",
-      "Why do you not ask me anything?": "soft, inviting, honestly disappointed"
+      "It was in your power to have killed me like the others.": "slow, keenly curious, no smile at all"
     }
   },
   {
@@ -1500,7 +1447,6 @@
       "The cook is down. God, the cook.": "formal, then breaking on the second word",
       "What devil shoved you under my feet?": "shocked at his own language, breathless",
       "Search my wound deeper.": "thin, upright, refusing a handkerchief",
-      "You sometimes speak differently from what you think.": "cold dry reproof, eyes wet",
       "I’ll fight till from my bones my flesh is hacked.": "frail voice, frightening resolve",
       "Such a one am I to fear, or none.": "stiff, frightened, standing his ground",
       "He had us at his own fire.": "choked, the fire still in his eyes",
@@ -1517,9 +1463,7 @@
       "There’s no use in wearing out your legs.": "dry, out of breath himself",
       "There’s death in your face already.": "whispered, he laid out the last one",
       "Your death shall bury what your life conceals.": "discreet to the end, voice shaking",
-      "If you are a fool, must others be so too?": "sharp old schoolroom rebuke",
       "Is it not so that your friends are now failing you?": "quiet, with some of his own around him",
-      "Why do you go in such haste? Who chases you?": "raised thinly across the field",
       "You whet a knife to kill yourself.": "cold murmur, holding a better one",
       "Who will see to the hall.": "small worry, no question left in it",
       "Tell him we laid it. All the places.": "faint, proud, seeing the long table",
@@ -1537,8 +1481,7 @@
       "Do I find you here, you old sinner?": "stiff, the word sour in his mouth",
       "Be sure your sin will find you out.": "slow, grave, as at evening prayers",
       "Have you found me, O my enemy?": "startled, straightening his chain",
-      "It was in your power to have killed me like the others.": "perplexed, resenting the mercy",
-      "Why do you not ask me anything?": "formal, hurt, waiting to be asked"
+      "It was in your power to have killed me like the others.": "perplexed, resenting the mercy"
     }
   },
   {
@@ -1572,7 +1515,6 @@
       "This is most improper.": "thin indignation, two words clipped hard",
       "What devil shoved you under my feet?": "sharp gasp, wholly out of order",
       "Search my wound deeper.": "precise invitation, teeth set",
-      "You sometimes speak differently from what you think.": "dry, he has it in both versions",
       "I’ll fight till from my bones my flesh is hacked.": "unnaturally calm, stating a quantity",
       "Such a one am I to fear, or none.": "thin, upright, adjusting a cuff",
       "That is the first part of the sum.": "clear, measured, one finger raised",
@@ -1589,9 +1531,7 @@
       "There’s no use in wearing out your legs.": "economical, dry, following at one pace",
       "There’s death in your face already.": "low, noting the time",
       "Your death shall bury what your life conceals.": "tidy regret at an open entry",
-      "If you are a fool, must others be so too?": "cutting, quiet, for your sureties",
       "Is it not so that your friends are now failing you?": "remarked, two names already struck out",
-      "Why do you go in such haste? Who chases you?": "thin call, consulting the hour",
       "Written off. It happens. Sign nothing.": "crisp, breathless, last advice given free",
       "It does not add up. Let me see that again.": "bewildered whisper, finger on the column",
       "Put down the hour, somebody. It should be entered.": "weak, still insisting on order",
@@ -1613,8 +1553,7 @@
       "I have long sought you.": "exact, a trace of weariness",
       "Be sure your sin will find you out.": "clause and consequence, quietly",
       "Have you found me, O my enemy?": "startled, blotting a line",
-      "It was in your power to have killed me like the others.": "disturbed, he cannot balance that",
-      "Why do you not ask me anything?": "prim, a little offended"
+      "It was in your power to have killed me like the others.": "disturbed, he cannot balance that"
     }
   },
   {
@@ -1677,13 +1616,11 @@
       "Peace. I have walked a long way to say that.": "one deep word, then mild humour",
       "Put it back, or put it down. I am in no hurry.": "calm, plain, sitting on the bank",
       "A man’s enemies are the men of his own house.": "low sorrow, shaking his big head",
-      "If you are a fool, must others be so too?": "mild reproof, no edge to it",
       "Yes. I had that coming, and so had you.": "grunted, honest, half a smile",
       "Again, if it helps you.": "soft, sincere, turning the other side",
       "What devil shoved you under my feet?": "deep startled laugh turning to a groan",
       "Search my wound deeper.": "quiet, opening the habit, almost inviting",
       "Is man so hateful to you, that are yourself a man?": "real grief, asking to be told",
-      "You sometimes speak differently from what you think.": "gentle, he hears many confessions",
       "I’ll fight till from my bones my flesh is hacked.": "low rumble, steady and not proud",
       "Such a one am I to fear, or none.": "calm, huge, feet planted in the dust",
       "That was not anger. I gave that up.": "quick, troubled, assuring himself",
@@ -1701,7 +1638,6 @@
       "There’s death in your face already.": "hushed, very near, grieving at it",
       "Your death shall bury what your life conceals.": "grave, wishing you would say it now",
       "Is it not so that your friends are now failing you?": "soft, you still have one here",
-      "Why do you go in such haste? Who chases you?": "deep call down the lane, a chuckle in it",
       "I have walked far enough. Here, then.": "worn out, peaceful, letting go of the road",
       "Mind the thorns, going home.": "quiet care for the man walking home",
       "Oh. It is not far at all.": "amazed, light, a great weight gone",
@@ -1720,8 +1656,7 @@
       "Do I find you here, you old sinner?": "big warm greeting, meant with love",
       "Be sure your sin will find you out.": "serious, very soft, no threat in it",
       "Have you found me, O my enemy?": "looking up from washing his feet, glad",
-      "It was in your power to have killed me like the others.": "humbled, slow, thanking you by it",
-      "Why do you not ask me anything?": "friendly, patient, shifting over on the wall"
+      "It was in your power to have killed me like the others.": "humbled, slow, thanking you by it"
     }
   },
   {
