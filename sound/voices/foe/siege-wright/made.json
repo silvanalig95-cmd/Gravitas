@@ -1,5 +1,4 @@
 {
-"10vo16w":{"take":1,"clip":"67196bff","seconds":1.76,"direction":"half-hearted taunt, not his way"},
 "14j8a41":{"take":1,"clip":"67196bff","seconds":3.11,"direction":"workshop saying, mumbled round a peg"},
 "14xb14a":{"take":1,"clip":"67196bff","seconds":2.24,"direction":"grim estimate, looking up at the beam"},
 "1587krp":{"take":1,"clip":"67196bff","seconds":2.15,"direction":"friendly direction, then quietly certain"},
@@ -9,6 +8,7 @@
 "1ak4nca":{"take":1,"clip":"67196bff","seconds":2.34,"direction":"just struck, through pain; fretful, stroking the timber"},
 "1crv94j":{"take":1,"clip":"67196bff","seconds":1.56,"direction":"solid, cheerful obstinacy"},
 "1l4io6r":{"take":1,"clip":"67196bff","seconds":2.61,"direction":"just struck, through pain; dismissing it, a splinter to him"},
+"1m7rvz4":{"take":2,"clip":"67196bff","seconds":1.04,"direction":"busy, over his shoulder, not looking up"},
 "1myekiu":{"take":1,"clip":"67196bff","seconds":3.52,"direction":"dying, almost no breath left, weak and broken; proud whisper, listening for it"},
 "1rudn1":{"take":1,"clip":"67196bff","seconds":1.97,"direction":"homely suspicion, looking up at last"},
 "1tva65c":{"take":1,"clip":"67196bff","seconds":1.5,"direction":"calm, wedging the door shut"},
@@ -20,6 +20,7 @@
 "7vuion":{"take":1,"clip":"67196bff","seconds":2.26,"direction":"fatherly, plain, he means it"},
 "cm9d7k":{"take":1,"clip":"67196bff","seconds":2.06,"direction":"brisk to the labourers, pacing it out"},
 "dxg4zs":{"take":1,"clip":"67196bff","seconds":3.12,"direction":"brushing off dust, mildly let down"},
+"fht4pb":{"take":1,"clip":"67196bff","seconds":1.84,"direction":"patient, leaning his weight on"},
 "g9j70p":{"take":1,"clip":"67196bff","seconds":2.84,"direction":"puzzled, feeling along the wall"},
 "lhvidy":{"take":1,"clip":"67196bff","seconds":3.4,"direction":"quiet diagnosis, walking round you"},
 "m0a0v1":{"take":1,"clip":"67196bff","seconds":2.94,"direction":"encouraging, awful, sincere praise"},
@@ -29,5 +30,6 @@
 "oxfcni":{"take":1,"clip":"67196bff","seconds":1.4,"direction":"blunt, a customer without an appointment"},
 "ti5n3w":{"take":1,"clip":"67196bff","seconds":2.54,"direction":"sensible, short of breath, hands open"},
 "wqx70b":{"take":1,"clip":"67196bff","seconds":2.26,"direction":"dying, almost no breath left, weak and broken; slow, looking for his lads"},
-"x1fyyp":{"take":1,"clip":"67196bff","seconds":1.73,"direction":"idle, sighting down a beam"}
+"x1fyyp":{"take":1,"clip":"67196bff","seconds":1.73,"direction":"idle, sighting down a beam"},
+"z1id82":{"take":2,"clip":"67196bff","seconds":1.88,"direction":"low, sorry, as over a rotten joist"}
 }
