@@ -62,7 +62,7 @@ public class HostingTests
         File.WriteAllText(Path.Combine(Path.GetDirectoryName(repo.Root)!, Path.GetFileName(repo.Root) + "-outside.txt"), "outside");
 
         var holder = new RunningCopyHolder { Copy = new RunningCopy(0, Environment.ProcessId, "THE-KEY", "test") };
-        await using WebApplication app = StudioHost.Build(new Options { Port = 0 }, studio, new Sounds(repo.Root, own), new Voices(repo.Root, own, new Tuning()), own, holder);
+        await using WebApplication app = StudioHost.Build(new Options { Port = 0 }, new Workshop(repo.Root, studio, new Sounds(repo.Root, own), new Voices(repo.Root, own, new Tuning())), own, holder);
         await app.StartAsync();
         string address = StudioHost.AddressOf(app);
         Assert.StartsWith("http://127.0.0.1:", address);                // this computer only

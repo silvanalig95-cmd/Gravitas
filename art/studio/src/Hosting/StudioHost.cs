@@ -23,13 +23,13 @@ public static class StudioHost
     private const int PortsTried = 20;
 
     /// <summary>Builds the server, not yet started. Port 0 lets the computer choose a free one (the tests do).</summary>
-    public static WebApplication Build(Options options, Studio studio, Sounds sounds, Voices voices, OwnFolder own, RunningCopyHolder holder)
+    public static WebApplication Build(Options options, Workshop workshop, OwnFolder own, RunningCopyHolder holder)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.ConfigureKestrel(kestrel => kestrel.Listen(IPAddress.Loopback, options.Port));
         builder.Logging.ClearProviders();
         WebApplication app = builder.Build();
-        var web = new Web(studio, sounds, voices, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
+        var web = new Web(workshop, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
         app.Run(web.Handle);
         return app;
     }
@@ -57,8 +57,7 @@ public static class StudioHost
         {
             if (theirBuild == AppInfo.Build)
             {
-                Console.WriteLine($"{AppInfo.Name} is already running. Its page: {other.Address}");
-                if (options.Play) Console.WriteLine($"The game: {options.PageOf(other.Address)}");
+                Console.WriteLine(options.Play ? $"The game: {options.PageOf(other.Address)}" : $"{AppInfo.Name} is already running. Its page: {other.Address}");
                 if (options.OpenBrowser) OpenBrowser(options.PageOf(other.Address));
                 return 0;
             }
@@ -69,27 +68,32 @@ public static class StudioHost
         int port = FreePort(options.Port);
         if (port < 0) return Leave($"The ports {options.Port} to {options.Port + PortsTried - 1} are all taken by other programs. Start the program with --port <number> to choose another.", 1);
 
-        await using var studio = new Studio(repo, own, options.Tuning, AppInfo.Build);
-        var sounds = new Sounds(repo, own);
-        await using var voices = new Voices(repo, own, options.Tuning);
-        // One after the other: the voices first, then the pictures. Each has a model of its own to load.
-        studio.HeldBack = () => voices.Busy;
+        await using var workshop = new Workshop(repo, own, options.Tuning);
+        // Started to play, the program only shows the game. Started for the Studio, all of it is opened before the page is.
+        if (!options.Play) workshop.OpenAll();
         var holder = new RunningCopyHolder();
-        await using WebApplication app = Build(options with { Port = port }, studio, sounds, voices, own, holder);
+        await using WebApplication app = Build(options with { Port = port }, workshop, own, holder);
         await app.StartAsync();
         string address = AddressOf(app);
         var me = new RunningCopy(new Uri(address).Port, Environment.ProcessId, Convert.ToHexString(RandomNumberGenerator.GetBytes(16)), AppInfo.Build);
         holder.Copy = me;
         me.Write(own.RunningFile);
-        studio.Start();
-        voices.Start();
 
-        own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}. Repository: {studio.Layout.Repo}. Its own folder: {own.Folder}.");
-        Console.WriteLine($"{AppInfo.Name} {AppInfo.Version} is running.");
-        Console.WriteLine($"Its page: {address}");
-        if (options.Play) Console.WriteLine($"The game: {options.PageOf(address)}");
-        Console.WriteLine($"The finished pictures go into: {studio.Layout.Final}");
-        Console.WriteLine("Leave this window open while you use the program. To end the program, close this window.");
+        own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}{(options.Play ? " to play" : "")}. Repository: {workshop.Repo}. Its own folder: {own.Folder}.");
+        if (options.Play)
+        {
+            Name("Gravitas");
+            Console.WriteLine("Gravitas is running.");
+            Console.WriteLine($"The game: {options.PageOf(address)}");
+            Console.WriteLine("Leave this window open while you play. To end, close it. Your runs are saved in the browser.");
+        }
+        else
+        {
+            Console.WriteLine($"{AppInfo.Name} {AppInfo.Version} is running.");
+            Console.WriteLine($"Its page: {address}");
+            Console.WriteLine($"The finished pictures go into: {workshop.Studio.Layout.Final}");
+            Console.WriteLine("Leave this window open while you use the program. To end the program, close this window.");
+        }
         if (options.OpenBrowser) OpenBrowser(options.PageOf(address));
         _ = Task.Run(() => RemoveOlderCopies(own));
 
@@ -97,6 +101,13 @@ public static class StudioHost
         me.Remove(own.RunningFile);
         own.Log($"{AppInfo.Name} ended.");
         return 0;
+    }
+
+    /// <summary>What the window is called. Without a window there is nothing to name.</summary>
+    private static void Name(string title)
+    {
+        try { if (!Console.IsOutputRedirected) Console.Title = title; }
+        catch (Exception e) when (e is IOException or PlatformNotSupportedException) { }
     }
 
     /// <summary>

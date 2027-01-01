@@ -32,8 +32,12 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/ping, POST /api/quit   for a second start of the program
 /// </code>
 /// </summary>
-public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
+public sealed class Web(Workshop workshop, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
 {
+    private Studio studio => workshop.Studio;
+    private Sounds sounds => workshop.Sounds;
+    private Voices voices => workshop.Voices;
+
     private static readonly Dictionary<string, string> Kinds = new(StringComparer.OrdinalIgnoreCase)
     {
         [".html"] = "text/html; charset=utf-8", [".htm"] = "text/html; charset=utf-8", [".css"] = "text/css; charset=utf-8",
@@ -298,7 +302,7 @@ public sealed class Web(Studio studio, Sounds sounds, Voices voices, OwnFolder o
     /// <summary>A file of the repository, read only. Nothing whose name begins with a full stop (.git) and nothing outside the repository.</summary>
     private async Task Repo(HttpContext context, string inside)
     {
-        string root = studio.Layout.Repo;
+        string root = workshop.Repo;
         string[] parts = inside.Split('/', StringSplitOptions.RemoveEmptyEntries);
         // No hidden names (.git), nothing that could leave the folder, and no short names of Windows (GIT~1) that stand for one.
         if (parts.Any(p => p.StartsWith('.') || p.IndexOfAny(['\\', ':', '~']) >= 0 || p.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
