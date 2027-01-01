@@ -1944,7 +1944,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Nothing to See + Rime on Everything
 4. Heavier by the Hour + Your Breath Falls Down
 
-**Where it plays more cards.** Nothing to See, Freezes Over Again. **Its attacks** deal more or less by: -1 from level 0, -2 from level 1, -3 from level 3, -7 from level 5, -12 from level 10. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3.
+**Where it plays more cards.** Nothing to See, Freezes Over Again. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -8 from level 5, -13 from level 10. **Its Health** counts times 0.77 from level 0, 0.81 from level 1, 0.85 from level 2, 0.9 from level 3.
 
 - **Heavier by the Hour** (attack): Deals 6, and 4 more for each **Frozen** card still in your hand when the round ends (up to 12 more).
 
@@ -1975,7 +1975,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Melt-Water + Freezes Over Again
 4. Two Years Under + It Holds On
 
-**Where it plays more cards.** It Holds On, Grave Air. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -8 from level 5, -9 from level 9, -8 from level 10, -10 from level 11, -11 from level 12. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3.
+**Where it plays more cards.** It Holds On, Grave Air. **Its attacks** deal more or less by: -3 from level 0, -4 from level 1, -5 from level 2, -6 from level 3, -9 from level 5, -10 from level 9, -9 from level 10, -11 from level 11, -12 from level 12. **Its Health** counts times 0.77 from level 0, 0.81 from level 1, 0.85 from level 2, 0.9 from level 3.
 
 - **Two Years Under** (attack): Deals 7. If the enemy has 10 Guard or less, the enemy deals 7 once more.
 
@@ -2368,7 +2368,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. It Turns Round + Wish You Ill
 3. Empty Harness + Empty Harness
 
-**Where it plays more cards.** Nobody on the Seat if far, else Empty Harness, Wish You Ill, Nobody on the Seat. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -7 from level 5, -9 from level 8, -12 from level 10. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2.
+**Where it plays more cards.** Nobody on the Seat if far, else Empty Harness, Wish You Ill, Nobody on the Seat. **Its attacks** deal more or less by: -3 from level 0, -4 from level 1, -5 from level 2, -6 from level 3, -8 from level 5, -10 from level 8, -13 from level 10. **Its Health** counts times 0.63 from level 0, 0.72 from level 1, 0.81 from level 2.
 
 - **It Goes Over You** (attack): Deals 20.
 
@@ -2470,7 +2470,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. What You Did + It Lengthens + At Your Heel
 3. What You Did + At Your Heel + Wish You Ill
 
-**Where it plays more cards.** At Your Heel, Thin at Noon, Wish You Ill. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -8 from level 5, -12 from level 10. **Its Health** counts times 1 from level 0, 0.7 from level 5, 0.63 from level 10.
+**Where it plays more cards.** At Your Heel, Thin at Noon, Wish You Ill. **Its attacks** deal more or less by: -3 from level 0, -4 from level 1, -5 from level 3, -9 from level 5, -13 from level 10. **Its Health** counts times 0.9 from level 0, 0.63 from level 5, 0.57 from level 10.
 
 - **What You Did** (attack): Deals 3, and as much more as your last card this round dealt (up to 10 more). If that card gave Guard, the enemy gains as much next round (up to 10). If it did neither, you gain 2 **Hex**.
 - **At Your Heel** (attack): Deals 5. You gain 1 **Hex**.
@@ -2603,7 +2603,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. As Bold as Death + Latch On
 4. Bite + It Lies Down on the Clothes + Hackles Up from the second time round on
 
-**Where it plays more cards.** Shake It Off, Hackles Up, Bite. **Its attacks** deal more or less by: -3 from level 0, -4 from level 2, -7 from level 5, -13 from level 10. **Its Health** counts times 0.59 from level 0, 0.68 from level 1, 0.77 from level 2, 0.85 from level 3, 0.77 from level 10.
+**Where it plays more cards.** Shake It Off, Hackles Up, Bite. **Its attacks** deal more or less by: -4 from level 0, -5 from level 2, -8 from level 5, -14 from level 10. **Its Health** counts times 0.56 from level 0, 0.65 from level 1, 0.73 from level 2, 0.81 from level 3, 0.73 from level 10.
 
 - **As Bold as Death** (attack): Deals 6, and 1 more for each point of the enemy’s Claim (up to 8 more).
 
@@ -2634,7 +2634,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Nothing in the Paws + Chill Touch
 4. It Closes Round You + The Straps Pull Tight + Chill Touch from the second time round on
 
-**Where it plays more cards.** Chill Touch, Nothing in the Paws, The Straps Pull Tight. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -7 from level 5, -12 from level 10. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2, 1 from level 3, 0.9 from level 10.
+**Where it plays more cards.** Chill Touch, Nothing in the Paws, The Straps Pull Tight. **Its attacks** deal more or less by: -4 from level 0, -5 from level 1, -6 from level 3, -9 from level 5, -14 from level 10. **Its Health** counts times 0.59 from level 0, 0.68 from level 1, 0.77 from level 2, 0.85 from level 3, 0.77 from level 10.
 
 - **It Closes Round You** (attack): Deals 5. If you are a human, you become a wolf. If you are a wolf already, the Claim rises by 2.
 
@@ -3986,7 +3986,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8 on.
 
-**Where it plays more cards.** Grave-Dust, Into the Mire, One Hand Out. **Its attacks** deal more or less by: -2 from level 0, -1 from level 1, 0 from level 2, 1 from level 3, -4 from level 5, -10 from level 9, -11 from level 12. **Its Health** counts times 1 from level 0, 1.1 from level 9.
+**Where it plays more cards.** Grave-Dust, Into the Mire, One Hand Out. **Its attacks** deal more or less by: -3 from level 0, -2 from level 1, -1 from level 2, 0 from level 3, -5 from level 5, -11 from level 9, -12 from level 12. **Its Health** counts times 0.9 from level 0, 0.99 from level 9.
 
 - **The Weight of the Peat** (attack): Deals 7. If 2 stakes or more are out, you are also **Crowded** (next round you draw 1 card fewer).
 
@@ -4166,7 +4166,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. The Second Pass + Strike
 4. Hooves + Guard
 
-**Where it plays more cards.** Strike, Brace, Jostle. **Its attacks** deal more or less by: 2 from level 0, 1 from level 1, 0 from level 2, -1 from level 3, -3 from level 5, -4 from level 7, -5 from level 8, -7 from level 9.
+**Where it plays more cards.** Strike, Brace, Jostle. **Its attacks** deal more or less by: 0 from level 0, -1 from level 1, -2 from level 2, -3 from level 3, -5 from level 5, -6 from level 7, -7 from level 8, -9 from level 9. **Its Health** counts times 0.9 from level 0.
 
 - **The Second Pass** (attack): **Reads you**. Deals 8. If you gain no Guard from your cards this round, the enemy deals 8 once more.
 
@@ -4289,7 +4289,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8 on.
 
-**Where it plays more cards.** She Licks It Clean if fed, else Still There, Lies Down to Eat if fed, else At the Throat. **Its attacks** deal more or less by: -2 from level 0, -3 from level 2, -4 from level 4, -6 from level 5, -7 from level 7, -8 from level 8, -12 from level 9, -13 from level 12. **Its Health** counts times 1 from level 0, 1.3 from level 5.
+**Where it plays more cards.** She Licks It Clean if fed, else Still There, Lies Down to Eat if fed, else At the Throat. **Its attacks** deal more or less by: -3 from level 0, -4 from level 2, -5 from level 4, -7 from level 5, -8 from level 7, -9 from level 8, -13 from level 9, -14 from level 12. **Its Health** counts times 0.9 from level 0, 1.17 from level 5.
 
 - **She Comes for Hers** (attack): Deals 6, and 3 more for each point of the enemy’s hunger (up to 15 more).
 
@@ -4329,7 +4329,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8 on.
 
-**Where it plays more cards.** Cudgel, Brace. **Its attacks** deal more or less by: 0 from level 0, -2 from level 1, -3 from level 2, -5 from level 3, -7 from level 5, -11 from level 9. **Its Health** counts times 0.7 from level 0, 1 from level 5.
+**Where it plays more cards.** Cudgel, Brace. **Its attacks** deal more or less by: -1 from level 0, -3 from level 1, -4 from level 2, -6 from level 3, -8 from level 5, -12 from level 9. **Its Health** counts times 0.63 from level 0, 0.9 from level 5.
 
 - **By Your Own Hand** (attack): Deals 6, and 2 more for each time you have played your most played attack or Guard card in this fight (up to 10 more).
 - **Once Under the Crossroads** (attack): Deals 9.
@@ -4566,7 +4566,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. Harder Each Time + Drink Deep
 3. Great Blow + Brace
 
-**Where it plays more cards.** In and Out, Brace, Dirt in Your Face. **Its attacks** deal more or less by: 2 from level 0, -6 from level 5, -10 from level 8.
+**Where it plays more cards.** In and Out, Brace, Dirt in Your Face. **Its attacks** deal more or less by: 2 from level 0, -6 from level 5, -10 from level 8. **Its Health** counts times 1.2 from level 0.
 
 - **Remembered Drill** (attack): The enemy gains 9 Guard. Deals 9.
 - **Great Swing** (attack): **Wind-up**: next round the enemy plays **The Swing**. **Spoil** 15.
@@ -5245,7 +5245,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Grave Song + Through You + Call the Court
 4. Tribute + Great Blow + Brace
 
-**Where it plays more cards.** Chill Touch, Call the Court, Wish You Ill. **Its attacks** deal more or less by: 1 from level 0, 0 from level 2, -1 from level 4, -4 from level 5, -7 from level 8.
+**Where it plays more cards.** Chill Touch, Call the Court, Wish You Ill. **Its attacks** deal more or less by: 1 from level 0, 0 from level 2, -1 from level 4, -4 from level 5, -7 from level 8. **Its Health** counts times 1.2 from level 0.
 
 - **The Crown’s Weight** (curse): 2 **Dread** are added to your discard pile for this fight.
 - **Tribute** (attack): If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9.
@@ -5291,7 +5291,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 7 on.
 
-**Where it plays more cards.** Brace, Strike, Dirt in Your Face. **Its attacks** deal more or less by: -4 from level 0, -5 from level 1, -7 from level 3, -8 from level 5, -12 from level 8, -13 from level 12.
+**Where it plays more cards.** Brace, Strike, Dirt in Your Face. **Its attacks** deal more or less by: -5 from level 0, -6 from level 1, -8 from level 3, -9 from level 5, -13 from level 8, -14 from level 12. **Its Health** counts times 0.95 from level 0.
 
 - **Sneer** (attack): **Reads you**. The enemy gains 6 Guard. Deals 3. If you gain Guard from your cards this round, each of the enemy’s attacks deals 2 more damage for the rest of the fight.
 - **Break Guard** ◆ (attack): You lose all your Guard. Then the enemy deals 8.
@@ -5341,7 +5341,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. Great Blow + Clap in Irons + Brace
 3. Soften the Goods + Hemmed In + Bristle
 
-**Where it plays more cards.** Clap in Irons, Bristle, Strew Caltrops. **Its attacks** deal more or less by: 1 from level 0, 2 from level 1, 3 from level 3, 2 from level 4, -5 from level 5, -6 from level 8. **Its Health** counts times 1 from level 0, 1.05 from level 1, 1.1 from level 2, 1.15 from level 3, 1 from level 5.
+**Where it plays more cards.** Clap in Irons, Bristle, Strew Caltrops. **Its attacks** deal more or less by: 0 from level 0, 1 from level 1, 2 from level 3, 1 from level 4, -6 from level 5, -7 from level 8. **Its Health** counts times 0.9 from level 0, 0.95 from level 1, 0.99 from level 2, 1.03 from level 3, 0.9 from level 5.
 
 - **Soften the Goods** (attack): Deals 8. You are **Weakened** next round.
 - **Close the Trap** (trick): **Wind-up**: next round the enemy plays **Take Alive**. **Spoil** 18. The enemy gains 5 Guard.
@@ -5389,7 +5389,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 9 on.
 
-**Where it plays more cards.** Guard, Bristle, Strike. **Its attacks** deal more or less by: -1 from level 0, -2 from level 1, -4 from level 2, -5 from level 3, -13 from level 5, -20 from level 8. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3, 0.9 from level 8.
+**Where it plays more cards.** Guard, Bristle, Strike. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -5 from level 2, -6 from level 3, -14 from level 5, -21 from level 8. **Its Health** counts times 0.77 from level 0, 0.81 from level 1, 0.85 from level 2, 0.9 from level 3, 0.81 from level 8.
 
 - **Raise** (attack): **Wind-up**: next round the enemy plays **Higher**. Deals 2.
 - **Higher** (attack): **Wind-up**: next round the enemy plays **The Fall**. **Spoil** 20. Reaching the **Spoil** number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.
@@ -5436,7 +5436,7 @@ By role, then by stage. Numbers on cards are at level 0.
 3. Take Your Measure + Lunge + Brace
 4. Clean Stroke + Wearing Your Coat + Parry from the second time round on, then Bulwark from the third time round on
 
-**Where it plays more cards.** Strike, Guard, Parry. **Its attacks** deal more or less by: 2 from level 0, 1 from level 3, 0 from level 4, -4 from level 5, -5 from level 7, -7 from level 8, -8 from level 12.
+**Where it plays more cards.** Strike, Guard, Parry. **Its attacks** deal more or less by: 2 from level 0, 1 from level 3, 0 from level 4, -4 from level 5, -5 from level 7, -7 from level 8, -8 from level 12. **Its Health** counts times 1.25 from level 0.
 
 - **Wearing Your Coat** (guard): The enemy gains 8 Guard.
 - **The Face You Wore** (attack): Deals 14.
@@ -5632,7 +5632,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. Interest + Rifle the Pack + The Plate Goes Round
 3. Foreclose + Levy a Fine + Call the Court
 
-**Where it plays more cards.** Lien, The Plate Goes Round, Call the Court. **Its attacks** deal more or less by: 2 from level 0, 1 from level 2, 0 from level 4, -4 from level 5, -11 from level 8.
+**Where it plays more cards.** Lien, The Plate Goes Round, Call the Court. **Its attacks** deal more or less by: 2 from level 0, 1 from level 2, 0 from level 4, -4 from level 5, -11 from level 8. **Its Health** counts times 1.08 from level 0.
 
 - **Interest** (attack): Deals 10, and 1 more for each round gone by.
 - **Foreclose** (trick): **Wind-up**: next round the enemy plays **Collected**. **Spoil** 15. The enemy takes 6 coin from you.
@@ -5680,7 +5680,7 @@ By role, then by stage. Numbers on cards are at level 0.
 1. Heft the Axe + Tighten the Ring + Brace
 2. Wrench Free + Bark an Order + Guard
 
-**Where it plays more cards.** Cudgel, Guard, Stand Where You Are. **Its attacks** deal more or less by: 2 from level 0, 3 from level 1, 4 from level 3, -6 from level 5, -7 from level 7, -8 from level 8, -9 from level 9, -8 from level 10, -9 from level 11, -10 from level 12.
+**Where it plays more cards.** Cudgel, Guard, Stand Where You Are. **Its attacks** deal more or less by: 2 from level 0, 3 from level 1, 4 from level 3, -6 from level 5, -7 from level 7, -8 from level 8, -9 from level 9, -8 from level 10, -9 from level 11, -10 from level 12. **Its Health** counts times 1.2 from level 0.
 
 - **Heft the Axe** (guard): **Wind-up**: next round the enemy plays **The Fall of the Axe**. **Spoil** 18. The enemy gains 4 Guard.
 - **The Fall of the Axe** (attack): Deals 18. Then, for the rest of the fight, each of the enemy’s attacks deals 2 more damage.
@@ -5727,7 +5727,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 7 on.
 
-**Where it plays more cards.** Hard Question, Guard, Strike. **Its attacks** deal more or less by: 0 from level 0, 1 from level 2, 0 from level 5, -2 from level 8, -3 from level 11, -4 from level 12. **Its Health** counts times 1 from level 0, 1.05 from level 1, 1.1 from level 2, 1.15 from level 3, 1 from level 5.
+**Where it plays more cards.** Hard Question, Guard, Strike. **Its attacks** deal more or less by: -1 from level 0, 0 from level 2, -1 from level 5, -3 from level 8, -4 from level 11, -5 from level 12. **Its Health** counts times 0.95 from level 0, 1 from level 1, 1.04 from level 2, 1.09 from level 3, 0.95 from level 5.
 
 - **Put to the Question** (curse): **Reads you**. A **Dread** is added to your discard pile for this fight. If you gain no Guard from your cards this round, a second **Dread** is added.
 - **The Brand** (attack): **Reads you**. Deals 7, and 4 more for each **Dread** in your hand (up to 12 more).
@@ -5772,7 +5772,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 7 on.
 
-**Where it plays more cards.** Strike, Vow of the Shield, Hard Question. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -5 from level 4, -7 from level 5, -8 from level 7, -12 from level 8, -13 from level 12. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3.
+**Where it plays more cards.** Strike, Vow of the Shield, Hard Question. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -5 from level 4, -7 from level 5, -8 from level 7, -12 from level 8, -13 from level 12. **Its Health** counts times 0.98 from level 0, 1.03 from level 1, 1.09 from level 2, 1.15 from level 3.
 
 - **Smite** (attack): **Reads you**. Deals 9. If you gain Guard from your cards this round, the enemy deals 14 instead.
 - **The Light Still Follows** ◆ (trick): **Reads you**. The enemy heals 1 Health for each 2 Guard you have when this card takes effect (up to 8).
@@ -6039,7 +6039,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8 on.
 
-**Where it plays more cards.** Lock Shields, Set Spears, Strike. **Its attacks** deal more or less by: -2 from level 0, -3 from level 2, -7 from level 5, -9 from level 8, -10 from level 12.
+**Where it plays more cards.** Lock Shields, Set Spears, Strike. **Its attacks** deal more or less by: -3 from level 0, -4 from level 2, -8 from level 5, -10 from level 8, -11 from level 12. **Its Health** counts times 0.95 from level 0.
 
 - **Lay the Stone** (guard): The enemy gains 20 Guard, and 4 less for each member of the band still standing. Deals 8.
 - **Stone Hand** (attack): Deal 12, and 1 more for each 2 Health you are missing (up to 10 more).
@@ -6328,7 +6328,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8 on.
 
-**Where it plays more cards.** March, Lock Shields, Grave Air. **Its attacks** deal more or less by: 5 from level 0, 4 from level 1, 3 from level 3, 2 from level 8.
+**Where it plays more cards.** March, Lock Shields, Grave Air. **Its attacks** deal more or less by: 4 from level 0, 3 from level 1, 2 from level 3, 1 from level 8. **Its Health** counts times 0.85 from level 0.
 
 - **March** (attack): Deals 2, and 2 more for each member of the band still standing.
 - **Bury** (curse): A **Dread** is added to your discard pile for this fight. If the enemy is at half Health or less, a second **Dread** is added.
@@ -6472,7 +6472,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 6, and 1 more from round 10 on.
 
-**Where it plays more cards.** Parry, Strike, Stand Where You Are, Brace. **Its attacks** deal more or less by: 0 from level 0, -1 from level 1, -2 from level 2, -3 from level 3, -4 from level 4, -8 from level 5, -9 from level 7, -10 from level 8, -11 from level 9, -10 from level 10, -11 from level 11, -12 from level 12. **Its Health** counts times 1 from level 0, 1.1 from level 1, 1.2 from level 2, 1.3 from level 3.
+**Where it plays more cards.** Parry, Strike, Stand Where You Are, Brace. **Its attacks** deal more or less by: 0 from level 0, -1 from level 1, -2 from level 2, -3 from level 3, -4 from level 4, -8 from level 5, -9 from level 7, -10 from level 8, -11 from level 9, -10 from level 10, -11 from level 11, -12 from level 12. **Its Health** counts times 1.35 from level 0, 1.49 from level 1, 1.62 from level 2, 1.76 from level 3.
 
 - **The Standard** (trick): The enemy gains 8 Guard and loses all Fear. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.
 - **Command** (attack): Deals 7. Next round, the first Attack card you play also costs 1 Nerve.
@@ -6578,7 +6578,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. The Glass + Through You + Call the Court
 3. It Can Wait + Fade
 
-**Where it plays more cards.** Fade, Sap the Will, Call the Court. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -5 from level 4, -8 from level 5, -11 from level 8.
+**Where it plays more cards.** Fade, Sap the Will, Call the Court. **Its attacks** deal more or less by: -3 from level 0, -4 from level 1, -5 from level 3, -6 from level 4, -9 from level 5, -12 from level 8. **Its Health** counts times 0.95 from level 0.
 
 - **The Appointed Hour** ◆ (curse): At the end of the round 7 rounds after this one, you lose 30 Health. Guard does not block this loss.
 - **The Glass** (trick): **Wind-up**: next round the enemy plays **The Sand Runs**. **Spoil** 19. The enemy gains 6 Guard.
@@ -6625,7 +6625,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 7 on.
 
-**Where it plays more cards.** Call the Court, Wish You Ill, Through You. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -8 from level 5, -12 from level 8. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3, 0.7 from level 5.
+**Where it plays more cards.** Call the Court, Wish You Ill, Through You. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -8 from level 5, -12 from level 8. **Its Health** counts times 1.06 from level 0, 1.12 from level 1, 1.19 from level 2, 1.25 from level 3, 0.88 from level 5.
 
 - **Tears** (curse): **Reads you**. An **Ill-Wished** is added to your discard pile for this fight. If your attacks take Health from the enemy this round, the enemy deals 4, and Guard does not block this attack.
 - **Stone Hand** (attack): Deals 9, and 1 more for every 2 Health you are missing (up to 6 more).
@@ -6675,7 +6675,7 @@ By role, then by stage. Numbers on cards are at level 0.
 2. Something Is Out There + It Gets No Lighter + The Coldest Hour
 3. No Morning + Something Is Out There + The Lamps Go Out
 
-**Where it plays more cards.** Something Is Out There, Wish You Ill. **Its attacks** deal more or less by: -4 from level 0, -5 from level 1, -6 from level 3, -10 from level 5, -13 from level 8, -14 from level 12. **Its Health** counts times 1 from level 0, 1.1 from level 1, 1.2 from level 2, 1.35 from level 3, 1.5 from level 6.
+**Where it plays more cards.** Something Is Out There, Wish You Ill. **Its attacks** deal more or less by: -5 from level 0, -6 from level 1, -7 from level 3, -11 from level 5, -14 from level 8, -15 from level 12. **Its Health** counts times 0.95 from level 0, 1.04 from level 1, 1.14 from level 2, 1.28 from level 3, 1.42 from level 6.
 
 - **No Morning** (attack): Deals 7, and 1 more for each round gone by (up to 8 more).
 
@@ -6718,7 +6718,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 8, and 1 more from round 11 on.
 
-**Where it plays more cards.** Grey Silt, Call the Court, Mussels on the Shield. **Its attacks** deal more or less by: -2 from level 0, -1 from level 2, -3 from level 4, -7 from level 5, -10 from level 8. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2, 1 from level 3.
+**Where it plays more cards.** Grey Silt, Call the Court, Mussels on the Shield. **Its attacks** deal more or less by: -3 from level 0, -2 from level 2, -4 from level 4, -8 from level 5, -11 from level 8. **Its Health** counts times 0.59 from level 0, 0.68 from level 1, 0.77 from level 2, 0.85 from level 3.
 
 - **The Ninth Wave** (attack): Deals 13.
 - **The River Comes In** (curse): You lose 2 Health, and 2 more for each time the enemy has already played this card in this fight (up to 6 more). Guard does not block this loss.
@@ -6757,7 +6757,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **A longer fight.** The enemy plays 1 card more each round from round 9 on.
 
-**Where it plays more cards.** Shake It Off if wolf, else Sweet to the Eye, Hackles Up if wolf, else Hard Question, A Heavier Beam. **Its attacks** deal more or less by: -2 from level 0, -3 from level 2, -4 from level 4, -7 from level 5, -14 from level 8. **Its Health** counts times 0.75 from level 0, 0.83 from level 1, 0.88 from level 2, 0.92 from level 3, 0.87 from level 4, 0.81 from level 5, 0.75 from level 6.
+**Where it plays more cards.** Shake It Off if wolf, else Sweet to the Eye, Hackles Up if wolf, else Hard Question, A Heavier Beam. **Its attacks** deal more or less by: -3 from level 0, -4 from level 2, -5 from level 4, -8 from level 5, -15 from level 8. **Its Health** counts times 0.71 from level 0, 0.79 from level 1, 0.84 from level 2, 0.87 from level 3, 0.83 from level 4, 0.77 from level 5, 0.71 from level 6.
 
 - **At Midnight Out of the Wood** (attack): Deals 11.
 

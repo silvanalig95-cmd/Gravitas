@@ -4589,7 +4589,7 @@
     "slot": "body",
     "rarity": 3,
     "line": "The Hollow King wore it. When they opened it, that was all there was.",
-    "does": "Maximum Health [-6]\nAdds Nothing Inside to your deck"
+    "does": "Guard at the start of every round [+5]\nMaximum Health [-6]\nAdds Nothing Inside to your deck"
    }
   },
   {
@@ -5717,7 +5717,7 @@
     "slot": "off",
     "rarity": 2,
     "line": "It is wet each time you pick it up.",
-    "does": "You draw 2 cards more each round\n_For each card left in your hand when a round ends:_ Health [-1]\nCursed: it cannot be taken off, and no other piece goes into its slot\n> A shrine frees you of it for 12 coin. The piece is then gone"
+    "does": "You draw 2 cards more each round\n_When a round ends, for each card in your hand beyond the first 2:_ Health [-1]\nCursed: it cannot be taken off, and no other piece goes into its slot\n> A shrine frees you of it for 12 coin. The piece is then gone"
    }
   },
   {
@@ -13230,7 +13230,7 @@
     "type": "trick",
     "rarity": 4,
     "school": "mythic",
-    "does": "Cannot be played. When you draw this card, gain 2 Effort and lose 2 Health.",
+    "does": "Cannot be played. When you draw this card, gain 2 Effort, lose 2 Health, and draw 1 card.",
     "flavour": "It was a man once, at Saint Ysmere’s gate, in the famine year.",
     "placeholderMotif": "goad"
    }

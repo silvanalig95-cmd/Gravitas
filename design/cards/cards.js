@@ -1045,11 +1045,11 @@ c('loft', 'lo_forty', 'The Forty-First Guard', 'guard', 3, 2, 'Gain {g14} Guard.
 // MYTHICS: in no school and in no offer. Each is one of a kind, is earned by a deed, changes how the run is played,
 // and names its price on the card. `from` says where it comes from, so the world can place it.
 // =====================================================================================================================
-c('mythic', 'hunger', 'The Hunger', 'trick', 4, null, 'Cannot be played. When you draw this card, gain [2] Effort and lose [2] Health.', [],
-  ['Cannot be played. When you draw this card, gain [2] Effort, lose [2] Health, and draw [1] card.', null, { onDraw: [['effort', 2], ['pay', 2], ['draw', 1]] }],
-  { onDraw: [['effort', 2], ['pay', 2]], best: true, f: 'It was a man once, at Saint Ysmere’s gate, in the famine year.',
+c('mythic', 'hunger', 'The Hunger', 'trick', 4, null, 'Cannot be played. When you draw this card, gain [2] Effort, lose [2] Health, and draw [1] card.', [],
+  ['Cannot be played. When you draw this card, gain [2] Effort, lose [2] Health, and draw [2] cards.', null, { onDraw: [['effort', 2], ['pay', 2], ['draw', 2]] }],
+  { onDraw: [['effort', 2], ['pay', 2], ['draw', 1]], best: true, f: 'It was a man once, at Saint Ysmere’s gate, in the famine year.',
     from: 'A deed: sit down and eat at the table of a barrow lord when the place’s last boss offers a place at it, in place of fighting for the spoils.',
-    note: 'Five Effort and four cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.' });
+    note: 'Five Effort and five cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.' });
 c('mythic', 'blackledger', 'The Black Ledger', 'trick', 4, 0, 'Take any card from your draw pile into your hand. A Debt is added to your deck for the rest of the run.', [['burden', 'debt', true], ['search']],
   ['Take any card from your draw pile or your discard pile into your hand. A Debt is added to your deck for the rest of the run.', [['burden', 'debt', true], ['search', true]]],
   { f: 'The King Under the Hill keeps this one, and the dead are not crossed out of it.',

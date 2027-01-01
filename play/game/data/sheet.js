@@ -260,7 +260,7 @@ const GEAR = byId('Gear', [
   { id: 'thorn-jack', name: 'Thorn Jack', slot: 'body', tier: 2, price: 46, art: 'gambeson', from: 'thorn-jack',
     line: 'Quilted with blackthorn. It is not kind in either direction.', text: '**Maximum Health** [-3]\nAdds **Blackthorn** to your deck', kit: { max: -3 }, card: 'g-blackthorn' },
   { id: 'the-hollow-mail', name: 'The Hollow Mail', slot: 'body', tier: 3, price: null, art: 'mail-shirt', from: 'the-hollow-mail',
-    line: 'The Hollow King wore it. When they opened it, that was all there was.', text: '**Maximum Health** [-6]\nAdds **Nothing Inside** to your deck', kit: { max: -6 }, card: 'g-nothing-inside',
+    line: 'The Hollow King wore it. When they opened it, that was all there was.', text: '**Guard** at the start of every round [+5]\n**Maximum Health** [-6]\nAdds **Nothing Inside** to your deck', kit: { ward: 5, max: -6 }, card: 'g-nothing-inside',
     later: 'It cannot be taken off\n_For each **Wound** it stops:_ **Maximum Health** for the rest of the run [-1]' },
   // ---- feet
   { id: 'hobnailed-boots', name: 'Hobnailed Boots', slot: 'feet', tier: 0, price: 11, art: 'boots', from: 'hobnailed-boots',

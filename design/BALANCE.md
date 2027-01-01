@@ -1,0 +1,89 @@
+# Balance: what was measured, and what was changed
+
+State of 1 January 2027. The rule for every change: only what is clearly out of line is touched. A card that is merely a little better or worse than another stays as it is.
+
+## How it was measured
+
+1. **Random decks.** About 50,000 fights in two runs (10,297 before the Wolfskin and the new enemy decks, 40,116 after). Each fight has a random character, a deck of two schools with common cards, random gear, followers, and traits, and a random enemy of a fitting level. A regression then says how many points of Health, in per cent of the maximum, each thing adds or costs, with everything else held equal.
+2. **Pairs.** 48 things that stood out were tested again in 22,049 pairs: the same character, deck, enemy, and dice, once with the thing and once with something else of its kind and rarity.
+3. **Enemies.** Each is compared with the others of its rank (ordinary, gatekeeper, lord) at the same level. 30 that stood out in both runs were fought again 12,600 times, with their strength changed in steps, on the same decks and dice.
+
+The numbers are points of Health kept at the end of a fight, in per cent of the maximum. A lost fight counts as 0.
+
+### What the test player cannot judge
+
+The fights are played by the simple test player of `play/game/sim.js`. It plays worse than a person, and in some things it is blind:
+
+- It does not wait for the right round. Timing cards (Red Mist, A Dry Round, Let Them Come First, Shields Down) look weaker than they are.
+- It sees only the fight. What pays outside of it (coin, healed Wounds, shorter ways) counts for nothing here.
+- It hardly plans for rules of an enemy, such as putting on the skin at the right moment, or saving Effort for every third round.
+
+So a low number for such a thing is no reason to change it.
+
+## Result
+
+- **Characters:** all 13 lie within 5 points of each other (Deserter and Executioner +2.6, Wolfcoat, Penitent, and Stonekeeper −1.9). No change.
+- **Cards:** 33 of the 48 suspects are fine. The others have a reason: timing, a use outside the fight, or a price that is meant to hurt. One card was changed (below). The 114 cards of the Wolfskin lie within about 5 points of the average.
+- **Gear:** armour is in general worth more in a fight than other gear, by 4 to 6 points. That is accepted: other gear helps outside of fights. Two pieces were changed.
+- **Followers and traits:** no change. The low ones are loans, scars, and callings, which are meant to cost something.
+- **Enemies:** most lie within 10 points of their rank. 28 were corrected.
+
+## Changed
+
+### Things of the player
+
+| Thing | Before | Now | Measured before → now |
+|---|---|---|---|
+| The Hollow Mail (legendary, body) | 6 less maximum Health, adds Nothing Inside | also gives 5 Guard at the start of every round | −10.0 → +0.2 |
+| The Hunger (mythic card) | 2 Effort for 2 Health, upgraded also draws 1 card | also draws 1 card, upgraded 2 cards | −4.5 → −2.3, upgraded → −0.8 |
+| The Grey Horse's Bridle (uncommon, cursed) | 1 Health for every card left in hand | the first 2 cards left in hand cost nothing | −12.8 → −3.5 |
+
+### Enemies
+
+The strength of an enemy stands in `design/cards/foe-hits.json`: `hit` shifts the damage of its attacks, `tough` multiplies its Health. Not aimed at the middle on purpose: an enemy that was hard stays among the harder ones of its rank.
+
+| Enemy | Rank | Damage of each attack | Health | Measured before → now | Fights won by the test player |
+|---|---|---|---|---|---|
+| A Skin With Nobody in It | ordinary | −2 | −16 % | −27.9 → −9.2 | 92 % → 99 % |
+| The Sled Without Horses | ordinary | −1 | −10 % | −20.7 → −9.7 | 90 % → 89 % |
+| What the Thaw Gave Back | ordinary | −1 | −9 % | −14.6 → −0.5 | 88 % → 95 % |
+| The Frost on the Arn | ordinary | −1 | −9 % | −14.1 → +0.6 | 92 % → 99 % |
+| The Second Shadow | ordinary | −1 | −10 % | −11.4 → −6.9 | 94 % → 94 % |
+| The Soldier of the Tomb Road | ordinary | −1 | −5 % | −10.5 → −4.5 | 91 % → 94 % |
+| Marshal Raedwulf | gatekeeper | −2 | −10 % | −20.6 → −11.2 | 83 % → 95 % |
+| Thold Under the Hurdle | gatekeeper | −1 | −10 % | −18.7 → −3.6 | 78 % → 89 % |
+| The She-Wolf of Whin Down | gatekeeper | −1 | −10 % | −16.1 → −7.6 | 94 % → 96 % |
+| The Twice-Buried Knight | gatekeeper | −1 | −10 % | −14.3 → −9.4 | 95 % → 97 % |
+| The Inquisitor’s Mute | lord | −1 | −9 % | −23.0 → −15.5 | 72 % → 79 % |
+| The Ashen Host | lord | −1 | −15 % | −21.6 → −8.1 | 59 % → 74 % |
+| The Ninth Night | lord | −1 | −5 % | −19.7 → −7.2 | 63 % → 85 % |
+| Lagvar Half-Tide | lord | −1 | −16 % | −19.5 → −3.6 | 57 % → 76 % |
+| The Oath-Breaker | lord | −1 | −5 % | −15.9 → −6.1 | 70 % → 79 % |
+| The Pale Rider | lord | −1 | −5 % | −15.1 → −6.0 | 64 % → 72 % |
+| The Thief-Taker | lord | −1 | −10 % | −15.1 → −10.6 | 79 % → 80 % |
+| The Captain of the Wall | lord | −1 | −5 % | −14.6 → −13.8 | 79 % → 82 % |
+| The Witchfinder | lord | −1 | −5 % | −12.4 → −8.2 | 71 % → 78 % |
+| Jarna, Who Comes at Midnight | lord | −1 | −5 % | −11.3 → −5.9 | 75 % → 79 % |
+| The Creditor | lord | as before | +8 % | +9.4 → +6.5 | 92 % → 84 % |
+| The Fallen Paladin | lord | as before | +15 % | +10.7 → +8.8 | 86 % → 83 % |
+| The Headsman | lord | as before | +20 % | +11.5 → +2.1 | 95 % → 85 % |
+| The Weeping Saint | lord | as before | +25 % | +12.6 → +1.6 | 94 % → 83 % |
+| The One Who Wears Your Face | lord | as before | +25 % | +14.9 → +6.1 | 93 % → 87 % |
+| The Barrow-King | lord | as before | +20 % | +16.8 → +2.3 | 90 % → 80 % |
+| The Drunk Knight | lord | as before | +20 % | +18.7 → +13.2 | 98 % → 96 % |
+| The Last Lord | lord | as before | +35 % | +19.5 → +7.3 | 97 % → 85 % |
+
+Before and now were measured on different random decks, 140 and 220 fights each, so each number may be off by 2 to 3 points. “Damage” and “Health” are the change against the enemy's own earlier strength.
+
+Enemies that were too easy got more Health and no stronger attacks. Stronger attacks would break the rule that no round takes a character from full Health to dead (`plans.test.js`).
+
+## Looked at and left alone
+
+- **Coffin Nail** (−13) is cursed, and **the Moneylender's Bruiser** (−10) is the price of a loan.
+- **The Thing in the Jar** (legendary) and **the Steward's Nineteen Keys** (mythic) are ahead by 5 to 7, as their rarity promises. **Brihtnoth's Helm** (uncommon, +5.5) is armour, and the best of its rarity.
+- **The Tenant in Arrears** can end a fight holding all of your cards, if you never take a third of its Health in one round. That is rare and has a way out.
+- **Kinsman, crossbowmen, changeling, sin-eater** (+8 to +9) are on the easy side. An ordinary fight may be easy now and then.
+
+## To measure again
+
+After a content update, the same steps: random decks over everything, pairs for what stands out, steps of strength for enemies. `design/cards/tune-foes.js` sets a new enemy's first strength; do not run it over enemies that were corrected by hand here, because its targets are older.

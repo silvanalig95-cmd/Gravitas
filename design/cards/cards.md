@@ -1681,11 +1681,11 @@ The common pool: glue, answers and honest staples that any character can be offe
 
 **The Hunger** ◆ · trick · cost —
 
-Cannot be played. When you draw this card, gain 2 Effort and lose 2 Health. *It was a man once, at Saint Ysmere’s gate, in the famine year.*
+Cannot be played. When you draw this card, gain 2 Effort, lose 2 Health, and draw 1 card. *It was a man once, at Saint Ysmere’s gate, in the famine year.*
 
-- Upgraded: Cannot be played. When you draw this card, gain 2 Effort, lose 2 Health, and draw 1 card.
+- Upgraded: Cannot be played. When you draw this card, gain 2 Effort, lose 2 Health, and draw 2 cards.
 - Where it comes from: A deed: sit down and eat at the table of a barrow lord when the place’s last boss offers a place at it, in place of fighting for the spoils.
-- Five Effort and four cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.
+- Five Effort and five cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.
 
 **The Black Ledger** · trick · cost 0
 

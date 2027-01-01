@@ -1,7 +1,7 @@
 // Gravitas — the fourth expansion, part 4C: The Drowned Shore (design/EXPANSION-4.md). What it brings outside the cards and the enemies (those are in design/cards/expansion-4c.js):
 // 10 pieces of gear, 3 followers with their cards, 10 events. Read by sheet.js, events.js and work.js (one marked line each). The rules are in fight.js and run.js under "EXPANSION 4c".
 // Kit keys of its own (fight.js): flood and ebb (what your attacks deal more in even rounds, and in odd ones), dry (so much of your Guard stays when a round begins), tines (each hit of an attack with several hits),
-//   trap (Guard in the next round for each card left in your hand), leak (Health lost for each card left in your hand), gate (every third round: so much more Effort, and as many cards).
+//   trap (Guard in the next round for each card left in your hand), leak (Health lost for each card left in your hand; leakFrom: so many cards cost nothing), gate (every third round: so much more Effort, and as many cards).
 // Followers: swims { ways, n, fx }: after so many ways over water he leaves, and fx is what he leaves you. lays { n, max }: after so many of the dead slain with her, her card is upgraded and your maximum Health rises.
 // Events that come back to what you did:
 //   ['w4did', key, event]   the run remembers `key` (S.past.w4). `event`, if there is one, is the next event of an unknown site that suits the land you are in
@@ -26,7 +26,7 @@ const GEAR = [
   g('w4-eel-fork', 'Eel Fork', 'hand', 1, 24, 'Five flat tines. The eel is caught between them.', 'Damage of each hit of an **attack** that hits more than once [+2]', { kit: { tines: 2 } }),
   g('w4-eel-trap', 'Wicker Eel-Trap', 'pack', 1, 22, 'Easy to get into.', '_For each card left in your hand when a round ends:_ **Guard** at the start of the next round [+2]', { kit: { trap: 2 } }),
   // ---- one that cannot be taken off, and one with a proper name ----
-  g('w4-grey-bridle', 'The Grey Horse’s Bridle', 'off', 2, 42, 'It is wet each time you pick it up.', 'You draw [2] cards more each round\n_For each card left in your hand when a round ends:_ **Health** [-1]', { cursed: true, kit: { draw: 2, leak: 1 } }),
+  g('w4-grey-bridle', 'The Grey Horse’s Bridle', 'off', 2, 42, 'It is wet each time you pick it up.', 'You draw [2] cards more each round\n_When a round ends, for each card in your hand beyond the first [2]:_ **Health** [-1]', { cursed: true, kit: { draw: 2, leak: 1, leakFrom: 2 } }),
   g('w4-dahoune', 'Dahoune', 'charm', 4, null, 'The key of a sea-gate. There is no town behind the gate any more.', '_In every third round of a fight (3, 6, 9):_ **Effort** [+2]\n> You draw [2] cards more', { kit: { gate: 2 }, unique: true, of: 'w4_skorvald' }),
 ];
 
