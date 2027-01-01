@@ -63,6 +63,7 @@ const GLOSSARY = {
   wake: { name: 'Wake', text: 'A count kept in a land under the law “Tread softly”. Each attack card with a cost of 2 or more Effort that you play there adds 1 Wake. Wake is counted at the end of each fight. For every 3 Wake, every enemy you meet in that land afterwards has 12 more Health and deals 2 more damage with each attack.' },
 
   // ---- words on your cards ----
+  unplayable: { name: 'Cannot be played', text: 'You never play this card. What it says happens by itself, at the moment it names. Where it names none, it holds as long as the card is in your deck, in whichever pile it lies. Like every card, it takes up a place in your hand when you draw it.' },
   held: { name: 'Held', text: 'If this card is still in your hand when the round ends, it is not discarded. It stays in your hand, and you draw 1 card fewer next round.' },
   unplayed: { name: 'Unplayed', text: 'This effect happens if the card is still in your hand when you end the round. It happens before the enemy’s cards take effect.' },
   thrown: { name: 'Thrown', text: 'This effect happens if the card is in your hand when you steel yourself (spend Nerve).' },
@@ -201,7 +202,7 @@ Object.assign(GLOSSARY, {
 // ---- EXPANSION 3B end ----
 // ==== WOLFSKIN begin (design/cards/wolfskin.js): the two words of The Wolfskin ====
 Object.assign(GLOSSARY, {
-  change: { name: 'Change', icon: 'change', colour: 'wolf', text: 'You take your other form, human or wolf. Every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give only half as much Guard, rounded up. You begin every fight as a human.',
+  change: { name: 'Change', icon: 'change', colour: 'wolf', text: 'You take your other form, human or wolf. Every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard, rounded up. You begin every fight as a human.',
     foe: 'The enemy takes its other form. As a wolf, each of its attacks deals 3 more damage.' },
   claim: { name: 'Claim', icon: 'claim', colour: 'wolf', text: 'The Claim of the skin on you, a number. It rises by 1 at the end of each round you end as a wolf. When you become a human again, you lose that much Health and the Claim falls to 0. When the fight ends, you lose that much Health as well, but you always keep at least 1.' },
 });

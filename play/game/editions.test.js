@@ -9,7 +9,8 @@ const heroes = Object.keys(R.D.heroes); let n = 0, ed = 0; const by = {};
 for (let s = 1; s <= 400; s++) { const S = R.newRun(s, heroes[s % heroes.length]), T = JSON.parse(JSON.stringify(S)); for (let i = 0; i < 6; i++) { const a = R.drawCards(S, {}), b = R.drawCards(T, {}); is(JSON.stringify(a) === JSON.stringify(b) && S.seed === T.seed, 'the same moment gives other looks'); for (const c of a) { n++; if (c.ed) { ed++; by[c.ed] = (by[c.ed] || 0) + 1; is(!!E.LIST[c.ed], 'no such edition: ' + c.ed); } } } }
 is(ed / n > E.RULES.card * .7 && ed / n < E.RULES.card * 1.3, `${ed} of ${n} cards offered have an edition`); for (const id of E.IDS) is(by[id] > 0, `${id} never came`); is(Math.max(...Object.values(by)) < ed * .3, 'one edition comes far more often than the others: ' + JSON.stringify(by));
 // it mostly fits the card
-let fit = 0, all = 0; for (const K of Object.values(X.CARDS)) { if (K.type === 'burden' || K.token) continue; const own = E.IDS.filter(e => e !== 'full' && E.LIST[e].suits(K)); if (!own.length) continue; for (let i = 0; i < 10; i++) { all++; if (own.includes(E.choose(K, i + K.id))) fit++; } } is(fit / all > .7, `only ${fit} of ${all} editions fit the card`);
+// every card can have every look, at the same odds
+{ const C = Object.values(X.CARDS).filter(K => K.type !== 'burden' && !K.token), by = {}; let n = 0; for (const K of C) for (let i = 0; i < 20; i++) { const e = E.choose(`${i * 7919 + 13}/${i % 3}/${K.id}`); by[e] = (by[e] || 0) + 1; n++; } for (const id of E.IDS) is(Math.abs(by[id] / n - 1 / E.IDS.length) < .01, `${id}: ${(100 * by[id] / n).toFixed(1)} of 100`); }
 // no Burden, and no card twice
 is(E.dress({ seed: 1 }, Object.values(X.CARDS).filter(K => K.type === 'burden').map(K => ({ id: K.id }))).every(c => !c.ed), 'a Burden got an edition');
 // taken, brought into a fight, upgraded, and saved

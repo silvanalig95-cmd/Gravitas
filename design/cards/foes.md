@@ -2623,7 +2623,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > It hung in a house whose people were gone. It is easy to put on. Everybody says so.
 
-**Habit.** Your attacks deal half damage unless you wear the skin yourself. As a wolf each of your attacks deals 3 more damage, your cards give half as much Guard, and the Claim rises by 1 a round. When you take it off, or the fight ends, you lose as much Health as the Claim.
+**Habit.** Your attacks deal half damage unless you wear the skin yourself. As a wolf each of your attacks deals 3 more damage, your cards give a quarter less Guard, and the Claim rises by 1 a round. When you take it off, or the fight ends, you lose as much Health as the Claim.
 
 **Twist.** Put it on when your hand is full of attacks, and take it off again before the Claim has grown. The last round is the cheapest one to wear it in. It also puts itself on you: then make use of it.
 

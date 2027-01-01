@@ -22,7 +22,7 @@ So a low number for such a thing is no reason to change it.
 
 ## Result
 
-- **Characters:** all 13 lie within 5 points of each other (Deserter and Executioner +2.6, Wolfcoat, Penitent, and Stonekeeper −1.9). No change.
+- **Characters:** on average over borrowed decks all 13 lie within 5 points of each other (Deserter and Executioner +2.6, Wolfcoat, Penitent, and Stonekeeper −1.9). **Corrected on 1 January 2027: this does not hold for each character's own two schools.** There the gap is about 15 points: in 106 single fights each, the Health kept runs from 88% (Drover) and 88% (Bounds-Walker) down to 74% (Huntsman) and 73% (Penitent), and in whole Gauntlet runs the Crone, the Stone-Keeper, and the Relic-Carver win about half as many fights as the Sellsword. These numbers come from a test player that does not plan ahead, so they count against the schools that need planning. They are measured again with a better one before anything is changed.
 - **Cards:** 33 of the 48 suspects are fine. The others have a reason: timing, a use outside the fight, or a price that is meant to hurt. One card was changed (below). The 114 cards of the Wolfskin lie within about 5 points of the average.
 - **Gear:** armour is in general worth more in a fight than other gear, by 4 to 6 points. That is accepted: other gear helps outside of fights. Two pieces were changed.
 - **Followers and traits:** no change. The low ones are loans, scars, and callings, which are meant to cost something.

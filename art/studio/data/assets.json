@@ -3498,7 +3498,7 @@
      "mindless",
      "fearless"
     ],
-    "habit": "Your attacks deal half damage unless you wear the skin yourself. As a wolf each of your attacks deals 3 more damage, your cards give half as much Guard, and the Claim rises by 1 a round. When you take it off, or the fight ends, you lose as much Health as the Claim.",
+    "habit": "Your attacks deal half damage unless you wear the skin yourself. As a wolf each of your attacks deals 3 more damage, your cards give a quarter less Guard, and the Claim rises by 1 a round. When you take it off, or the fight ends, you lose as much Health as the Claim.",
     "where": [],
     "cards": []
    }
@@ -19327,7 +19327,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Wolfskin",
-    "does": "Once in a fight. For the rest of the fight, the Guard your cards give in wolf form is not halved.",
+    "does": "Once in a fight. For the rest of the fight, your cards give their full Guard in wolf form. Draw 1 card.",
     "flavour": "The skin was cut for a smaller man.",
     "placeholderMotif": "bulwark"
    }
@@ -19627,7 +19627,7 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Wolfskin",
-    "does": "Once in a fight. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. Change.",
+    "does": "Once in a fight. For the rest of the fight, your skin is the bear’s. In wolf form, your cards give their full Guard. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. Change.",
     "flavour": "It took four men to lift it off the wall.",
     "placeholderMotif": "maul"
    }
@@ -19642,7 +19642,7 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Wolfskin",
-    "does": "Once in a fight. The Claim falls to 0. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more.",
+    "does": "Once in a fight. The Claim falls to 0. For the rest of the fight, your skin is the bear’s. In wolf form, your cards give their full Guard. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more.",
     "flavour": "He does not hurry. He has never had to.",
     "placeholderMotif": "maul"
    }
@@ -19747,7 +19747,7 @@
     "cost": 2,
     "rarity": 4,
     "school": "The Wolfskin",
-    "does": "Once in a fight. Change. For the rest of the fight, your skin is older than the wolf’s. In wolf form, the Guard your cards give is not halved, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
+    "does": "Once in a fight. Change. For the rest of the fight, your skin is older than the wolf’s. In wolf form, your cards give their full Guard, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
     "flavour": "A wolf’s skin was hairy on the outside, his on the inside.",
     "placeholderMotif": "dread"
    }
@@ -19762,7 +19762,7 @@
     "cost": 2,
     "rarity": 4,
     "school": "The Wolfskin",
-    "does": "Once in a fight. Draw 2 cards. For the rest of the fight, your skin is older than the wolf’s. In wolf form, the Guard your cards give is not halved, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
+    "does": "Once in a fight. Draw 2 cards. For the rest of the fight, your skin is older than the wolf’s. In wolf form, your cards give their full Guard, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
     "flavour": "It had no head. That is why nobody knew what it was.",
     "placeholderMotif": "fear"
    }

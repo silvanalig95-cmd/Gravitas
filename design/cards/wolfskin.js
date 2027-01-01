@@ -63,7 +63,7 @@ const lineOf = id => (QUOTES[id] || {}).text || LINES[id] || null;
 
 // ---- the words ----
 const CHANGE = '**Change**', CLAIM = '**Claim**', ONCE = 'Once in a fight. ', FIGHT = ONCE + 'For the rest of the fight, ';
-const NOT_HALF = 'the Guard your cards give in wolf form is not halved';
+const NOT_HALF = 'your cards give their full Guard in wolf form';
 
 // ================================================================ the cards ================================================================
 function cards(api) { const { c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE } = api; for (const k of FIELDS) if (!ENGINE.includes(k)) ENGINE.push(k);
@@ -73,10 +73,10 @@ function cards(api) { const { c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE
   });
   school('wolf', { name: 'The Wolfskin', attr: 'might', keyword: 'change', also: ['claim'], first: 'wolf',
     line: 'Cards with two sides, one for a human and one for a wolf. When you change form, they turn over.',
-    plays: 'You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give only half as much Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 2 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.',
+    plays: 'You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 2 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.',
     beats: 'Weak against: long fights, in which the Claim rises until coming back costs more than the enemy does. Enemies that attack in every round, because a wolf has little Guard. Enemies with Armour, which takes the 3 damage away again. A first hand with nothing in it that changes you.',
     with: [['tempo', 'Who knows the enemy’s next round knows which round to spend as a wolf.'], ['nerve', 'Cards held back for the round in which they turn over.']],
-    against: ['counter', 'The Wall wants Guard in every round, and a wolf has only half of it.'],
+    against: ['counter', 'The Wall wants Guard in every round, and a wolf has a quarter less of it.'],
     change: 'New. The first school whose cards have two sides. The Claim is a price that you choose the size of: nothing of it is paid until you come back.' });
 
   // side: [name, type, cost, text, fx, upgraded, fields]. upgraded: [text, fx, fields] or { cost }. o: both sides together
@@ -167,7 +167,7 @@ function cards(api) { const { c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE
     ['Until Morning', 'guard', 2, 'Gain {g17} Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to [15]).', [['guard', 17], ['when', 'wolf', [['lose', [0, 'guard', 1, 15]]]]], ['Gain {g20} Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to [20]).', [['guard', 20], ['when', 'wolf', [['lose', [0, 'guard', 1, 20]]]]]], { best: true, art: 'last-stand', pic: 'Two men back to back in a snowy yard with lowered spears, a ring of torches gone out round them.' }],
     ['Before Morning', 'attack', 2, `Deal {a16}, and [3] more for each ${CLAIM} (up to [18] more). If this kills the enemy, the ${CLAIM} falls to [0].`, [['turn', 'wsClean'], ['hit', [16, 'claim', 3, 18]], ['turn', 'wsClean', false]], [`Deal {a20}, and [4] more for each ${CLAIM} (up to [24] more). If this kills the enemy, the ${CLAIM} falls to [0].`, [['turn', 'wsClean'], ['hit', [20, 'claim', 4, 24]], ['turn', 'wsClean', false]]], { cond: true, best: true, art: 'reckoning', pic: 'The same snowy yard in grey light, trampled and dark, one wolf standing in the middle of it.' }]);
   w('ws_fits', 2, 'long',
-    ['Let It Out at the Shoulders', 'trick', 1, `${FIGHT}${NOT_HALF}.`, [['power', 'wsFull']], { cost: 0 }, { art: 'bulwark', pic: 'A tailor’s bench with a grey wolf skin opened at the shoulders, a man standing in it with his arms held out.' }],
+    ['Let It Out at the Shoulders', 'trick', 1, `${FIGHT}${NOT_HALF}. Draw [1] card.`, [['power', 'wsFull'], ['draw', 1]], { cost: 0 }, { art: 'bulwark', pic: 'A tailor’s bench with a grey wolf skin opened at the shoulders, a man standing in it with his arms held out.' }],
     ['It Fits You Now', 'trick', 1, `${FIGHT}each of your attacks in wolf form deals [1] more damage for each ${CLAIM} (up to [4] more).`, [['power', 'wsGrown', 4]], { cost: 0 }, { art: 'pact', pic: 'The same tailor’s bench empty and scratched, a wolf of the same size as the man looking at itself in the tailor’s glass.' }]);
   w('ws_trade', 2, 'pay long',
     ['A Fair Trade', 'trick', 1, `${FIGHT}each time the ${CLAIM} takes Health from you, the enemy loses [5] Health for each Health it took. When you next become a wolf, the ${CLAIM} begins [2] higher.`, [['power', 'wsTrade', 5], ['begins', 2]], { cost: 0 }, { art: 'debt', pic: 'Two men at a table, a grey pelt between them, each pressing a cut palm onto it.' }],
@@ -253,7 +253,7 @@ function cards(api) { const { c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE
   ORIGINS.wolfcoat = { name: 'The Wolfcoat', fig: 'wildman', line: 'He has put the skin on once too often. It goes on by itself now.', from: 'the wood above Askorn, in the March', body: 26, coin: 6,
     attr: { might: 3, finesse: 2, wits: 2, will: 2, presence: 1 }, schools: ['wolf', 'tempo'], own: 'wc_belt', gear: 'The Wolf Belt',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'ws_skin', 'ws_knife', 'wc_belt'],
-    bad: 'Weak against: long fights, because coming back costs more with every round you end as a wolf. Enemies that attack in every round, because a wolf’s cards give half as much Guard. Enemies with Armour. The Claim also takes its Health when you win a fight as a wolf.' };
+    bad: 'Weak against: long fights, because coming back costs more with every round you end as a wolf. Enemies that attack in every round, because a wolf’s cards give a quarter less Guard. Enemies with Armour. The Claim also takes its Health when you win a fight as a wolf.' };
 }
 
 const api = { cards, DECKS, PIC, IDS, LINES, QUOTES, FIELDS };
