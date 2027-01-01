@@ -60,6 +60,9 @@ it('Narrow Ground takes a card from an enemy with a plan, from the next round on
 const { bursts, HEALTH, ANNOUNCED } = require('../../design/cards/burst.js'), BURST = ALL.flatMap(id => Array.from({ length: 13 }, (_, lvl) => Object.assign({ id, lvl }, bursts(X, id, lvl))));
 it('no round takes a character from full Health to dead through a hand’s worth of Guard', () => faults(BURST.filter(b => b.plain.n >= HEALTH).map(b => b.plain.says), 'too much at once'));
 it('a blow you saw coming may be larger, but not without measure', () => faults(BURST.filter(b => b.wind.n >= ANNOUNCED).map(b => b.wind.says), 'too much, though announced'));
+it('an enemy’s own strength never takes an attack below 1, and the card shows the same number', () => { const bad = [];
+  for (const id of ALL) for (let l = 0; l <= 12; l++) { const S = fight(id, null, l); S.fight.foe.weak = 0; for (const i of [...new Set(rows(F[id].script).flat().flatMap(ids))]) { const h = C[i] && (C[i].fx || []).filter(e => e[0] === 'hit'); if (!h || h.length !== 1 || typeof h[0][1] !== 'number' || h[0][1] < 1) continue; const c = { uid: 9999, id: i }, v = X.foeHit(S, c), p = X.parts(c, S, 'foe').filter(x => x.k === 'a');
+      if (v < 1 && !F[id].deep && !F[id].tide /* two laws that take damage from its attacks in some rounds, as the screen says */) bad.push(`${id} at ${l}: ${i} deals ${v}`); if (p.length === 1 && !F[id].shape && p[0].value !== Math.max(0, v)) bad.push(`${id} at ${l}: ${i} shows ${p[0].value} and deals ${v}`); } } faults(bad, 'below 1'); });
 it('no round holds three heavy attacks', () => faults(BURST.filter(b => b.heavy.n > 2).map(b => b.heavy.says), 'out of proportion'));
 
 // ---- the cards made for these plans ----

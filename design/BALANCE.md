@@ -42,6 +42,8 @@ So a low number for such a thing is no reason to change it.
 
 The strength of an enemy stands in `design/cards/foe-hits.json`: `hit` shifts the damage of its attacks, `tough` multiplies its Health. Not aimed at the middle on purpose: an enemy that was hard stays among the harder ones of its rank.
 
+**An attack never begins below 1.** What `hit` takes from an enemy's attacks is given back where the smallest number printed on a card would fall below 1 (`lifted` in `play/game/fight.js`, tested in `plans.test.js`). Without this, 21 enemies had attacks that dealt 0 at some levels. What makes an enemy stronger in the fight counts first. What makes it weaker comes after, so that Weakened, a broken enemy, or a law such as the tide may still take an attack to 0.
+
 | Enemy | Rank | Damage of each attack | Health | Measured before → now | Fights won by the test player |
 |---|---|---|---|---|---|
 | A Skin With Nobody in It | ordinary | −2 | −16 % | −27.9 → −9.2 | 92 % → 99 % |

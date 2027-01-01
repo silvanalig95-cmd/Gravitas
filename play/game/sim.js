@@ -224,7 +224,7 @@ function branches(S, e) { const q = e[1], neg = typeof q === 'string' && q[0] ==
   if (q && typeof q === 'object' && !Array.isArray(q)) { const key = Object.keys(q)[0]; if (key === 'theirGuard') return [e[3]]; if (EITHER_N.has(key)) return [e[2], e[3]]; } let on; try { on = X.test(S, q, 'foe'); } catch (x) { return [e[2], e[3]]; } return [on ? e[2] : e[3]]; }
 const amount = (S, c, n) => { if (!Array.isArray(n)) return n; if (n[1] === 'played' || n[1] === 'attacks') return (n[0] || 0) + n[2]; try { return X.num(S, n, 'foe', c); } catch (x) { return 1; } };
 function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { const k = e[0];
-  if (k === 'hit') return amount(S, c, e[1]) + F.foe.bonus + (F.foe.hitMod || 0) > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
+  if (k === 'hit') return amount(S, c, e[1]) + F.foe.bonus + (F.foe.hitMod || 0) + X.lifted(S, c) > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
   if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak' || k === 'toll') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
 { const threatens0 = threatens; threatens = (S, c, fx) => threatens0(S, c, fx) || (fx || []).some(e => e[0] === 'lose'); }   // Health taken past your Guard is a threat too
