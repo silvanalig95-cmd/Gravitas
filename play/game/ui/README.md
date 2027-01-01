@@ -266,7 +266,8 @@ follows the voice: it stands while its line is spoken, also when the fight has g
 player and not by `sound.js`, because a page opened from a folder may play a file and may not read it.
 
 **Music** (`music.js`, `window.GameMusic`). `sound.js` tells it where the player is (`look`: title, road, fight, great, gauntlet, death) and how loud it may be. A piece is
-played to its end, then there is a rest. On the road neither a town nor an event nor an ordinary fight changes it; a great fight (a lord, a pursuer) and the end of a run do,
+played to its end; in its last eight seconds it goes softly down while the next one comes up, so the music neither pauses nor stops short (`LAP`). Where a file has silence
+before or after the music, `ENDS` says so (made by `data/music-ends.py`; run it after a piece has been added). Off, skip, and a window out of sight let it go softly too. On the road neither a town nor an event nor an ordinary fight changes it; a great fight (a lord, a pursuer) and the end of a run do,
 with a slow change from one to the other. The files are played by an audio element, so that a page opened from a folder can play them too.
 
 **Playing now** (`playing.js`, `window.GamePlaying`), below the levels: the piece of music and the ambience that are heard, with composer and time, and three buttons: skip,

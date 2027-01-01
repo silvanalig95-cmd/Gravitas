@@ -13,7 +13,7 @@ quieter, replace it, put in a file of your own, and see what you marked while pl
   growing stronger from the rally, blood from a blow that strikes you, a removed card from the quill; the others are silent. An enemy's death borrows from the breaking of an enemy.
 - Every effect is as short as its moment on the screen: a blow under half a second, a spell up to about one second, the end of a fight two to three.
 - The music lies in `music`, one file for each piece. `music.json` says of each who made it, under which licence, and where it may be played: the title screen, the road, ordinary fights, great
-  fights, the Gauntlet, death.
+  fights, the Gauntlet, death. In the game one piece crosses over into the next. A new piece whose file ends in silence: run `play/game/data/music-ends.py` and put its table into `play/game/ui/music.js`.
 - What you remove moves to `takes\removed` on this computer and is not erased. Another computer no longer has it after the sync.
 - Sync with GitHub Desktop after a change. The repository is public: put in only what is free to share.
 
