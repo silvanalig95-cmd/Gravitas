@@ -73,7 +73,8 @@
      "Strike",
      "Guard",
      "Gash",
-     "Wait for the Opening"
+     "Wait for the Opening",
+     "The Hound"
     ]
    }
   },
@@ -255,6 +256,3010 @@
    "name": "The Wolfcoat, as a wolf",
    "facts": {
     "line": "The other form of The Wolfcoat. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/pursuivant",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pursuivant",
+   "facts": {
+    "line": "A junior herald. He carries the challenge in, and is expected to get out again by himself.",
+    "schools": [
+     "The Sworn Sword",
+     "A Thousand Cuts"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "First Blow",
+     "Step In, Step Out"
+    ],
+    "mayBeginWith": [
+     "Riding Boots",
+     "Belt Dagger",
+     "Arming Sword",
+     "Kept in Motion"
+    ]
+   }
+  },
+  {
+   "id": "hero/vigilknight",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Vigil Knight",
+   "facts": {
+    "line": "Six hundred rode to Hoar Field. He had been sent back for the candles.",
+    "schools": [
+     "The Sworn Sword",
+     "The Penitent"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Vow of the Shield",
+     "Psalm"
+    ],
+    "mayBeginWith": [
+     "Mail Coif",
+     "Rosary of Knots",
+     "Unction",
+     "Great Helm",
+     "The Hedge-Priest"
+    ]
+   }
+  },
+  {
+   "id": "hero/avenger",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Avenger",
+   "facts": {
+    "line": "She swore on the shirt he died in. She has it with her.",
+    "schools": [
+     "The Sworn Sword",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Sworn to Strike",
+     "Gash"
+    ],
+    "mayBeginWith": [
+     "Misericord",
+     "Belt Dagger",
+     "True Edge",
+     "A String of Teeth"
+    ]
+   }
+  },
+  {
+   "id": "hero/sentry",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Sentry",
+   "facts": {
+    "line": "Somebody told him to hold the pass until the relief came. He has forgotten who, but not that he said yes.",
+    "schools": [
+     "The Sworn Sword",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Sworn to Stand",
+     "Stillness"
+    ],
+    "mayBeginWith": [
+     "Drover’s Sheepskin",
+     "Pine Torch",
+     "Still as a Stone",
+     "Mantlet"
+    ]
+   }
+  },
+  {
+   "id": "hero/bloodbrother",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Blood Brother",
+   "facts": {
+    "line": "They cut their palms, let it run together, and swore. He is now paying for both of them.",
+    "schools": [
+     "The Sworn Sword",
+     "The Red Ledger"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Fair Stroke",
+     "Clench"
+    ],
+    "mayBeginWith": [
+     "Brace of Javelins",
+     "Linden Shield",
+     "The Evening Cup",
+     "True Edge"
+    ]
+   }
+  },
+  {
+   "id": "hero/forlornhope",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Forlorn Hope",
+   "facts": {
+    "line": "Three kings paid him to go in first. One of them paid him twice, by mistake, and he went in twice.",
+    "schools": [
+     "The Sworn Sword",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Straight at Him",
+     "Hew"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Great Helm",
+     "Brigandine",
+     "Arming Sword"
+    ]
+   }
+  },
+  {
+   "id": "hero/doomsman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Doomsman",
+   "facts": {
+    "line": "He speaks the sentence. Then he walks over and carries it out.",
+    "schools": [
+     "The Sworn Sword",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "The Weight of a Word",
+     "Stare"
+    ],
+    "mayBeginWith": [
+     "Bailiff’s Tipstaff",
+     "A String of Teeth",
+     "Faceless Barbute",
+     "Arming Sword"
+    ]
+   }
+  },
+  {
+   "id": "hero/charterclerk",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Charter-Clerk",
+   "facts": {
+    "line": "She writes the curse at the foot of the deed. It is the part that people read.",
+    "schools": [
+     "The Sworn Sword",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Keep Your Word",
+     "Ward Sign"
+    ],
+    "mayBeginWith": [
+     "Brass Signet",
+     "Hag-Stone",
+     "Witch-Named",
+     "Marked Ring"
+    ]
+   }
+  },
+  {
+   "id": "hero/banneret",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Banneret",
+   "facts": {
+    "line": "He has a banner of his own, and eleven people to stand under it.",
+    "schools": [
+     "The Sworn Sword",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Vow of the Shield",
+     "Hired Spear"
+    ],
+    "mayBeginWith": [
+     "Copper Torc",
+     "The Levy Spearman",
+     "The Squire",
+     "Captain’s Voice",
+     "Round Shield"
+    ]
+   }
+  },
+  {
+   "id": "hero/listmarshal",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Marshal of the Lists",
+   "facts": {
+    "line": "He has judged four hundred duels. After the first exchange he knows.",
+    "schools": [
+     "The Sworn Sword",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "First Blow",
+     "Anticipate"
+    ],
+    "mayBeginWith": [
+     "Slit Visor",
+     "Palmer’s Staff",
+     "Arming Doublet",
+     "Shield-Trained"
+    ]
+   }
+  },
+  {
+   "id": "hero/provost",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Provost",
+   "facts": {
+    "line": "One oath short of a master. The guild never told him which one.",
+    "schools": [
+     "The Sworn Sword",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Fair Stroke",
+     "The Plough"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Stop Thrust",
+     "Arming Sword",
+     "Fingerless Gloves"
+    ]
+   }
+  },
+  {
+   "id": "hero/lawspeaker",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Law-Speaker",
+   "facts": {
+    "line": "She says a third of the law aloud each summer, from memory. The land still owes her two summers.",
+    "schools": [
+     "The Sworn Sword",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "The Weight of a Word",
+     "Blackthorn Ring"
+    ],
+    "mayBeginWith": [
+     "Saint Edran’s Staff",
+     "Palmer’s Staff",
+     "The Stone-Counter",
+     "Mail Coif"
+    ]
+   }
+  },
+  {
+   "id": "hero/hearthguard",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Hearth-Guard",
+   "facts": {
+    "line": "He gave his word as a man. The other one was not asked.",
+    "schools": [
+     "The Sworn Sword",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "No Step Back",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "Linden Shield",
+     "The Patched Hide",
+     "Stayed Outside",
+     "The Iron Jaw"
+    ]
+   }
+  },
+  {
+   "id": "hero/hearthguard-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Hearth-Guard, as a wolf",
+   "facts": {
+    "line": "The other form of The Hearth-Guard. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/rollbearer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Roll-Bearer",
+   "facts": {
+    "line": "He carries the names of the dead from abbey to abbey. The roll is eleven yards long.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Penitent"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Keep Moving",
+     "Psalm"
+    ],
+    "mayBeginWith": [
+     "Riding Boots",
+     "Palmer’s Sandals",
+     "Rosary of Knots",
+     "Hobnailed Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/herringgirl",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Herring-Girl",
+   "facts": {
+    "line": "Her skin is in a chest somewhere in this town. Until she finds it, she guts herring.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Jab",
+     "Nick"
+    ],
+    "mayBeginWith": [
+     "Belt Dagger",
+     "Eel Fork",
+     "Fingerless Gloves",
+     "Tarred Coat"
+    ]
+   }
+  },
+  {
+   "id": "hero/ropedancer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Rope-Dancer",
+   "facts": {
+    "line": "Her wings do not carry her. The people below do not know that.",
+    "schools": [
+     "A Thousand Cuts",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Step In, Step Out",
+     "Steady"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Kept in Motion",
+     "Eadgyth’s Ring",
+     "Grapnel"
+    ]
+   }
+  },
+  {
+   "id": "hero/dancer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Dancer",
+   "facts": {
+    "line": "One July she began to dance in the street, with thirty others. She is the one who is still at it.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Red Ledger"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Twin Cut",
+     "Bite Back"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Kept in Motion",
+     "Belt Dagger",
+     "The Evening Cup"
+    ]
+   }
+  },
+  {
+   "id": "hero/striker",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Striker",
+   "facts": {
+    "line": "The smith taps once to show where. Then it is her turn.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Left, Right",
+     "Follow Through"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Arming Sword",
+     "True Edge",
+     "The Journeyman Smith",
+     "Fingerless Gloves"
+    ]
+   }
+  },
+  {
+   "id": "hero/mummer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Mummer",
+   "facts": {
+    "line": "He never comes in unless he is asked. At midwinter everybody asks him.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Backhand",
+     "Loom"
+    ],
+    "mayBeginWith": [
+     "Faceless Barbute",
+     "A String of Teeth",
+     "The Gleeman",
+     "Belt Dagger"
+    ]
+   }
+  },
+  {
+   "id": "hero/seamstress",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Seamstress",
+   "facts": {
+    "line": "She takes your measure. After that one had better be polite to her.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Paper Cuts",
+     "Pins"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Witch-Named",
+     "Fingerless Gloves",
+     "Belt Dagger"
+    ]
+   }
+  },
+  {
+   "id": "hero/bridgefighter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Bridge-Fighter",
+   "facts": {
+    "line": "Two parishes, one bridge, each Sunday after church. He always stood at the rail.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Wall"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Left, Right",
+     "Deflect"
+    ],
+    "mayBeginWith": [
+     "Spiked Buckler",
+     "Round Shield",
+     "Shield-Trained",
+     "Hobnailed Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/streetcaptain",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Street-Captain",
+   "facts": {
+    "line": "She has forty cousins in this street. The houses do not know about it.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Jab",
+     "Call Them Up"
+    ],
+    "mayBeginWith": [
+     "The Gutter Boy",
+     "The Pack Mule",
+     "Shepherd’s Bell",
+     "Decoy Purse"
+    ]
+   }
+  },
+  {
+   "id": "hero/picklock",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Picklock",
+   "facts": {
+    "line": "In each lock one pin gives way before the others. It is the same with people.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Keep Moving",
+     "Seen It Before"
+    ],
+    "mayBeginWith": [
+     "Slit Visor",
+     "Belt Dagger",
+     "Crowbar",
+     "Marked Ring"
+    ]
+   }
+  },
+  {
+   "id": "hero/sworddancer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Sword-Dancer",
+   "facts": {
+    "line": "Six dancers lock their swords around the neck of the seventh. He was always the seventh.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Left, Right",
+     "Black Sky"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Shepherd’s Bell",
+     "A String of Teeth",
+     "True Edge"
+    ]
+   }
+  },
+  {
+   "id": "hero/nightrunner",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Night-Runner",
+   "facts": {
+    "line": "Forty miles in one night, on foot. The clerk who pays him has stopped asking.",
+    "schools": [
+     "A Thousand Cuts",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Twin Cut",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "Riding Boots",
+     "Ran Wild in the Wood",
+     "The Iron Jaw",
+     "The Patched Hide"
+    ]
+   }
+  },
+  {
+   "id": "hero/nightrunner-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Night-Runner, as a wolf",
+   "facts": {
+    "line": "The other form of The Night-Runner. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/turnkey",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Turnkey",
+   "facts": {
+    "line": "Eighteen years in a passage two feet wide. He knows what a knee is for.",
+    "schools": [
+     "The Wall",
+     "The Knife in the Dark"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hold Them Off",
+     "Knee"
+    ],
+    "mayBeginWith": [
+     "Round Shield",
+     "Belt Dagger",
+     "Mail Coif",
+     "Shield-Trained",
+     "Lych-Gate Key"
+    ]
+   }
+  },
+  {
+   "id": "hero/portress",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Portress",
+   "facts": {
+    "line": "The door of her abbey is open to everybody. She decides how far.",
+    "schools": [
+     "The Wall",
+     "The Penitent"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Drop the Shield",
+     "Hold Up the Light"
+    ],
+    "mayBeginWith": [
+     "Round Shield",
+     "Rosary of Knots",
+     "The Hedge-Priest",
+     "Saint Hild’s Lamp",
+     "Gambeson"
+    ]
+   }
+  },
+  {
+   "id": "hero/whippingboy",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Whipping-Boy",
+   "facts": {
+    "line": "For nine years he took the beatings that were meant for a prince. He has kept count.",
+    "schools": [
+     "The Wall",
+     "The Red Ledger"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Riposte",
+     "Grit"
+    ],
+    "mayBeginWith": [
+     "Linden Shield",
+     "Hair Shirt",
+     "The Patched Coat",
+     "Spiked Buckler",
+     "Scarred"
+    ]
+   }
+  },
+  {
+   "id": "hero/hedger",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Hedger",
+   "facts": {
+    "line": "He lays hedges. Nobody climbs through one of his twice.",
+    "schools": [
+     "The Wall",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Shoulder and Shield",
+     "Wire at the Ankle"
+    ],
+    "mayBeginWith": [
+     "Spiked Buckler",
+     "Hobnailed Boots",
+     "Drover’s Sheepskin",
+     "Belt Dagger",
+     "Brace of Javelins"
+    ]
+   }
+  },
+  {
+   "id": "hero/siegewidow",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Siege-Widow",
+   "facts": {
+    "line": "The town held out for two years. She was the last to come down from the wall.",
+    "schools": [
+     "The Wall",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stand Square",
+     "Wait It Through"
+    ],
+    "mayBeginWith": [
+     "Mantlet",
+     "Mail Coif",
+     "Travel Bread",
+     "Rearguard",
+     "Locking Gauntlet"
+    ]
+   }
+  },
+  {
+   "id": "hero/timberman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Timberman",
+   "facts": {
+    "line": "When the gallery begins to talk, the others run. He stays until the last prop stands.",
+    "schools": [
+     "The Wall",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stand Square",
+     "Brace the Haft"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Great Helm",
+     "Hooded Lantern",
+     "Gambeson",
+     "The Journeyman Smith"
+    ]
+   }
+  },
+  {
+   "id": "hero/challenger",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Challenger",
+   "facts": {
+    "line": "He has closed the ford for a year and a day. The shields of those who wanted to cross hang in the tree.",
+    "schools": [
+     "The Wall",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hold Them Off",
+     "Loom"
+    ],
+    "mayBeginWith": [
+     "Faceless Barbute",
+     "Great Helm",
+     "Linden Shield",
+     "The Squire",
+     "A String of Teeth"
+    ]
+   }
+  },
+  {
+   "id": "hero/mirrorseller",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Mirror-Seller",
+   "facts": {
+    "line": "Whatever you wish her, you will see it coming back.",
+    "schools": [
+     "The Wall",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Deflect",
+     "Ward Sign"
+    ],
+    "mayBeginWith": [
+     "Round Shield",
+     "Hag-Stone",
+     "Slit Visor",
+     "Witch-Named",
+     "The Pedlar"
+    ]
+   }
+  },
+  {
+   "id": "hero/chessplayer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Chess-Player",
+   "facts": {
+    "line": "She plays for other people’s money, and always lets them begin.",
+    "schools": [
+     "The Wall",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Riposte",
+     "Anticipate"
+    ],
+    "mayBeginWith": [
+     "Slit Visor",
+     "Marked Ring",
+     "Arming Doublet",
+     "Brass Signet",
+     "Locking Gauntlet"
+    ]
+   }
+  },
+  {
+   "id": "hero/bucklerclerk",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Buckler-Clerk",
+   "facts": {
+    "line": "He wrote the book on the small shield. It holds seven guards, and the sixth is drawn wrong on purpose.",
+    "schools": [
+     "The Wall",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Match Him",
+     "Half Step"
+    ],
+    "mayBeginWith": [
+     "Spiked Buckler",
+     "Duellist’s Pumps",
+     "Stop Thrust",
+     "Shield-Trained",
+     "Arming Sword"
+    ]
+   }
+  },
+  {
+   "id": "hero/ninthstone",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Ninth Stone",
+   "facts": {
+    "line": "There were nine stones in the ring. Since the Long Night there are eight.",
+    "schools": [
+     "The Wall",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stand Square",
+     "The Brock"
+    ],
+    "mayBeginWith": [
+     "Still as a Stone",
+     "Two Hundred Years",
+     "Like a Statue",
+     "The Sexton",
+     "Ashes on the Stones"
+    ]
+   }
+  },
+  {
+   "id": "hero/foldkeeper",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Fold-Keeper",
+   "facts": {
+    "line": "She has not lost a sheep in eleven years. The farmers do not ask what she lives on.",
+    "schools": [
+     "The Wall",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stay Behind It",
+     "First Watch"
+    ],
+    "mayBeginWith": [
+     "Drover’s Sheepskin",
+     "Shepherd’s Bell",
+     "The Cattle Dog",
+     "Linden Shield",
+     "Pine Torch"
+    ]
+   }
+  },
+  {
+   "id": "hero/foldkeeper-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Fold-Keeper, as a wolf",
+   "facts": {
+    "line": "The other form of The Fold-Keeper. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/bravo",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Bravo",
+   "facts": {
+    "line": "For two marks he cuts a face. For four he does not.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Boot Knife",
+     "Open Him Up"
+    ],
+    "mayBeginWith": [
+     "Belt Dagger",
+     "Misericord",
+     "Marked Ring",
+     "Duellist’s Pumps",
+     "Outlaw"
+    ]
+   }
+  },
+  {
+   "id": "hero/bodysnatcher",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Body-Snatcher",
+   "facts": {
+    "line": "She waits until the widow has gone home. Then she counts to a thousand.",
+    "schools": [
+     "The Knife in the Dark",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Behind Somebody Else",
+     "Bide Your Time"
+    ],
+    "mayBeginWith": [
+     "Gravedigger’s Spade",
+     "Sexton’s Shovel",
+     "Hooded Lantern",
+     "The Bone-Cart Boy",
+     "Pennies for the Eyes"
+    ]
+   }
+  },
+  {
+   "id": "hero/slaughterman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Slaughterman",
+   "facts": {
+    "line": "One blow behind the ears, before they know. He thinks that is the kind way.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Kidney",
+     "Hew"
+    ],
+    "mayBeginWith": [
+     "Butcher’s Falchion",
+     "The Skinner",
+     "Great Sword of War",
+     "Hobnailed Boots",
+     "Belt Dagger"
+    ]
+   }
+  },
+  {
+   "id": "hero/collector",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Collector",
+   "facts": {
+    "line": "She breaks the little finger first. Most people pay at the little finger.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Low Blow",
+     "Hold His Eye"
+    ],
+    "mayBeginWith": [
+     "The Moneylender’s Bruiser",
+     "Bailiff’s Tipstaff",
+     "Brass Signet",
+     "Courier’s Satchel",
+     "A String of Teeth"
+    ]
+   }
+  },
+  {
+   "id": "hero/fortuneteller",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Fortune-Teller",
+   "facts": {
+    "line": "She tells them what is going to happen. Then she sees to it.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Behind Somebody Else",
+     "Tally"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Hemlock Vial",
+     "The Gutter Boy",
+     "Marked Ring",
+     "Witch-Named"
+    ]
+   }
+  },
+  {
+   "id": "hero/informer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Informer",
+   "facts": {
+    "line": "He lives behind the panelling. He has heard everything that was said in this house since spring.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Keep Him Talking",
+     "Anticipate"
+    ],
+    "mayBeginWith": [
+     "Slit Visor",
+     "Marked Ring",
+     "Belt Dagger",
+     "Decoy Purse",
+     "The Gutter Boy"
+    ]
+   }
+  },
+  {
+   "id": "hero/beggarking",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Beggar-King",
+   "facts": {
+    "line": "Every tenth penny in the hats of this town is his. For that he has thirty crutches at his call.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Keep Him Talking",
+     "Call Them Up"
+    ],
+    "mayBeginWith": [
+     "The Gutter Boy",
+     "The Straggler",
+     "Captain’s Voice",
+     "Decoy Purse",
+     "Copper Torc"
+    ]
+   }
+  },
+  {
+   "id": "hero/standin",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Stand-In",
+   "facts": {
+    "line": "He takes your place in the duel. The man on the other side was told something else.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Boot Knife",
+     "Change of Line"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Arming Sword",
+     "Belt Dagger",
+     "Marked Ring",
+     "The Hired Blade"
+    ]
+   }
+  },
+  {
+   "id": "hero/barrowrobber",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Barrow-Robber",
+   "facts": {
+    "line": "He has slept in eleven barrows. In nine of them he was alone.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Sand in the Eyes",
+     "Hide and Bark"
+    ],
+    "mayBeginWith": [
+     "Crowbar",
+     "Barrow Blade",
+     "Copper Torc",
+     "Hooded Lantern",
+     "Pennies for the Eyes"
+    ]
+   }
+  },
+  {
+   "id": "hero/alleywolf",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Alley-Wolf",
+   "facts": {
+    "line": "There are no wolves in a town. He has often heard people say so.",
+    "schools": [
+     "The Knife in the Dark",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Shank",
+     "Bar the Door"
+    ],
+    "mayBeginWith": [
+     "Belt Dagger",
+     "Fingerless Gloves",
+     "The Patched Hide",
+     "Outlaw",
+     "The Iron Jaw"
+    ]
+   }
+  },
+  {
+   "id": "hero/alleywolf-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Alley-Wolf, as a wolf",
+   "facts": {
+    "line": "The other form of The Alley-Wolf. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/woundbearer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Wound-Bearer",
+   "facts": {
+    "line": "Her hands have bled since the Long Night. Whoever strikes her finds the same wounds on himself.",
+    "schools": [
+     "The Penitent",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Psalm",
+     "Open Him Up"
+    ],
+    "mayBeginWith": [
+     "Rosary of Knots",
+     "Hair Shirt",
+     "Saint’s Finger",
+     "Unction",
+     "Belt Dagger"
+    ]
+   }
+  },
+  {
+   "id": "hero/pillarsaint",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pillar-Saint",
+   "facts": {
+    "line": "He stood on his pillar for nineteen years. He came down once, to look at the war.",
+    "schools": [
+     "The Penitent",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Mortify",
+     "Stillness"
+    ],
+    "mayBeginWith": [
+     "Palmer’s Staff",
+     "Palmer’s Sandals",
+     "Vow of Silence",
+     "Hair Shirt",
+     "Empty Hands"
+    ]
+   }
+  },
+  {
+   "id": "hero/bellringer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Bell-Ringer",
+   "facts": {
+    "line": "He is the smallest of his people, and the tower door still had to be cut higher. He has rung for more dead than he can remember, which is none.",
+    "schools": [
+     "The Penitent",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Dirge",
+     "Hew"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Rosary of Knots",
+     "Shepherd’s Bell",
+     "True Edge",
+     "The Runaway Novice"
+    ]
+   }
+  },
+  {
+   "id": "hero/hellpreacher",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Hell-Preacher",
+   "facts": {
+    "line": "He describes hell so well that people ask him when he was there.",
+    "schools": [
+     "The Penitent",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Sermon",
+     "Bellow"
+    ],
+    "mayBeginWith": [
+     "A String of Teeth",
+     "Rosary of Knots",
+     "Captain’s Voice",
+     "Unction",
+     "Barrow Blade"
+    ]
+   }
+  },
+  {
+   "id": "hero/bannpriest",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Priest of the Ban",
+   "facts": {
+    "line": "He puts out the candle. After that nobody may sell you bread.",
+    "schools": [
+     "The Penitent",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Rebuke",
+     "Ill Wish"
+    ],
+    "mayBeginWith": [
+     "Rosary of Knots",
+     "Hag-Stone",
+     "Saint’s Finger",
+     "Brass Signet",
+     "Witch-Named"
+    ]
+   }
+  },
+  {
+   "id": "hero/hourkeeper",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Hour-Keeper",
+   "facts": {
+    "line": "Somebody has to watch the hour-candle through the night. She does not find it hard.",
+    "schools": [
+     "The Penitent",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hold Up the Light",
+     "Size Up"
+    ],
+    "mayBeginWith": [
+     "Saint Hild’s Lamp",
+     "Rosary of Knots",
+     "Slit Visor",
+     "Vow of Silence",
+     "The Runaway Novice"
+    ]
+   }
+  },
+  {
+   "id": "hero/pilgrimguide",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pilgrim-Guide",
+   "facts": {
+    "line": "Forty went with her over the pass to the shrine. Thirty-one came home, which is a good number.",
+    "schools": [
+     "The Penitent",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "The Singing Boy",
+     "With the Others"
+    ],
+    "mayBeginWith": [
+     "The Pilgrim",
+     "Pilgrim’s Weeds",
+     "Palmer’s Staff",
+     "Copper Torc",
+     "The Barefoot Friar"
+    ]
+   }
+  },
+  {
+   "id": "hero/advocate",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Advocate",
+   "facts": {
+    "line": "An abbey may not shed blood. For that it keeps her, by the day.",
+    "schools": [
+     "The Penitent",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Rebuke",
+     "Long Point"
+    ],
+    "mayBeginWith": [
+     "Stop Thrust",
+     "Arming Sword",
+     "Mail Coif",
+     "The Hedge-Priest",
+     "Palmer’s Sandals"
+    ]
+   }
+  },
+  {
+   "id": "hero/twoaltars",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Priest of Two Altars",
+   "facts": {
+    "line": "He reads the office at the altar, and pours the milk on the stone behind it. So far neither side has complained.",
+    "schools": [
+     "The Penitent",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Psalm",
+     "Black Sky"
+    ],
+    "mayBeginWith": [
+     "Rosary of Knots",
+     "Saint Edran’s Staff",
+     "The Stone-Counter",
+     "Birch-Bark Flask",
+     "The Hedge-Priest"
+    ]
+   }
+  },
+  {
+   "id": "hero/sevenyearswolf",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Seven-Years Wolf",
+   "facts": {
+    "line": "A saint cursed her village long ago. Every seven years two of them must go out as wolves, and this time she was one.",
+    "schools": [
+     "The Penitent",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Mortify",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "Rosary of Knots",
+     "Palmer’s Sandals",
+     "Pilgrim’s Weeds",
+     "Stayed Outside",
+     "The Patched Hide"
+    ]
+   }
+  },
+  {
+   "id": "hero/sevenyearswolf-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Seven-Years Wolf, as a wolf",
+   "facts": {
+    "line": "The other form of The Seven-Years Wolf. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/pitfighter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pit-Fighter",
+   "facts": {
+    "line": "She was sold into the pit at sixteen. She bought herself out, and it was not with money.",
+    "schools": [
+     "The Red Ledger",
+     "The Bleeder"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bite Down",
+     "Gash"
+    ],
+    "mayBeginWith": [
+     "Butcher’s Falchion",
+     "Scarred",
+     "Belt Dagger",
+     "The Patched Coat",
+     "A String of Teeth"
+    ]
+   }
+  },
+  {
+   "id": "hero/halfhanged",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Half-Hanged Man",
+   "facts": {
+    "line": "They let him hang for an hour. Since then he has not been in a hurry.",
+    "schools": [
+     "The Red Ledger",
+     "Cold Nerve"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Grit",
+     "Stillness"
+    ],
+    "mayBeginWith": [
+     "Hair Shirt",
+     "Belt Dagger",
+     "Still as a Stone",
+     "The Patched Coat",
+     "Poppy Milk"
+    ]
+   }
+  },
+  {
+   "id": "hero/wheelwalker",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Wheel-Walker",
+   "facts": {
+    "line": "For six years he walked inside the wheel of the great crane. The cathedral is finished now.",
+    "schools": [
+     "The Red Ledger",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Clench",
+     "Heft"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Hobnailed Boots",
+     "Carried Him",
+     "Travel Bread",
+     "True Edge"
+    ]
+   }
+  },
+  {
+   "id": "hero/burningman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Burning Man",
+   "facts": {
+    "line": "He has a year left, or a little less. He means to be seen.",
+    "schools": [
+     "The Red Ledger",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Red Hand",
+     "Bellow"
+    ],
+    "mayBeginWith": [
+     "Smouldering",
+     "Tinder Box",
+     "A String of Teeth",
+     "Pine Torch",
+     "Faceless Barbute"
+    ]
+   }
+  },
+  {
+   "id": "hero/pledged",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pledged",
+   "facts": {
+    "line": "Her mother promised her to somebody in return for a good harvest. He has begun to send word.",
+    "schools": [
+     "The Red Ledger",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bleed for It",
+     "Murmur"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Witch-Named",
+     "Hag-Fork",
+     "The Herb-Wife",
+     "Travel Bread"
+    ]
+   }
+  },
+  {
+   "id": "hero/prizefighter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Prize-Fighter",
+   "facts": {
+    "line": "For two rounds he lets them hit him. After that he knows everything about them.",
+    "schools": [
+     "The Red Ledger",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Taste of Iron",
+     "Seen It Before"
+    ],
+    "mayBeginWith": [
+     "Empty Hands",
+     "Poppy Milk",
+     "Fingerless Gloves",
+     "The Hired Blade",
+     "Hobnailed Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/ransomed",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Ransomed",
+   "facts": {
+    "line": "Eleven men went free because he stayed behind. They came back for him.",
+    "schools": [
+     "The Red Ledger",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Clench",
+     "Call Them Up"
+    ],
+    "mayBeginWith": [
+     "The Hired Blade",
+     "Last of the House",
+     "Captain’s Voice",
+     "The Squire",
+     "Brass Signet"
+    ]
+   }
+  },
+  {
+   "id": "hero/student",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Student",
+   "facts": {
+    "line": "To become a master takes ten years. She has four.",
+    "schools": [
+     "The Red Ledger",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Grit",
+     "High Guard"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Arming Sword",
+     "Smouldering",
+     "Fingerless Gloves",
+     "Stop Thrust"
+    ]
+   }
+  },
+  {
+   "id": "hero/spared",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Spared",
+   "facts": {
+    "line": "They had chosen her for the stone. Then the rain came, and they let her go. The stone has not.",
+    "schools": [
+     "The Red Ledger",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bleed for It",
+     "Blood on the Stone"
+    ],
+    "mayBeginWith": [
+     "Flint Knife",
+     "Ashes on the Stones",
+     "Hag-Stone",
+     "Tarred Coat",
+     "The Stone-Counter"
+    ]
+   }
+  },
+  {
+   "id": "hero/bitten",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Bitten",
+   "facts": {
+    "line": "It was the arm he held up in front of the child.",
+    "schools": [
+     "The Red Ledger",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bite Back",
+     "Tie It Off"
+    ],
+    "mayBeginWith": [
+     "Hag-Fork",
+     "The Patched Hide",
+     "The Cross-Barred Spear",
+     "The Patched Coat",
+     "The Boy From the Den"
+    ]
+   }
+  },
+  {
+   "id": "hero/bitten-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Bitten, as a wolf",
+   "facts": {
+    "line": "The other form of The Bitten. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/harpooner",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Harpooner",
+   "facts": {
+    "line": "One throw. After that you hold on to the rope and wait.",
+    "schools": [
+     "The Bleeder",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hamstring",
+     "Heft"
+    ],
+    "mayBeginWith": [
+     "Brace of Javelins",
+     "Great Sword of War",
+     "The Long Line",
+     "Tarred Coat",
+     "Hunting Bow"
+    ]
+   }
+  },
+  {
+   "id": "hero/questioner",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Questioner",
+   "facts": {
+    "line": "He shows them the tools first and explains what each one does. Mostly that is enough.",
+    "schools": [
+     "The Bleeder",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Deep Cut",
+     "Stare"
+    ],
+    "mayBeginWith": [
+     "Misericord",
+     "Field Surgeon’s Roll",
+     "Brass Signet",
+     "Belt Dagger",
+     "Faceless Barbute"
+    ]
+   }
+  },
+  {
+   "id": "hero/bloodletter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Bloodletter",
+   "facts": {
+    "line": "He bleeds the sick for a penny, and remembers what they tell him in the chair.",
+    "schools": [
+     "The Bleeder",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Gash",
+     "Murmur"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Field Surgeon’s Roll",
+     "Leechcraft",
+     "Marked Ring",
+     "Witch-Named"
+    ]
+   }
+  },
+  {
+   "id": "hero/surgeon",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Surgeon in Men’s Clothes",
+   "facts": {
+    "line": "The physicians’ hall does not admit women. She learned on those who no longer mind.",
+    "schools": [
+     "The Bleeder",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Open Him Up",
+     "Take the Opening"
+    ],
+    "mayBeginWith": [
+     "Field Surgeon’s Roll",
+     "Slit Visor",
+     "Misericord",
+     "Leechcraft",
+     "The Bone-Cart Boy"
+    ]
+   }
+  },
+  {
+   "id": "hero/kennelwoman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Kennel-Woman",
+   "facts": {
+    "line": "Nine dogs. She has given each of them a name out of the old songs, and half of her dinner.",
+    "schools": [
+     "The Bleeder",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Gash",
+     "Whistle"
+    ],
+    "mayBeginWith": [
+     "The Stray Hound",
+     "The Hound-Keeper",
+     "The Cross-Barred Spear",
+     "The Cattle Dog",
+     "Copper Torc"
+    ]
+   }
+  },
+  {
+   "id": "hero/firstblood",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The First-Blood",
+   "facts": {
+    "line": "She fights to the first blood, as the law asks. There is always a great deal of it.",
+    "schools": [
+     "The Bleeder",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Nick",
+     "Long Point"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Misericord",
+     "Stop Thrust",
+     "Arming Sword",
+     "Marked Ring"
+    ]
+   }
+  },
+  {
+   "id": "hero/entrailreader",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Entrail-Reader",
+   "facts": {
+    "line": "To see what will happen one has to cut. He says that he is sorry each time.",
+    "schools": [
+     "The Bleeder",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Pick Your Moment",
+     "Blood on the Stone"
+    ],
+    "mayBeginWith": [
+     "Flint Knife",
+     "Butcher’s Falchion",
+     "Hag-Stone",
+     "The Raven",
+     "The Stone-Counter"
+    ]
+   }
+  },
+  {
+   "id": "hero/trapper",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Iron-Setter",
+   "facts": {
+    "line": "He set the iron for the wolf himself. In the morning he was standing in it.",
+    "schools": [
+     "The Bleeder",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Wire at the Ankle",
+     "The Good Knife"
+    ],
+    "mayBeginWith": [
+     "The Iron Jaw",
+     "Wicker Eel-Trap",
+     "The Patched Hide",
+     "Hunting Bow",
+     "The Boy From the Den"
+    ]
+   }
+  },
+  {
+   "id": "hero/trapper-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Iron-Setter, as a wolf",
+   "facts": {
+    "line": "The other form of The Iron-Setter. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/hillwoman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Hill-Woman",
+   "facts": {
+    "line": "She raises the stone in the morning. By noon one should be somewhere else.",
+    "schools": [
+     "Cold Nerve",
+     "The Headsman’s Trade"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stillness",
+     "Wind Up"
+    ],
+    "mayBeginWith": [
+     "Still as a Stone",
+     "Great Sword of War",
+     "Two Hundred Years",
+     "Drover’s Sheepskin",
+     "Palmer’s Staff"
+    ]
+   }
+  },
+  {
+   "id": "hero/silentwoman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Silent Woman",
+   "facts": {
+    "line": "She has not said a word since Meldar. People tell her everything, only to end the quiet.",
+    "schools": [
+     "Cold Nerve",
+     "The Terror"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Cold Eye",
+     "Stare"
+    ],
+    "mayBeginWith": [
+     "Vow of Silence",
+     "A String of Teeth",
+     "Faceless Barbute",
+     "Arming Sword",
+     "Palmer’s Sandals"
+    ]
+   }
+  },
+  {
+   "id": "hero/alderwoman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Alder-Woman",
+   "facts": {
+    "line": "For a year she stood in the wood behind the house. Then somebody asked her in.",
+    "schools": [
+     "Cold Nerve",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bide Your Time",
+     "No Door Shut"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Eadgyth’s Ring",
+     "Like a Statue",
+     "Hag-Fork",
+     "The Evening Cup"
+    ]
+   }
+  },
+  {
+   "id": "hero/falconer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Falconer",
+   "facts": {
+    "line": "She waits until the heron looks the other way. The bird on her fist has learned it from her.",
+    "schools": [
+     "Cold Nerve",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Cold Eye",
+     "Seen It Before"
+    ],
+    "mayBeginWith": [
+     "Hunting Bow",
+     "The Raven",
+     "Slit Visor",
+     "Gilt Spurs",
+     "Riding Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/nightwatchman",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Night-Watchman",
+   "facts": {
+    "line": "He goes the round each night with five men and a lantern. He asked to carry the lantern.",
+    "schools": [
+     "Cold Nerve",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Steady",
+     "Torchbearer"
+    ],
+    "mayBeginWith": [
+     "Hooded Lantern",
+     "The Torchbearer",
+     "Sergeant’s Halberd",
+     "Captain’s Voice",
+     "Mail Coif"
+    ]
+   }
+  },
+  {
+   "id": "hero/blindfencer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Blind Fencer",
+   "facts": {
+    "line": "He hears your foot before you know that you have moved it.",
+    "schools": [
+     "Cold Nerve",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Wait for the Opening",
+     "Recover"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Stop Thrust",
+     "Palmer’s Staff",
+     "Palmer’s Sandals",
+     "Arming Sword"
+    ]
+   }
+  },
+  {
+   "id": "hero/moundsitter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Mound-Sitter",
+   "facts": {
+    "line": "Nine nights she sat on the mound and said nothing. On the tenth somebody sat down beside her.",
+    "schools": [
+     "Cold Nerve",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Stillness",
+     "Horn and Hoof"
+    ],
+    "mayBeginWith": [
+     "Shepherd’s Bell",
+     "Saint Edran’s Staff",
+     "The Courteous Dead Man",
+     "Still as a Stone",
+     "The Evening Cup"
+    ]
+   }
+  },
+  {
+   "id": "hero/icefisher",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Ice-Fisher",
+   "facts": {
+    "line": "He can sit three days at a hole in the ice. The wolf in him has learned it too.",
+    "schools": [
+     "Cold Nerve",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Wait for the Opening",
+     "Stay In"
+    ],
+    "mayBeginWith": [
+     "Eel Fork",
+     "Ice Axe",
+     "The Patched Hide",
+     "The Cross-Barred Spear",
+     "Pine Torch"
+    ]
+   }
+  },
+  {
+   "id": "hero/icefisher-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Ice-Fisher, as a wolf",
+   "facts": {
+    "line": "The other form of The Ice-Fisher. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/nailsmith",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Nail-Smith",
+   "facts": {
+    "line": "For every name he drives one nail into the beam. He uses the large hammer.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Maul",
+     "Pins"
+    ],
+    "mayBeginWith": [
+     "Hag-Stone",
+     "Hooded Lantern",
+     "True Edge",
+     "The Journeyman Smith",
+     "Great Helm"
+    ]
+   }
+  },
+  {
+   "id": "hero/stonebreaker",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Stone-Breaker",
+   "facts": {
+    "line": "She knocks for a whole day and listens. Then she strikes once, and the wall comes down.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Wind Up",
+     "Seen It Before"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Slit Visor",
+     "Crowbar",
+     "Arming Sword",
+     "Hobnailed Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/ramcaptain",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Ram-Captain",
+   "facts": {
+    "line": "Twenty of them carry the ram. She gives the step.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Follow Through",
+     "Call Them Up"
+    ],
+    "mayBeginWith": [
+     "Captain’s Voice",
+     "Great Helm",
+     "Copper Torc",
+     "The Levy Spearman",
+     "Great Sword of War"
+    ]
+   }
+  },
+  {
+   "id": "hero/doublepay",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Double-Pay Man",
+   "facts": {
+    "line": "He draws double pay, for the longest sword and the first row.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Draw It Back",
+     "High Guard"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "Stop Thrust",
+     "Gambeson",
+     "For Hire",
+     "Duellist’s Pumps"
+    ]
+   }
+  },
+  {
+   "id": "hero/stoneraiser",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Stone-Raiser",
+   "facts": {
+    "line": "It takes a whole village to raise a stone. She raised hers alone, and has never said for whom.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Brace the Haft",
+     "Boar Out of the Bracken"
+    ],
+    "mayBeginWith": [
+     "Great Sword of War",
+     "The Stone-Counter",
+     "Palmer’s Staff",
+     "The Sexton",
+     "Saint Edran’s Staff"
+    ]
+   }
+  },
+  {
+   "id": "hero/woodcutter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Woodcutter",
+   "facts": {
+    "line": "He cuts timber alone at the edge of the pines. At night he has the door barred from the outside.",
+    "schools": [
+     "The Headsman’s Trade",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hew",
+     "Bar the Door"
+    ],
+    "mayBeginWith": [
+     "Pine Torch",
+     "Great Sword of War",
+     "The Patched Hide",
+     "Kept Outside",
+     "The Iron Jaw"
+    ]
+   }
+  },
+  {
+   "id": "hero/woodcutter-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Woodcutter, as a wolf",
+   "facts": {
+    "line": "The other form of The Woodcutter. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/mare",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Mare",
+   "facts": {
+    "line": "In the villages they say that she sits on the sleeper’s chest. She only ever wanted the candle.",
+    "schools": [
+     "The Terror",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Loom",
+     "Ill Wish"
+    ],
+    "mayBeginWith": [
+     "A String of Teeth",
+     "Hag-Stone",
+     "Witch-Named",
+     "Faceless Barbute",
+     "Like a Statue"
+    ]
+   }
+  },
+  {
+   "id": "hero/drummer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Kettle-Drummer",
+   "facts": {
+    "line": "Their army marches to his beat. The other army hears it too.",
+    "schools": [
+     "The Terror",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Step Forward",
+     "Anticipate"
+    ],
+    "mayBeginWith": [
+     "A String of Teeth",
+     "Captain’s Voice",
+     "The Levy Spearman",
+     "Slit Visor",
+     "Riding Boots"
+    ]
+   }
+  },
+  {
+   "id": "hero/shipmistress",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Ship-Mistress",
+   "facts": {
+    "line": "The law says that one takes the carved head off the prow before one sights land, so as not to frighten it. She leaves hers on.",
+    "schools": [
+     "The Terror",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bellow",
+     "Call Them Up"
+    ],
+    "mayBeginWith": [
+     "Linden Shield",
+     "A String of Teeth",
+     "Copper Torc",
+     "The Levy Spearman",
+     "Tarred Coat"
+    ]
+   }
+  },
+  {
+   "id": "hero/blackmask",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Black Mask",
+   "facts": {
+    "line": "Nobody has seen her face. Eleven people have seen her guard.",
+    "schools": [
+     "The Terror",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Hold His Eye",
+     "Long Point"
+    ],
+    "mayBeginWith": [
+     "Faceless Barbute",
+     "Duellist’s Pumps",
+     "A String of Teeth",
+     "Stop Thrust",
+     "Marked Ring"
+    ]
+   }
+  },
+  {
+   "id": "hero/stagdancer",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Horned Man",
+   "facts": {
+    "line": "At midwinter he puts on the antlers for the village. This year he has not taken them off.",
+    "schools": [
+     "The Terror",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Loom",
+     "Horn and Hoof"
+    ],
+    "mayBeginWith": [
+     "A String of Teeth",
+     "Shepherd’s Bell",
+     "Faceless Barbute",
+     "True Edge",
+     "Two Hundred Years"
+    ]
+   }
+  },
+  {
+   "id": "hero/howler",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Howler",
+   "facts": {
+    "line": "Two hundred people live in the valley. At night not one of them shows a light.",
+    "schools": [
+     "The Terror",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Bellow",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "A String of Teeth",
+     "The Patched Hide",
+     "The Iron Jaw",
+     "Sees in the Dark",
+     "Hereward’s Horn"
+    ]
+   }
+  },
+  {
+   "id": "hero/howler-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Howler, as a wolf",
+   "facts": {
+    "line": "The other form of The Howler. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/covenmother",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Mother of Thirteen",
+   "facts": {
+    "line": "They are thirteen when all of them are there. One of them is always new.",
+    "schools": [
+     "The Evil Eye",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Ill Wish",
+     "With the Others"
+    ],
+    "mayBeginWith": [
+     "The Herb-Wife",
+     "Hag-Stone",
+     "Copper Torc",
+     "The Raven",
+     "Hag-Fork"
+    ]
+   }
+  },
+  {
+   "id": "hero/lefthanded",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Left-Handed",
+   "facts": {
+    "line": "In her village they tied her left hand to the chair. She has untied it.",
+    "schools": [
+     "The Evil Eye",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Ill Wish",
+     "High Guard"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Witch-Named",
+     "Hag-Stone",
+     "Locking Gauntlet",
+     "Arming Sword"
+    ]
+   }
+  },
+  {
+   "id": "hero/stepson",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Stepson",
+   "facts": {
+    "line": "His stepmother struck him in the face with a glove of wolf hide. He was fifteen.",
+    "schools": [
+     "The Evil Eye",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Murmur",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "Last of the House",
+     "Hag-Stone",
+     "Witch-Named",
+     "The Patched Hide",
+     "The Grey She-Wolf"
+    ]
+   }
+  },
+  {
+   "id": "hero/stepson-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Stepson, as a wolf",
+   "facts": {
+    "line": "The other form of The Stepson. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/generalsdaughter",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The General’s Daughter",
+   "facts": {
+    "line": "She has moved little lead men over a table since she was six. These ones answer back.",
+    "schools": [
+     "The Reader",
+     "The Company"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Anticipate",
+     "Flank"
+    ],
+    "mayBeginWith": [
+     "The Levy Spearman",
+     "Captain’s Voice",
+     "Slit Visor",
+     "Brass Signet",
+     "The Squire"
+    ]
+   }
+  },
+  {
+   "id": "hero/dancingmaster",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Dancing-Master",
+   "facts": {
+    "line": "He teaches the steps. He can see three bars ahead where yours will end.",
+    "schools": [
+     "The Reader",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Watch His Feet",
+     "Change of Line"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Slit Visor",
+     "Eadgyth’s Ring",
+     "Arming Sword",
+     "Kept in Motion"
+    ]
+   }
+  },
+  {
+   "id": "hero/sunstone",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Sun-Stone",
+   "facts": {
+    "line": "It has one thought a day, when the light reaches the notch. So far each of them has come true.",
+    "schools": [
+     "The Reader",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Seen It Before",
+     "Black Sky"
+    ],
+    "mayBeginWith": [
+     "Two Hundred Years",
+     "Like a Statue",
+     "Still as a Stone",
+     "The Stone-Counter",
+     "Ashes on the Stones"
+    ]
+   }
+  },
+  {
+   "id": "hero/drillmistress",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Drill-Mistress",
+   "facts": {
+    "line": "Thirty farm boys, thirty poles, three weeks.",
+    "schools": [
+     "The Company",
+     "The Fencing Loft"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Levy Spearmen",
+     "The Plough"
+    ],
+    "mayBeginWith": [
+     "The Levy Spearman",
+     "Captain’s Voice",
+     "Stop Thrust",
+     "Palmer’s Staff",
+     "The Squire"
+    ]
+   }
+  },
+  {
+   "id": "hero/packmother",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Pack-Mother",
+   "facts": {
+    "line": "Her pups have names and winter coats. None of them is hers by birth.",
+    "schools": [
+     "The Company",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "With the Others",
+     "First Watch"
+    ],
+    "mayBeginWith": [
+     "The Boy From the Den",
+     "The Grey She-Wolf",
+     "The Cattle Dog",
+     "The Patched Hide",
+     "Shepherd’s Bell"
+    ]
+   }
+  },
+  {
+   "id": "hero/packmother-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Pack-Mother, as a wolf",
+   "facts": {
+    "line": "The other form of The Pack-Mother. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/grovepriest",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Priest of the Grove",
+   "facts": {
+    "line": "Whoever kills him in the grove takes his place. He came into it the same way.",
+    "schools": [
+     "The Fencing Loft",
+     "The Stone Rite"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Recover",
+     "Blackthorn Ring"
+    ],
+    "mayBeginWith": [
+     "Arming Sword",
+     "Two Hundred Years",
+     "Stop Thrust",
+     "True Edge",
+     "Last of the House"
+    ]
+   }
+  },
+  {
+   "id": "hero/fencingtutor",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Fencing-Tutor",
+   "facts": {
+    "line": "In the daytime he teaches the sword to the sons of rich men. His evenings are taken.",
+    "schools": [
+     "The Fencing Loft",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Long Point",
+     "Into the Skin"
+    ],
+    "mayBeginWith": [
+     "Duellist’s Pumps",
+     "Arming Sword",
+     "Gilt Spurs",
+     "Stayed Outside",
+     "The Evening Cup"
+    ]
+   }
+  },
+  {
+   "id": "hero/fencingtutor-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Fencing-Tutor, as a wolf",
+   "facts": {
+    "line": "The other form of The Fencing-Tutor. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/lambtaker",
+   "class": "figure",
+   "group": "gauntlet-characters",
+   "name": "The Lamb-Taker",
+   "facts": {
+    "line": "The village leaves its first lamb at the stone for the wolves. She is the one who comes for it.",
+    "schools": [
+     "The Stone Rite",
+     "The Wolfskin"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Blood on the Stone",
+     "Eat Before You Go"
+    ],
+    "mayBeginWith": [
+     "Flint Knife",
+     "The Patched Hide",
+     "Shepherd’s Bell",
+     "The Stone-Counter",
+     "The Evening Cup"
+    ]
+   }
+  },
+  {
+   "id": "hero/lambtaker-wolf",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Lamb-Taker, as a wolf",
+   "facts": {
+    "line": "The other form of The Lamb-Taker. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
+   "id": "hero/wolf-grey",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Grey Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Sworn, The Deserter."
+   }
+  },
+  {
+   "id": "hero/wolf-white",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The White Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Crone, The Stone-Keeper."
+   }
+  },
+  {
+   "id": "hero/wolf-black",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Black Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Sellsword, The Executioner."
+   }
+  },
+  {
+   "id": "hero/wolf-brown",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Brown Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Huntsman, The Drover."
+   }
+  },
+  {
+   "id": "hero/wolf-red",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Red Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Relic-Carver."
+   }
+  },
+  {
+   "id": "hero/wolf-tawny",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Tawny Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Bounds-Walker."
+   }
+  },
+  {
+   "id": "hero/wolf-scarred",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Scarred Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: The Penitent, The Sergeant."
+   }
+  },
+  {
+   "id": "hero/wolf-great",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Great Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-tusker",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Tusked Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-sea",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Salt Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-dust",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Dust Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-pale",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Fair Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-gutter",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Gutter Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-charred",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Charred Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-slate",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Slate Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
+   }
+  },
+  {
+   "id": "hero/wolf-stone",
+   "class": "figure",
+   "group": "wolves",
+   "name": "The Stone Wolf",
+   "facts": {
+    "line": "What these characters look like when a card turns them into a wolf: ."
    }
   },
   {
