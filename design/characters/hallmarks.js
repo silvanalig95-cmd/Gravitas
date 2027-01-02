@@ -16,7 +16,7 @@ const T = (hero, name, kind, line, text, o) => { const id = 'own-' + hero; TRAIT
 const keep = o => Object.assign(FIXED, o);
 
 // ---- what the characters with a story always had, and what fits a new one as it is ----
-keep({ sworn: 'oathbound', sellsword: 'for-hire', penitent: 'penitents-scourge', huntsman: 'hunting-bow', executioner: 'the-hood', crone: 'the-sight', sergeant: 'drilled', deserter: 'scarred', boundswalker: 'marking-staff', stonekeeper: 'flint-knife', drover: 'the-same-road', reliccarver: 'the-bone-box', wolfcoat: 'the-wolf-belt', tallyman: 'kb-old-mans-bones',
+keep({ sworn: 'oathbound', sellsword: 'for-hire', penitent: 'penitents-scourge', huntsman: 'hunting-bow', executioner: 'the-hood', crone: 'the-sight', sergeant: 'drilled', deserter: 'scarred', boundswalker: 'marking-staff', stonekeeper: 'flint-knife', drover: 'the-same-road', reliccarver: 'the-bone-box', wolfcoat: 'the-wolf-belt', tallyman: 'kb-old-mans-bones', stillmaid: 'the-silver-spoon',
   ninthstone: 'like-a-statue', bodysnatcher: 'gravediggers-spade', slaughterman: 'butchers-falchion', barrowrobber: 'barrow-blade', pilgrimguide: 'pilgrim', burningman: 'smouldering', bloodletter: 'leechcraft', surgeon: 'field-surgeons-roll', kennelwoman: 'hound', trapper: 'wf-iron-jaw', silentwoman: 'vow-of-silence', moundsitter: 'courteous-dead', blackmask: 'faceless-barbute', drillmistress: 'levy-spearman', packmother: 'wf-three-legs' });
 for (const h of ['pursuivant', 'vigilknight', 'avenger', 'sentry', 'bloodbrother', 'forlornhope', 'doomsman', 'charterclerk', 'banneret', 'listmarshal', 'provost', 'lawspeaker', 'hearthguard', 'cupbearer', 'gamester']) FIXED[h] = 'oathbound';
 
@@ -65,7 +65,7 @@ T('twoaltars', 'Milk on the Stone', 'calling', 'You wipe the stone before the bi
 T('sevenyearswolf', 'The Sixth Year', 'scar', 'One year is left. You have stopped counting winters and begun with the days.', '_The first time in a round that you become a wolf:_ **Health** [+2]', { on: [['wolf', [['heal', 2]]]], short: 'You become a wolf: Health +2' });
 // ---- The Red Ledger ----
 T('pitfighter', 'Bought Herself Out', 'scar', 'They still shout the name they gave you. You do not turn round.', '_At half **Health** or less:_ damage of each of your attacks [+2]', { terms: { wfRage: 2 } });
-T('halfhanged', 'An Hour on the Rope', 'scar', 'The rope was old, the hangman was drunk, and you have a good neck.', '_Once in every fight, where your **Health** would fall to 0:_ it stays at [1]', { save: true, short: 'Once: you stand at 1 Health instead of falling' });
+T('halfhanged', 'Cut Down Alive', 'scar', 'The rope was old, the hangman was drunk, and you have a good neck.', '_Once in every fight, where your **Health** would fall to 0:_ it stays at [1]', { save: true, short: 'Once: you stand at 1 Health instead of falling' });
 T('wheelwalker', 'Six Years Inside the Wheel', 'scar', 'You have walked to the end of the world and back, and it was forty feet up.', '**Maximum Health** [+5]', { kit: { max: 5 } });
 T('pledged', 'He Has Sent Word', 'scar', 'There was a black feather on the sill this morning. Yesterday there were two.', '_At the start of every fight:_ the enemy has [5] **Hex**, and you have [1]', { on: [['start', [['hex', 5]]]], kit: { ownHex: 1 } });
 T('prizefighter', 'For Two Rounds', 'training', 'He has a good left. He has shown it to you twice now.', '_From round 3 of every fight on:_ damage of each of your attacks [+1]', { late: [3, 1] });

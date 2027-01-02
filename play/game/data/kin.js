@@ -91,6 +91,12 @@ FINE.push(...l('fellit midwinterfire fasterthanfear shortestday stepinthesnow in
   T.stake = { name: 'Stakes', title: 'Win or Lose', sign: 'stake', fed: 2, line: 'A card on which you can win or lose, and a card that gains either way.', brings: K => has(K, 'kbStake'), needs: l('kb_friend'), more: l('kb_streak') };
   FINE.push(...l('kb_number kb_behind kb_fours kb_sixes kb_rattle kb_read kb_never kb_teeth kb_notcount kb_loser kb_double kb_shirt kb_field kb_loaded kb_seen')); }
 // ==== EXPANSION 5c end ====
+// ==== EXPANSION 5b begin: The Alembic (design/cards/still-room.js) ====
+{ const T = THINGS, fills = K => /"st(?:Add|Choose|Missing|Fill)"/.test(JSON.stringify([K.fx, K.lasts]));
+  T.kettle = { name: 'Kettle', title: 'Something on the Fire', sign: 'kettle', fed: 3, line: 'A card that fills the Kettle, and a card that makes use of what is in it.', brings: fills,
+    needs: l('st_cup st_kick st_eyes st_taste st_simple st_vinegar st_skim st_poppy st_bottle st_bad st_fresh st_bank st_slow st_widow st_strong st_fever st_simmer st_quint st_oil st_poison st_nostone st_larger'), more: l('st_scald st_lid st_stone st_ladle st_more st_hot st_never st_keeps st_runs st_wound st_ulverra') };
+  T.company.more.push('st_soup'); T.change.more.push('st_wolfsbane'); FINE.push(...l('st_yarrow st_salt st_grey st_water st_stir st_threshold st_pinch st_blood st_washed')); }
+// ==== EXPANSION 5b end ====
 // two of these in one deck undo each other: one Foul card played breaks every Oath card
 const CLASH = [['oath', 'foul']];
 // ---- EXPANSION 3R begin: where the repaired cards stand now (design/cards/expansion-3r.js) ----
@@ -117,6 +123,15 @@ const CLASH = [['oath', 'foul']];
   const open1 = THINGS.open.brings; THINGS.open.brings = K => open1(K) || l('u5_otherhand u5_thousand u5_nowolves u5_head').includes(K.id);
   FINE.push(...l('u5_relief u5_shields u5_mask u5_samewound u5_wrongman u5_blackthorn')); }
 // ==== EXPANSION 5F end ====
+// ==== EXPANSION 5G begin ====
+// cards of two schools, for 38 pairs (design/cards/expansion-5g.js): each asks for what both of its schools bring
+{ const more = { bleed: ['w5_bowl w5_liver', 'w5_straw w5_goesbad w5_letting w5_called'], hex: ['w5_driven w5_tied', 'w5_bowl w5_askedin w5_glove'], fear: ['w5_room w5_deadmarch w5_maskoff w5_meldar', 'w5_shutters'], company: ['w5_fivemen w5_oneleft w5_table w5_weeks w5_halvard w5_name', 'w5_shields w5_prow w5_rider w5_whistle'],
+    heavy: ['w5_driven w5_thesk', 'w5_onemore w5_instep w5_point w5_axe'], litany: ['w5_vespers', ''], rites: ['w5_feed w5_shadow w5_promised', 'w5_flints w5_mound w5_wedge w5_ring w5_lambs'], stance: ['w5_tenyears w5_called w5_grove', ''], health: ['w5_alight', 'w5_thirsty w5_slack w5_anhour w5_show w5_third w5_straw w5_feed w5_sleeve'],
+    held: ['', 'w5_lap w5_ninth w5_morning w5_onepull w5_fivemen'], known: ['w5_before w5_letting w5_deadmarch w5_table w5_when', 'w5_third w5_notch w5_heron'], guard: ['', 'w5_eleven'], change: ['w5_answer', 'w5_axe w5_shutters w5_whistle w5_promised w5_glove'], claim: ['', 'w5_answer w5_name'] };
+  for (const k in more) { THINGS[k].needs.push(...l(more[k][0]).filter(Boolean)); THINGS[k].more.push(...l(more[k][1]).filter(Boolean)); }
+  const also = { hex: 'w5_goesbad w5_brynka w5_tied', fear: 'w5_alight w5_prow w5_answer', known: 'w5_show', change: 'w5_barred w5_lesson w5_when' }; for (const k in also) { const old = THINGS[k].brings, ids = l(also[k]); THINGS[k].brings = K => old(K) || ids.includes(K.id); }
+  FINE.push(...l('w5_closer w5_cheek w5_vein w5_doorstep w5_hood w5_heron w5_secondwatch w5_unlifted w5_overback w5_otherhand w5_poles w5_barred w5_lesson w5_brynka')); }
+// ==== EXPANSION 5G end ====
 const api = { THINGS, FINE, CLASH };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KIN = api;
 })(typeof self !== 'undefined' ? self : this);

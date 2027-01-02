@@ -366,5 +366,13 @@
   "subject": "a broad slate-grey hand tipping four knucklebones, brown with handling, out of a small brown leather bag",
   "setting": "over a worn slab of grey slate, a small oil lamp burning beside it",
   "mood": "He knows each of them by the touch. Low yellow lamp light on brown bone."
+ },
+ "card/kb_pot": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a hand in a green linen sleeve dropping one yellowed knucklebone into the mouth of a small black iron kettle, bundles of dried herbs and a cracked cup of white salt standing round it",
+  "setting": "over a low hearth of orange embers in a dark kitchen",
+  "mood": "He puts in what the bones tell him to. Orange ember light on black iron, and a thread of pale steam."
  }
 }

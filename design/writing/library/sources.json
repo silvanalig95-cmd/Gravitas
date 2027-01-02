@@ -2383,6 +2383,24 @@
 "died": "Thorpe 1870"
 },
 {
+"id": "16441",
+"short": "Digby’s Closet",
+"title": "The Closet of Sir Kenelm Digby Knight Opened",
+"by": "Sir Kenelm Digby, 1669; edited by Anne Macdonell, 1910",
+"url": "https://www.gutenberg.org/ebooks/16441",
+"text": "https://gutenberg.pglaf.org/cache/epub/16441/pg16441.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "14377",
+"short": "The Queen-like Closet",
+"title": "The Queen-like Closet; or, Rich Cabinet",
+"by": "Hannah Woolley, 1670",
+"url": "https://www.gutenberg.org/ebooks/14377",
+"text": "https://gutenberg.pglaf.org/cache/epub/14377/pg14377.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
 "id": "thorpe-mythology-3",
 "short": "Northern Mythology 3",
 "title": "Northern Mythology, volume 3",

@@ -355,6 +355,14 @@ A bone you click outside of a question opens its small box: turn it, or spend it
 at once, `any` marks them and the button answers (Space), `side` is asked at the bone it is about, `throw` shows both throws. Number keys choose, Esc takes back. Hovering an answer shows it on both bars.
 The entry `bones` in `anims.js` switches the movement of a throw and a turn off.
 <!-- EXPANSION 5c end -->
+<!-- EXPANSION 5b begin -->
+**The Kettle** (The Alembic; the rules are the block EXPANSION 5b in `fight.js`, and `Fight.kettleOf(S)` is what the page knows). The plate is drawn in `ui/kettle-view.js` and styled in `ui/kettle-view.css`, and nowhere else:
+`KettleView.kettleHtml(o)` makes the plate from one plain object (its fields stand at the head of the file), `KettleView.kettleSize(W, alone)` says how wide it is. The block EXPANSION 5b in `fight-view.js` makes that object (`kettleView`), puts the
+plate into the column of the plates, and listens to it: the button `data-do="pour"` and the key P pour. Alone in the column the plate is narrow; beside a form, a Rite, an Ally or a companion with cards it carries the class `lying` and lies down.
+While a round plays, the plate shows what each event says is in the Kettle (`V.kettle`). The pointer on the button, or on a card that pours, shows on the enemy's Health bar what the Pour takes, and on your own what it would save you at the end of
+the round (`Fight.previewPour`). A question about ingredients shows a large button for each with its sign and what it counts for now; the keys 1, 2, 3 choose. The Kettle of an enemy who brews is a mark under that enemy. What is in the Flask stands
+on the last sheet of a fight and, between fights, under your Nerve (`flaskRow` in `run-view.js`).
+<!-- EXPANSION 5b end -->
 
 **A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
 the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the

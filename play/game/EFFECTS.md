@@ -699,6 +699,53 @@ Events: `bones` `{ how: 'round' | 'again' | 'cup' | 'more' | 'foe', l: [{ id, n 
 
 **One for the Pot** is written and waits for a Kettle (The Alembic, school still): `WAITS.kb_pot` in `design/cards/the-bones.js`. Give `cards()` an api with `KETTLE: true` as soon as the school `still` and the effect `['brew', 'herb' | 'salt' | 'ash']` are there.
 <!-- EXPANSION 5c end -->
+<!-- EXPANSION 5b begin -->
+## The Alembic
+
+The cards and The Alchemist are in `design/cards/still-room.js`, what she says in `design/cards/still-room-voices.js`. The rules live in one block of `fight.js` headed `EXPANSION 5b`, the numbers in `RULES.kettle` (also `Fight.KETTLE`), the plate in `ui/kettle-view.js`. `still-room.test.js` plays every card in both forms; with `--heroes`, `--decks`, `--cards`, `--partner` and `--runs` it repeats the playtest.
+
+**The rule.** Whoever has a card of The Alembic in the deck (or a piece of gear with `kettle: true` in its kit) has a **Kettle** with four places. Cards add ingredients: a **Herb** gives 6 Guard, a **Salt** deals 6 damage, an **Ash** gives the enemy 2 Hex. **Pour**: everything in the Kettle takes effect and is used up, first the Guard, then the Hex, then the damage. Once a round you may pour without a card for 1 Effort. At the end of each round a brew that is not empty steeps: each Herb and each Salt counts for 1 more, each Ash for 1 more after every second round, for four rounds at most. If you lose 8 Health or more in a round, the ingredient you added last spills. What is in the Kettle when the enemy is slain or broken goes into your **Flask** and is in the Kettle when the next fight begins.
+
+What was decided where the design left it open: the count of rounds belongs to the whole brew, so an ingredient that is added late counts as much as the first one, and the count begins anew only when the Kettle is empty. What is added to a full Kettle is lost. The Salt of one Pour is one single hit and no attack: Guard and Armour meet it once, and nothing that helps attacks or Guard cards (attributes, Edge, Stance, Opening) adds to it. Weariness of the fight dulls it like every other effect. What comes out of the Flask begins to steep anew. The Flask works in the Gauntlet as in a journey. If you yield or leave, it is lost. The Kettle never has more than six places.
+
+| State | Is |
+|---|---|
+| `fight.st` | `{ in, stood, cap, pours, spilt, over, from, last, again, never, once }`. `in`: `'herb'`, `'salt'`, `'ash'` in the order they were added. `stood`: rounds. `over`: how many ran over. `from`: how many came out of the Flask. `last`: the last Pour `{ n, herbs, salts, ashes, one, three, stood, guard, dmg, hex }`. `again`: what takes effect once more when the next round begins. `never`: nothing spills, and it stays from fight to fight. `once`: so many Pours in a fight |
+| `fight.foe.st` | The same for an enemy who brews, see below |
+| `fight.turn.stPoured` | Pours of this round, by a card or not |
+| `me.flask` | `{ in: [...], stood }` or nothing. An event, a follower or a trait may set it between two fights, for instance `{ in: ['herb', 'herb'], stood: 0 }` |
+| `me.kit.kettle` | True: you have a Kettle without a card of the school |
+
+| Field of a card | Does |
+|---|---|
+| `lasts: { stHolds: n }` | While it is in play the Kettle has n more places |
+| `lasts: { stSlow: n }` | The brew steeps n rounds more at the end of each round |
+| `lasts: { stStay: 1 }` | Each time you pour, 1 ingredient of your choice is not used up |
+| `lasts: { stRuns: n }` | What spills or runs over takes effect at once and counts for n more (an Ash for a third of n) |
+| `lasts: { stFull: [a, b] }` | A full Kettle pours by itself when the round ends, before the enemy's cards; each Herb and Salt counts for a more, each Ash for b |
+| `stNever: n` | The Kettle never spills, what is in it stays from fight to fight (it steeps anew in each), and it can be poured n times in a fight |
+
+| Effect | Does |
+|---|---|
+| `['stAdd', kind, n]` | Adds n of `'herb'`, `'salt'`, `'ash'`, or `'random'` |
+| `['stChoose', n, { not, each, inside, apart }]` | Adds n ingredients of your choice. `not`: kinds that are not offered. `each`: how many of the chosen kind. `inside`: only kinds that are in the Kettle. `apart`: each of them another kind |
+| `['stMissing']` `['stFill']` | One of each kind that is not in it; fills it with what you choose |
+| `['stPour', { only, herb, salt, ash, more, if, through, again, then }]` | Pours. `only`: `'choose'` or a kind, one ingredient, the rest stays. `herb`, `salt`, `ash`: each counts for so much more. `more: [a, b]`, `if`: a more for each Herb and Salt and b for each Ash, if the brew is `one` kind, all `three`, `fresh`, or `few` (2 or fewer). `through`: Guard does not block the damage. `again`: true or a question, the same brew takes effect once more when the next round begins. `then`: effects that follow |
+| `['stSteep', n]` | The brew counts as if it had stood n rounds more |
+| `['stSpill', n]` `['stEmpty']` `['stTake', kind]` | The last n spill; all of it is gone; one is taken out (without a kind: you choose) |
+| `['stBottle']` | All of it goes into the Flask, whatever becomes of the fight |
+| `['stLid']` `['stBank', n]` | Nothing spills this round; n rounds more at the end of this round, if you do not pour |
+| `['stEase', n]` `['stRend', n]` | Each of the enemy's attacks deals n less this round; the enemy loses n Armour for the fight |
+| `['stMend', n]` `['stFeed', n]` `['stLitany', n]` `['stSoup']` | n Wounds or Dreads are set aside for the fight; n Health for each follower; so many Litany cards; each Companion card played later this round adds an ingredient |
+| `['power', 'stStone']` | For the rest of the fight each ingredient counts as all three kinds |
+
+**Questions:** `stFull`, `stEmpty`, `stFresh` (it has not stood a round), `stOne`, `stThree`, `pouredThree` (the last Pour had all three).
+**Counters:** `stIn`, `stHerbs`, `stSalts`, `stAshes`, `stKinds`, `stRoom` (free places), `stStood`, `stPours` (this fight), `stPoured` (this round), `stSpilt`, and of the last Pour `poured`, `pouredHerbs`, `pouredSalts`, `pouredAshes`.
+
+**An enemy that brews.** The same effects in the `fx` of an enemy's card work on `foe.st`: `['stAdd', 'salt', 2]` adds, `['stPour']` pours (its Herbs give the enemy Guard, its Salts deal you damage that your Guard blocks, its Ashes give you Hex). Its brew steeps with yours. It loses the ingredient it added last in every round in which it loses `foe.st.spillAt` Health or more (8 if it is not set; 99: it never spills), so the player can spoil a brew by hitting hard. `stChoose` adds a random one for an enemy. `foe.st.stHolds`, `stSlow`, `stStay`, `stRuns` do for it what the Lasting cards do for you. All of these may stand in the data of the enemy, for instance `kettle: { in: ['ash'], spillAt: 99, stHolds: 2 }`; then it has its Kettle from the first round on. The questions and counters above read its own Kettle when an enemy's card or plan asks. Under the enemy a mark says what is in its Kettle and what it would do. For the Kettle of an enemy that stands at the seat of the player (Mother Quill, "The Kettle Is Hers"): a card of the enemy may take from yours with `S.fight.st.in`, which needs one new effect.
+
+**For the page:** `Fight.kettleOf(S, at, who)` gives everything the plate says, or `null` (`at`: `[in, stood]`, the same for another brew; `who`: `'foe'`). `Fight.pour(S)` pours without a card, `Fight.pourWhy(S)` says why that cannot be done, `Fight.pourCost(S)` what it costs. `Fight.previewPour(S, uid)` plays the Pour (without a uid: the one beside the character) on a copy and says what both lose. The options of a question about ingredients carry `kettle: kind`; their `uid` is 1, 2, 3 for Herb, Salt, Ash. Events: `brew` `{ who, k, n }` or `{ over }`, `{ out }`, `{ empty }`; `pour` `{ who, by, n, guard, dmg, hex, stood }` or `{ again }`, `{ lost }`; `spill` `{ who, k }`; `steep` `{ who, n, stood }`; `flask` `{ n, end }`. Each of them carries `st: [in, stood]`, what is in the Kettle afterwards.
+<!-- EXPANSION 5b end -->
 
 ## Expansion 6, part A: effects of a run that stand in for the map
 
@@ -720,3 +767,32 @@ table a row if it has none.
 | `['g6left', deed, a]` | A deed of the land you have left | `law lots` |
 | `['g6off', how]` | There is no fight with whoever is after you | |
 | `['g6took', kind, id, option, deed]` | Remembers whom you met and what you chose. Shows nothing | |
+
+<!-- EXPANSION 5G begin -->
+## Expansion 5, part G: cards of two schools
+
+The cards of `design/cards/expansion-5g.js`. The rules live in `x5g.js`, which `fight.js` loads in its block `EXPANSION 5G`. `x5g.test.js` plays every card in both forms, with its conditions met and not met.
+
+| Field of a card | Does |
+|---|---|
+| `aches: true` | The card counts the Health you lose while it is in your hand (counter `gathered`). Playing it begins the count anew |
+| `heavy: fx` | On a Rite: happens each time you play a Heavy card while the Rite stands |
+| `lasts: { heavy: fx }` | The same on a card in play |
+| `lasts: { stance: fx }` | Happens each time a Stance effect happens, whether at the end of a round or at once |
+| `twoStances: true` | On a Rite: while it stands, the Stance effects at the end of a round happen once more |
+
+| Effect | Does |
+|---|---|
+| `['riteNow']` | Your Rite does at once what it does each round |
+| `['holdType', type]` | The cards of that type in your hand count as Held this round |
+| `['lastOnceMore', type]` | The last card you played this round takes effect again, if it is of that type |
+| `['standAgain', n]` | The Ally that fell stands again with n Health, out of whatever pile its card lies in. Nothing happens if another Ally stands |
+| `['dusk', q, fx]` | When the round ends, after the enemy’s cards: fx, if q then holds. The same as in expansion 5, part E; installed here only if it is missing |
+| `['winBack', n]` | n may now be a number that grows, as in `['hit', …]` |
+| `['power', 'alight', n]` | For the fight: each time you lose Health, the enemy gains as much Fear, n a round at most |
+| `['power', 'goesBad', n]` | For the fight: each time the enemy loses Health to Bleed, it gains n Hex |
+| `['power', 'tenYears', 1]` | For the fight: a Stance effect happens when the card is played, and not at the end of the round; each time you lose 1 Health |
+
+New questions: `strikesNext` (among the cards the enemy will play next round, as you see them now, is an attack), `endedCurse` (the last card you played in the round before was a Curse card).
+New counters: `knownShown` (Known cards the enemy shows), `leftThen` (other cards in your hand; on a Wind-up, the cards that were in it when you ended the round), `handOthers` (other cards in your hand), and `bledLast` and `litanyNow` if expansion 5, part E, is not there.
+<!-- EXPANSION 5G end -->

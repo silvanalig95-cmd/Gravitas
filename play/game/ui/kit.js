@@ -132,6 +132,16 @@ Object.assign(ICONS, { 's-bones': F('M2.700 2.600C4.400 1.400 6 3.200 8 3.200S11
   stake: F('M8 .8L11.400 4.200 8 7.600 4.600 4.200Z', 'M3.400 8.400H12.600V11H3.400Z', 'M1.800 12H14.200V14.800H1.800Z') });
 Object.assign(HUE, { 's-bones': 'bones', bonespend: 'bones', boneturn: 'bones', venus: 'bones', dogs: 'bones', stake: 'bones' });
 // ==== EXPANSION 5c end ====
+// ==== EXPANSION 5b begin: the school's mark (a still), the Kettle, Pour (a pot tipped over), the three ingredients (a sprig, a crystal, a heap that smokes) and the Flask ====
+Object.assign(ICONS, { 's-still': F('M5.2 1.1C7.800 1.100 8.900 2.700 10.300 4.400L15.300 10.700 14.100 11.700 9.300 6.700 8 6.300C9.900 7.100 11 8.800 11 10.800 11 13.300 8.700 15 5.800 15S.6 13.300 .6 10.800C.6 8.900 1.700 7.200 3.500 6.500V2.800C3.500 1.800 4.200 1.100 5.200 1.100Z', 'M12.500 12.700H15.300V15H12.500Z'),
+  kettle: F(['M3.100 5.200C3.100 .700 12.900 .700 12.900 5.200', 1.300], 'M1 5.600H15V7.300H14.100C14.100 10.900 12.900 13 11.100 13.900L11.700 15.600H9.800L9.400 14.500H6.600L6.200 15.600H4.300L4.900 13.900C3.100 13 1.900 10.900 1.900 7.300H1Z'),
+  pour: F('M1.300 5.900L9.100 1.300 9.900 2.600 9.300 3C11 6.300 10.300 9 7.900 10.400S2.900 10.400 2.400 7Z', 'M12.700 7.200C14 9.300 14.900 10.700 14.900 12.100A2.200 2.200 0 0 1 10.500 12.100C10.500 10.700 11.400 9.300 12.700 7.200Z'),
+  herb: F(['M8 15.500V5', 1.300], 'M7.600 13C4.500 13.200 2.400 11.500 1.800 8.500 5 8.300 7.100 10 7.600 13Z', 'M8.400 13C11.500 13.200 13.600 11.500 14.200 8.500 11 8.300 8.900 10 8.400 13Z', 'M7.600 8.200C5.100 8.200 3.500 6.800 3.100 4.400 5.600 4.400 7.200 5.800 7.600 8.200Z', 'M8.400 8.200C10.900 8.200 12.500 6.800 12.900 4.400 10.400 4.400 8.800 5.800 8.400 8.200Z', 'M8 5.100C6.500 3.700 6.500 2 8 .500 9.500 2 9.500 3.700 8 5.100Z'),
+  salt: F('M8 .900L14.300 4.300 8 7.700 1.700 4.300Z', 'M1.100 5.500L7.400 8.900V15.500L1.100 12.100Z', 'M14.900 5.500L8.600 8.900V15.500L14.900 12.100Z'),
+  ash: F('M.800 15C2.500 11.700 5 10 8 10S13.500 11.700 15.200 15Z', ['M5.700 8.500C4 6.900 7.100 5.400 5.500 2.700', 1.300], ['M9.700 8.500C7.900 6.400 11.700 4.400 9.800 1.100', 1.300]),
+  flask: F('M6.100 .700H9.900V2.400H9.300V5.500C11.800 6.300 13 8.200 13 10.600 13 13.500 11.100 15.300 8 15.300S3 13.500 3 10.600C3 8.200 4.200 6.300 6.700 5.500V2.400H6.100ZM4.900 10.400C5.900 9.900 6.900 10.700 8 10.700S10.100 9.900 11.100 10.400C10.900 8.700 9.900 7.400 8 7.100 6.100 7.400 5.100 8.700 4.900 10.400Z') });
+Object.assign(HUE, { 's-still': 'still', kettle: 'still', pour: 'still', flask: 'still', herb: 'herb', salt: 'salt', ash: 'ashes' });
+// ==== EXPANSION 5b end ====
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -377,6 +387,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
     case 'broken': add('Broken: half', p.n); break;
     case 'wf': add(p.name, p.n); break;   // WOLFSKIN B (added line)
+    case 'poppy': add('Poppy Heads, this round', p.n); break;   // EXPANSION 5b (added line)
     case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
     case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a bear (wolf form)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a raven (wolf form)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
     default: add('Something else', p.n); }
@@ -837,6 +848,10 @@ Object.assign(COUNTED, { unspent: n => `${n} Effort you have not spent`, mirror:
   rendered: n => some(n, 'Burden') + ' the enemy has taken', sold: n => some(n, 'sale') + ' to this enemy', sworn: n => some(n, 'card') + ' counted: Oath cards in your deck and Litany cards played', tallyAll: n => some(n, 'card') + ' you played in this fight', bestAttr: n => `Your highest attribute ${n}`,
   paidThird: n => `${some(n, 'time')} 3 coin paid`, theirOdd: n => some(n, 'card') + ' of the enemy this round that is no attack and no Guard card', laidDown: n => some(n, 'Burden') + ' set aside' });
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 5b begin: what the numbers of The Alembic count ====
+Object.assign(COUNTED, { stIn: n => some(n, 'ingredient') + ' in the Kettle', stHerbs: n => `${n} Herb in the Kettle`, stSalts: n => `${n} Salt in the Kettle`, stAshes: n => `${n} Ash in the Kettle`, stStood: n => `The brew has stood ${some(n, 'round')}`, stKinds: n => some(n, 'kind') + ' of ingredient in the Kettle',
+  pouredHerbs: n => `${n} Herb poured`, pouredSalts: n => `${n} Salt poured`, pouredAshes: n => `${n} Ash poured`, poured: n => some(n, 'ingredient') + ' poured', stPours: n => `You have poured ${some(n, 'time')} in this fight` });
+// ==== EXPANSION 5b end ====
 // ==== WOLFSKIN begin: what the numbers of The Wolfskin count, and the mark of a card with two sides ====
 Object.assign(COUNTED, { claim: n => `The Claim stands at ${n}`, claimNow: n => `${n} Health the Claim took from you this round`, claimAll: n => `${n} Health the Claim has taken from you in this fight`, turnedNow: n => some(n, 'card') + ' turned over in your hand this round', changes: n => `You have changed ${some(n, 'time')} in this fight`,
   changesNow: n => `You have changed ${some(n, 'time')} this round`, humanRounds: n => some(n, 'round') + ' of this fight ended as a human', wolfRounds: n => some(n, 'round') + ' of this fight ended as a wolf', foeClaim: n => `The enemy’s Claim stands at ${n}` });

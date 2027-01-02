@@ -37,4 +37,4 @@ The designer, 31 December: fantasy races, established or made up, belong in ever
 
 1. **First a look at them.** One painting of each, as a small group of its own in the Studio. The designer decides by the pictures who stays.
 2. **Next content update:** three peoples in full, each with 2 enemies, 2 people of the road or keepers, a follower, an event, and one Ordeal for one of them. Suggested: giants, the Tusked, Moth People: one from old tales, one that everybody knows, one of our own.
-3. **One playable character** out of these with the next new school. Suggested: a Cinder-born for the Still-Room, or a knocker for a school of gear.
+3. **One playable character** out of these with the next new school. Suggested: a Cinder-born for the Alembic, or a knocker for a school of gear.

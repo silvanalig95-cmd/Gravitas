@@ -28,6 +28,9 @@ HEROES.push('tallyman'); OWN.tallyman = { gear: 'kb-old-mans-bones', make: { nam
 // ==== WOLFSKIN begin ====
 HEROES.push('wolfcoat'); OWN.wolfcoat = { gear: 'the-wolf-belt', make: { name: 'The Wolf Belt', slot: 'pack', tier: 1, price: 20, line: 'A hand’s breadth of grey hide. Its owner keeps it rolled up, with a stone on top.', text: 'Adds **The Belt, Done Up** to your deck' } };   // The Wolfcoat, with The Wolfskin (design/cards/wolfskin.js)
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5b begin ====
+HEROES.push('stillmaid'); OWN.stillmaid = { gear: 'the-silver-spoon', make: { name: 'The Silver Spoon', slot: 'pack', tier: 1, price: 20, line: 'The only thing out of that house which did not melt.', text: 'Adds **The Silver Spoon** to your deck' } };   // The Alchemist, with The Alembic (design/cards/still-room.js)
+// ==== EXPANSION 5b end ====
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -39,6 +42,7 @@ for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes
   if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); }
   if (own.follower) { if (!followers[own.follower]) broken.push(`${h}: no follower "${own.follower}".`); H.followers.push(own.follower); } if (own.deck) H.deck = own.deck(H.deck); }
 // ==== THE PAIRS begin: a character for every other pair of schools, for the Gauntlet only (design/characters), and what every character may begin with: one thing of a list, drawn when the run begins ====
+for (const h of HEROES) if (C.ORIGINS[h].stand) heroes[h].stand = C.ORIGINS[h].stand;   // EXPANSION 5b (added line): a painted stand-in, until the character's own picture is painted
 const PC = require('../../../design/characters/characters.js'), pairs = PC.pairs(SCHOOLS); for (const h of HEROES) { heroes[h].items = (PC.ITEMS[h] || []).slice(); heroes[h].wolf = PC.WOLF_OF[h]; }
 const MARKS = require('../../../design/characters/hallmarks.js');
 for (const id in pairs) { const k = Object.keys(C.ORIGINS).find(h => heroes[h] && pairs[id].schools.some(s => heroes[h].schools.includes(s))); pairs[id].fig = k ? heroes[k].fig : 'warden'; }   // only where no painting can be loaded
@@ -298,6 +302,13 @@ Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the l
     // ==== EXPANSION 5F begin: the same for its cards ====
     for (const q of Object.values(require('../../../design/cards/expansion-5f.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short.replace(/^The Story of /, ''))).sort((a, b) => b.short.length - a.short.length)[0]; if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of expansion 5F names a work that is not in the library's list: ${q.source}`); }
     // ==== EXPANSION 5F end ====
+    // ==== EXPANSION 5b begin: the same for the lines under the cards of The Alembic (design/cards/still-room.js) ====
+    for (const q of Object.values(require('../../../design/cards/still-room.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.find(w => n ? w.id === n : q.source.startsWith(w.title.split(',')[0])); if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of The Alembic names a work that is not in the library's list: ${q.source}`); }
+    // ==== EXPANSION 5b end ====
+    // ==== EXPANSION 5G begin: the same for the lines under its cards ====
+    for (const q of Object.values(require('../../../design/cards/expansion-5g.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short)).sort((a, b) => b.short.length - a.short.length)[0];
+      if (!w) broken.push(`The work “${q.source}” is not in the library's list (design/writing/library/sources.json), so the game cannot name it.`); else { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } }
+    // ==== EXPANSION 5G end ====
   const said = []; for (const c of (data.voices && data.voices.credits) || []) { const w = works.find(w => w.url === c.link); if (w) from.add(w.id); else said.push({ title: c.work, by: c.by, link: c.link }); }   // the voice lines have a list of works of their own (design/cards/voices-sources.js)
   const person = t => { let role = (t.match(/\[([^\]]*)\]/) || [])[1] || ''; t = t.replace(/\[[^\]]*\]/g, '').replace(/\(([^)]*)\)/g, '').trim(); const q = t.split(/,\s*/).filter(x => x && !/^\??-?\d|^-\d|^active|\d{3,4}\??-/.test(x)); if (q.length > 1) t = [q[2], q[1], q[0]].filter(Boolean).join(' '); else t = q[0] || ''; return { t: t.replace(/\s+/g, ' ').trim(), role: /ranslat/.test(role) ? 'translated by' : /ditor/.test(role) ? 'edited by' : role ? '' : 'by' }; };
   const by = w => { if (!w.by || !/\d{3,4}|\[/.test(w.by) || !/^[^,;]+, [^;]*(;|\[|\d|$)/.test(w.by) || /translated by|edited by|ed\. /.test(w.by)) return w.by || ''; const P = w.by.split(/;\s*/).map(person).filter(x => x.t && x.role), of = r => P.filter(x => x.role === r).map(x => x.t); return [of('by').join(' and '), ...['translated by', 'edited by'].map(r => of(r).length ? `${r} ${of(r).join(' and ')}` : '')].filter(Boolean).join(', '); };

@@ -193,6 +193,25 @@ const WFBOT = { on: true };
     if (W.kind === 'nine') x += 9 * (f.gifts || 0); if (W.kind === 'evening' && f.wolf) x += 2.5 * (f.fit || 0); if (W.kind === 'bodvik' && f.wolf) x += (n('sleep') - f.sleep) * 1.0; if (W.kind === 'jarna') x += 9 * f.kin.length;
     return v + x; }; }
 // ==== WOLFSKIN B end ====
+// ==== EXPANSION 5b begin (fight.js, "EXPANSION 5b"): what the bots must know of the Kettle ====
+// A step 'pour' uses the Kettle itself. The bot tries the round as it stands, with the Pour first, and with the Pour after each card of the hand; it plans again after every step. What is in the Kettle when the round has ended is worth
+// what it would do if it were poured in the round to come or in the one after it, seen against the blow that is coming, by less the Effort of that Pour. STBOT.on = false gives the bot that thinks a brew worth nothing, and so pours at once.
+const STBOT = { on: true, keep: .87, cost: 5, per: 4, grd: .8, flask: 9 }; let stDeep = 0;
+{ const READS = new Map(), reads = id => { if (!READS.has(id)) READS.set(id, /"st(?:Herbs|Salts|Ashes|In|Full)"/.test(JSON.stringify(X.CARDS[id] && X.CARDS[id].fx || []))); return READS.get(id); };
+  function brewWorth(S) { const F = S.fight, K = X.kettleOf(S), f = F.foe; if (!K || !K.in.length) return 0; if (K.never && K.pours >= K.once) return 2.5 * K.in.length; /* poured out for this fight: it is for the next one */ const long = Math.min(1, f.body / 40), seen = f.shown.filter(c => !c.gone).reduce((t, c) => { const h = Math.max(0, X.foeHit(S, c) || 0), e = (X.def(c).fx || []).find(e => e[0] === 'hit'); return t + h * (+((e || [])[2] || {}).times || 1); }, 0), usual = 8 + (f.lvl || 0), blow = P => 1.55 * Math.min(P.guard, Math.max(seen, usual)) * STBOT.grd + .15 * P.guard;
+    const worth = P => 1.1 * Math.min(f.body, Math.max(0, P.dmg - .5 * f.guard - (P.dmg ? f.armour || 0 : 0))) + 2.4 * P.hex * long + blow(P) + (P.dmg >= f.body + f.guard ? 12 : 0), v = Math.max(worth(K.now), STBOT.keep * worth(K.next)); let x = Math.max(.4 * v, STBOT.keep * v - STBOT.cost * Math.min(1, K.in.length / STBOT.per));
+    let n = 0; for (const c of S.me.deck) if (reads(c.id)) n++; x += Math.min(2, n) * .5 * K.in.length * long; if ([F.hand, F.draw, F.discard].some(l => l.some(c => c.id === 'st_quint'))) x += 4.5 * Math.min(7, K.stood) * long; return x; }
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight, B = F.st; if (!B || !STBOT.on || F.done === 'dead') return v; const kept = ((S.me.flask || {}).in || []).length; if (F.done) return v + STBOT.flask * (F.done === 'slain' || F.done === 'broke' ? kept : .5 * kept); if (!F.turn) return v;
+    let x = 4 * kept; if (X.brokenNow(F.foe)) return v + x + 2 * B.in.length; x += brewWorth(S); if (F.pw.stStone) x += 22 * Math.min(1, F.foe.body / 40); for (const P of B.again || []) x += P.dmg + 2.4 * P.hex + .8 * P.guard; return v + x; };
+  const step0 = step; step = (S, first) => first === 'pour' ? X.pour(S) : step0(S, first);
+  const plan0 = plan; plan = (S, budget) => { stDeep++; try { let best = plan0(S, budget); const F = S.fight; if (!F.st || F.ask) return best; const was = { burdens: burdensIn(S) }, look = (N, b) => N.fight.done ? value(N, was) : plan0(N, b).v, pours = T => { X.pour(T); while (T.fight.ask && !T.fight.done) answer(T); };
+    if (!X.pourWhy(S)) { const N = copy(S); pours(N); const v = look(N, budget); if (v > best.v) best = { v, first: 'pour' }; }
+    const tried = {}; for (const c of F.hand) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(S, c)) continue; tried[k] = 1; const N = copy(S); X.play(N, c.uid); let n = 0; while (N.fight.ask && !N.fight.done && n++ < 8) answer(N); if (N.fight.done || X.pourWhy(N)) continue; pours(N); const v = look(N, Math.ceil(budget / 3)); if (v > best.v) best = { v, first: c.uid }; }
+    return best; } finally { stDeep--; } };
+  // what a card of The Alembic asks: outside of its planning the bot tries each ingredient and plans the rest of the round with it
+  const answer0 = answer; answer = S => { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || !A.opts.every(o => o.kettle)) return answer0(S); const was = { burdens: burdensIn(S) };
+    X.choose(S, [A.opts.map(o => { const N = copy(S); X.choose(N, [o.uid]); let n = 0; while (N.fight.ask && !N.fight.done && n++ < 6) X.choose(N, [N.fight.ask.opts[0].uid]); if (N.fight.done) return { uid: o.uid, v: value(N, was) }; if (!stDeep) return { uid: o.uid, v: plan(N, 16).v }; X.endRound(N); return { uid: o.uid, v: value(N, was) }; }).sort((a, b) => b.v - a.v)[0].uid]); answer(S); /* a card that asks twice (Stir) is answered to the end, because a plan answers only once for each card */ }; }
+// ==== EXPANSION 5b end ====
 
 // ==== EXPANSION 5c begin: The Bones (fight.js, "EXPANSION 5c"): what the bots must know of the bones ====
 // A bot has three steps more: 'kb:turn:3' (bone 3 is turned without a card), 'kb:guard:3' (it is spent for Guard), 'kb:nerve:3' (it is laid as you like for 1 Nerve).
@@ -245,6 +264,16 @@ const BONEBOT = { on: true };
     for (const b of K.b) if (b.keep) x += 1; if (K.lost && S.me.deck.some(c => c.id === 'kb_streak')) x += 2 * Math.min(4, K.lost) * long; if (F.rite && F.rite.id === 'kb_stone') x += 7 * F.rite.n * long; return v + x; };
 }
 // ==== EXPANSION 5c end ====
+// ==== EXPANSION 5G begin ==== what the bot must know of the cards of two schools in design/cards/expansion-5g.js: the new effects, the three powers, and what a card in play is worth with the deck that lies round it
+{ const grown = n => Array.isArray(n) ? (n[0] || 0) + Math.min((n[3] || 6) * .5, 8) : +n || 0, piles = S => [S.fight.hand, S.fight.draw, S.fight.discard].flat(), share = (S, f) => { const l = piles(S); return l.length ? l.filter(c => f(X.def(c), c)).length / l.length : 0; }, heavy = K => K.cost >= 2;
+  for (const [k, f] of Object.entries({ riteNow: () => 5, riteEcho: () => 14, look: () => 1.5, dusk: e => .5 * fxWorth(e[2]), lastly: e => fxWorth(e[2]), atEnd: e => .7 * fxWorth(e[2]), delay: () => 11, standAgain: e => 1.1 * e[1], muster: e => 4 * grown(e[1]), calm: e => -1.6 * grown(e[1]), hex: e => 2.4 * grown(e[1]), fear: e => 1.4 * grown(e[1]), once: e => .9 * grown(e[1]) })) if (!FX_WORTH[k]) FX_WORTH[k] = f;
+  const POWER = { alight: S => 5 + 8 * share(S, K => /"(pay|claim)"/.test(JSON.stringify(K.fx || []))), goesBad: S => 5 + 20 * share(S, K => /"bleed"/.test(JSON.stringify(K))) + Math.min(6, S.fight.foe.bleed || 0), tenYears: S => 24 * share(S, K => !!K.stance) - 2 };
+  Object.assign(IN_PLAY, { w5_straw: S => 5 + Math.min(8, S.fight.foe.bleed || 0), w5_letting: S => 4 + .8 * Math.min(10, S.fight.foe.bleed || 0), w5_called: S => 2 + 24 * share(S, K => !!K.stance), w5_fivemen: S => 2 + 30 * share(S, K => K.type === 'companion'), w5_driven: S => 2 + 1.6 * share(S, heavy) * (6 + Math.min(10, S.fight.foe.hex || 0)) * 1.5, w5_deadmarch: S => 5 + Math.min(10, S.fight.foe.fear || 0),
+    w5_tied: S => 3 + 12 * share(S, K => K.type === 'attack') + 10 * share(S, K => K.type === 'curse'), w5_table: S => 2 + 24 * share(S, K => K.type === 'companion'), w5_weeks: S => 2 + 24 * share(S, K => K.type === 'companion'), w5_answer: () => 8, 'w5_answer-wolf': S => 2 + 1.5 * Math.min(5, ((S.fight.ws || {}).claim || 0) + 1), w5_name: S => 2 + 24 * share(S, K => K.type === 'companion'), 'w5_name-wolf': S => 2 + 28 * share(S, K => K.type === 'companion'), w5_when: () => 8, 'w5_when-wolf': () => 7 });
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn || X.brokenNow(F.foe)) return v; const long = Math.min(1, F.foe.body / 40); let x = 0; for (const k in POWER) if (F.pw[k]) x += (POWER[k](S) - 4) * long;
+    for (const c of F.hand) if (X.def(c).aches && c.gathered) x += .8 * Math.min(20, 2 * c.gathered);                          // what An Hour on the Rope has gathered
+    const r = F.rite; if (r && X.def(r).twoStances) x += 24 * share(S, K => !!K.stance) * long; if (r && X.def(r).heavy) x += 9 * share(S, heavy) * long; return v + x; }; }
+// ==== EXPANSION 5G end ====
 
 plan = withRelease(plan);
 const BOTS = {
@@ -592,4 +621,5 @@ if (require.main === module) { const args = process.argv.slice(2), mode = args[0
 Object.assign(module.exports, { ASKS3B });   // EXPANSION 3B (added line): whether the bot knows what the enemies of The Unburied ask
 Object.assign(module.exports, { BONEBOT });   // EXPANSION 5c (added line)
 Object.assign(module.exports, { WOLFBOT });   // WOLFSKIN (added line)
+Object.assign(module.exports, { STBOT });   // EXPANSION 5b (added line)
 Object.assign(module.exports, { WFBOT });   // WOLFSKIN B (added line)

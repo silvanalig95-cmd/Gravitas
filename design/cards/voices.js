@@ -556,6 +556,9 @@ HEROES.tallyman = require('./the-bones-voices.js').FIVE;   // The Tallyman (desi
 // ==== WOLFSKIN begin ====
 HEROES.wolfcoat = require('./wolfskin-voices.js').FIVE;   // The Wolfcoat (design/cards/wolfskin.js)
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5b begin ====
+HEROES.stillmaid = require('./still-room-voices.js').FIVE;   // The Alchemist (design/cards/still-room.js)
+// ==== EXPANSION 5b end ====
 // ==== WOLFSKIN B begin ====
 require('./wolfskin-foes.js').voices({ FOES });   // The Wolfskin: what its ten enemies say in a fight
 // ==== WOLFSKIN B end ====

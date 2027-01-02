@@ -254,6 +254,10 @@
     breath: 'u5_fiddler u5_miles u5_halfway', hammer: 'u5_tap u5_anvil u5_noonbell', dagger: 'u5_pins u5_otherhand', shatter: 'u5_lastpin', dodge: 'u5_wall', sands: 'u5_thousand', lunge: 'u5_wrongman', blood: 'u5_samewound u5_answer', light: 'u5_prays', bell: 'u5_bellrope u5_samehour', shout: 'u5_hell u5_wept', candles: 'u5_candle u5_penance u5_priest',
     bash: 'u5_glove', whip: 'u5_prince' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== EXPANSION 5F end ====
+  // ==== EXPANSION 5G begin: cards of two schools (design/cards/expansion-5g.js) ====
+  for (const [k, ids] of Object.entries({ dagger: 'w5_closer w5_heron', rope: 'w5_anhour', fist: 'w5_third', lunge: 'w5_sleeve w5_maskoff', cut: 'w5_cheek w5_ring', stone: 'w5_unlifted w5_morning w5_thesk', shout: 'w5_meldar', charge: 'w5_halvard w5_promised-wolf w5_barred', heavy: 'w5_overback', hammer: 'w5_wedge w5_onemore w5_driven', axe: 'w5_axe', spear: 'w5_onepull', bite: 'w5_axe-wolf w5_whistle-wolf w5_lambs-wolf w5_glove-wolf w5_onepull-wolf', claws: 'w5_barred-wolf w5_shutters-wolf w5_lesson-wolf', breath: 'w5_slack', stand: 'w5_show w5_mound w5_lambs w5_grove w5_ninth', guard: 'w5_hood w5_point', parry: 'w5_eleven w5_lesson', wall: 'w5_shutters', bleed: 'w5_straw w5_called', mend: 'w5_room', fire: 'w5_alight', sharpen: 'w5_tenyears', blood: 'w5_feed w5_bowl w5_thirsty w5_liver', measure: 'w5_vein w5_when', read: 'w5_letting w5_table', strew: 'w5_flints', dread: 'w5_lap w5_deadmarch w5_answer w5_answer-wolf w5_prow w5_name-wolf', rally: 'w5_fivemen w5_weeks w5_name w5_rider w5_poles w5_whistle', horn: 'w5_before', hex: 'w5_oneleft w5_doorstep w5_askedin w5_otherhand w5_tied w5_glove w5_brynka', candles: 'w5_shadow w5_promised w5_vespers', ready: 'w5_when-wolf', poison: 'w5_goesbad', shields: 'w5_secondwatch w5_instep w5_shields', light: 'w5_notch' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  for (const [k, ids] of [['stone', 'w5_ninth w5_grove']]) HITS[k] = ((HITS[k] || '') + ' ' + ids).trim();
+  // ==== EXPANSION 5G end ====
   // ==== EXPANSION 4F begin: the run of the Gauntlet (design/cards/expansion-4f.js) ====
   for (const [k, ids] of Object.entries({ pay: 'r4_chest', ward: 'r4_jaw r4_verse r4_office', bell: 'r4_bell', read: 'r4_letter', candles: 'r4_lamp', drink: 'r4_seed', guard: 'r4_halfshield', wall: 'r4_marrend', hex: 'r4_thread', rope: 'r4_cord', spear: 'r4_boy r4_corwen', dagger: 'r4_awl r4_gorn', cut: 'r4_cut r4_blade', blood: 'r4_red', heavy: 'r4_ostrand' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== EXPANSION 4F end ====
@@ -273,7 +277,7 @@
   // ==== EXPANSION 5c begin: The Bones (design/cards/the-bones.js) ====
   for (const [k, ids] of Object.entries({ hammer: 'kb_number kb_three kb_count kb_venus', fist: 'kb_pair kb_loser kb_streak kb_teeth', sling: 'kb_sixes', club: 'kb_rattle kb_nothing', dagger: 'kb_notcount kb_double', bite: 'kb_dogsout',
     guard: 'kb_behind kb_father kb_shirt', wall: 'kb_low kb_fours', stand: 'kb_corners', parry: 'kb_keep kb_seen',
-    dice: 'kb_turn kb_again kb_small kb_dogluck kb_cup kb_table kb_fifth kb_field kb_ninety kb_loaded kb_thrand kb_knee kb_split', measure: 'kb_read kb_friend', read: 'kb_house', pay: 'kb_bag', breath: 'kb_steady', blood: 'kb_throwown', hex: 'kb_never', water: 'kb_threes', sands: 'kb_stone' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+    dice: 'kb_turn kb_again kb_small kb_dogluck kb_cup kb_table kb_fifth kb_field kb_ninety kb_loaded kb_thrand kb_knee kb_split', measure: 'kb_read kb_friend', read: 'kb_house', pay: 'kb_bag', breath: 'kb_steady kb_pot', blood: 'kb_throwown', hex: 'kb_never', water: 'kb_threes', sands: 'kb_stone' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   HITS.stone = (HITS.stone ? HITS.stone + ' ' : '') + 'kb_stone';   // the Rite strikes when it is released
   // ==== EXPANSION 5c end ====
   // ==== WOLFSKIN B begin: ten opponents, what they leave, and what followers, gear and the Ordeal bring (design/cards/wolfskin-foes.js, data/wolfskin-b.js) ====
@@ -282,6 +286,11 @@
     guard: 'wf_coils wf_grewsullen t_wf_bythembers', stand: 'wf_liesonthem t_wf_boldasdeath wf_heavierbeam wf_stoneontop wf_ninenights wf_liesacross', dodge: 'wf_roundthehouse wf_past', bark: 'wf_hide', irons: 'wf_ironjaw',
     stronger: 'wf_hairout t_wf_whilethefit wf_bothgreat wf_skinon wf_wolfshirts wf_bydaybynight', breath: 'wf_hairin wf_skinoff wf_undresses wf_sitsdown', heal: 't_wf_leaves wf_licksclean', mend: 'wf_meat t_wf_ownlasse', feint: 'wf_warns wf_eyesclose wf_honey wf_bothfaces', measure: 'wf_feathers', horn: 'wf_callsthem', rope: 'wf_snare wf_straps', dread: 's_wf_whilethefit s_wf_closesround', ready: 't_wf_closesround', hex: 'wf_hairgrows wf_hair wf_sweettoeye', fire: 'wf_burntheskin' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== WOLFSKIN B end ====
+  // ==== EXPANSION 5b begin: The Alembic (design/cards/still-room.js) ====
+  for (const [k, ids] of Object.entries({
+    guard: 'st_yarrow st_lid', dust: 'st_salt st_wound', hex: 'st_grey st_bad', water: 'st_water st_scald st_eyes st_strong', drink: 'st_cup st_taste st_fresh st_pinch st_bottle st_soup', measure: 'st_stir sm_spoon', wall: 'st_stone st_keeps', club: 'st_ladle', fist: 'st_kick', ready: 'st_more st_larger',
+    irons: 'st_threshold', mend: 'st_simple st_widow st_fever', breath: 'st_vinegar st_simmer st_washed', stone: 'st_hot', read: 'st_skim st_nostone', poison: 'st_poppy st_poison st_wolfsbane', stand: 'st_bank', sharpen: 'st_slow st_never', fire: 'st_runs st_ulverra', sands: 'st_quint', ward: 'st_oil', blood: 'st_blood' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== EXPANSION 5b end ====
   // ==== The small cards of the opponents begin ==== (design/cards/foes-tempo.js)
   for (const [k, ids] of Object.entries({ dust: 'y_churned y_leaves', light: 'y_lowsun', bash: 'y_driveback', cold: 'y_graveair', stand: 'y_stand', poison: 'y_sick' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== The small cards of the opponents end ====

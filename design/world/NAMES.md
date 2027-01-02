@@ -277,6 +277,7 @@ The designer ruled, after the register was settled: names should not all be Engl
 | Thurvek | person, dead | not known | Dead three times. The girdle was cut off him the third time. The Wolfskin | new |
 | Ulf | person | any inn, until supper | The best of company, until it is dark. The Wolfskin | new |
 | Rauka | a wolf, or a dog | the road | Has stopped pretending. The Wolfskin | new |
+| Ulverra | person, or the place where the pot was found | not known | Her black pot hung over no fire. It was hot when they found it. The Alembic | new |
 
 ### Names dealt by the seat
 
@@ -382,7 +383,7 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The old blood price for a free man: forty shillings. | everywhere |
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
-**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thesk. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek, Halvard. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* none left. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
 
 <!-- EXPANSION 4B begin -->
 **Taken from that list by the cards of expansion 4, part B** (`design/cards/expansion-4b.js`):
@@ -405,6 +406,15 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | Melorane | person, a dancing master of the League | Made the star of six swords that holds without a nail. The Six Swords of Melorane. | new |
 | The Noon Bell | bell, of Valosse | The tower there has no bell. The Council had it taken down in 548, after the riot that began at the noon stroke (`lore/realm-valosse.md`). The Noon Bell of Valosse. | the lore |
 <!-- EXPANSION 5F end -->
+<!-- EXPANSION 5G begin -->
+**Given away by the cards of expansion 5, part G** (`design/cards/expansion-5g.js`). Halvard and Thesk come from that list, Brynka is new, in the sound of the north:
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Halvard | a battering ram | Has an iron man’s face, and has never said no. The Ram Called Halvard. | new |
+| Thesk | place, a standing stone of the Old Folk | Was raised by one. Nobody believes it. The Stone at Thesk. | new |
+| Brynka | person, a mother | Had thirteen, and buried the smallest on a Tuesday. Brynka’s Thirteenth. | new |
+<!-- EXPANSION 5G end -->
 
 ## 2. Bosses with a fixed seat
 

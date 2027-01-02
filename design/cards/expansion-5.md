@@ -58,7 +58,7 @@ So far only the Wolfskin has one of its own. Each of these changes a rule for th
 - **Roquesse Calls the Roll** (mythic, companion, The Company): Cannot be played. Each follower who travels with you is also a **Companion** card that costs 0, and all of them are in your hand when a fight begins. If you lose 15 Health or more in one round, one of them leaves you.
 - **The Guard Faucane Never Left** (mythic, guard, The Fencing Loft): Cannot be played. The **Stance** effect that happened last happens again at the end of every round, until another one happens. You draw 1 card fewer each round.
 - **Two Fires on One Hill** (mythic, rite, The Stone Rite): Cannot be played. You can have 2 **Rites** at a time. Each time one of them is broken, your maximum Health is 2 lower for the rest of the run.
-- **The Kettle That Was Never Washed** (mythic, trick, The Still-Room): Cannot be played. What is in the **Kettle** stays there from fight to fight and never spills, and the Kettle holds 6. You can **Pour** only once in a fight. *You cook one brew for the whole run.*
+- **The Kettle That Was Never Washed** (mythic, trick, The Alembic): Cannot be played. What is in the **Kettle** stays there from fight to fight and never spills, and the Kettle holds 6. You can **Pour** only once in a fight. *You cook one brew for the whole run.*
 - **Thrand’s Last Throw** (mythic, trick, cost 1, The Bones): **Once in a fight**. Choose what each of your bones shows. Next round, every bone you throw shows **1**. *The best throw there is, and then the worst.*
 
 ## Rare Cards of No School
@@ -101,7 +101,7 @@ Cards of no school that end a fight without bringing the enemy to 0 Health.
 - **Laid to Rest** (legendary, trick, cost 2, faith): **Litany**. **Lasting**. When you have played 9 Litany cards after this one, you win the fight. Against the Dead and the Uncanny, 6 are enough. *For Litany.*
 - **Give Him Yours** (rare, curse, cost 1): Put a Burden from your hand into the enemy’s deck for the rest of this fight. When it carries 5, it cannot go on, and you win the fight. *Turns a deck full of Guilt into a weapon.*
 
-## The Still-Room
+## The Alembic
 
 A new school: you brew, and choose when to pour.
 
@@ -141,7 +141,7 @@ A new school: you brew, and choose when to pour.
 - **Quintessence** (legendary, curse, cost 1): **Once in a fight**. Empty the Kettle. The enemy loses 7 Health for each round the brew has stood (up to 49). *A whole fight of waiting, in one cup.*
 - **The Stone That Is No Stone** (legendary, trick, cost 2): **Once in a fight**. For the rest of the fight, each ingredient counts as all three kinds.
 - **Holy Oil** (uncommon, guard, cost 1, faith): **Litany**. **Pour**. Each **Herb** in the brew counts as a Litany card. *With The Faithful.*
-- **Blood in the Pot** (uncommon, trick, cost 0, blood): Lose 4 Health. Fill the Kettle with ingredients of your choice. *With Blood.*
+- **Blood in the Pot** (uncommon, trick, cost 0, blood): Lose 4 Health. Add 4 ingredients of your choice to the Kettle. *With Blood.*
 - **Salt in the Wound** (uncommon, attack, cost 1, bleed): Deal 6. The enemy gains 2 **Bleed** for each **Salt** in the Kettle. *With Bleed.*
 - **Something in His Cup** (rare, trick, cost 1, foul): **Foul**. **Pour**. **Open**: the brew takes effect 2 times. *With Foul.*
 - **Soup for the Company** (uncommon, companion, cost 1, company): Each Companion card you play this round adds an ingredient of your choice. Heal 1 Health for each follower with you. *With the Company.*
@@ -189,7 +189,7 @@ A new school: you throw first, and then decide.
 - **You Have Seen This Throw** (uncommon, guard, cost 1, tempo): Gain 8 Guard. **Read**: turn as many of your bones as you like. *With Tempo.*
 - **A Steady Hand** (rare, trick, cost 1, nerve): **Once in a fight**. For the rest of the fight, you may spend 1 Nerve to lay a bone on the side you like. *With Nerve.*
 - **Bones on the Stone** (rare, rite, cost 1, rite): **Rite**. Each **Venus** lets it ripen 2 rounds. Released: deal 10 for each round it has stood. *With the Stone Rite.*
-- **One for the Pot** (uncommon, trick, cost 0, still): Spend a bone. Add an ingredient to the Kettle: **Herb** for 1 or 3, **Salt** for 4, **Ash** for 6. *With the Still-Room.*
+- **One for the Pot** (uncommon, trick, cost 0, still): Spend a bone. Add an ingredient to the Kettle: **Herb** for 1 or 3, **Salt** for 4, **Ash** for 6. *With the Alembic.*
 
 ## Cards for Opponents
 
@@ -214,7 +214,7 @@ With the enemies who would hold them, and new ones that want to be met.
 - **She Counts Her Dead** (curse): For each card you have set aside in this fight, her attacks deal 2 more damage. *New: The Tusked Wife of Gallowmere.*
 - **Dust From the Wings** (curse): Deals 3 3 times. Each hit that takes Health makes a random card in your hand cost 1 more this round. *New: The Lamp-Eaters, moth people.*
 - **Drawn to the Light** (trick): If you have played a Legendary or Mythic card in this fight, the moth people play 1 card more each round. *New: The Lamp-Eaters.*
-- **The Kettle Is Hers** (trick): She brews before your eyes: 1 ingredient each round. After 4 rounds she pours: 12 damage, 12 Guard, or 6 Hex, as you can see coming. *New: Mother Quill of the Still-Room.*
+- **The Kettle Is Hers** (trick): She brews before your eyes: 1 ingredient each round. After 4 rounds she pours: 12 damage, 12 Guard, or 6 Hex, as you can see coming. *New: Mother Quill of the Alembic.*
 - **Play Me for It** (trick): Four bones are thrown for each of you. The higher throw takes 2 Effort from the other for next round. Your bones can be turned by your cards. *New: The Three-Fingered Player of the Bones.*
 - **Loaded, of Course** (trick): All the enemy’s bones show **6** this round. If you hold a Foul card, you see it coming, and they show **1**. *New: The Three-Fingered Player.*
 - **The Crowd Wants More** (trick): At the end of each round in which neither side lost Health, both sides’ attacks deal 3 more damage for the rest of the fight. *The Pit’s Favourite, The Fair’s Champion.*

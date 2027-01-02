@@ -38,7 +38,7 @@ What reaches past one stretch: how you begin, what you leave behind, what you ta
 
 ## After this round: a new school each time
 
-The schools hold between 33 and 50 cards. Past about 50, each further card makes it harder to find the ones a deck needs. So from now on old schools get repairs and cards that join two of them, and each content update brings one new school at full size: about 40 cards, 8 of two schools, a character, enemies, gear, a follower, events, an Ordeal, and its share in the Gauntlet. The order: **The Wolfskin** (every card has a human side and a wolf side; changing your form turns them all), then **The Still-Room** (brewing from ingredients), then **The Bones** (throwing knucklebones).
+The schools hold between 33 and 50 cards. Past about 50, each further card makes it harder to find the ones a deck needs. So from now on old schools get repairs and cards that join two of them, and each content update brings one new school at full size: about 40 cards, 8 of two schools, a character, enemies, gear, a follower, events, an Ordeal, and its share in the Gauntlet. The order: **The Wolfskin** (every card has a human side and a wolf side; changing your form turns them all), then **The Alembic** (brewing from ingredients), then **The Bones** (throwing knucklebones).
 
 ## Repairs at the root
 

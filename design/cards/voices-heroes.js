@@ -617,6 +617,9 @@ OWN.tallyman = require('./the-bones-voices.js').MORE;   // The Tallyman, from a 
 // ==== WOLFSKIN begin ====
 OWN.wolfcoat = require('./wolfskin-voices.js').MORE;   // The Wolfcoat, from a file of his own
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5b begin ====
+OWN.stillmaid = require('./still-room-voices.js').MORE;   // The Alchemist, from a file of her own
+// ==== EXPANSION 5b end ====
 // What a rival or a pursuer is called in short, for a line with {name}. The Dead Lord's Household has no one name.
 const NAMES = { 'r-ingeld': 'Ingeld', 'r-yrsa': 'Yrsa', 'r-faucane': 'Faucane', 'r-gwinoss': 'Gwinoss', 'r-basilene': 'Basilene', 'r-torga': 'Torga', 'r-pravel': 'Pravel', 'r-hask': 'Hask', 'r-lamidor': 'Lamidor', 'h-harka': 'Harka', 'h-madoss': 'Madoss', 'h-bastane': 'Bastane', 'h-raedwulf': 'Raedwulf', 'h-tervesse': 'Tervesse', 'h-ulden': 'Ulden', 'h-uthe': 'Uthe', 'h-cynewulf': 'Cynewulf' };
 // Enemies that are a woman, a child, a thing, or more than one: a line with {he} is not said of them.

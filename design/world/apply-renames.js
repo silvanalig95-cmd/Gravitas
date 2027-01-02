@@ -37,7 +37,7 @@ const GENERATORS = [
   ['design/cards/make-cards.js', [], false], ['design/cards/make-foes.js', [], false], ['design/world/make-events.js', [], false], ['design/world/make-places.js', [], false],
   ['design/world/make-rewards.js', [], false], ['design/world/make-concordance.js', [], false]];
 
-const T = JSON.parse(fs.readFileSync(TABLE, 'utf8')), ROWS = T.names.filter(r => r.new !== 'keep');
+const T = JSON.parse(fs.readFileSync(TABLE, 'utf8')), ROWS = T.names.filter(r => r.new !== 'keep' && !r.done /* EXPANSION 5b: an old name that has become a word of the rules */);
 const slugOf = t => String(t || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
