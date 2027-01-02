@@ -134,7 +134,7 @@ const HEAL = ['healer', 'rest'], CRAFT = ['smith', 'trainer', 'shrine'], SORTED 
 // A service kept by a person (data/keepers.js) is dealt with that person: one met the fewest times in this run. `heal`: Health is to be had there for coin.
 const kept = id => !!(D.keepers && D.road && D.keepers.KEPT[id]);
 function dealService(G, r, services, sorts, heal) { const last = G.market || [], all = sorts.flatMap(s => Land.sorts[s]).filter(id => D.services[id] && (kept(id) || !heal) && (kept(id) || !last.includes(id))), own = sorts.flatMap(s => services[s] || []), common = sorts.map(s => Land.COMMON[s]).concat('tinker'); return weighted(r, all, id => (own.includes(id) ? 4 : common.includes(id) ? 2 : .8) * (kept(id) ? RULES.person : 1)); }
-function dealSellers(S, s, r, services) { const at6 = MORE.tokens.flatMap(f => f(S, s)) /* EXPANSION 6a */, G = S.g, heal = (G.sick || 0) >= RULES.sick || !!s.heal /* 4E */; let sorts;
+function dealSellers(S, s, r, services) { if (S.g.soldAt !== S.g.n) { S.g.soldAt = S.g.n; S.g.soldLast = S.g.market; } /* what the stretch before had: a fair deals anew */ const at6 = MORE.tokens.flatMap(f => f(S, s)) /* EXPANSION 6a */, G = S.g, heal = (G.sick || 0) >= RULES.sick || !!s.heal /* 4E */; let sorts;
   if (s.k === 'market') { const there = RULES.market.stands.map(p => r() < p || !!s.all /* 4E: every stand is there */); if (heal) there[1] = true; while (there.filter(Boolean).length < 2) there[Math.floor(r() * 3)] = true; sorts = SORTED.filter((x, i) => there[i]); }
   else sorts = [heal ? HEAL : SORTED[Math.floor(r() * 3)].concat(r() < .3 ? HEAL : [])];
   s.services = sorts.map(l => dealService(G, r, services, l, heal && l === HEAL)); G.market = s.services.slice(); G.late = (G.late || []).slice(-4); s.people = s.services.map((id, i) => kept(id) ? Run.roadDeal(S, id, r, { met: G.met || (G.met = {}), late: G.late, at: [G.kind].concat(s.k === 'stall' ? 'lone' : 'market-town', at6 /* EXPANSION 6a */), heal: heal && sorts[i] === HEAL }) : null); for (const p of s.people) if (p) G.late.push(p.id); }
@@ -203,7 +203,7 @@ function comeBack(S) { const G = S.g; G.left = (G.left || []).filter(x => { cons
 
 // ---- a run ----
 // Run.newRun sets out on the map when it was handed one (Run.use). This run does not: the map is put aside for the moment the character is made.
-function newRun(seed, hero, o) { const w = D.world; let S; D.world = null; try { S = Run.newRun(seed, hero, { given: o && o.given }); } finally { D.world = w; }
+function newRun(seed, hero, o) { const w = D.world; let S; D.world = null; try { S = Run.newRun(seed, hero, { given: o && o.given, item: o && o.item /* THE PAIRS */ }); } finally { D.world = w; }
   S.phase = 'gauntlet'; S.lvl = 0; S.g = { v: 1, seed: seed | 0, n: 0, kind: null, name: '', steps: [], at: -1, order: '', grade: 1, places: [], names: [], lords: {}, foes: {}, events: [], market: null, road: null, said: null, dry: 0, bare: 0, jobs: [], bought: { upgrade: 0, remove: 0 }, met: {}, askers: {}, sick: 0, shape: 'plain', special: null, way: null, left: [], waits: null, raised: 0, ready: 0, honed: false, piles: null, debt: 0 }; if (o && o.force) S.g.force = o.force; for (const f of MORE.fresh) f(S, o || {});   // EXPANSION 4F: the last call
   step(S); return S; }
 

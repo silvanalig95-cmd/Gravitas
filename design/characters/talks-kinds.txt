@@ -1,0 +1,189 @@
+// Exchanges between a kind of character and a kind of enemy. f: the enemy, m: the character. The kinds stand in talks.js.
+## holy > clergy
+f: You are not one of ours. | m: I was. I read on to the end.
+f: Which order? | m: The same as yours. I kept the parts you left out.
+m: Brother, put that down. | f: I have a dispensation. | m: Who wrote it? | f: I did.
+f: Pray with me. | m: You first. I want to see whether anything happens.
+## holy > robber
+f: Empty your pack. | m: A candle, a book, half an onion. Shall I go on?
+f: Say one for me. | m: For afterwards, or for now?
+m: You were baptised somewhere. | f: So was my knife.
+## holy > soldiers
+f: The last priest blessed us before the ford. | m: How many of you came across? | f: I am not telling you that story.
+f: Out of the way, father. | m: I am in the way on purpose.
+## holy > dead
+f: Is it over? | m: For you it has been for a while. Lie down.
+f: Nobody came. | m: I have come now.
+m: Did nobody close your eyes? | f: There was no one left to do it.
+## holy > witches
+f: I have one for toothache, too. | m: How much?
+f: You want to burn me. | m: I want you to put down the knife. The other thing can wait.
+## soldier > soldiers
+f: Who do you fight for? | m: At the moment, for the road.
+f: Were you at Hoar Field? | m: On which side? | f: Does it matter? | m: No.
+m: Who drilled you? | f: A man who is dead. | m: I thought so.
+f: It is nothing personal. | m: It never is. That is the worst of it.
+f: Put it down and go home. | m: You too.
+## soldier > robber
+f: We are three. | m: You are standing in each other's way.
+f: Your boots look warm. | m: I took them off a better man than you.
+## soldier > levy
+f: We do not want to. | m: I know. Hold it with both hands, all the same.
+m: Who leads you? | f: He ran. | m: They do.
+## soldier > lords
+f: I could use somebody like you. | m: That is what the last one said. He still owes me for it.
+m: I have carried out worse orders than yours. | f: Then carry out this one. | m: No.
+## soldier > dead
+f: Is it still going on? | m: No. We lost. | f: And who won?
+m: I know that badge. I buried it.
+## rogue > law
+f: There is a warrant. | m: Only one?
+f: I know your face. | m: I have been told that it is a common one.
+m: How much to look the other way? | f: How much have you got?
+f: Turn out your pockets. | m: Whose?
+## rogue > robber
+f: This is our road. | m: I know. I was going to ask how business is.
+f: Your purse. | m: That is odd. I was just looking at yours.
+m: You hold the knife too high. | f: It has always done so far. | m: So far.
+f: We do not rob our own. | m: Since when?
+## rogue > clergy
+f: Thou shalt not steal. | m: Is that from the silver cup, or from the book?
+f: Confess. | m: How long do you have?
+## rogue > lords
+f: How did you get past the gate? | m: Your man is asleep. He sends his regards.
+f: I shall have you hanged. | m: People have said that to me in better houses than this.
+## noble > lords
+f: We have met. | m: At table. You sat further down.
+f: Kneel. | m: I know how one does it. That is why I shall not.
+m: Your grandfather swore to mine. | f: My grandfather swore to everybody.
+## noble > robber
+f: Nice gloves. | m: They were a present. You may look at them.
+## noble > soldiers
+f: We were not told who you are. | m: No. They will tell you afterwards.
+## law > law
+f: I have it in writing. | m: Show me. That is not a seal. That is jam.
+f: By whose order? | m: By the same as yours. We cannot both have read it right.
+## law > robber
+f: There is no law out here. | m: There is a little. I have it with me.
+m: That is theft. | f: It is not theft until you go home without it.
+## law > lords
+f: I am the law here. | m: Then it has put on weight.
+f: I make the laws. | m: And there I thought that you could not read.
+## healer > poor
+f: It itches. | m: Show me. No. Do not show me.
+f: Have you anything for hunger? | m: No. Nobody has.
+## healer > clergy
+f: Only prayer heals. | m: Then why do your people come to my back door?
+## healer > soldiers
+f: I know you. You took off my brother's leg. | m: Is he alive? | f: Yes. | m: Then put that down.
+m: That wound wants washing. | f: After this. | m: After this it will not matter.
+## healer > dead
+m: You were mine, last winter. | f: I know. I do not hold it against you.
+## seer > lords
+f: What do you see? | m: A door, and you on the wrong side of it.
+f: They say that you know things. | m: I know how you will look this evening.
+## seer > clergy
+f: That is devil's work. | m: You came to me in the spring. You had your hood up.
+f: Name your master. | m: He has no name. He keeps asking me for one.
+## seer > witches
+f: You are on my side of the wood. | m: I saw that you would say so.
+f: We could have shared the work. | m: We could still. | f: No.
+## seer > robber
+f: Read my hand. | m: Put down what is in it first.
+f: Tell me my fortune. | m: It is rather a short one.
+## seer > dead
+f: You called. | m: Not you.
+## hunter > hunters
+f: I saw your tracks. | m: You were meant to.
+m: Whose wood is this? | f: Whoever gets home from it.
+## hunter > robber
+f: You did not see us. | m: I have been walking behind you since noon.
+## hunter > wolfmen
+f: You smell of iron. | m: You smell of wet dog. We both know where we stand.
+m: I have been after you for three winters. | f: I know. You talk in your sleep.
+## hunter > beasts
+m: *You look at each other for a good while. Neither would have needed to come here.*
+## player > lords
+f: Amuse me. | m: I am rather expensive for that.
+f: I know your act. | m: You have only ever seen the first half.
+## player > robber
+f: What can you do? | m: I can fall down without hurting myself. And you?
+f: Give us a song. | m: Afterwards. You will be lying more comfortably.
+## player > soldiers
+f: We had some of yours at the camp. They stole a goose. | m: Was it a good goose? | f: It was.
+## player > clergy
+f: Players go to hell. | m: So I hear. They say that the house is always full.
+## player > law
+f: You have no licence. | m: I have three. Which one would you like to see?
+## trade > law
+f: What is in the cart? | m: Work.
+f: Your guild has not paid. | m: I am not in it. That is why I can do something.
+## trade > robber
+f: Your money. | m: I have tools. You would not know what to do with them.
+## trade > soldiers
+f: Who made that? | m: I did. | f: It is good. | m: Yes. I am sorry.
+## trade > lords
+f: You may be off, my good friend. | m: There is still a bill open.
+## killer > killers
+f: We are in the same trade. | m: I know. I have cleaned up after you.
+f: Clean work, they say. | m: They do not say much, as a rule.
+## killer > lords
+f: I have signed for a good many of yours. | m: I know the signature. You press too hard.
+## killer > robber
+f: We are not afraid of you. | m: No. They never are, at first.
+## killer > clergy
+f: Who absolves you? | m: You do. On Sundays. You never look at me.
+## wolf > wolfmen
+f: You are one of us. | m: I come home in the mornings. | f: So did I.
+m: How long do you still know your name? | f: Whose?
+## wolf > hunters
+f: I have seen your track. It changes halfway. | m: And you still came after it?
+f: I sell the skins. | m: I know. I have smelled your shop.
+## wolf > clergy
+f: There is a beast in you. | m: It is asleep. Do not shout.
+## wolf > poor
+f: Our lambs are gone. | m: I know. | f: How do you know? | m: I should not have said that.
+## wolf > beasts
+m: *You show your teeth. So does the other. Neither means it quite as it looks.*
+## big > soldiers
+f: They did not tell us how big you are. | m: They never do. I am sorry for you every time.
+f: Aim for the knees! | m: That is what they all shout.
+## big > robber
+f: Your… never mind. | m: No, please. Go on.
+## small > robber
+f: What is that? A child? | m: Bend down a little. I cannot hear you.
+## small > lords
+f: I did not see you there. | m: That is how I got in.
+## moth > witches
+f: There is a light in my window. | m: I know. I have been looking at it for an hour.
+## cinder > clergy
+f: You will burn. | m: Yes. At about thirty. We do not make much of it.
+## cinder > lords
+f: Come back in ten years. | m: I do not have ten years. Let us do it now.
+## tusked > lords
+f: I shall pay you double. | m: I have taken a day's wage for today. Ask me tomorrow.
+## fair > clergy
+f: Do you believe in God? | m: I may not lie, so I had rather not say.
+## fair > lords
+f: Whom do you serve? | m: I cannot lie to you. Nobody you would like.
+## salt > sea
+f: I know that voice. | m: We sang together, below. You were always half a tone flat.
+## woman > soldiers
+f: It is only a woman! | m: Say that again. The ones at the back did not hear it.
+## woman > clergy
+f: A woman should be silent. | m: I shall be. In a moment it will be very quiet here.
+## woman > champions
+f: I do not fight women. | m: Then stand still. It will not take long.
+## any > champions
+f: How many have you beaten? | m: I do not keep count. That is something for people who have the time.
+f: Your name, for the record. | m: Write: nobody you have heard of.
+## any > poor
+f: Spare us something. | m: I have less than you think. | f: That is more than we have.
+## any > dead
+f: It is so quiet. | m: It was, until you got up.
+## any > law
+f: Where are you going? | m: That way. | f: What for? | m: To be over there.
+## any > killers
+f: Is anybody waiting for you? | m: Why do you ask? | f: I always ask. Somebody has to be told.
+## any > witches
+f: I told them that you would come. | m: Whom? | f: The hens.

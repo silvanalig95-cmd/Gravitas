@@ -259,7 +259,7 @@ for (const o of Object.values(C.ORIGINS)) { const a = o.attr;
   p(`**${o.name}.** *${o.line}* Figure \`${o.fig}\`. Body ${o.body}, coin ${o.coin}. Might ${a.might}, Finesse ${a.finesse}, Wits ${a.wits}, Will ${a.will}, Presence ${a.presence}.`); p('');
   p(`- Opens: ${o.schools.map(s => C.SCHOOLS[s].name).join(' and ')}.`);
   const n = {}; o.deck.forEach(id => n[id] = (n[id] || 0) + 1);
-  p(`- Starts with: ${Object.keys(n).map(id => (n[id] > 1 ? n[id] + ' ' : '') + C.CARDS[id].name).join(', ')}. Its own card is ${C.CARDS[o.own].name}${o.trait ? ', from the trait ' + o.trait : o.gear ? ', from the ' + o.gear : ', from ' + o.follower.toLowerCase()}.`);
+  p(`- Starts with: ${Object.keys(n).map(id => (n[id] > 1 ? n[id] + ' ' : '') + C.CARDS[id].name).join(', ')}. Its own card is ${C.CARDS[o.own].name}${o.trait ? ', from the trait ' + o.trait : o.gear ? ', from the ' + o.gear : o.follower ? ', from ' + o.follower.toLowerCase() : ', in the deck from the start'}.`);
   p(`- Bad at: ${o.bad}`); p(''); }
 
 p('## Rewards'); p(''); const R = C.REWARDS;
