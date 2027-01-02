@@ -371,7 +371,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'broken': add('Broken: half', p.n); break;
     case 'wf': add(p.name, p.n); break;   // WOLFSKIN B (added line)
     case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
-    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a wolf (the bear’s skin)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a wolf (the raven’s skin)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: half, rounded up', p.n); break;   // WOLFSKIN (added line)
+    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a wolf (the bear’s skin)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a wolf (the raven’s skin)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
