@@ -1289,7 +1289,7 @@ function freeze(S, n) { if ((S.me.kit || {}).noFrost) return 0; let did = 0; for
 { const bleed0 = OPS.bleed; OPS.bleed = function (S, a, c, n) { return a === 'me' && wD(S).noBleed ? say(S, 'immune', { what: 'bleed' }) : bleed0(S, a, c, n); }; }
 
 // ---- what a card costs ----
-const wLess = (S, c, K) => K.lessPer ? Math.floor(COUNT[K.lessPer[0]](S, 'me', c) / K.lessPer[1]) : 0;
+const wLess = (S, c, K) => K.lessPer ? Math.min(K.lessPer[2] || 99, Math.floor(COUNT[K.lessPer[0]](S, 'me', c) / K.lessPer[1])) : 0;   // a third number: the most it can be less
 { const cost0 = cost; cost = function (S, c) { let x = cost0(S, c); if (x == null) return x; const K = def(c), F = S.fight; if (K.costAll) return x; x -= wLess(S, c, K) + (c.coal || 0) + (c.warm && c.warm[0] === F.round ? c.warm[1] : 0); return Math.max(0, x + (c.frost || 0)); }; }
 { const lit0 = lit; lit = function (c, S) { if (lit0(c, S)) return true; const F = S.fight, K = def(c); return !!(F && !F.done && F.turn && K.lessPer && K.cost != null && wLess(S, c, K) > 0); }; }
 
@@ -1904,6 +1904,137 @@ function foeForm(S) { const F = S && S.fight; if (!F || !F.foe || !F.turn) retur
   w.value = Math.min(w.value, all()); return w; }; }
 // ==== WOLFSKIN B end ====
 
+// ==== EXPANSION 5c begin: The Bones (design/cards/the-bones.js, EFFECTS.md "The Bones") ====
+// Whoever holds a card of the Bones throws RULES.bones knucklebones at the start of each round, after the draw. A bone has four sides, 1, 3, 4, and 6, and the side under n is 7 - n.
+//   S.fight.kb = { seed: the chance of the bones, kept apart from every other chance of the fight, b: [bone, ..], ids, more: bones thrown more each round, sum: the numbers of all bones spent in this fight,
+//     count: the count of To Ninety-Nine, or null, venus: rounds in which a Venus lay there, venusAt: the last of them, won, lost: stakes won and lost in this fight, still: the round in which no bone is thrown again,
+//     ones: the round in which every bone you throw shows 1, last: the last stake { round, id, kind, me: [n, ..], foe: [n, ..], won }, foe: the enemy's bones { at: round, l: [n, ..] } }
+//   bone: { id, n: the side that lies up, spent, keep: it is not thrown again next round, held: the round for which it was kept, split: it shows both sides and counts as 7, temp: thrown in addition, for this round }
+//   S.fight.turn.kb* are of this round alone: kbUsed ('turn' or 'guard', the use without a card), kbOff (bones spent), kbN (the number of the bone a card is spending now), kbGot (how many it spent at once), kbMute (your attacks deal nothing)
+// A bone that is spent does not lie there any more: it counts for no pair, no Venus, and no sum. All of it is saved with the fight, and a fight that is loaded throws what it would have thrown.
+Object.assign(RULES, { bones: 4, bonesMost: 8, boneSides: [1, 3, 4, 6], boneOdds: [1, 1, 1, 1], boneGuard: 1, ninety: 99, readFall: 14 });   // boneOdds: how often each side falls. boneGuard: the Effort of the use without a card. bonesMost: as many can lie there at once
+let kbUnsure = false;   // set by a throw inside a look ahead for the screen (F.peek): what the page shows is then only what is certain, or what can be won and lost
+const kbIs = k => { const K = def(k); return K.school === 'bones' || (K.schools || []).includes('bones') || !!K.bones; };
+const kbShows = b => b.split ? [b.n, 7 - b.n] : [b.n], kbNum = b => b.split ? 7 : b.n, kbAll = S => ((S.fight || {}).kb || {}).b || [], kbLie = S => kbAll(S).filter(b => !b.spent);
+const kbSide = (S, n) => kbLie(S).filter(b => kbShows(b).includes(n)), kbSum = S => kbLie(S).reduce((t, b) => t + kbNum(b), 0), kbKinds = S => new Set(kbLie(S).flatMap(kbShows)).size, kbAlike = S => Math.max(0, ...RULES.boneSides.map(n => kbSide(S, n).length));
+const KBSIDES = { low: [1, 3], middle: [3, 4], high: [4, 6] };
+const kbFind = (S, which) => KBSIDES[which] ? kbFind(S, KBSIDES[which]) : which == null ? kbLie(S) : Array.isArray(which) ? kbLie(S).filter(b => kbShows(b).some(n => which.includes(n))) : kbSide(S, which);
+// the chance of the bones. A bot that looks ahead on a copy (F.blind) must not see how they will fall: there they fall in another way
+function kbRand(S) { const K = S.fight.kb; if (S.fight.blind && !K.salt) { K.salt = 1; K.seed ^= 0x1f123bb5; } return rand(K); }
+function kbThrown(S) { const K = S.fight.kb, O = RULES.boneOdds, x = kbRand(S) * O.reduce((a, b) => a + b, 0); let t = 0; for (let i = 0; i < 4; i++) if (x < (t += O[i])) return RULES.boneSides[i]; return 6; }
+const kbMine = S => S.fight.kb.ones === S.fight.round ? (kbRand(S), 1) : kbThrown(S);
+function kbOf(S) { const F = S.fight; if (!F.kb) { F.kb = { seed: Math.imul(F.foe.seed ^ 0x6b6e6b6c, 0x2545f491) | 0, b: [], ids: 0, more: 0, sum: 0, count: null, venus: 0, venusAt: 0, won: 0, lost: 0 }; if (F.turn) kbRound(S); } return F.kb; }
+// the throw that begins a round
+function kbRound(S) { const F = S.fight, K = F.kb, house = xIn(S).some(c => def(c).lasts.house), all = K.still === F.round, stays = b => !b.spent && (b.keep || ((house || all) && !b.temp)), l = K.b.filter(b => !b.temp), now = [];
+  for (const b of K.b.filter(b => b.temp && stays(b))) { const i = l.findIndex(x => !stays(x) && !x.split); if (i >= 0) { delete b.temp; l[i] = b; } }   // a bone thrown in addition that was kept takes the place of one that would be thrown again
+  while (l.length < RULES.bones + K.more) l.push({ id: ++K.ids, spent: true }); K.b = l;
+  for (const b of l) { if (stays(b)) b.held = F.round; else { b.n = kbMine(S); delete b.held; now.push(b.id); } delete b.spent; delete b.keep; }
+  say(S, 'bones', { how: 'round', l: kbFell(S, now) }); kbLook(S, true); }
+// What the view is told (S.fight.ev): 'bones' { how: 'round' | 'again' | 'cup' | 'more' | 'foe', l: [{ id, n }] } bones thrown, with the side each came to rest on ('foe': the enemy's, without ids) ·
+// 'boneturn' { l: [{ id, from, to, turned }] } bones laid on another side (turned: on the one opposite) · 'boneoff' { id, n } spent · 'bonekeep' { id } · 'bonesplit' { id } · 'venus' and 'dogs' {} when they come to lie there · 'stake' { kind, me, foe, was, won }
+const kbFell = (S, ids) => ids.map(id => ({ id, n: kbAll(S).find(b => b.id === id).n }));
+// after every change of what lies there: a Venus is counted once a round
+function kbLook(S, fresh) { const F = S.fight, K = F.kb; if (F.done) return; const dogs = kbSide(S, 1).length >= 2; if (dogs && (fresh || !F.turn.kbDogs)) say(S, 'dogs', {}); F.turn.kbDogs = dogs; if (K.venusAt === F.round || kbKinds(S) < 4) return; K.venusAt = F.round; K.venus++; say(S, 'venus', {}); const R = F.rite; if (R && def(R).venus) OPS.ripen(S, 'me', R, def(R).venus); }
+// a question whose answer is a bone, or several. ask.bones: 'one' (a bone is clicked and that is the answer), 'any' (bones are marked, and the button answers; ask.none: no bone is an answer too), 'side' (a side for the bone ask.at), 'throw' (one of two throws).
+// Each option names its bones by their ids. Bones that are all alike are not asked about
+function kbAsk(S, c, words, l, fx, button) { if (!l.length) return say(S, 'nothing', {}); const like = b => b.n === l[0].n && !b.split === !l[0].split && !b.keep === !l[0].keep && !b.temp === !l[0].temp; if (l.every(like)) l = [l[0]];
+  ask(S, c, words, l.map(b => ({ uid: b.id, bones: [b.id], label: b.split ? `${b.n} and ${7 - b.n}` : String(b.n), fx: fx(b) })), button); if (S.fight.ask) S.fight.ask.bones = 'one'; }
+function kbAskAny(S, c, words, l, fx, button, none, most) { if (!l.length) return say(S, 'nothing', {}); const o = []; l = l.slice(0, 8);
+  for (let m = (1 << l.length) - 1; m >= (none ? 0 : 1); m--) { const ids = l.filter((b, i) => m >> i & 1).map(b => b.id); if (most && ids.length > most) continue; o.push({ uid: m + 1, bones: ids, label: ids.map(i => kbNum(l.find(b => b.id === i))).join(', ') || 'None', fx: fx(ids) }); }
+  ask(S, c, words, o, button); if (S.fight.ask) Object.assign(S.fight.ask, { bones: 'any', none: !!none }); }
+const kbGet = (S, id) => kbAll(S).find(b => b.id === id && !b.spent);
+Object.assign(ASK, { bone: S => kbLie(S).length > 0, hasOne: S => kbSide(S, 1).length > 0, hasThree: S => kbSide(S, 3).length > 0, hasFour: S => kbSide(S, 4).length > 0, hasSix: S => kbSide(S, 6).length > 0, lowBone: S => kbFind(S, 'low').length > 0, midBone: S => kbFind(S, 'middle').length > 0, never: () => false, boneRoom: S => kbAll(S).length < RULES.bonesMost, pair: S => kbAlike(S) >= 2, threeAlike: S => kbAlike(S) >= 3, venus: S => kbKinds(S) >= 4, dogs: S => kbSide(S, 1).length >= 2,
+  bonesGone: S => kbAll(S).length > 0 && !kbLie(S).length, kbWhole: S => kbLie(S).some(b => !b.split), stakeLost: S => ((S.fight.kb || {}).lost || 0) > 0,
+  bonesAhead: S => kbSum(S) > kbFoeSum(S), bonesBehind: S => kbSum(S) < kbFoeSum(S) });   // the last two: your bones against those an enemy has thrown
+Object.assign(COUNT, { bones: S => kbLie(S).length, boneSum: kbSum, boneLow: S => Math.min(7, ...kbLie(S).map(kbNum)) % 7 || (kbLie(S).length ? 7 : 0), boneHigh: S => Math.max(0, ...kbLie(S).map(kbNum)), boneKinds: kbKinds, ones: S => kbSide(S, 1).length, sixes: S => kbSide(S, 6).length,
+  lows: S => kbLie(S).filter(b => b.split || b.n <= 3).length, threesNow: S => { const T = S.fight.turn; return T.kbGot != null ? T.kbGot : kbSide(S, 3).length; }, bonesOff: S => S.fight.turn.kbOff || 0, bonesSpent: S => ((S.fight.kb || {}).sum || 0), venuses: S => ((S.fight.kb || {}).venus || 0), riteStood: (S, a, c) => c && c.n != null ? c.n : (S.fight.rite || { n: 0 }).n, stakesLost: S => ((S.fight.kb || {}).lost || 0),
+  bone: S => { const T = S.fight.turn; return T.kbN != null ? T.kbN : COUNT.boneHigh(S); }, theirBones: S => kbFoeSum(S) });   // bone: the number of the bone the card is spending, and before that the highest that lies there
+// ---- an enemy who throws: a card of the enemy with `throws: n` throws n bones as it is laid down, and they lie there for the round. loads: { to: n, foul: m }: all of them show n, or m while you hold a Foul card ----
+const kbLoads = S => { const k = S.fight.foe.shown.find(k => !k.gone && def(k).loads); return k ? def(k).loads : null; };
+const kbFoeBones = S => { const F = S.fight, E = F && F.kb && F.kb.foe; if (!E || E.at !== F.round) return []; const L = kbLoads(S); return L ? E.l.map(() => L.foul != null && F.hand.some(k => has(def(k), 'foul')) ? L.foul : L.to) : E.l; };
+const kbFoeSum = S => kbFoeBones(S).reduce((t, n) => t + n, 0);
+Object.assign(OPS, {
+  // ---- spending ---- kbSpend which fx: one bone (that shows `which`), then fx, in which the count `bone` is its number. kbEvery which fx [null once]: every bone that shows it, fx for each of them or once for all. kbAny _ fx: as many as you like, fx for each
+  kbOff(S, a, c, id) { const F = S.fight, K = kbOf(S), T = F.turn, b = kbGet(S, id); if (!b) return; const n = kbNum(b); b.spent = true; delete b.keep; T.kbN = n; T.kbOff = (T.kbOff || 0) + 1; K.sum += n; if (K.count != null) K.count += n; say(S, 'boneoff', { id, n });
+    if (K.count >= RULES.ninety && K.count != null) return OPS.kbWin(S); for (const k of xIn(S).slice()) if (def(k).lasts.spent && !F.done) run(S, 'me', k, def(k).lasts.spent); },
+  kbEnd(S) { S.fight.turn.kbN = null; S.fight.turn.kbGot = null; },
+  kbSpend(S, a, c, which, fx) { kbOf(S); kbAsk(S, c, which ? `Choose a bone that shows ${[].concat(KBSIDES[which] || which).join(' or ')}` : 'Choose a bone to spend', kbFind(S, which), b => [['kbOff', b.id]].concat(fx || [], [['kbEnd']]), 'Spend'); },
+  kbEvery(S, a, c, which, fx, off, once) { kbOf(S); const T = S.fight.turn, l = kbFind(S, which); if (once) { for (const b of l) OPS.kbOff(S, a, c, b.id); T.kbGot = l.length; if (!S.fight.done) run(S, a, c, fx); } else for (const b of l) { if (S.fight.done) return; OPS.kbOff(S, a, c, b.id); if (!S.fight.done) run(S, a, c, fx); } OPS.kbEnd(S); },
+  kbAny(S, a, c, most, fx) { kbOf(S); kbAskAny(S, c, most && kbLie(S).length > most ? `Choose up to ${most} bones to spend` : 'Choose the bones to spend', kbLie(S), ids => [['kbEach', ids, fx]], 'Spend', false, most); },
+  kbEach(S, a, c, ids, fx) { for (const id of ids) { if (S.fight.done) return; OPS.kbOff(S, a, c, id); if (!S.fight.done) run(S, a, c, fx); } OPS.kbEnd(S); },
+  // ---- turning ---- how: 1 (a bone you choose), 'any' (as many as you like), 'all', 'low' (those that show 4 or 6), 'high' (those that show 1 or 3)
+  kbTurn(S, a, c, how, fx) { kbOf(S); const l = kbLie(S).filter(b => !b.split), more = fx || [];
+    if (how === 1) return l.length ? kbAsk(S, c, 'Choose a bone to turn', l, b => [['kbFlip', [b.id]]].concat(more), 'Turn') : run(S, a, c, more); if (how === 'any') return l.length ? kbAskAny(S, c, 'Choose the bones to turn', l, ids => [['kbFlip', ids]].concat(more), 'Turn', true) : run(S, a, c, more);
+    OPS.kbFlip(S, a, c, l.filter(b => how === 'all' || (how === 'low') === (b.n > 3)).map(b => b.id)); run(S, a, c, more); },
+  kbFlip(S, a, c, ids) { const l = ids.map(id => kbGet(S, id)).filter(b => b && !b.split); if (!l.length) return; for (const b of l) b.n = 7 - b.n; say(S, 'boneturn', { l: l.map(b => ({ id: b.id, from: 7 - b.n, to: b.n, turned: true })) }); kbLook(S); },
+  // ---- throwing again ---- how: 1, 'any', 'all'.
+  kbAgain(S, a, c, how, fx) { kbOf(S); const l = kbLie(S), more = fx || []; if (how === 1) return l.length ? kbAsk(S, c, 'Choose a bone to throw again', l, b => [['kbCast', [b.id]]].concat(more), 'Throw') : run(S, a, c, more);
+    if (how === 'any') return l.length ? kbAskAny(S, c, 'Choose the bones to throw again', l, ids => [['kbCast', ids]].concat(more), 'Throw', true) : run(S, a, c, more); OPS.kbCast(S, a, c, l.map(b => b.id)); run(S, a, c, more); },
+  kbCast(S, a, c, ids) { const F = S.fight, l = ids.map(id => kbGet(S, id)).filter(Boolean); if (!l.length) return; if (F.peek) { kbUnsure = true; return; } for (const b of l) b.n = kbMine(S); say(S, 'bones', { how: 'again', l: kbFell(S, l.map(b => b.id)) }); kbLook(S); },
+  // ---- keeping ----
+  kbKeep(S, a, c) { kbOf(S); kbAsk(S, c, 'Choose a bone to keep', kbLie(S).filter(b => !b.keep), b => [['kbKeepIt', b.id]], 'Keep'); }, kbKeepIt(S, a, c, id) { const b = kbGet(S, id); if (b) { b.keep = true; say(S, 'bonekeep', { id }); } },
+  kbStill(S) { kbOf(S).still = S.fight.round + 1; say(S, 'power', { k: 'kbStill' }); },
+  // Under the Cup: all bones are thrown again, and you keep the throw you like better
+  kbCup(S, a, c) { kbOf(S); const F = S.fight, l = kbLie(S); if (!l.length) return say(S, 'nothing', {}); if (F.peek) { kbUnsure = true; return; } const was = l.map(b => [b.id, b.n]), to = l.map(b => [b.id, kbMine(S)]);
+    ask(S, c, 'Choose a throw', [{ uid: 1, label: 'New', throw: to.map(x => x.slice()), fx: [['kbPut', to, true]] }, { uid: 2, label: 'Old', throw: was.map(x => x.slice()), fx: [] }], 'Keep'); F.ask.bones = 'throw'; say(S, 'bones', { how: 'cup', l: to.map(([id, n]) => ({ id, n })) }); },
+  kbPut(S, a, c, l) { const was = l.map(([id]) => (kbGet(S, id) || {}).n); for (const [id, n] of l) { const b = kbGet(S, id); if (b) b.n = n; } say(S, 'boneturn', { l: l.map(([id, n], i) => ({ id, from: was[i], to: n, turned: false })) }); kbLook(S); },
+  // ---- more bones, and bones laid as you like ----
+  kbMore(S, a, c, n, round) { const K = kbOf(S), now = []; n = Math.min(n, RULES.bonesMost - K.b.length); if (!round) K.more += n; for (let i = 0; i < n; i++) { const b = { id: ++K.ids, n: S.fight.peek ? 1 : kbMine(S) }; if (round) b.temp = true; K.b.push(b); now.push(b.id); } if (S.fight.peek) kbUnsure = true; say(S, 'bones', { how: 'more', l: kbFell(S, now) }); kbLook(S); },
+  kbSplit(S, a, c) { kbOf(S); kbAsk(S, c, 'Choose the bone that splits', kbLie(S).filter(b => !b.split), b => [['kbSplitIt', b.id]], 'Split'); }, kbSplitIt(S, a, c, id) { const b = kbGet(S, id); if (b) { b.split = true; const o = b.temp && kbAll(S).find(x => !x.temp && !x.split); if (o) { delete b.temp; o.temp = true; } /* it stays for the fight, and another is the one thrown in addition */ say(S, 'bonesplit', { id }); kbLook(S); } },
+  kbLay(S, a, c, how) { kbOf(S); const l = kbLie(S); if (!l.length) return say(S, 'nothing', {}); if (how === 'all') return OPS.kbFace(S, a, c, l.map(b => b.id)); kbAsk(S, c, 'Choose a bone to lay as you like', l, b => [['kbFace', [b.id]]], 'Choose'); },
+  kbFace(S, a, c, ids) { const b = kbGet(S, ids[0]), rest = ids.slice(1); if (!b) return; const sides = b.split ? [[6, '1 and 6'], [4, '3 and 4']] : RULES.boneSides.map(n => [n, String(n)]);
+    ask(S, c, rest.length ? `Choose what this bone shows, and then ${rest.length} more` : 'Choose what this bone shows', sides.map(([n, label]) => ({ uid: n, side: n, bones: [b.id], label, fx: [['kbSet', b.id, n]].concat(rest.length ? [['kbFace', rest]] : []) })), 'Lay it down'); Object.assign(S.fight.ask, { bones: 'side', at: b.id, left: rest.length }); },
+  kbSet(S, a, c, id, n) { const b = kbGet(S, id); if (!b) return; if (b.n !== n) { const from = b.n; b.n = n; say(S, 'boneturn', { l: [{ id, from, to: n, turned: from + n === 7 }] }); } kbLook(S); }, kbOnes(S) { kbOf(S).ones = S.fight.round + 1; say(S, 'power', { k: 'kbOnes' }); },
+  // ---- the stake ---- kbStake kind won lost. 'one': you throw a bone, and 4 or 6 wins. 'both': each throws a bone, and yours wins if it is not lower. 'rose': you throw one of your own bones again, and it wins if it then shows more. 'field': each throws 4, and yours win if they add up to more ('field5': you throw 5). pw.kbFriend: you throw twice, and the better throw counts
+  kbStake(S, a, c, kind, x, y, id) { const F = S.fight, K = kbOf(S); if (kind === 'rose' && id == null) return kbLie(S).length ? kbAsk(S, c, 'Choose a bone to throw again', kbLie(S), b => [['kbStake', kind, x, y, b.id]], 'Throw') : run(S, a, c, y); if (F.peek) { kbUnsure = true; if (!/^field/.test(kind)) { run(S, a, c, x); if (!F.done) run(S, a, c, y); } return; }
+    const n = kind === 'field' ? 4 : kind === 'field5' ? 5 : 1, sum = l => l.reduce((t, i) => t + i, 0), mine = () => Array.from({ length: n }, () => kbMine(S)); let me = mine(), off = null; if (F.pw.kbFriend) { off = mine(); if (sum(off) > sum(me)) [me, off] = [off, me]; } const foe = kind === 'one' || kind === 'rose' ? null : Array.from({ length: Math.min(n, 4) }, () => kbThrown(S));
+    const own = kind === 'rose' ? kbGet(S, id) : null, was = own ? own.n : 0; if (own) { own.n = me[0]; say(S, 'bones', { how: 'again', l: kbFell(S, [id]) }); kbLook(S); }
+    const won = kind === 'one' ? me[0] >= 4 : kind === 'both' ? me[0] >= foe[0] : kind === 'rose' ? me[0] > was : sum(me) > sum(foe); K[won ? 'won' : 'lost']++; K.last = { round: F.round, id: c.id, kind, was, me, off, foe, won }; say(S, 'stake', { kind, me, foe, was, won }); run(S, a, c, won ? x : y); },
+  kbMute(S) { S.fight.turn.kbMute = true; say(S, 'power', { k: 'kbMute' }); }, kbHalf(S) { lose(S, 'me', Math.floor(S.me.body / 2), 'price'); check(S); },
+  // ---- another way to win ----
+  kbCount(S, a, c, from) { const K = kbOf(S); K.count = Math.max(K.count || 0, from || 0); say(S, 'power', { k: 'kbCount' }); },
+  kbWin(S) { const F = S.fight; if (F.done) return; F.wonBy = 'bones'; F.foe.body = 0; finish(S, 'slain'); } });   // the enemy counts as slain: what it carries is yours
+for (const k of ['kbSpend', 'kbEvery', 'kbAny', 'kbTurn', 'kbAgain', 'kbStake']) FORKS.add(k);   // what happens inside them belongs to the card: its numbers, and whether it is an attack
+// ---- attacks that deal nothing: the lost stake of Double or Nothing ----
+{ const hit5 = OPS.hit; OPS.hit = function (S, a, c, n, o) { return hit5(S, a, c, a === 'me' && S.fight.turn.kbMute ? -999 : n, o); }; }
+{ const worth5 = worth; worth = function (S, who, c, K, k, n, g, whole) { const w = worth5(S, who, c, K, k, n, g, whole); if (who === 'me' && k === 'a' && S && S.fight && S.fight.turn && S.fight.turn.kbMute && w.value) { w.parts.push({ from: 'wf', name: 'You lost the stake', n: -w.value }); w.value = 0; } return w; }; }
+// ---- the course of a fight ----
+{ const next5 = nextRound; nextRound = function (S) { next5(S); const F = S.fight, n = F.done ? 0 : F.foe.shown.reduce((m, k) => Math.max(m, k.gone ? 0 : def(k).throws || 0), 0); if (F.done) return;
+    if (F.kb) kbRound(S); else if (n || S.me.deck.some(kbIs) || F.hand.some(kbIs)) kbOf(S); if (n) { F.kb.foe = { at: F.round, l: Array.from({ length: n }, () => kbThrown(S)) }; say(S, 'bones', { how: 'foe', l: F.kb.foe.l.map(n => ({ n })) }); } }; }
+{ const play5 = play; play = function (S, uid) { const F = S.fight, c = F && !F.done && !F.ask && F.hand.find(k => k.uid === uid), T = F && F.turn; if (!c) return play5(S, uid); const K = def(c), b = c.blest && K.type === 'attack' && x2Hits(K.fx) ? RULES.blessed * c.blest : 0, was = T.attacks, echo = T.echo > 0 && (K.type === 'attack' || K.type === 'guard') && (cost(S, c) || 0) <= 1;
+    if (!play5(S, uid)) return false; if (!F.done && F.ask && F.ask.bones) { if (b && T.attacks === was) T.once += b; if (echo) F.ask.echo = true; }   // a card that asks for a bone: its Blessing and its second time wait for the answer
+    if (!F.done && !F.kb && F.hand.some(kbIs)) kbOf(S); return true; }; }
+{ const choose5 = choose; choose = function (S, uids) { const F = S.fight, A = F && F.ask; if (!A || !A.bones) return choose5(S, uids); const c = A.card, r = choose5(S, uids); if (r && A.echo && !F.done) { if (F.ask) F.ask.echo = true; else { run(S, 'me', c, def(c).fx); spoilCheck(S); check(S); } } return r; }; }
+// ---- the use without a card, once a round: a bone is turned, or it is spent for Guard. With A Steady Hand a bone is laid as you like for 1 Nerve, as often as you have Nerve ----
+function boneWhy(S, what) { const F = S && S.fight; if (!F || F.done || !F.turn) return 'No fight is under way.'; if (F.ask) return 'Choose first.'; if (!F.kb) return 'You hold no card of the Bones.'; if (!kbLie(S).length) return 'You have no bone left this round.';
+  if (what === 'nerve') return !F.pw.kbSteady ? 'You need A Steady Hand.' : S.me.nerve < 1 ? 'You have no Nerve left.' : null; if (F.turn.kbUsed) return 'You have already done this once this round.'; if (what === 'turn' && !kbLie(S).some(b => !b.split)) return 'This bone shows both its sides.';
+  return what === 'guard' && F.turn.effort < RULES.boneGuard ? `This costs ${RULES.boneGuard} Effort.` : null; }
+function useBone(S, what, id) { if (boneWhy(S, what) || !kbGet(S, id) || (what === 'turn' && kbGet(S, id).split)) return false; const F = S.fight, T = F.turn, c = { uid: 0, id: 'kb_steady' }; F.ev = []; F.blow = null;
+  if (what === 'nerve') { OPS.spendNerve(S, 'me', c, 1); OPS.kbFace(S, 'me', c, [id]); } else { T.kbUsed = what; if (what === 'turn') OPS.kbFlip(S, 'me', c, [id]); else { const n = kbNum(kbGet(S, id)); T.effort -= RULES.boneGuard; OPS.kbOff(S, 'me', c, id); OPS.kbEnd(S); if (!F.done) { F.me.guard += n; guardCame(S, 'me', 'A bone you spent', n); say(S, 'guard', { who: 'me', n, field: 'bone' }); } } }
+  if (!F.done) { spoilCheck(S); untilCheck(S); check(S); lookAgain(S); } return true; }
+// ---- what the screen asks ----
+// bonesOf(S): { bones: [{ id, n, num, sides, spent, keep, held, split, temp }], sum, word: 'Venus' | 'Dogs' | null, count, of (To Ninety-Nine), turn, guard, nerve: why each use is closed, or null, steady, used, stake (this round's), lost, foe: the enemy's bones, house, still, ones }
+function bonesOf(S) { const F = S && S.fight, K = F && F.turn && F.kb; if (!K) return null; const last = K.last && K.last.round === F.round ? K.last : null;
+  return { bones: K.b.map(b => ({ id: b.id, n: b.n, num: kbNum(b), sides: kbShows(b), spent: !!b.spent, keep: !!b.keep, held: b.held === F.round, split: !!b.split, temp: !!b.temp })), sum: kbSum(S), word: ASK.venus(S) ? 'Venus' : ASK.dogs(S) ? 'Dogs' : null, count: K.count, of: RULES.ninety,
+    turn: boneWhy(S, 'turn'), guard: boneWhy(S, 'guard'), nerve: boneWhy(S, 'nerve'), steady: !!F.pw.kbSteady, used: F.turn.kbUsed || null, stake: last, won: K.won, lost: K.lost, foe: kbFoeBones(S), house: xIn(S).some(c => def(c).lasts.house), still: K.still === F.round + 1, ones: K.ones === F.round + 1 ? 'next' : K.ones === F.round ? 'now' : null }; }
+// the bones a card would use or that fulfil what it asks for, by their ids, as they lie now; null for a card that has nothing to do with them
+function bonesFor(S, card) { const K = def(card), F = S.fight; if (!F || !F.kb) return null; const out = new Set(); let any = false; const put = l => { any = true; for (const b of l) out.add(b.id); }, lie = kbLie(S), alike = n => lie.filter(b => kbShows(b).some(s => kbSide(S, s).length >= n));
+  const ASKED = { pair: () => alike(2), threeAlike: () => alike(3), venus: () => ASK.venus(S) ? lie : [], dogs: () => ASK.dogs(S) ? kbSide(S, 1) : [], hasSix: () => kbSide(S, 6), hasOne: () => kbSide(S, 1), hasThree: () => kbSide(S, 3), hasFour: () => kbSide(S, 4) };
+  const COUNTED = { boneSum: () => lie, boneLow: () => lie.filter(b => kbNum(b) === COUNT.boneLow(S)).slice(0, 1), boneKinds: () => { const seen = new Set(); return lie.filter(b => { const l = kbShows(b).filter(s => !seen.has(s)); l.forEach(s => seen.add(s)); return l.length; }); }, ones: () => kbSide(S, 1), lows: () => lie.filter(b => b.split || b.n <= 3), threesNow: () => kbSide(S, 3) };
+  const q = x => { if (Array.isArray(x)) x.forEach(q); else if (typeof x === 'string' && ASKED[x]) put(ASKED[x]()); else if (x && typeof x === 'object') for (const k in x) if (COUNTED[k]) put(COUNTED[k]()); };
+  (function go(l) { for (const e of l || []) { if (!Array.isArray(e)) continue; if (Array.isArray(e[1]) && COUNTED[e[1][1]]) put(COUNTED[e[1][1]]()); if (e[2] && e[2].times && COUNTED[e[2].times[1]]) put(COUNTED[e[2].times[1]]()); if (e[0] === 'if') q(e[1]); else if (e[0] === 'kbSpend' || e[0] === 'kbEvery') put(kbFind(S, e[1] || null)); else if (e[0] === 'kbStake') { if (e[1] === 'rose') put(lie); } else if (['kbAny', 'kbAgain', 'kbKeep', 'kbCup', 'kbLay'].includes(e[0])) put(lie); else if (e[0] === 'kbTurn') put(lie.filter(b => !b.split && (typeof e[1] === 'number' || e[1] === 'any' || e[1] === 'all' || (e[1] === 'low') === (b.n > 3)))); else if (e[0] === 'kbSplit') put(lie.filter(b => !b.split)); if (FORKS.has(e[0])) { go(e[2]); go(e[3]); } } })(K.fx);
+  return any ? [...out] : null; }
+// a number that hangs on the bone you will spend: the card says from where to where it goes, and for bones spent together what all of them come to
+{ const text5 = text; text = function (card, S, who) { const s = text5(card, S, who), F = S && S.fight; if (who === 'foe' || !F || !F.turn || !F.kb) return s; const K = def(card), e = (K.fx || []).find(e => e[0] === 'kbSpend' || e[0] === 'kbAny' || (e[0] === 'kbEvery' && !e[4])); if (!e) return s;
+    const l = e[0] === 'kbAny' ? kbLie(S).map(kbNum).sort((a, b) => b - a).slice(0, e[1] || 99) : (e[1] ? kbFind(S, e[1]) : kbLie(S)).map(kbNum), T = F.turn, cut = s.replace(/ Now: [^.]*\.$/, ''); if (!l.length) return cut; if (e[0] === 'kbEvery') return `${cut} Now: [${l.length}] ${l.length === 1 ? 'time' : 'times'}.`; if (cut === s) return s;
+    const at = n => { T.kbN = n; try { return now(card, S, who).filter(x => x.grows === 'bone').map(x => x.value)[0] || 0; } finally { T.kbN = null; } }, lo = at(Math.min(...l)), hi = at(Math.max(...l)); return e[0] === 'kbAny' ? `${cut} Now: [${l.reduce((t, n) => t + at(n), 0)}] with ${l.length < kbLie(S).length ? `the ${l.length} highest` : 'all of them'}.` : lo === hi ? `${cut} Now: [${hi}].` : `${cut} Now: [${lo}] to [${hi}].`; }; }
+// The hover over a card. What a throw will bring is not shown: `maybe` says that only the certain part stands there, or for a stake both what it wins and what it loses. A card that asks for a bone shows its best answer, and `upto` says so
+{ const look5 = previewPlay; previewPlay = function (S, uid) { const F = S.fight; if (!F || !F.kb || F.done || F.ask) return look5(S, uid); F.peek = true; kbUnsure = false; try { const r = look5(S, uid); if (!r) return r; const maybe = kbUnsure; if (r.ask) { const C = clone(S); if (play(C, uid) && C.fight.ask && (C.fight.ask.bones === 'one' || C.fight.ask.bones === 'any')) { const q = previewPick(C, bestBones(C)); if (q) { Object.assign(r, { guard: [r.guard[0], q.guard[1]], body: [r.body[0], q.body[1]], me: [r.me[0], q.me[1]], ally: [r.ally[0], q.ally[1]], upto: C.fight.ask.opts.length > 1, breaks: q.breaks }); } } } if (maybe || kbUnsure) r.maybe = true; return r; } finally { delete F.peek; kbUnsure = false; } }; }
+const bestBones = S => { const A = S.fight.ask, v = o => o.bones.reduce((t, id) => t + kbNum(kbAll(S).find(b => b.id === id)), 0); return A.opts.slice().sort((a, b) => v(b) - v(a))[0].uid; };
+// what one answer to the question that stands would do at once
+function previewPick(S, uid) { const F0 = S.fight; if (!F0 || !F0.ask) return null; const C = clone(S), f0 = F0.foe; C.fight.peek = true; if (!choose(C, [uid])) return null; const f1 = C.fight.foe; return { guard: [Math.max(0, f0.guard), Math.max(0, f1.guard)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ally: [f0.ally ? f0.ally.body : 0, f1.ally ? f1.ally.body : 0], me: [Math.max(0, S.me.body), Math.max(0, C.me.body)], own: [F0.me.guard, C.fight.me.guard], done: C.fight.done || null, breaks: brokenNow(f1) && !brokenNow(f0) }; }
+// ==== EXPANSION 5c end ====
+
 // ==== THE EIGHT PIECES begin (data/sheet.js, "the eight that waited for a rule"; EFFECTS.md) ====
 // Locking Gauntlet: canHold, whether there is a card you can keep. Herald's Tabard: no attack from either side this round
 { const keeps = S => S.fight.hand.some(k => def(k).type !== 'burden' && !k.hold && !has(def(k), 'held'));
@@ -1919,6 +2050,10 @@ function foeForm(S) { const F = S && S.fight; if (!F || !F.foe || !F.turn) retur
     const l = S.me.deck.filter(c => !['burden', 'curse'].includes(def(c).type)).sort((a, b) => (def(b).tier || 0) - (def(a).tier || 0) || (b.up ? 1 : 0) - (a.up ? 1 : 0)), b = S.me.deck.find(c => def(c).type === 'burden');
     return begin0(S, id, lvl, Object.assign({}, terms, { startHand: ((terms && terms.startHand) || []).concat(l.slice(0, n).map(c => c.id), b ? [b.id] : []) })); }; }
 // ==== THE EIGHT PIECES end ====
+// ==== EXPANSION 5F begin (play/game/x5f.js, design/cards/expansion-5f.js, play/game/EFFECTS.md "Expansion 5, part F"): Pledges that ask for a deed, cards in play that wait for a card of yours ====
+{ const X5 = typeof require === 'function' ? require('./x5f.js') : root.X5f; if (X5) X5.rules({ OPS, ASK, COUNT, RULES, def, has, xIn, test, say, run: (...a) => run(...a), check: S => check(S), lose: (...a) => lose(...a), spoilCheck: S => spoilCheck(S), standing: S => standing(S), played: S => lineOf(S).cards,
+    wrap: (k, f) => { if (k === 'play') play = f(play); else if (k === 'settle') settle = f(settle); else if (k === 'lose') lose = f(lose); } }); }
+// ==== EXPANSION 5F end ====
 // ==== HALLMARKS begin: what a character always begins with, where it is a rule that acts by itself in a fight (design/characters/hallmarks.js says the moments and the effects). Each acts once in a round, or once in a fight, and nothing is added to its numbers ====
 const MARKS = {}, ONCE_A_FIGHT = ['start', 'round', 'attack1'];
 const marksOf = S => S.me.traits ? S.me.traits.map(t => MARKS[t]).filter(Boolean) : [];
@@ -1962,6 +2097,7 @@ Object.assign(api, { field, releasable, previewRelease, isRipe, ripeAt, allyOf, 
 // ==== EXPANSION 3C begin ====
 Object.assign(api, { offer, pickOffer, oddity }); { const go = goThrough; api.goThrough = function (S) { return go(S); }; }
 // ==== EXPANSION 3C end ====
+Object.assign(api, { bonesOf, bonesFor, boneWhy, previewPick, bonesIs: kbIs, useBone(S) { const b = voiceBefore(S), r = useBone.apply(null, arguments); if (r) voiceAfter(S, b); return r; } });   // EXPANSION 5c (added line): The Bones
 Object.assign(api, { foeNotes, covered: uCovered });   // EXPANSION 3B: what the screen says of an enemy's own rule, and whether a card in your hand is covered
 // ==== WOLFSKIN begin ====
 Object.assign(api, { formOf, previewChange, changeWhy, changeCost, wsPrice, wsChanges, wsWolf, change(S) { const b = voiceBefore(S), r = changeForm(S); if (r) voiceAfter(S, b); return r; }, otherOf: c => { const K = CARDS[typeof c === 'string' ? c : c.id]; return K && K.other ? { id: K.other, up: !!(c && c.up) } : null; }, humanId: id => CARDS[id] && CARDS[id].side === 'wolf' ? CARDS[id].other : id });

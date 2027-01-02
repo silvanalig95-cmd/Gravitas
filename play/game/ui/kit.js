@@ -125,6 +125,13 @@ Object.assign(ICONS, { 's-wolf': F('M6 .9L8 2.2 10 .9 10.9 3.5 14.7 2.7 15.1 4.9
   claim: F('M2 1.4C4.8 5 5.4 9.700 4.100 14.500 2.300 10.700 1.500 6 2 1.400Z', 'M7 1C10 5 10.700 10 9.200 15.300 7.200 11 6.400 6 7 1Z', 'M12 1.400C14.800 5 15.400 9.700 14.100 14.500 12.300 10.700 11.500 6 12 1.400Z') });
 Object.assign(HUE, { 's-wolf': 'wolf', change: 'wolf', claim: 'wolf' });
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5c begin: The Bones: the school's mark (a knucklebone), Spend, Turn, Venus, Dogs (two ones), and the Stake (a pile with what is put on it) ====
+Object.assign(ICONS, { 's-bones': F('M2.700 2.600C4.400 1.400 6 3.200 8 3.200S11.600 1.400 13.300 2.600 15.200 6.200 14.300 8 15 12.200 13.300 13.400 10 12.800 8 12.800 4.400 14.600 2.700 13.400 .8 9.800 1.700 8 1 3.800 2.700 2.600ZM5 5.800C6 7 10 7 11 5.800V7.200C10 8.400 6 8.400 5 7.200Z'),
+  bonespend: F('M3.400 1C4.900 .2 6.300 1.500 8 1.500S11.100 .2 12.600 1 14.200 3.700 13.400 5 14 8.200 12.600 9 9.700 8.500 8 8.500 4.900 9.800 3.400 9 1.800 6.300 2.600 5 2 1.800 3.400 1Z', 'M7 10.200H9V12H11.400L8 15.600 4.600 12H7Z'), boneturn: F('M8 .6L12.200 4.600H3.800Z', 'M8 15.400L3.800 11.400H12.200Z', 'M2 5.900H14V10.100H2ZM4 7.400V8.600H12V7.400Z'),
+  venus: F('M8 .8a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400ZM8 3a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5Z', 'M6.900 10.700H9.100V12H11.200V14H9.100V15.600H6.900V14H4.800V12H6.900Z'), dogs: F('M.8 4.300H7.300V11.700H.8ZM4.050 6.600a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800Z', 'M8.700 4.300H15.200V11.700H8.700ZM11.950 6.600a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800Z'),
+  stake: F('M8 .8L11.400 4.200 8 7.600 4.600 4.200Z', 'M3.400 8.400H12.600V11H3.400Z', 'M1.800 12H14.200V14.800H1.800Z') });
+Object.assign(HUE, { 's-bones': 'bones', bonespend: 'bones', boneturn: 'bones', venus: 'bones', dogs: 'bones', stake: 'bones' });
+// ==== EXPANSION 5c end ====
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -835,6 +842,10 @@ Object.assign(COUNTED, { claim: n => `The Claim stands at ${n}`, claimNow: n => 
   changesNow: n => `You have changed ${some(n, 'time')} this round`, humanRounds: n => some(n, 'round') + ' of this fight ended as a human', wolfRounds: n => some(n, 'round') + ' of this fight ended as a wolf', foeClaim: n => `The enemy’s Claim stands at ${n}` });
 const twoMark = (K, t) => { const O = K.other && X() && X().CARDS[K.other]; return O ? `<span class="c-two${K.side === 'wolf' ? ' wolf' : ''}"${t({ h: 'A card with two sides', i: 'change', k: K.side === 'wolf' ? 'This is its wolf side' : 'This is its human side', t: `The other side is ${O.name}. This card turns over when you change form.` })}>${icon('change')}</span>` : ''; };
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5c begin: what the numbers of The Bones count ====
+Object.assign(COUNTED, { bones: n => some(n, 'bone') + ' before you', boneSum: n => `Your bones add up to ${n}`, boneLow: n => `Your lowest bone shows ${n}`, boneHigh: n => `Your highest bone shows ${n}`, bone: n => `The bone shows ${n}`, boneKinds: n => some(n, 'different side') + ' on your bones', ones: n => some(n, 'bone') + ' with 1', sixes: n => some(n, 'bone') + ' with 6',
+  lows: n => some(n, 'bone') + ' with 1 or 3', threesNow: n => some(n, 'bone') + ' with 3', bonesOff: n => some(n, 'bone') + ' spent this round', bonesSpent: n => `Bones spent in this fight: ${n} in all`, venuses: n => some(n, 'round') + ' with a Venus', riteStood: n => some(n, 'round') + ' your Rite has stood', stakesLost: n => some(n, 'Stake') + ' lost in this fight', theirBones: n => `The enemy’s bones add up to ${n}` });
+// ==== EXPANSION 5c end ====
 // How far the painting runs on under the words, and which part of it stands above them, by the lines of the text: a long text leaves the painting little room of its own, so there it runs further and is moved up (kit.css, .c-art)
 const reach = n => { const t = Math.max(0, Math.min(1, (n - 3.5) / 3.5)); return `--un:${Math.round(96 + 36 * t)}px;--up:${Math.round(28 + 72 * t)}%`; };
 // An Ally shows who it is: its painting is moved up until the figure stands above the words (kit.css, .fig), its head never above the edge of the card

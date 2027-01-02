@@ -42,6 +42,19 @@ const path = require('path'); const { chromium } = require('playwright');
       el.remove(); return msg; });
     if (r || errs.length > before) bad.push(`The Wolfcoat at ${w} by ${h}: ${r || errs[errs.length - 1]}`); }
   // ==== WOLFSKIN end ====
+  // ==== EXPANSION 5c begin: the bones lie beside the Effort and over nothing else, four of them or eight; a card asks, a bone is clicked, and it is spent; a bone clicked without a question opens its box ====
+  for (const [w, h] of [[1917, 1078], [1534, 862], [1366, 768]]) if (ids.includes('tollmen')) { const before = errs.length; await p.setViewportSize({ width: w, height: h });
+    const r = await p.evaluate(async () => { if (!Run.D.heroes.tallyman) return null; const S = Run.newRun(11, 'tallyman'), wait = ms => new Promise(r => setTimeout(r, ms)); S.me.body = S.me.max = 90; let msg = null; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el);
+      try { Fight.begin(S, 'tollmen', 2, {}); const F = S.fight, v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} }); F.hand = ['kb_number', 'kb_pair', 'kb_count', 'strike', 'guard'].map(id => ({ uid: F.uid++, id })); F.kb.b = [1, 3, 4, 6].map((n, i) => ({ id: i + 1, n })); F.turn.effort = 3; F.ev = []; v.render(); await wait(150);
+        const box = s => [...el.querySelectorAll(s)].map(n => n.getBoundingClientRect()).filter(b => b.width), bones = () => [...el.querySelectorAll('.kb-row .kb-bone')], hit = () => { const a = box('.kb-row')[0]; return ['.fc', '.gv-sum .tk', '.gv-side .bar', '.gv-fig-foe', '.gv-hand .cw', '.gv-effort .gems'].find(s => box(s).some(o => a.left < o.right - 1 && o.left < a.right - 1 && a.top < o.bottom - 1 && o.top < a.bottom - 1)); };
+        if (bones().length !== 4) msg = bones().length + ' bones are drawn'; else if (!/Venus/.test(el.querySelector('.kb-row').textContent)) msg = 'the Venus is not named'; else if (hit()) msg = 'the bones lie over ' + hit();
+        if (!msg) { const c = F.hand.find(c => c.id === 'kb_number'), a = F.foe.body; [...el.querySelectorAll('.gv-hand [data-uid]')].find(n => +n.dataset.uid === c.uid).click(); await wait(250); if (!F.ask || F.ask.bones !== 'one') msg = 'the card does not ask for a bone'; else { bones()[3].click(); await wait(400); if (F.ask || !F.kb.b[3].spent) msg = 'the bone that was clicked is not spent'; else if (F.foe.body === a && !F.foe.guard) msg = 'nothing was dealt'; } }
+        if (!msg) { bones()[0].click(); await wait(200); if (!/Turn/.test(el.textContent)) msg = 'no box opens at a bone'; document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(100); }
+        F.kb.b = [1, 3, 4, 6, 6, 1, 3, 4].map((n, i) => ({ id: i + 1, n })); F.kb.count = 61; F.ev = []; v.render(); await wait(200); if (!msg && bones().length !== 8) msg = bones().length + ' of 8 bones are drawn'; if (!msg && hit()) msg = '8 bones lie over ' + hit(); if (!msg && !/61/.test(el.querySelector('.kb-row').textContent)) msg = 'the count is not shown';
+        v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
+      el.remove(); return msg; });
+    if (r || errs.length > before) bad.push(`The Tallyman at ${w} by ${h}: ${r || errs[errs.length - 1]}`); }
+  // ==== EXPANSION 5c end ====
   // Where you can see the enemy's next round, its cards stand small beside the row, each of them once, clear of the row and of the enemy's picture.
   await p.setViewportSize({ width: 1920, height: 1080 }); let seen = 0;
   for (const id of ids) { const before = errs.length;

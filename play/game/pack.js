@@ -12,6 +12,7 @@ for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.
 for (const f of ['data/focus.js', 'data/kin.js', 'draft.js', 'gauntlet.js', 'data/x4e.js', 'x4e.js', 'ui/x4e-view.js', 'ui/x4e-view.css', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
 for (const f of ['data/x4f.js', 'x4f.js', 'ui/x4f-view.js', 'ui/x4f-view.css']) copy(path.join(here, f), f);   // EXPANSION 4F: the run of the Gauntlet
 for (const f of ['data/x6a.js', 'x6a.js', 'ui/x6a-view.js', 'ui/x6a-view.css', 'data/x6b.js', 'x6b.js', 'x6b-land.js', 'ui/x6b-view.js', 'ui/x6b-view.css']) copy(path.join(here, f), f);   // EXPANSION 6a: the people and things of the Journey in the Gauntlet
+copy(path.join(here, 'x5f.js'), 'x5f.js');   // EXPANSION 5F (added line): what its cards need of a fight
 copy(path.join(here, 'lines.js'), 'lines.js');   // further lines for one thing, dealt by the run
 copy(path.join(here, 'keepers.js'), 'keepers.js');   // KEEPERS (added line): the rules of keepers, days and strangers, which run.js reads when it loads
 for (const f of ['deeds.js', 'ui/deeds-view.js', 'ui/deeds-view.css']) copy(path.join(here, f), f);   // THE HAND (added line): deeds, loads, ties and Renown (its data is in data/game.js)
@@ -24,6 +25,7 @@ for (const f of ['work.js', 'ui/work-view.js', 'ui/work-view.css']) copy(path.jo
 for (const f of ['ordeal.js', 'ui/ordeal-view.js', 'ui/ordeal-view.css']) copy(path.join(here, f), f);   // EXPANSION 3O (added line): the Ordeals (their data is in data/game.js)
 for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
 for (const f of ['editions.js', 'ui/editions.js', 'ui/editions.css', ...[0, 1, 2, 3, 4].map(t => `ui/frame-full-${t}.png`)]) copy(path.join(here, f), f);   // EDITIONS (added line): the rare looks of cards
+for (const f of ['ui/bones-view.js', 'ui/bones-view.css']) copy(path.join(here, f), f);   // EXPANSION 5c (added line): the row of bones
 for (const f of ['ui/sources.js', 'ui/sources.css']) copy(path.join(here, f), f);   // SOURCES (added line): the mark of a line from a real work
 for (const f of ['ui/anims.js', 'ui/anims.css']) copy(path.join(here, f), f);   // ANIMATIONS (added line): the list of all fight animations
 for (const f of ['voice-road.js', 'ui/voice-road.css']) copy(path.join(here, f), f);   // EXPANSION 3V (added line): the one line said outside of a fight

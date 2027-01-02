@@ -550,6 +550,9 @@ require('./expansion-3c.js').voices({ FOES, HEROES });   // The Old Things: the 
 // ==== EXPANSION 3C end ====
 // ---- The Unburied (design/cards/expansion-3b.js): the lines of its eight enemies and of The Relic-Carver, from a file of their own ----
 require('./expansion-3b.js').voices({ FOES, HEROES });
+// ==== EXPANSION 5c begin ====
+HEROES.tallyman = require('./the-bones-voices.js').FIVE;   // The Tallyman (design/cards/the-bones.js)
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin ====
 HEROES.wolfcoat = require('./wolfskin-voices.js').FIVE;   // The Wolfcoat (design/cards/wolfskin.js)
 // ==== WOLFSKIN end ====

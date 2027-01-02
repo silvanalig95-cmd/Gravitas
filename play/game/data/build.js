@@ -22,6 +22,9 @@ HEROES.push('drover'); OWN.drover = { trait: 'the-same-road', make: { name: 'The
 // ==== EXPANSION 3C end ====
 // EXPANSION 3B: the eleventh, The Relic-Carver (design/cards/expansion-3b.js)
 HEROES.push('reliccarver'); OWN.reliccarver = { gear: 'the-bone-box', make: { name: 'The Bone Box', slot: 'pack', tier: 1, price: 20, line: 'Knives, wax, and nine sheep bones.', text: 'Adds **One More Finger** to your deck' } };
+// ==== EXPANSION 5c begin ====
+HEROES.push('tallyman'); OWN.tallyman = { gear: 'kb-old-mans-bones', make: { name: 'The Old Man’s Bones', slot: 'pack', tier: 1, price: 20, line: 'Four knucklebones, brown with use.', text: 'Adds **Out of the Bag** to your deck' } };   // The Tallyman, with The Bones (design/cards/the-bones.js)
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin ====
 HEROES.push('wolfcoat'); OWN.wolfcoat = { gear: 'the-wolf-belt', make: { name: 'The Wolf Belt', slot: 'pack', tier: 1, price: 20, line: 'A hand’s breadth of grey hide. Its owner keeps it rolled up, with a stone on top.', text: 'Adds **The Belt, Done Up** to your deck' } };   // The Wolfcoat, with The Wolfskin (design/cards/wolfskin.js)
 // ==== WOLFSKIN end ====
@@ -292,6 +295,9 @@ Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the l
     // ==== EXPANSION 4B begin: the lines under its cards that are from a real work carry their mark, like every borrowed line ====
     for (const q of Object.values(require('../../../design/cards/expansion-4b.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short)).sort((a, b) => b.short.length - a.short.length)[0]; if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of expansion 4B names a work that is not in the library's list: ${q.source}`); }
     // ==== EXPANSION 4B end ====
+    // ==== EXPANSION 5F begin: the same for its cards ====
+    for (const q of Object.values(require('../../../design/cards/expansion-5f.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short.replace(/^The Story of /, ''))).sort((a, b) => b.short.length - a.short.length)[0]; if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of expansion 5F names a work that is not in the library's list: ${q.source}`); }
+    // ==== EXPANSION 5F end ====
   const said = []; for (const c of (data.voices && data.voices.credits) || []) { const w = works.find(w => w.url === c.link); if (w) from.add(w.id); else said.push({ title: c.work, by: c.by, link: c.link }); }   // the voice lines have a list of works of their own (design/cards/voices-sources.js)
   const person = t => { let role = (t.match(/\[([^\]]*)\]/) || [])[1] || ''; t = t.replace(/\[[^\]]*\]/g, '').replace(/\(([^)]*)\)/g, '').trim(); const q = t.split(/,\s*/).filter(x => x && !/^\??-?\d|^-\d|^active|\d{3,4}\??-/.test(x)); if (q.length > 1) t = [q[2], q[1], q[0]].filter(Boolean).join(' '); else t = q[0] || ''; return { t: t.replace(/\s+/g, ' ').trim(), role: /ranslat/.test(role) ? 'translated by' : /ditor/.test(role) ? 'edited by' : role ? '' : 'by' }; };
   const by = w => { if (!w.by || !/\d{3,4}|\[/.test(w.by) || !/^[^,;]+, [^;]*(;|\[|\d|$)/.test(w.by) || /translated by|edited by|ed\. /.test(w.by)) return w.by || ''; const P = w.by.split(/;\s*/).map(person).filter(x => x.t && x.role), of = r => P.filter(x => x.role === r).map(x => x.t); return [of('by').join(' and '), ...['translated by', 'edited by'].map(r => of(r).length ? `${r} ${of(r).join(' and ')}` : '')].filter(Boolean).join(', '); };

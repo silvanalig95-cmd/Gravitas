@@ -247,6 +247,13 @@
     drink: 'j4_meal', charge: 'j4_shoulder', wall: 'j4_doors j4_cartwood j4_nights j4_yard j4_halvel', arrow: 'j4_arrow', breath: 'j4_round', club: 'j4_answer', parry: 'j4_hands', hammer: 'j4_wait', ready: 'j4_twothings', horn: 'j4_store', cards: 'j4_leftover', sharpen: 'j4_grind', spear: 'j4_pullout', fire: 'j4_winter', net: 'j4_loom' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   for (const [k, ids] of [['stone', 'j4_round'], ['cut', 'j4_twothings']]) HITS[k] = ((HITS[k] || '') + ' ' + ids).trim();
   // ==== EXPANSION 4B end ====
+  // ==== EXPANSION 5F begin ====
+  // two schools in one card (design/cards/expansion-5f.js)
+  for (const [k, ids] of Object.entries({ horn: 'u5_inname', club: 'u5_knocks u5_widow', oath: 'u5_palms u5_body u5_hilt u5_seal', pay: 'u5_eyvar', cut: 'u5_shirt u5_word', stand: 'u5_relief u5_gamli u5_eleven u5_pillar', axe: 'u5_firstin', ready: 'u5_gap u5_poleaxe', rope: 'u5_rope', dread: 'u5_day u5_mask u5_house',
+    read: 'u5_deed u5_rules u5_book', measure: 'u5_marshal u5_masters', claws: 'u5_notasked u5_nowolves', parry: 'u5_fists u5_opening u5_white u5_sixth', fist: 'u5_parishes u5_head', strew: 'u5_blackthorn', wall: 'u5_hedge u5_ford', heavy: 'u5_shields u5_right', hex: 'u5_mirror u5_glass', bite: 'u5_dog u5_watch', cuts: 'u5_shoes u5_seventh u5_swords',
+    breath: 'u5_fiddler u5_miles u5_halfway', hammer: 'u5_tap u5_anvil u5_noonbell', dagger: 'u5_pins u5_otherhand', shatter: 'u5_lastpin', dodge: 'u5_wall', sands: 'u5_thousand', lunge: 'u5_wrongman', blood: 'u5_samewound u5_answer', light: 'u5_prays', bell: 'u5_bellrope u5_samehour', shout: 'u5_hell u5_wept', candles: 'u5_candle u5_penance u5_priest',
+    bash: 'u5_glove', whip: 'u5_prince' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  // ==== EXPANSION 5F end ====
   // ==== EXPANSION 4F begin: the run of the Gauntlet (design/cards/expansion-4f.js) ====
   for (const [k, ids] of Object.entries({ pay: 'r4_chest', ward: 'r4_jaw r4_verse r4_office', bell: 'r4_bell', read: 'r4_letter', candles: 'r4_lamp', drink: 'r4_seed', guard: 'r4_halfshield', wall: 'r4_marrend', hex: 'r4_thread', rope: 'r4_cord', spear: 'r4_boy r4_corwen', dagger: 'r4_awl r4_gorn', cut: 'r4_cut r4_blade', blood: 'r4_red', heavy: 'r4_ostrand' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== EXPANSION 4F end ====
@@ -263,6 +270,12 @@
     stronger: 'ws_skin ws_home ws_give-wolf ws_fits ws_fits-wolf ws_gundrask ws_gundrask-wolf ws_murth ws_murth-wolf ws_shirt-wolf ws_hurts-wolf', heal: 'ws_skin-wolf ws_home-wolf ws_wound-wolf ws_scar-wolf ws_wake ws_wake-wolf', measure: 'ws_watch-wolf ws_seam ws_wind ws_road', feint: 'ws_fire-wolf ws_river-wolf ws_there-wolf ws_front-wolf ws_shirt ws_both', breath: 'ws_wind-wolf ws_night ws_night-wolf ws_both-wolf',
     mend: 'ws_stitch ws_needle ws_hurts', blood: 'ws_stitch-wolf ws_cost-wolf ws_trade ws_trade-wolf ws_leg', oath: 'ws_latch', dread: 'ws_latch-wolf ws_ulfgyth', ready: 'ws_floor ws_again', sands: 'ws_tenth', birds: 'ws_kraddik ws_kraddik-wolf', hex: 'ws_needle-wolf ws_burn-wolf', rope: 'ws_snare', fire: 'ws_burn' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
   // ==== WOLFSKIN end ====
+  // ==== EXPANSION 5c begin: The Bones (design/cards/the-bones.js) ====
+  for (const [k, ids] of Object.entries({ hammer: 'kb_number kb_three kb_count kb_venus', fist: 'kb_pair kb_loser kb_streak kb_teeth', sling: 'kb_sixes', club: 'kb_rattle kb_nothing', dagger: 'kb_notcount kb_double', bite: 'kb_dogsout',
+    guard: 'kb_behind kb_father kb_shirt', wall: 'kb_low kb_fours', stand: 'kb_corners', parry: 'kb_keep kb_seen',
+    dice: 'kb_turn kb_again kb_small kb_dogluck kb_cup kb_table kb_fifth kb_field kb_ninety kb_loaded kb_thrand kb_knee kb_split', measure: 'kb_read kb_friend', read: 'kb_house', pay: 'kb_bag', breath: 'kb_steady', blood: 'kb_throwown', hex: 'kb_never', water: 'kb_threes', sands: 'kb_stone' })) TABLE[k] = (TABLE[k] || '') + ' ' + ids;
+  HITS.stone = (HITS.stone ? HITS.stone + ' ' : '') + 'kb_stone';   // the Rite strikes when it is released
+  // ==== EXPANSION 5c end ====
   // ==== WOLFSKIN B begin: ten opponents, what they leave, and what followers, gear and the Ordeal bring (design/cards/wolfskin-foes.js, data/wolfskin-b.js) ====
   for (const [k, ids] of Object.entries({
     bite: 's_wf_hairinside s_wf_leaves wf_leftsnake wf_rightsnake s_wf_boldasdeath s_wf_ownlasse wf_ninewinters wf_boybites wf_eatsit t_wf_midnight s_wf_midnight wf_halfadog wf_rauka', claws: 't_wf_hairinside wf_atthefold wf_emptypaws wf_noughtwithstands wf_licksface wf_ulfcomes', dagger: 't_wf_pawinbag wf_queensknife', spear: 's_wf_pawinbag wf_boarspear', birds: 's_wf_ravenquoth t_wf_ravenquoth wf_treetop', fist: 'wf_goodcounsel wf_goodboots', charge: 's_wf_bythembers wf_throughtheline', axe: 'wf_benchaxe', mob: 'wf_rundown',

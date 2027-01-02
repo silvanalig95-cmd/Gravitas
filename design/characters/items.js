@@ -15,5 +15,5 @@ module.exports = {
   wolfcoat: ['the-wolf-belt', 'wf-patched-hide', 'wf-sees-in-the-dark', 'wf-stayed-outside', 'slit-visor'],
   // being built: the two characters of The Still-Room and The Bones (their own first thing joins the pool when their school does)
   stillmaid: ['birch-bark-flask', 'poppy-milk', 'field-surgeons-roll', 'herb-wife', 'smouldering'],
-  tallyman: ['decoy-purse', 'lantern', 'couriers-satchel', 'patched-coat', 'pack-mule'],
+  tallyman: ['marked-ring', 'pennies-for-the-eyes', 'lantern', 'patched-coat', 'riding-boots'],
 };

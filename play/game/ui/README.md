@@ -342,6 +342,20 @@ A card with two sides carries a small half disc in its type line (`.c-two`); `ma
 side that is not painted yet shows the painting of its human side.
 <!-- WOLFSKIN end -->
 
+<!-- EXPANSION 5c begin -->
+**The bones** (The Bones; the rules are the block EXPANSION 5c in `fight.js`, and `Fight.bonesOf(S)` is what the page draws; the block EXPANSION 5c in `fight-view.js`).
+Whoever throws has a row of bones to the right of the Effort, on the same line: a small label (“Venus” or “Dogs”), the bones, the sum where a card in the hand asks for it, the count of To Ninety-Nine
+(“61 / 99”), and the last stake. The drawing is in `bones-view.js` and nowhere else: `BonesView.html(o)` draws the row from one plain object, `BonesView.size(o)` says how large it will be, `BonesView.dice(list)`
+draws a few small bones inside a button, and `BonesView.move(row, event, rect)` plays one event on the bones that lie there. To give the bones another look, replace these four; the rest asks for nothing else.
+
+    html({ bones: [{ id, n, sides, spent, lit, can, sel, keep, split, temp }], name: 'Venus' | 'Dogs' | '', sum, count, of, stake, choose, tips })
+
+`lit`: the card under the pointer would use it. `can`: it may be clicked now. `sel`: it is chosen. Up to 8 bones lie there (`BonesView.MOST`); from six on they stand closer, and the Effort moves to the left.
+A bone you click outside of a question opens its small box: turn it, or spend it for Guard (once a round), and with A Steady Hand lay it as you like. While a card asks, its bones are the buttons: `one` answers
+at once, `any` marks them and the button answers (Space), `side` is asked at the bone it is about, `throw` shows both throws. Number keys choose, Esc takes back. Hovering an answer shows it on both bars.
+The entry `bones` in `anims.js` switches the movement of a throw and a turn off.
+<!-- EXPANSION 5c end -->
+
 **A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
 the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
 round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what

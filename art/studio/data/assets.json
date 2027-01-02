@@ -9884,7 +9884,7 @@
     "slot": "pack",
     "rarity": 2,
     "line": "He asks for it in the morning, and for that he works until dark.",
-    "does": "_At the start of every fight:_ Coin [-4], and you have 1 more Effort each round of it\n> If you have less coin, you pay nothing and get nothing"
+    "does": "Effort each round [+1]\n_At the start of every fight:_ Coin [-4]\n> If you have less, you pay nothing and have no more Effort in that fight"
    }
   },
   {
@@ -9908,7 +9908,7 @@
     "slot": "off",
     "rarity": 2,
     "line": "For the first quarter of an hour it gives no light at all.",
-    "does": "_From round 3 of every fight on:_ Effort each round [+1]"
+    "does": "_From round 2 of every fight on:_ Effort each round [+1]"
    }
   },
   {
@@ -9968,7 +9968,7 @@
     "slot": "body",
     "rarity": 3,
     "line": "He was twelve when they crowned him in it. Nobody has let out the seams.",
-    "does": "Effort each round [+1]\nMaximum Health [-9]"
+    "does": "Effort each round [+1]\nMaximum Health [-7]"
    }
   },
   {
@@ -22249,7 +22249,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Stone Rite",
-    "does": "Each round: you see the cards the enemy will play next round. Those cards are Known. Released: deal 8 damage. Ripe after 2 rounds: deal 16 damage instead, or 34 if the enemy shows no attack this round.",
+    "does": "Each round: gain 3 Guard, and you see the cards the enemy will play next round. Those cards are Known. Released: deal 8 damage. Ripe after 2 rounds: deal 16 damage instead, or 34 if the enemy shows no attack this round.",
     "flavour": "In a wet year it does not come at all.",
     "placeholderMotif": "poison"
    }
@@ -24828,7 +24828,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "The Wolfskin",
-    "does": "Deal 16. When you next become a wolf, gain 1 Effort.",
+    "does": "Deal 18. When you next become a wolf, gain 1 Effort.",
     "flavour": "His wife has asked him to keep it in the shed.",
     "placeholderMotif": "sunder"
    }
@@ -24843,7 +24843,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Wolfskin",
-    "does": "Deal 9. If you have played a Heavy card this round, the Claim does not rise at the end of this round.",
+    "does": "Deal 10. If you have played a Heavy card this round, the Claim does not rise at the end of this round.",
     "flavour": "Do your hands and feet become the paws of a wolf?",
     "placeholderMotif": "lowblow"
    }
@@ -24918,7 +24918,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Wolfskin",
-    "does": "Lasting. Each time you become a wolf, the enemy gains 4 Fear, and you draw 1 card.",
+    "does": "Lasting. The enemy gains 3 Fear. Each time you become a wolf, the enemy gains 5 Fear, and you draw 1 card.",
     "flavour": "The women cursed him, and could be heard howling like wolves.",
     "placeholderMotif": "smoke"
    }
@@ -26176,7 +26176,7 @@
     "type": "trick",
     "rarity": 4,
     "school": "The Terror",
-    "does": "Lasting. This card begins every fight in play. Every enemy begins with 1 Fear for each enemy you have slain in this run (up to 15). One that never breaks deals 2 less damage with each attack instead. Every keeper has 1 offer fewer for you.",
+    "does": "Lasting. This card begins every fight in play. Every enemy begins with 1 Fear for each enemy you have slain in this run (up to 10). One that never breaks deals 2 less damage with each attack instead. Every keeper has 1 offer fewer for you.",
     "flavour": "Mothers there do not say it after dark.",
     "placeholderMotif": "bones"
    }
@@ -26191,7 +26191,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Terror",
-    "does": "When you end this round, the enemy gains 2 Fear, and 1 more for each card still in your hand (up to 4 more).",
+    "does": "When you end this round, the enemy gains 2 Fear, and 1 more for each card still in your hand (up to 4 more). If there are 3 or more, next round you draw 1 more card.",
     "flavour": "In the middle sat the girl, silent.",
     "placeholderMotif": "feint"
    }
@@ -26311,7 +26311,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Terror",
-    "does": "The enemy gains 5 Fear. If the enemy shows no attack this round, gain 1 Effort and draw 1 card.",
+    "does": "The enemy gains 5 Fear. If the enemy shows 1 attack at most this round, gain 1 Effort and draw 1 card.",
     "flavour": "The streets are empty all the way, which is a sad sight.",
     "placeholderMotif": "pact"
    }
@@ -26611,7 +26611,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Knife in the Dark",
-    "does": "Foul. Can only be played if the enemy is Weakened. Gain 1 Effort.",
+    "does": "Foul. Can only be played if the enemy is Weakened or Open. Gain 1 Effort.",
     "flavour": "Cripples are always great doers. Break your leg and try.",
     "placeholderMotif": "torch"
    }
@@ -28437,7 +28437,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Red Ledger",
-    "does": "Can only be played if the enemy has 4 Fear or more. The enemy loses 4 Fear. Win back up to 6 Health you lost this round or last round.",
+    "does": "If the enemy has 5 Fear or more, win back up to 5 Health you lost this round or last round. If not, the enemy gains 3 Fear.",
     "flavour": "When he was awake, the man would not venture to approach him.",
     "placeholderMotif": "pact"
    }
@@ -28452,7 +28452,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Once in a fight. For the rest of the fight, each time you lose Health, the enemy gains as much Fear (up to 6 a round).",
+    "does": "Once in a fight. The enemy gains 3 Fear. For the rest of the fight, each time you lose Health, the enemy gains as much Fear (up to 8 a round).",
     "flavour": "But they sat there and did not stir, and the fire caught their clothes.",
     "placeholderMotif": "prayer"
    }
@@ -28527,7 +28527,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Red Ledger",
-    "does": "Can only be played if a Rite of yours stands. Blood 2. Your Rite does at once what it does each round. Raw: draw 1 card.",
+    "does": "Blood 2. Your Rite does at once what it does each round. Raw: draw 1 card.",
     "flavour": "There is still to be seen the blood-stain on the stone.",
     "placeholderMotif": "smoke"
    }
@@ -31850,7 +31850,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "common",
-    "does": "Lasting. When a round ends, up to 2 Effort you have left is kept for the next round.",
+    "does": "Lasting. When a round ends, 1 Effort you have left is kept for the next round.",
     "flavour": "I did not dare leave the ashes, for fear my sparks might go out for good.",
     "placeholderMotif": "bones"
    }

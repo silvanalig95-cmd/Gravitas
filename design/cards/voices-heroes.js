@@ -611,6 +611,9 @@ const OWN = {
 };
 
 // ================================================================ Who may speak, and when ================================================================
+// ==== EXPANSION 5c begin ====
+OWN.tallyman = require('./the-bones-voices.js').MORE;   // The Tallyman, from a file of his own
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin ====
 OWN.wolfcoat = require('./wolfskin-voices.js').MORE;   // The Wolfcoat, from a file of his own
 // ==== WOLFSKIN end ====

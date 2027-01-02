@@ -56,6 +56,8 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 :root { --sym-wolf: #c4a79b; } .sym-wolf { color: var(--sym-wolf); }
 .card .c-two { display: inline-flex; align-items: center; margin-left: .5em; color: var(--sym-wolf); cursor: help; } .card .c-two .ic { font-size: 1.25em; vertical-align: 0; } .card .c-two.wolf .ic { transform: scaleX(-1); }
 /* ==== WOLFSKIN end ==== */
+/* EXPANSION 5c (added line): the colour of The Bones, old bone */
+:root { --sym-bones: #dfc99a; } .sym-bones { color: var(--sym-bones); }
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }

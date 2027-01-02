@@ -11,7 +11,7 @@ module.exports = function (say, m) { m = m || {}; const R = m.R || require('./ru
   const dealt = (seed, n) => { const S = run(seed); S.stats.bosses = S.g.n = n - 1; G.dealStretch(S); return S; }, idle = (S, i) => { S.g.at = i; for (let k = 0; k < i; k++) S.g.steps[k].s = 2; S.modal = null; S.queue = []; return S; };
 
   // ---- the Ordeals: each begins in the hand of everybody it is for, by the driver itself ----
-  const stories = O6.stories(), began = new Set(); for (let seed = 1; seed < 700 && began.size < Object.keys(stories).length; seed++) { const S = G.newRun(seed, HEROES[seed % HEROES.length]), o = S.g.ordeal; if (seed % 3) { o.n = 1; o.how = null; const l = Object.keys(stories).filter(id => began.has(id)); o.hist = l.slice(0, 12).map(id => ({ s: id, e: Object.keys(stories[id].ends)[0], d0: 1, d1: 1 })); S.g.n = 4; }
+  const stories = O6.stories(), began = new Set(); for (let seed = 1; seed < 2000 && began.size < Object.keys(stories).length; seed++) { const S = G.newRun(seed, HEROES[(seed * 5 + Math.floor(seed / HEROES.length)) % HEROES.length]), o = S.g.ordeal; if (seed % 3) { o.n = 1; o.how = null; const l = Object.keys(stories).filter(id => began.has(id)); o.hist = l.slice(0, 12).map(id => ({ s: id, e: Object.keys(stories[id].ends)[0], d0: 1, d1: 1 })); S.g.n = 4; }
     idle(S, 1); o.next = { n: 1 }; G.step(S); for (const id of o.now ? [o.now.i] : o.ask && o.ask.two ? o.ask.two : []) began.add(id); }
   hold('Ordeals', Object.keys(D.stories), id => began.has(id), OUT.stories);
   // that every step, every scene on the road, and every scene after an end comes up is what x6b.test.js plays

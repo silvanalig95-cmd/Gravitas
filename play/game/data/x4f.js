@@ -58,6 +58,7 @@ const BEGIN = [
   { id: 'book', name: 'The Book of Guards', schools: ['tempo'], in: l('seenbefore anticipate takeopening') },
   { id: 'term', name: 'A Term with Umbrent', schools: ['loft'], in: l('lo_point cometoguard tapstep') },
   { id: 'stone', name: 'The Third Stone', schools: ['rite'], in: l('nr_thorn blackewe nr_hide') },
+  { id: 'kb-cup', name: 'Four Bones and a Cup', schools: ['bones'], in: l('kb_number kb_behind kb_turn') },   // EXPANSION 5c
   { id: 'wf-shirt', name: 'Bodvik’s Other Shirt', schools: ['wolf'], in: l('ws_skin ws_knife ws_fold') },   // WOLFSKIN B
 ];
 

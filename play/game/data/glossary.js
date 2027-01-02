@@ -200,6 +200,16 @@ Object.assign(GLOSSARY, {
   cursed: { name: 'Cursed', icon: 'curse', colour: 'violet', text: 'A cursed piece of gear cannot be taken off, sold, or replaced once you wear it. No other gear goes into its slot. Every shrine frees you of it for 12 coin: you lose the piece, and the slot is empty again.' },
 });
 // ---- EXPANSION 3B end ----
+// ==== EXPANSION 5c begin (design/cards/the-bones.js): the words of The Bones ====
+Object.assign(GLOSSARY, {
+  'spend a bone': { name: 'Spend', icon: 'bonespend', colour: 'bones', text: 'You use a bone up. It no longer lies before you this round and counts for nothing else. At the start of the next round you throw it again.' },
+  'turn a bone': { name: 'Turn', icon: 'boneturn', colour: 'bones', text: 'You lay a bone on its other side. 1 becomes 6, 3 becomes 4, 4 becomes 3, and 6 becomes 1.' },
+  venus: { name: 'Venus', icon: 'venus', colour: 'bones', text: 'You have a Venus while your bones show all 4 sides: 1, 3, 4, and 6. Bones you have spent do not count.' },
+  dogs: { name: 'Dogs', icon: 'dogs', colour: 'bones', text: 'You have Dogs while 2 or more of your bones show 1. Bones you have spent do not count.' },
+  'a stake': { name: 'Stake', icon: 'stake', colour: 'bones', text: 'You throw, and you win or lose what the card says. Each side of a bone, 1, 3, 4, and 6, falls as often as any other.' },
+  'the bones': { name: 'The bones', icon: 's-bones', colour: 'bones', text: 'At the start of each round you throw 4 knucklebones, if your deck holds a card of The Bones. Each shows 1, 3, 4, or 6. Some cards Spend a bone, and others count what the bones show. Once a round you can also use a bone without a card: you Turn it, or you pay 1 Effort, Spend it, and gain as much Guard as it shows.' },
+});
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin (design/cards/wolfskin.js): the two words of The Wolfskin ====
 Object.assign(GLOSSARY, {
   change: { name: 'Change', icon: 'change', colour: 'wolf', text: 'You take your other form, human or wolf. Every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard, rounded up. You begin every fight as a human.',

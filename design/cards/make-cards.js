@@ -131,6 +131,7 @@ if (X) {
   TURN.push('heavy', 'ordered', 'boundCheap', 'thorns', 'noEscape'); POWER.push('chase', 'hobble', 'noEscape', 'ransom', 'ransomFear', 'ransomCap', 'parole', 'wager', 'allLitany', 'bloodShare', 'oath2');   // expansion 1 (play/game/EFFECTS.md)
   TURN.push('riteFast', 'freeRite', 'releaseGuard'); POWER.push('releaseDraw', 'releaseGuard', 'brokenGives');   // The Stone Rite
   TURN.push('wsClean'); POWER.push('wsFull', 'wsGrown', 'wsTrade', 'wsRises', 'wsFree', 'wsScab', 'wsNumb');   // WOLFSKIN (added line)
+  POWER.push('kbFriend', 'kbSteady');   // EXPANSION 5c (added line): The Bones
   POWER.push('quarters', 'rations');   // EXPANSION 3A
   POWER.push('stake', 'ebbflood');   // EXPANSION 4c
   const bad = [];
