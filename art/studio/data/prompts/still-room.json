@@ -1,0 +1,379 @@
+{
+ "_thread": {
+  "school": "The Alembic: cards of the Kettle, of herbs, salt and ash. This file also holds The Alchemist and her silver spoon",
+  "things": "the same words wherever the Kettle is seen: a black iron kettle. A herb is a plant with its own name (yarrow, wild garlic, mullein, poppy, wolfsbane), salt is coarse and white, ash is pale and grey and runs like sand",
+  "people": "cooks, nurses, widows, soldiers and thieves of the land, each another person, in brown, grey, green, blue or rust-red wool. The Alchemist herself is only on her own picture",
+  "legends": "The Black Pot of Ulverra stands on bare ground with no fire under it, and nobody steps near. The Kettle That Was Never Washed is seen with the one who keeps it, its crust in rings like a tree",
+  "light": "a third by a fire or candles, the rest by daylight of every kind: windows, dawn, snow, storm, an overcast sky. Steam is white, and only a brew that has gone wrong is yellow or green"
+ },
+ "hero/stillmaid": {
+  "subject": "a lean young woman with skin like cracked black charcoal and a dull red glow deep in the cracks, short ash-grey hair under a singed linen cap, a scorched brown leather apron over a slate-blue wool dress, a silver spoon on a cord at her neck, a black iron kettle hanging from one hand",
+  "setting": "standing on a village road between burnt gables, grey ash on the ground and thin smoke behind her, under a low slate-grey dawn sky with one yellow strip",
+  "mood": "Calm, watchful, and used to being stared at. Cold dawn light, and a little red heat from within."
+ },
+ "gear/the-silver-spoon": {
+  "subject": "a small silver spoon, its bowl worn thin on one side, its slender stem ending in an acorn, a brown leather cord knotted round the stem, the back of it smooth where a mark has been rubbed away",
+  "setting": "lying on a fold of slate-blue wool strewn with a little grey ash, in the warm light of a hearth that stands out of view",
+  "mood": "Worn by three generations of other people. Warm firelight on old silver."
+ },
+ "card/st_yarrow": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a young farm woman in a blue kerchief and a grey wool dress holding a thick bunch of white-flowered yarrow against her shoulder, a strip of bloodstained linen bound round her forearm",
+  "setting": "in a high summer meadow white with yarrow, a clear pale blue sky with thin cloud behind her head",
+  "mood": "Practical and unhurried: she has done this before. Clean noon light on white flowers."
+ },
+ "card/st_salt": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a broad man in a brown leather apron flinging coarse white salt out of a wooden bowl, his arm stretched wide, a black iron kettle hanging before him",
+  "setting": "in a low stone kitchen, a large hearth fire behind the kettle throwing his shadow up the wall",
+  "mood": "Quick and sure: he does not measure it. Yellow firelight on white grains."
+ },
+ "card/st_grey": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "an old woman in a grey headcloth and a brown wool gown bending over a cold hearth and letting pale ash run from her closed hand into a shallow clay dish",
+  "setting": "in a bare stone kitchen, flat daylight from a small window falling on the thin stream of ash",
+  "mood": "Quiet and a little sinister. Cold daylight, and grey dust hanging in it."
+ },
+ "card/st_water": {
+  "shot": "back",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a girl in a brown wool shawl hanging a black iron kettle on a chain over a stone hearth, water running down its side",
+  "setting": "in a dark cottage kitchen, a small window beyond her showing a pale yellow dawn sky and mist over a field",
+  "mood": "The first work of a long day. Thin yellow dawn light on wet iron."
+ },
+ "card/st_scald": {
+  "shot": "pair",
+  "who": "two",
+  "light": "fire",
+  "subject": "a stout woman in a green dress leaning forward with an emptied black iron kettle held out in both hands, three paces before her a man in a grey coat reeling back in white steam with one arm thrown up",
+  "setting": "in a tavern kitchen with a wide cooking fire at the back wall and copper pans above it",
+  "mood": "Sudden and ugly, and she meant it. Orange firelight in a cloud of steam."
+ },
+ "card/st_lid": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "one hand in a brown wool sleeve pressing a heavy iron lid down on a black iron kettle, a thin line of steam escaping at the rim",
+  "setting": "on a scrubbed oak table beneath a small window, grey morning light on the wet iron",
+  "mood": "Firm and patient. Nothing gets out. Cool daylight from one side."
+ },
+ "card/st_cup": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a thin man in a green hood carrying a small wooden cup with great care in both hands, filled to the rim, a dark drop running down its side",
+  "setting": "in the doorway of a sickroom at night, one candle burning on a stool behind him",
+  "mood": "Careful, every step of the way. A small warm candle and much dark."
+ },
+ "card/st_stir": {
+  "shot": "above",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a stout woman in a faded blue dress and a white kerchief stirring a wide black iron kettle with a long wooden paddle, green herbs turning in a slow ring on the dark water",
+  "setting": "in a cobbled yard strewn with wet pale straw, under flat daylight from an overcast silver sky",
+  "mood": "Slow, steady, tiring work. Even silver daylight on turning water."
+ },
+ "card/st_stone": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old farm man with a white beard, in an open linen shirt, holding a stone wrapped in brown wool cloth against his ribs, his eyes closed",
+  "setting": "on a bench before a low fire of embers, a rough stone wall behind his head",
+  "mood": "The pain goes out of him by degrees. Deep red light of embers on a white beard."
+ },
+ "card/st_ladle": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a big cook in a stained white apron swinging a long iron ladle high over his shoulder with both hands, his feet wide apart",
+  "setting": "in the mud of an army camp, an overturned table and a fallen tent behind him, under a low storm-grey sky with rain",
+  "mood": "Furious, and quite serious about it. Cold storm light on a wet white apron."
+ },
+ "card/st_kick": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a stout drover in a rust-red hood and muddy brown boots kicking over a black iron kettle, brown broth and steam flying out of it towards us",
+  "setting": "beside a camp fire on trampled ground, sparks rising past him into a dark blue evening sky with a red edge",
+  "mood": "One boot, and three days of work are gone. Last blue light and flying sparks."
+ },
+ "card/st_more": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "clear",
+  "subject": "one hand in a green wool sleeve laying another bunch of white wild garlic into a wicker basket already heaped with the same flowers",
+  "setting": "on mossy stones in a spring wood, clear morning sun falling through young green leaves",
+  "mood": "Plain and generous. Fresh green light with bright spots of sun."
+ },
+ "card/st_eyes": {
+  "shot": "pair",
+  "who": "two",
+  "light": "night",
+  "subject": "a woman in a dark red cloak flinging the contents of a wooden cup forward with a stretched arm, four paces before her a guard in a grey coat staggering back with both hands over his eyes",
+  "setting": "in a narrow town lane at night, a lantern hanging from the wall between them",
+  "mood": "Fast, mean and over at once. Yellow lantern light on wet stones."
+ },
+ "card/st_threshold": {
+  "shot": "through",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a line of pale grey ash strewn across a worn wooden doorsill, broken in the middle by the mark of one long bare foot with thin toes",
+  "setting": "in the open doorway of a low cottage, a field white with frost and a pale yellow dawn sky beyond it",
+  "mood": "Somebody came, and nobody heard him. Cold early light lying flat over the sill."
+ },
+ "card/st_taste": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a thin old man in a black cap sipping from a long iron spoon, his brows drawn together, steam rising past him",
+  "setting": "over a black iron kettle in a vaulted kitchen, cold daylight from a high window behind him",
+  "mood": "He will know in a moment whether it was wise. Pale daylight through steam."
+ },
+ "card/st_simple": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a grey-haired herb woman in a brown hood holding one tall stalk of mullein with yellow flowers upright before her and looking at it",
+  "setting": "on a bare hillside of pale grass, under a silver overcast sky with long bars of cloud",
+  "mood": "One thing, and she knows what it does. Soft even daylight."
+ },
+ "card/st_vinegar": {
+  "shot": "deed",
+  "who": "many",
+  "light": "night",
+  "subject": "four thieves in long waxed brown cloaks walking towards us with sacks on their shoulders, wet white cloths tied over their mouths, the first of them holding up a torch",
+  "setting": "down the middle of an empty street in a plague town, barred doors on both sides, under a black night sky",
+  "mood": "Unhurried. Nobody is left to stop them. One torch in a dead street."
+ },
+ "card/st_hot": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a bearded man in a sheepskin coat lifting a glowing red stone out of a small fire with long iron tongs",
+  "setting": "beside a wooden water trough in deep snow, steam rising round him, under a heavy white winter sky",
+  "mood": "Slow, heavy, hot work on a bitter day. White snow, and one red stone."
+ },
+ "card/st_skim": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "one hand in a grey linen sleeve passing a flat iron skimmer across the top of a full black kettle, pale foam heaped upon it",
+  "setting": "over a bright hearth fire, in the brown dark of a kitchen",
+  "mood": "Patient and exact. Warm light from below on pale foam."
+ },
+ "card/st_poppy": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a heavy gatekeeper in a rust-red coat asleep on his feet against a wooden gatepost, his head sunk on his chest, a wooden cup hanging from his hand",
+  "setting": "at the edge of a field of red poppies, under a dull red dusk sky with low cloud",
+  "mood": "He was only going to close his eyes. Red evening light, and no wind."
+ },
+ "card/st_bottle": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "a young man in a heavy brown travelling coat slipping a small leather flask into the breast of his coat, his shoulders drawn up against the cold",
+  "setting": "on a mountain road in falling snow, black firs and a white slope behind him",
+  "mood": "The one warm thing for miles. Pale snow light on a cold face."
+ },
+ "card/st_larger": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "two women in blue kerchiefs and grey aprons, one before the other, carrying a huge black iron cauldron slung from a long pole on their shoulders, both bent under its weight",
+  "setting": "across a muddy village green with a pond, under a low grey sky with a strip of pale light",
+  "mood": "Hard going, and worth it. Flat grey daylight on wet ground."
+ },
+ "card/st_bad": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a black coat and a flat cap holding his sleeve over his nose and turning away from a black iron kettle that gives off thick yellow-green fumes",
+  "setting": "in a cellar kitchen, the light of one small barred window falling through the smoke",
+  "mood": "It went wrong hours ago and nobody said so. Sick yellow haze in cold daylight."
+ },
+ "card/st_fresh": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a rider in a wet grey cloak drinking from a steaming clay bowl held in both hands, rain running from the edge of his hood",
+  "setting": "under the eaves of a stable, a dark storm sky and slanting rain behind him",
+  "mood": "No time, and no second cup. Cold storm light, and a little steam."
+ },
+ "card/st_bank": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old woman in a black shawl kneeling before a wide hearth and raking grey ash over red embers with a small iron rake",
+  "setting": "in a dark cottage with a low beamed ceiling, the last red glow on her hands and shawl",
+  "mood": "The last thing done before sleep, every night. Dull red light going under the ash."
+ },
+ "card/st_pinch": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "one hand in a white linen sleeve taking a pinch from the first of three small heaps on a dark slate, one of green leaves, one of white salt, one of grey ash",
+  "setting": "on a clean oak bench under a window, soft daylight from the side",
+  "mood": "Neat and exact. Clear cool daylight on three small heaps."
+ },
+ "card/st_slow": {
+  "shot": "through",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a black iron kettle hanging low over a bed of red embers in a wide stone hearth, a thin thread of steam rising straight up from it",
+  "setting": "seen out of a dark passage through a low arched doorway, a stool and a basket standing beside the hearth",
+  "mood": "Nothing moves but the steam. Low red light in a quiet room."
+ },
+ "card/st_widow": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "a young woman in a black mourning veil holding a torn half sheet of yellowed paper up before a candle, only its worn back turned to us",
+  "setting": "in an emptied room with a stripped bed behind her, the candle in her other hand, night in the window",
+  "mood": "It is all there is, and she reads it twice. One candle flame on a tired face."
+ },
+ "card/st_never": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a grey-haired woman in a dark green shawl laying a log on a hearth fire, a small girl in a red hood standing two steps behind her and watching",
+  "setting": "in a low cottage with smoke-black beams, deep blue snow in the open door",
+  "mood": "It was burning before either of them was born. Warm firelight on two faces."
+ },
+ "card/st_strong": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a wide hole eaten through a thick oak table top, its edges black and smoking, the stump of a half-dissolved iron spoon lying beside it",
+  "setting": "in a stone workroom, hard daylight from a window falling down through the hole onto the floor",
+  "mood": "Nobody touches it now. Cold daylight and thin white smoke."
+ },
+ "card/st_fever": {
+  "shot": "close",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a nun in a white veil wringing out a wet cloth over a wooden basin, on the bed behind her a pale young man in a linen shirt sitting up",
+  "setting": "in a whitewashed sickroom, a window full of pale yellow dawn sky behind them",
+  "mood": "The worst is over. Gentle yellow dawn light on white walls."
+ },
+ "card/st_simmer": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a black iron kettle with a warped lid standing in the corner of a hearth, spider threads strung from its handle to the wall, a faint steam still creeping out from under the lid",
+  "setting": "in a cold stone kitchen at night, moonlight falling in by a small window",
+  "mood": "Left standing for weeks, and not dead yet. Thin blue moonlight on old iron."
+ },
+ "card/st_keeps": {
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a brown hood holding a lantern over a long open trough of white salt, the top of a crusted steel helmet and one rusted gauntlet standing out of it",
+  "setting": "in a cold vault cut into white salt rock, long shadows on the walls",
+  "mood": "Whoever was laid here has kept very well. Yellow lantern light on white salt."
+ },
+ "card/st_runs": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a black iron kettle boiling over above an open fire, brown broth streaming down its side and tall yellow flames leaping up all round it",
+  "setting": "hung from three crossed poles on a dark heath, sparks flying against a black night sky",
+  "mood": "It has got away from somebody. Wild yellow fire in the dark."
+ },
+ "card/st_ulverra": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fog",
+  "subject": "many villagers in grey and brown hoods standing in a wide ring round one great black cauldron that steams on the bare ground with no fire under it",
+  "setting": "on a trampled heath in thick white fog, dead thorn trees at its edge",
+  "mood": "Nobody wants to be the first to step nearer. Pale fog light, and the one black shape."
+ },
+ "card/st_quint": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a gaunt old woman in a singed blue gown holding up a small round glass flask with one bright drop in it, her narrow eyes fixed on the drop",
+  "setting": "at an open tower window, the low orange sun behind the glass under a long bar of red cloud",
+  "mood": "Years of work, and this is what is left. Low orange light through old glass."
+ },
+ "card/st_nostone": {
+  "shot": "pair",
+  "who": "two",
+  "light": "clear",
+  "subject": "an old man in a tall fur cap and a long brown robe holding out a grey stone on his open palm, a few paces before him a young man in a red tunic looking doubtfully at it",
+  "setting": "on the bank of a dry stream bed full of pale stones just like it, under a clear hard blue sky",
+  "mood": "One of them is being tried, and does not know it. Hard noon sun on pale stones."
+ },
+ "card/st_oil": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old priest in a white robe tilting a small clay jug, a thin thread of golden oil running from its lip into a shallow bronze dish",
+  "setting": "at a bare stone altar, three candles burning behind him against a dark wall",
+  "mood": "Poor, and given whole. Warm candlelight on white wool and gold oil."
+ },
+ "card/st_blood": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "a pale man in an open linen shirt holding his bare forearm out over a black iron kettle, a thin red line running from the wrist down into the steam",
+  "setting": "in a pine clearing at night, a small fire under the kettle lighting him from below",
+  "mood": "He does not look at it. Red light from below, black trees behind."
+ },
+ "card/st_wound": {
+  "shot": "pair",
+  "who": "two",
+  "light": "storm",
+  "subject": "a salt seller in a rust-red hood standing with an empty sack in his hand, three paces before him a man in a torn white shirt kneeling upright and clutching his shoulder",
+  "setting": "on a wet shingle beach, under a dark storm sky with rain far out at sea",
+  "mood": "He will call it help if he is asked. Hard grey storm light on wet stones."
+ },
+ "card/st_poison": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a page in a dark green tunic carrying a silver cup on a tray, ten paces before him a lord in a wide fur collar sitting at the head of a long table and laughing",
+  "setting": "in a great hall with two rows of candles and dark hangings on the walls",
+  "mood": "Every step of it has been thought of. Gold candlelight, and one dark back."
+ },
+ "card/st_soup": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "snow",
+  "subject": "a long line of ragged levy men in brown and grey cloaks waiting with bowls before one great black kettle, a woman in a blue kerchief filling the first bowl",
+  "setting": "in deep trampled snow before a ruined barn, under a white winter sky",
+  "mood": "There is enough, and they can hardly believe it. Pale snow light and rising steam."
+ },
+ "card/st_wolfsbane": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a tall stalk of wolfsbane with dark violet hooded flowers, tufts of coarse grey wolf hair caught on the stem",
+  "setting": "at the edge of a black pine wood, the last red streak in a deep blue dusk sky",
+  "mood": "Something has passed here, and did not stay. Cold blue dusk on violet flowers."
+ },
+ "card/st_washed": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a hunched old woman in layers of brown rags holding a huge black iron kettle in both arms, its sides grown thick with old grey crust in rings like a tree, the broth in it stirring by itself",
+  "setting": "in the back of a smoke-black hut, the low orange evening sun coming in by the open door onto its rim",
+  "mood": "Older than the hut, and never once empty. Low orange light on black crust."
+ },
+ "card/sm_spoon": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a small silver spoon with a bowl worn thin on one side and a stem that ends in an acorn, hanging by a brown leather cord",
+  "setting": "from a nail in the charred doorpost of a burnt house, grey ash on the ground and a pale yellow dawn sky behind it",
+  "mood": "The one thing that was not in the fire. Thin dawn light on old silver."
+ }
+}

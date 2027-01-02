@@ -1,0 +1,98 @@
+{
+ "place/theme-battle": {
+  "subject": "a wide trampled field on the morning after a battle, with low heaps of dead in mail and torn surcoats, broken spears standing in the mud, a banner hanging from a split pole, crows settling everywhere, and a far line of smoke above an abandoned camp, under a low rust-red sky",
+  "mood": "Three days old, and nobody has come with a spade. Dull red light from the horizon and black crows in front of it."
+ },
+ "place/theme-levy": {
+  "subject": "a village street at daybreak with every house door standing open, a tall drum on a stool in the middle of the road, a long rope with many empty loops lying across the mud beside it, and a row of bundles left on the doorsteps, under a pale lemon sky",
+  "mood": "Somebody is gone from every third house. Thin yellow light down the street, and dark doorways on both sides."
+ },
+ "place/theme-deserters": {
+  "subject": "a line of spears thrust into the ditch along a muddy road, with helmets hung on their butts and torn army coats over the hedge, a small smoking fire under a cart cover, and the chimney of a burned farm behind, under a heavy green evening sky",
+  "mood": "They kept the spears and lost the orders. Sour green dusk, with one low fire."
+ },
+ "place/theme-siege": {
+  "subject": "a high town wall broken in one place and filled with barrels and beams, with two great wooden stone-throwers and a ring of ditches and tents before it, dead horses on the slope, and thin smoke over the roofs inside, under a yellow storm sky",
+  "mood": "Seven months, and nobody has moved. Hard yellow light on the wall, and the ditch in black shadow."
+ },
+ "place/theme-fever": {
+  "subject": "a narrow street of tall houses at dusk, with red crosses daubed on the nailed doors, a low two-wheeled cart heaped with shrouded shapes standing in the middle, a hand bell on its edge, and one small lit window high up, under an orange evening sky",
+  "mood": "Behind each door with a cross there is somebody. Orange light at the end of the street, and no sound but water."
+ },
+ "place/theme-famine": {
+  "subject": "a wide stubble field with nothing left on it, a row of lime trees stripped of their bark and leaves to the height of a man, an empty granary with its doors open behind them, and a dropped sack in the furrow, under a white-hot yellow sky",
+  "mood": "Nothing here can still be eaten. Flat hard yellow light, and very short shadows."
+ },
+ "place/theme-horsefair": {
+  "subject": "a great horse fair on a meadow below a town, with long lines of tethered horses in many colours, bright canvas booths, a bear chained to a post, and a tall pole in the middle with a huge white glove hanging from its top, under a turquoise summer sky with small clouds",
+  "mood": "Loud, bright, and not to be trusted. Clear morning sun, with long colourful shadows of booths."
+ },
+ "place/theme-funeral": {
+  "subject": "a long black hearse without walls drawn by six black horses across a low stone bridge in the rain, a coffin under a soaked pall on it, tall wax torches burning along the rail, and bare poplars in a row beyond, under a slate blue sky",
+  "mood": "Three weeks on the road, and nobody agrees who walks in front. Cold blue rain and small yellow flames."
+ },
+ "place/theme-witch": {
+  "subject": "a stake with a high stack of cut wood round it in the square of a small town, rowan twigs with red berries nailed over all the doors, a bench and a table for a court set out before the church, and a dead cow under a tree, under a violet evening sky",
+  "mood": "The wood is dry, and the list is one name short. Violet dusk, with red berries at each door."
+ },
+ "place/theme-debtors": {
+  "subject": "an iron cage hanging from a tall post at a crossroads, with a heap of boots, kettles, and cradles stacked below it, a heavy red book lying open on a barrel, and four straight roads running off between low walls, under a pale brown evening sky",
+  "mood": "Everything here belongs to somebody else already. Brown late light, and the long shadow of the cage on the road."
+ },
+ "place/theme-wolves": {
+  "subject": "a snowed-in lane between high black hedges at night, with many wolf tracks along it, several pairs of pale eyes in the gaps of the hedge, and one distant farmhouse with a lantern over its door at the far end, under a deep blue sky with a full moon",
+  "mood": "They walk as fast as you do. Blue moonlight on snow, and one yellow lamp a long way off."
+ },
+ "place/theme-wreckers": {
+  "subject": "a black cliff above a stormy sea at night, with a horse standing at its edge and a lit lantern tied under its neck, a great ship heeling toward the rocks below, and barrels and planks rolling in the white surf, under a torn dark teal sky",
+  "mood": "From the water it looks like a harbour. Cold teal storm light and one small false lamp."
+ },
+ "place/theme-mountain": {
+  "subject": "a huge mine gallery deep underground, with thick timber props leaning under the roof, black water standing over the floor, ladders going down into it, a row of small lit lamps and little beds set out on a ledge, and bright silver veins in the rock",
+  "mood": "Three knocks, and then a rest. Small warm lamps on wet black stone, and darkness below the water."
+ },
+ "place/theme-abbey": {
+  "subject": "a long vaulted abbey refectory with forty places laid on one table, soup still in the bowls, a bench knocked over, tall windows with cold light on the left, and a low crypt door at the far end held shut by a heavy beam",
+  "mood": "They got up in the middle of supper. Cold green light from the windows, and thin steam over the bowls."
+ },
+ "place/theme-stones": {
+  "subject": "a great ring of tall standing stones on a hill, one of them shaped like a huge seated man with moss on its shoulders, a crown of straw lying on the flat stone in the middle, and bowls of milk set in the grass, under a red and violet sunset sky",
+  "mood": "Nineteen in the evening, and twenty in the morning. Low red light between long purple shadows."
+ },
+ "place/theme-barrow": {
+  "subject": "a tall green grave mound split open at the front by rain, with a stone doorway leaning in it, warm firelight and a glitter of heaped gold deep inside, a trail of gold cups lying down the slope to a dark farmhouse, under a black night sky with a thin moon",
+  "mood": "It has stood open since the rain, and somebody inside is laughing. Warm gold light out of a cold dark hill."
+ },
+ "place/theme-outlaws": {
+  "subject": "a long rough table set for many under huge old oaks, with a roast deer on it, a carved high chair at its end, stolen church silver among the wooden bowls, longbows hanging from the branches, and a burned village far behind the trees, under a bright green summer light",
+  "mood": "One seat is free, and whoever takes it pays. Green light through leaves, and smoke behind them."
+ },
+ "place/theme-gallows": {
+  "subject": "a long gallows with ten empty nooses on a bare round hill, a ladder leaning on its end, new yellow timber against older black posts, a stall with baskets of red apples at the foot of the hill, and crows on the crossbeam, under a clear pink morning sky",
+  "mood": "Nine are to hang, and the carpenter has built for ten. Pink early light, and a row of thin shadows down the hill."
+ },
+ "place/theme-relic": {
+  "subject": "a small church altar with a tall crystal shrine on it, an arm of beaten silver standing upright inside, hundreds of burning candles and heaps of crutches and wax limbs all round it, and a broken side window with a rope hanging through it, in a deep blue night",
+  "mood": "Everybody brings something, and one of them took something. Golden candlelight, with a cold blue hole in the wall."
+ },
+ "place/theme-longnight": {
+  "subject": "a village deep in snow under a noon without sun, with chairs and doors burning in a heap on the square, every window lit by a single candle, huge pale moths sitting on the panes, and frozen cattle standing in the lane, under a black sky full of stars",
+  "mood": "It has been dark for nine days. Small yellow lights, and a great deal of black above them."
+ },
+ "place/theme-feud": {
+  "subject": "two tall stone tower houses facing each other across one narrow unploughed field, each with its gate barred and a long banner, one red and one green, an overturned wedding table with white cloth between them, and an axe standing in it, under a stormy yellow sky",
+  "mood": "Sixty years over this field, and nobody has ever ploughed it. Hard yellow light on both towers, and the field in shadow."
+ },
+ "place/theme-harvest": {
+  "subject": "a wide golden cornfield cut down to stubble, with one last tall sheaf still standing in the middle, tied so that it has a head and two arms, many sickles lying in a ring around it, and low barns at the edge, under a deep orange evening sky",
+  "mood": "The best harvest in ten years, and nobody is glad. Low orange sun from behind the sheaf, and its long shadow."
+ },
+ "place/theme-flood": {
+  "subject": "a village drowned in brown water up to the gutters, with thatched roofs standing out like islands, coffins and barrels drifting between them, a rowing boat tied to a chimney, and cattle crowded on a small church hill behind, under a pale green rainy sky",
+  "mood": "The one dry road belongs to the lord. Flat green light on moving brown water."
+ },
+ "place/theme-double": {
+  "subject": "two identical small houses side by side on a lonely road at evening, each with the same open door, the same lit lantern, the same pair of muddy boots on the step, and one long shadow of a man in a hat falling across both, under a deep blue and rose sky",
+  "mood": "They say that you left an hour ago. Blue dusk, and two warm doors that are the same door."
+ }
+}

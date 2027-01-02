@@ -1,0 +1,952 @@
+{
+  "event/book-sable-lea": {
+    "shot": "wide",
+    "subject": "heavy armoured horsemen in red and blue surcoats floundering to the girths in a black boggy stream, and coming down the slope on foot towards them a close line of bearded northern men in grey coats with long axes on their shoulders",
+    "setting": "on a wide black meadow below a walled town, under a hot white noon sky with dark smoke at its edge",
+    "mood": "It took about as long as a mass. Hard noon light on mud, water and iron."
+  },
+  "event/book-hargund-sits": {
+    "shot": "close",
+    "subject": "a big bearded man in torn grey mail sitting upright against a dead horse, very pale, one hand pressed to his side and the other lifted to point, with three young northern men in black coats kneeling to listen",
+    "setting": "on trampled black grass among broken lances, under a low red evening sky",
+    "mood": "Slow, stubborn, and nearly done. Red evening light on a grey face."
+  },
+  "event/book-meldar-burns": {
+    "shot": "back",
+    "subject": "a big grey-haired man in a torn surcoat standing with a large iron key held out in his fist, and before him a tall barred town gate with fire roaring above the wall and smoke pouring between its planks",
+    "setting": "on a bridge before the burning town, under a black night sky full of sparks",
+    "mood": "He had sworn to both of them. Furnace light round a dark still figure."
+  },
+  "event/book-head-in-salt": {
+    "shot": "wide",
+    "subject": "an ageing king in a red velvet gown sitting rigid at a small laid table with his hand before his mouth, and in front of him a smiling young knight in a muddy blue surcoat holding out a round leather bag tied at the neck, grains of white salt falling from it",
+    "setting": "inside a striped royal tent in the early morning, with a field of smoke through the open flap",
+    "mood": "Nobody had asked for it. Cold morning light on white salt."
+  },
+  "event/book-cart-home": {
+    "shot": "wide",
+    "subject": "a gaunt young countess in a dark green gown standing at the tail of a two-wheeled ox cart with one hand on a grey blanket that covers a long shape, and beside her an old carter in a brown hood looking at the ground",
+    "setting": "in the gateway of a northern castle, with silent people along the walls, under a white summer sky with thin high cloud",
+    "mood": "She is counting, so as not to do anything else. Flat white light on grey cloth."
+  },
+  "event/book-vigil-hoar-field": {
+    "shot": "crowd",
+    "subject": "a great ring of knights in white surcoats standing shoulder to shoulder with their swords point down before them, and in the middle of the ring one tall white banner",
+    "setting": "on a wide stubble plain at night, with their breath rising in the cold, under a clear black sky full of stars",
+    "mood": "They are sworn not to sleep tonight, and will not sleep again. Starlight and frost on steel."
+  },
+  "event/book-one-walks-home": {
+    "shot": "pair",
+    "subject": "a lone knight in white-frosted plate walking towards us with his head down, and far behind him on the same road a small hovering pale light",
+    "setting": "on a straight causeway through frozen marsh and dead reeds, under a yellow-grey winter evening sky",
+    "mood": "He had been sent back at noon. Low yellow light on ice, and one light that follows."
+  },
+  "event/book-widows-at-thessane": {
+    "shot": "crowd",
+    "subject": "a dense crowd of women in black shawls and hoods filling the steps of a huge cathedral from side to side, and above them at the top of the steps one canon in a teal gown holding up his open palm",
+    "setting": "before tall closed bronze doors, under a heavy blue-grey sky with fine rain",
+    "mood": "They are given bread. Rain light on black wool."
+  },
+  "event/book-long-night-dorvel": {
+    "shot": "wide",
+    "subject": "three bakers in white aprons standing in the street before their open bakehouse door, their faces lifted to a black sky, one still holding a long wooden peel with two loaves on it",
+    "setting": "in a steep stepped street of shuttered houses, lit only by the oven's glow from the door, under a pitch black sky without a star",
+    "mood": "It ought to be light by now. Warm oven light below, nothing above."
+  },
+  "event/book-eighty-from-skalm": {
+    "shot": "crowd",
+    "subject": "a long silent file of villagers in nightshirts, blankets and grey cloaks, old and young, all walking the same way with their arms hanging, black against the snow",
+    "setting": "over a wide snowfield away from a small dark village, under a black sky with a thin green glow low in the north",
+    "mood": "They do not speak to each other, and they do not look round. Faint green light on snow."
+  },
+  "event/book-lights-of-longhaven": {
+    "shot": "place",
+    "subject": "a small fishing town rising in rows above a black harbour, one small warm light burning in every window of every house, their reflections lying on still water, and not one boat out",
+    "setting": "with bare masts along the quay, under a black starless sky",
+    "mood": "There was nobody out there to see it. Hundreds of small gold lights in one great dark."
+  },
+  "event/book-tenth-morning": {
+    "shot": "crowd",
+    "subject": "a crowd of hundreds in hoods, shawls and blankets packed on a long flight of city steps, all facing the same way, a low red sun just clearing the roofs before them",
+    "setting": "between tall pale houses with snow on the sills, under a red and rose winter sky",
+    "mood": "Nobody cheers. First red light on grey faces."
+  },
+  "event/book-minster-walled": {
+    "shot": "through",
+    "subject": "masons in brown hoods laying the last courses of a brick wall across a great church doorway, and through the gap that is left a court in purple and white standing quite still among candles, a girl in a bridal gown in front",
+    "setting": "in the porch of a vast minster at night, with snow blown over the floor and a mortar trough in front",
+    "mood": "It was the custom of his house. Candlelight behind the bricks, snow before them."
+  },
+  "event/book-bowl-at-the-gate": {
+    "shot": "back",
+    "subject": "a thin man in a grey ragged hood holding an empty wooden bowl out in both hands, and before him a shut abbey gate with one barred window, a nun's pale face behind it",
+    "setting": "in deep snow under a stone porch with a carved saint whose cheeks are streaked with ice, under a low iron-grey sky",
+    "mood": "There had been three years' grain. Iron-grey snow light on an empty bowl."
+  },
+  "event/book-grain-leaves-tibar": {
+    "shot": "wide",
+    "subject": "porters bent under fat grain sacks going up a plank into a broad merchant ship, between two lines of guards in iron hats and blue coats who hold spears level against a silent hungry crowd in brown hoods",
+    "setting": "on a frozen stone quay, with salt pans and bare masts behind, under a dull white winter sky with a red streak",
+    "mood": "Nobody shouts any more. Dull winter light on full sacks."
+  },
+  "event/book-rent-of-570": {
+    "shot": "wide",
+    "subject": "four tall stiff men in old scale mail with grey dead faces standing in a low farm kitchen, one of them holding out a split tally stick, and a farmer with his wife and child pressed against the far wall, a loaf and a jug on the table between them untouched",
+    "setting": "inside a smoky timber farmhouse, with a grey wet morning in the open door behind them",
+    "mood": "They did not eat what was put before them. Cold door light on old mail."
+  },
+  "event/book-abbey-falls": {
+    "shot": "below",
+    "subject": "a tall stone abbey church leaning and breaking apart at the edge of a huge new pit, its bell tower tilting, lit windows still glowing in its choir, stones and earth pouring down into the dark",
+    "setting": "on a bare mining hill before daybreak, with a river bending and spilling into the hole, under a deep blue sky with one star",
+    "mood": "They were at the second psalm. A few warm windows in cold blue, going down."
+  },
+  "event/book-furlongs-noon": {
+    "shot": "crowd",
+    "subject": "two dark masses of footmen with spears pushing into each other in the middle of a wide field of ripe barley, trampled lanes behind each of them, violet banners on the one side and teal on the other",
+    "setting": "below a green hill with one great oak, under a hot deep blue noon sky with a small white sun",
+    "mood": "No blood may be shed on this day, and everybody here knows it. Burning noon light on gold barley."
+  },
+  "event/book-interdict": {
+    "shot": "wide",
+    "subject": "a broad black-bearded king in a grey mantle standing bareheaded before a bare stone altar, a just extinguished candle held upright in his fist with a thread of smoke rising, and priests in black going away from him down the aisle with the altar cross wrapped in cloth",
+    "setting": "in a tall dark church, with men nailing boards across a side door, in cold violet window light",
+    "mood": "He had been the best talker of all the kings. Violet dusk, one thread of smoke."
+  },
+  "event/book-burning-middle": {
+    "shot": "wide",
+    "subject": "a column of tired footmen with mixed red, yellow and violet coats trudging away along a dusty road, and on both sides of it farms, ricks and a windmill burning one behind the other as far as one can see",
+    "setting": "across a wide harvest plain, under a brown sky of smoke with a dull red sun in it",
+    "mood": "There was nobody left to be against. Dull red sun through smoke."
+  },
+  "event/book-cross-mead": {
+    "shot": "wide",
+    "subject": "riders in teal coats and mail driving at a gallop into a gap between tipped ox wagons, and men in short blue jackets scattering with their hands over their heads",
+    "setting": "on a green May meadow with a stone cross in the middle, under a bright blue sky with fast white cloud",
+    "mood": "They had been taught to fight behind the wagons. Bright spring light on a bad hour."
+  },
+  "event/book-deacon-at-the-pit": {
+    "shot": "pair",
+    "subject": "a tall heavy tonsured man in a stained white vestment resting on his shovel, and across the long open grave from him a grey-faced dead man in a teal coat, earth in his hair, lifting a second shovel full of soil",
+    "setting": "at the edge of a wet field with rows of fresh mounds, under a yellow evening sky with rooks",
+    "mood": "It was not fear, he says. Low yellow light over turned earth."
+  },
+  "event/book-slate-camp-night": {
+    "shot": "wide",
+    "subject": "rows of men in blue jackets and rolled sleeves digging a deep square ditch by torchlight, throwing slate and earth up into a bank on which others are driving in sharpened stakes",
+    "setting": "on a bare hilltop, with hundreds of small torches marking the square, under a cold blue night sky with a half moon",
+    "mood": "They are singing. Torchlight on wet slate."
+  },
+  "event/book-at-the-ford": {
+    "shot": "wide",
+    "subject": "a red-haired king in full steel harness and a yellow surcoat wading out into a grey rushing stream up to his thighs, waving men on behind him, and on the bank he has left a knight holding a saddled horse by the bridle",
+    "setting": "at a stony ford between alders in a wet grey dawn, with mist on the far side and yellow banners behind, under a rain-dark sky",
+    "mood": "The water is four feet deep. Grey dawn on wet steel."
+  },
+  "event/book-armies-go-home": {
+    "shot": "trace",
+    "subject": "a wide camp left standing empty, with sagging tents, a cold cooking pot on its hook, a pair of worn shoes set side by side, and a torn yellow banner still planted by the road",
+    "setting": "on a bare hilltop with a muddy road leading away in autumn rain, under a low brown-grey sky",
+    "mood": "Legally the war goes on. Brown rain light, and nobody."
+  },
+  "event/book-odrek-on-the-cart": {
+    "shot": "wide",
+    "subject": "a thin dark-haired boy of nine in a wolf-fur cloak sitting very straight on the tail of an empty wagon that is being drawn away by oxen, and standing behind in the road a gaunt countess in a dark green gown with her arms at her sides",
+    "setting": "before the gate of a snow-dusted northern castle, with sacks of rye piled by the wall, under a pale cold sky with one dark cloud",
+    "mood": "Nine hundred quarters. Pale cold light on a small straight back."
+  },
+  "event/book-thrand-frozen-in": {
+    "shot": "place",
+    "subject": "eleven dragon-headed longships locked fast in a wide white river, tilted a little, their masts bare and hung with ice, one of them burning low to warm the small dark huts beside them",
+    "setting": "between snow-covered empty banks without a tree, under a green and black northern night sky",
+    "mood": "It has not opened since. Firelight from one ship on a mile of ice."
+  },
+  "event/book-ravensey": {
+    "shot": "wide",
+    "subject": "a huge dark wave breaking over a low dyke into a village street, thatched roofs already afloat, and a square church tower standing out of the foam with its bell swung sideways",
+    "setting": "on a flat fen coast by night, under a torn black storm sky with a little moon in it",
+    "mood": "Whoever was at the market is alive. A torn moon on black water."
+  },
+  "event/book-velian-let-out": {
+    "shot": "wide",
+    "subject": "an old porter in a brown hood holding open a small door in a priory wall and bowing his head, and stepping out past him a barefoot dead abbot with grey dry skin in a rotted white habit and a gilt crown, one hand raised as if asking something",
+    "setting": "on a moonlit lane with hazel trees and frost on the ground, under a deep blue night sky with a bright moon",
+    "mood": "One does not ask a saint where he is going. Blue moonlight on gilt and bone."
+  },
+  "event/book-shrine-burns": {
+    "shot": "wide",
+    "subject": "a tall wooden chapel on fire from sill to ridge, its double door bulging outwards against its iron hinges and not opening, and a handful of men with buckets and a beam running towards it",
+    "setting": "on a dark hill among barrows, with dropped pilgrim staves in the grass, under a red and black night sky",
+    "mood": "It opened inward. White-hot fire, black running figures."
+  },
+  "event/book-orran-at-the-gate": {
+    "shot": "wide",
+    "subject": "a lean grey-bearded man in a muddy undyed cloak with a big book in a bag, rain running off him, turning out an empty purse, and a squat gatekeeper in a leather cap holding a wooden gate half open with his foot",
+    "setting": "at the gate of a small walled hill town crowded with cattle, two companions and a mule waiting behind, under a dark wet sky with one pale gap",
+    "mood": "He never got the penny. Wet grey light, one torch under the arch."
+  },
+  "event/book-orran-carried": {
+    "shot": "crowd",
+    "subject": "two long files of shaggy hill men walking side by side without any weapons, one file in red hides and one in grey, and between them on their shoulders a bier with a body under an undyed cloak",
+    "setting": "along a high bare ridge, under a huge gold and grey summer evening sky",
+    "mood": "They had been killing each other until the morning before. Gold evening light on one slow line."
+  },
+  "event/book-hild-goes-down": {
+    "shot": "close",
+    "subject": "a small clay oil lamp, still alight, hanging at the end of a rope just above the black mouth of a mine shaft, and behind it the faces of five miners in leather caps staring at it, one man's hands still on the windlass",
+    "setting": "under a rough timber roof at night, with snow lying round the shaft",
+    "mood": "Nobody says it yet. One small flame, five faces."
+  },
+  "event/book-edran-ash": {
+    "shot": "wide",
+    "subject": "an old man in an undyed cloak sitting calmly against the trunk of a great ash tree with a rope round his chest, breaking a small loaf in two, and around him five raiders in sealskin and iron caps sitting and waiting with their chins on their fists",
+    "setting": "on a grassy headland above a grey sea with one beached longship, under a mild grey spring sky with a yellow rift",
+    "mood": "He has told them that he is not a king any more. Mild sea light, and the ninth day."
+  },
+  "event/book-three-ships": {
+    "shot": "wide",
+    "subject": "three long open ships with striped sails running up on a muddy river mouth, tall fair men with round shields climbing out over the sides, and on the bank a worried king in a brown mantle holding out a loaf of bread to them",
+    "setting": "on a flat green coast, with a small timber hall behind, under a wide pale morning sky with rose-coloured cloud",
+    "mood": "In thirteen years the silver will be nine years behind. Pale rose light on wet shields."
+  },
+  "event/book-ormbrook-bridge": {
+    "shot": "back",
+    "subject": "a young queen in a dark green gown and white wimple standing on a river bank with her hands folded, and before her men in two boats hauling a long heavy net towards a broken wooden bridge, something gold shining in its folds",
+    "setting": "on a wide brown river at evening, with dead horses stranded on a sandbank, under a low yellow-grey sky",
+    "mood": "There is no record of her having said anything. Low yellow light on brown water."
+  },
+  "event/book-gruld-walks": {
+    "shot": "crowd",
+    "subject": "a whole household in white furs, old people, children and dogs among them, walking away in a long line across a frozen river behind one very tall old man with a staff",
+    "setting": "towards an empty white horizon, with a small herald on a horse left behind on the near bank, under a pale green and rose polar sky",
+    "mood": "One word, and nobody has worked out what it means. Cold rose light on endless ice."
+  },
+  "event/book-oath-on-the-iron": {
+    "shot": "wide",
+    "subject": "a ring of lords in furs, mail and coloured mantles round a heavy oak table, their right hands laid on one long bar of black iron, a bishop in a white cope among them with his palm on a closed book, and a king in a dark blue mantle watching from his chair",
+    "setting": "in a huge new timber hall, with a fire pit and smoke under the rafters",
+    "mood": "In that year nobody made anything of it. Red firelight on iron and hands."
+  },
+  "event/book-eight-sons": {
+    "shot": "wide",
+    "subject": "eight boys of eight to twelve years in nightshirts sitting close together on two big beds and round one candle on the floor, in the middle of a whispered story, their fine coats in eight different colours hanging from pegs",
+    "setting": "in a long loft under a timber roof, with a shut door and blue moonlight in one small window",
+    "mood": "Three of them will never go to war with each other, which nobody had planned. One candle, eight faces."
+  },
+  "event/book-child-king": {
+    "shot": "through",
+    "subject": "a small boy of four in a blue tunic with a little iron crown slipped over one ear, sitting on the floor under a great table and building a road out of reckoning stones, between rows of lords' boots and mantle hems",
+    "setting": "inside a high hall, with a woman's dark red gown at the head of the table and window light beyond",
+    "mood": "He thought it was what men did. Light from behind, a small dark roof of oak."
+  },
+  "event/book-ormund-empty": {
+    "shot": "close",
+    "subject": "an empty suit of old mail sitting upright in a tall carved chair with a plain iron crown resting above its open collar, and two old servants in grey gowns with a basin and a cloth shrinking back from it",
+    "setting": "in a great cold hall, with a burnt-out fire and a grey frosty morning in the high window",
+    "mood": "On the third evening he had asked whether the fire was out. Grey frost light on empty rings."
+  },
+  "event/book-sawing-the-iron": {
+    "shot": "close",
+    "subject": "a sweating smith in a leather apron sawing through a long bar of black iron on a scarred oak table, iron dust under the saw, and eight lords in winter cloaks standing round with folded arms and looking at the bar, not at one another",
+    "setting": "in a dim cold hall, with snow blown in under the door and a crown lying by itself beside an empty chair",
+    "mood": "The food is at an end, and the snow has come in. Snow light and one brazier."
+  },
+  "event/book-blue-winter": {
+    "shot": "place",
+    "subject": "a village buried in blue snow up to its eaves with a path cut like a trench to a small church, flowering apple branches sticking out of the drifts",
+    "setting": "in a wide valley with a frozen mill wheel, under a hard clear blue May sky with a small pale sun",
+    "mood": "It is the first week of May. Hard blue light on snow and blossom."
+  },
+  "event/book-halda-weds": {
+    "shot": "wide",
+    "subject": "a young woman in black fur and a shivering tall young man in a blood-red cloak joining hands over an unrolled sheet of vellum that she is holding down with her elbow, a priest with snow on his shoulders before them",
+    "setting": "on top of a great snowed-up wall, between two lines of men with spears and torches, under a violet winter evening sky",
+    "mood": "She had it in the contract. Torchlight on snow and red cloth."
+  },
+  "event/book-twelve-locks": {
+    "shot": "wide",
+    "subject": "twelve townsmen in good dark wool gowns standing round a long iron-bound chest, each bending to turn a key in a lock of his own, and at the side a stout old lord in a worn red gown drinking wine and looking out of the window",
+    "setting": "in a vaulted stone room, with one lamp hanging low over the lid",
+    "mood": "No town can open it by itself. Warm lamp above iron and keys."
+  },
+  "event/book-lagvar-drowns": {
+    "shot": "wide",
+    "subject": "a broad-shouldered sea-king with a plaited black beard standing upright at the mast of a sinking longship, water to his waist, laughing with one arm raised towards the land, other dragon prows going under behind him",
+    "setting": "off a low coast with small lit lamps along the shore, under a green-black storm sky split by pale light",
+    "mood": "He says that all land the sea covers is his. Pale storm light on black water."
+  },
+  "event/book-two-kings-borrow": {
+    "shot": "wide",
+    "subject": "a stout clean-shaven alderman in a black velvet cap sitting behind a counter with a great red book shut under his hands, and before him two envoys at opposite ends of the counter, one in red and one in yellow, each counting his own heap of silver with his back turned to the other",
+    "setting": "in a vaulted banking house with twelve small lamps, in the blue light of a harbour evening",
+    "mood": "He considers that it worked. Lamplight on two heaps of silver."
+  },
+  "event/book-bread-list": {
+    "shot": "back",
+    "subject": "a big young cleric in a black gown sitting at a small table with a tally board, and before him an endless line of thin hooded people winding back across a snowy cathedral square, the first of them holding out a sack",
+    "setting": "beside open barn doors where grain is being measured, under a white winter sky with a low pale sun",
+    "mood": "They thank whoever hands it out. White light on a long grey line."
+  },
+  "event/book-fever-ship": {
+    "shot": "wide",
+    "subject": "a big merchant ship drifting in against a stone quay with its sails hanging loose, three gaunt men in grey shirts holding on to the rail, and on the quay dock hands in brown hoods who have stopped with the ropes in their hands",
+    "setting": "in a rich harbour of tall gabled houses, in thin warm morning haze under a yellow spring sky",
+    "mood": "Somebody ought to throw the rope back. Yellow haze on still water."
+  },
+  "event/book-council-of-twelve": {
+    "shot": "wide",
+    "subject": "twelve aldermen and alderwomen in dark blue gowns with squirrel fur seated along both sides of a very long table, all looking at one tiny heap of old silver coins in the middle of it",
+    "setting": "in a panelled council chamber with a row of harbour windows, in late amber light",
+    "mood": "Nobody asks where it came from. Amber light down a long table."
+  },
+  "event/book-court-at-the-minster": {
+    "shot": "crowd",
+    "subject": "a long hall of seated dead in old mail and rotted purple at laid tables, and walking up the middle between them one small living farmer in a brown coat with his hat in his hands and a bag of pennies",
+    "setting": "under the vault of a great dark church with unlit chandeliers, in blue light from high snow-covered windows",
+    "mood": "He pays, he bows, and he gets his receipt. Blue cold light on two hundred still heads."
+  },
+  "event/book-holding-arms": {
+    "shot": "wide",
+    "subject": "a dead man in a frozen grey cloak standing stiff as a post beside a snowed-up road with a dark iron lantern held out in one raised arm, and behind him along the road more of the same, smaller and smaller, only the farthest lantern burning",
+    "setting": "on an empty white plain, under a deep blue polar night sky",
+    "mood": "Each of them is doing his duty. Blue snow light, and one yellow spark."
+  },
+  "event/book-sidrans-sack": {
+    "shot": "thing",
+    "subject": "a coarse old flour sack hanging open-mouthed inside a tall gilded case with its little door ajar",
+    "setting": "beside a stone altar with two lit candles, a worn kneeling step before it, in a dim vaulted church with one narrow blue window",
+    "mood": "Some of them take something out, and the monks call that grace. Candlelight on gold and sackcloth."
+  },
+  "figure/book-hargund": {
+    "subject": "an earl of the far north, a big slow man of thirty-two with a wind-burned face, heavy eyelids and a full dark brown beard, in an undyed wool tunic and a wolf-fur cloak, holding an unrolled sheet of vellum close before him and reading it with his finger on one line",
+    "setting": "in a dark timber hall, with a war banner hanging from a beam and one narrow window full of snow light dim behind his shoulders",
+    "mood": "Stubborn, honest, and reading it for the third time. Cold snow light from one side, brown dark behind."
+  },
+  "figure/book-hulard-iii": {
+    "subject": "an old king, a tall man of fifty with a long sallow face, heavy-lidded eyes, a short grey beard and a crooked amused mouth, in a muddy dark green riding coat with a worn fur collar and a plain gold circlet, rubbing an ear of ripe wheat apart between his palms",
+    "setting": "at the edge of a tall yellow wheat field, with harvesters' backs and the towers of a white castle dim behind his shoulders under a hot yellow sky",
+    "mood": "Witty, unjust, and pleased with the wheat. Strong gold summer light from one side."
+  },
+  "figure/book-elivesse": {
+    "subject": "a queen, a small quick woman of forty-seven with sharp brown eyes, a narrow clever face and dark hair under a fine white veil, in a plum-coloured velvet gown, one hand holding a folded sheet with a broken red seal, the other resting on a small brass balance",
+    "setting": "in a quiet panelled room, with a tall window of many small glass panes and a bare garden dim behind her shoulders",
+    "mood": "Patient, exact, and three weeks away from her husband. Clear cool window light on velvet and glass."
+  },
+  "figure/book-aldric": {
+    "subject": "a great king of old times, a spare man of fifty with a deeply lined face, a narrow high forehead, cold grey eyes and a cropped grey beard, in a heavy dark blue mantle and a plain iron crown, one fist closed on a small leather purse, his head turned to listen",
+    "setting": "in a smoky timbered hall, with a clerk's bent shoulders and a fire on a stone hearth dim behind him",
+    "mood": "Silent, counting, and never wrong by a penny. Low orange firelight on one side of the face."
+  },
+  "figure/book-hulard-i": {
+    "subject": "a new king, a tall careful man of fifty-one with a long sallow face, heavy-lidded wet eyes and a trimmed brown beard going grey, in a blood-red velvet mantle with an ermine collar, a gold circlet set straight on his head, one hand pressed hard against his mouth",
+    "setting": "before the altar of a great white church, with candle flames and the dark shapes of lords dim behind his shoulders",
+    "mood": "Weeping with vexation because it had to come to this. Warm candlelight on a wet cheek."
+  },
+  "figure/book-sigeric-the-elder": {
+    "subject": "a king in a hurry, a broad red-haired man of forty-seven with a red beard, a flushed open face and laughing blue eyes, in full plate harness without a helmet and a yellow ochre surcoat, one arm flung out to point ahead, looking back over his shoulder",
+    "setting": "on a muddy river bank at wet daybreak, with horses and spears dim in the mist behind his shoulders",
+    "mood": "Generous, loud, and not going to wait. Grey dawn light on wet steel, and the red hair the one warm thing."
+  },
+  "figure/book-sigeric-i": {
+    "subject": "a warden who has made himself a king, a thickset man of thirty-six with a red beard, a broad face and narrow satisfied blue eyes, in a yellow ochre tunic with a bronze brooch, setting a gold circlet on his own head with both hands",
+    "setting": "in a timbered hall hung with old shields, with seated men dim behind his shoulders in morning light from a high window",
+    "mood": "Calm, late by a year, and glad that somebody else was first. Clear gold light from above."
+  },
+  "figure/book-carveth-the-elder": {
+    "subject": "a walled-up king, a gaunt old man of seventy with a long tangled white beard, sunken dark eyes and his lips pressed shut, in a coarse grey wool habit, leaning his forearms on a stone window sill and looking straight out at us",
+    "setting": "inside a narrow bare cell of grey stone, with a straw bed and a crust of bread dim behind his shoulders",
+    "mood": "He has listened for thirty years and not said a word. Cold street light on his face, black cell behind."
+  },
+  "figure/book-maddern": {
+    "subject": "a king of the silver hills, a broad heavy man of fifty with a black beard streaked grey, sunken dark eyes and a red nose, in a dark violet wool gown with a thick silver chain, weighing a rough lump of ore in one hand",
+    "setting": "at the mouth of a mine, with a timber windlass and a torch burning in a dark gallery dim behind his shoulders",
+    "mood": "Rich, restless, and digging deeper. Orange torchlight from behind, grey daylight on the face."
+  },
+  "figure/book-leofrun": {
+    "subject": "a king's daughter of seventeen with a broad fair face, a stubborn mouth and straw-coloured hair in one thick braid, in a plain blue wool gown with rolled sleeves, a straw bee veil pushed back from her brow, holding a wooden honey knife and looking at us with cool narrow eyes",
+    "setting": "in a walled orchard, with a row of straw beehives and a grey sea wall dim behind her shoulders, under a soft white morning sky with low cloud",
+    "mood": "Courteous, observant, and not for sale to the first three. Soft sea light on straw and wool."
+  },
+  "figure/book-beorhtsige": {
+    "subject": "an earl, a handsome broad-shouldered man of forty-one with a smooth brown beard and eyes that slide away from us, in a clean steel breastplate over a dark yellow coat, one gloved hand raised with the palm open as if to swear",
+    "setting": "in the yard of a stone castle, with a covered litter and a tethered horse dim behind his shoulders under a low pewter sky",
+    "mood": "Loyal, well kept, and late. Flat grey daylight on clean steel."
+  },
+  "figure/book-halda": {
+    "subject": "an heiress of nineteen with a wind-burned square face, pale grey eyes and dark hair in two long braids, in a thick grey wool gown and a cloak of raven-black fur, holding a folded contract flat against her breast with both hands",
+    "setting": "on the walk of a high snow-covered wall, with a watch fire in an iron basket dim behind her shoulders under a black winter sky with stars",
+    "mood": "Young, cold, and the only one here who has read the whole of it. Firelight from one side on black fur."
+  },
+  "figure/book-arrek": {
+    "subject": "a king's younger son in a foreign country, a tall young man of twenty-nine with a long sallow face and heavy eyelids, a thin brown beard white with frost, in a fine blood-red southern cloak much too thin for the weather, hugging his elbows and looking down at the stones",
+    "setting": "on top of a great snowed-up wall, with an endless white plain dim behind his shoulders under a pale violet evening sky",
+    "mood": "Polite, freezing, and told that he is standing on it. Blue snow light on red cloth."
+  },
+  "figure/book-holek": {
+    "subject": "the last of the old wall-wardens, a stooped man of sixty with a square wind-burned face, pale grey eyes and a long white moustache stiff with ice, in a patched black sheepskin coat, holding a smoking iron lantern up at shoulder height",
+    "setting": "at the top of a turf and stone wall by night, with driving snow and a dim row of small watch fires behind his shoulders",
+    "mood": "Tired, upright, and without a son. Yellow lantern light in blowing snow."
+  },
+  "figure/book-josserace": {
+    "subject": "an old alderman of seventy-one, a small deaf man with sharp brown eyes, a narrow clever face and wisps of white hair under a black velvet cap, in a dark blue gown with squirrel fur, one hand cupped behind his ear, a large iron key hanging at his breast",
+    "setting": "in a low council room of a fishing village, with a net drying over the rafters and a small harbour window dim behind his shoulders",
+    "mood": "He has heard half of it and agreed to the wrong half. Cool harbour light from one side."
+  },
+  "figure/book-durdan": {
+    "subject": "an earl of sixty, a heavy red-faced man with heavy eyelids, a loud open mouth and a grey beard cut square, in a dark green coat stretched over his belly and a gold chain, one broad hand held out to us in welcome",
+    "setting": "in an oak hall with antlers on the wall, with felled trunks and a saw pit dim behind him through an open door",
+    "mood": "Friendly, loud, and right about everything afterwards. Warm afternoon light through the door."
+  },
+  "figure/book-pelma": {
+    "subject": "an earl's wife, a tall woman of forty with a long sallow face, heavy-lidded eyes and brown hair under a white linen wimple, in a fine dark red gown with a grey wolf fur round her shoulders, a small carved wooden horse in her hand",
+    "setting": "at a narrow window in a northern tower, with falling snow dim behind her shoulders",
+    "mood": "Homesick, and far too proud to say so. Pale snow light on one side of the face."
+  },
+  "figure/book-melta": {
+    "subject": "a young queen of twenty-eight with a round freckled face, chestnut hair coming loose from its net and a wide laughing mouth, in a loose green silk gown, one hand laid on her great belly, looking sideways at someone beside us",
+    "setting": "in a tall bedchamber, with a canopied bed and a cold grey morning window dim behind her shoulders",
+    "mood": "Laughing at him, and the last year of it. Soft morning light on green silk."
+  },
+  "figure/book-lemdan": {
+    "subject": "a clerk of fifty-two, a thin pale man with coal-black eyes, a shaved chin and thinning mouse-brown hair, in a plain threadbare grey gown with black sleeve guards, holding up one single sheet of paper covered with tally strokes, a raw onion and a heel of bread before him",
+    "setting": "at a high desk, with cupboards full of rolled sheets dim behind his shoulders, in the light of one tallow candle",
+    "mood": "Tidy, sincere, and wrong by one thing. Small yellow candlelight on grey wool."
+  },
+  "figure/book-simard": {
+    "subject": "an old judge of sixty-two with a pouched sleepy face, grey curls and a small wet mouth, in a scarlet wool gown with a white fur hood, pressing a seal into a pool of red wax without looking at it, his eyes turned aside to listen",
+    "setting": "at a side table heaped with folded sheets, with a young clerk reading aloud dim behind his shoulders",
+    "mood": "Bored, learned, and signing on a Friday. Mild afternoon light on scarlet and wax."
+  },
+  "figure/book-damleran": {
+    "subject": "an old bishop of seventy-three with a grey face pinched by pain, sunken blue eyes and a few white hairs, in a worn white cope and a plain mitre, sitting stiffly with one hand pressed to his side and the other open on his knee",
+    "setting": "in a tall carved chair in a cold chapter house, with a row of empty seats dim behind his shoulders",
+    "mood": "Sick, proud once, and sorry for it. Thin grey window light on white wool."
+  },
+  "figure/book-quidoran": {
+    "subject": "a cheerful bishop of forty-nine, a stout man with a round red face, a double chin and bright small eyes, in a rain-soaked purple cope, holding out a wooden bucket to catch a drip, laughing",
+    "setting": "in the nave of a church without a roof, with bare rafters and grey rain dim behind his shoulders",
+    "mood": "Good-humoured, shameless, and wet. Grey rain light from above on purple wool."
+  },
+  "figure/book-lorva": {
+    "subject": "a cooper's widow of forty-two, a strong plain woman with a square jaw, cracked red hands and brown hair under a black kerchief, in a black wool gown and a leather apron, a smoothed tally stick with many notches held upright in her fist",
+    "setting": "in a steep street of tanners' houses, with other women in black kerchiefs dim behind her shoulders under a low brown evening sky",
+    "mood": "She can read, and she has added it up. Dull brown light, and a steady look."
+  },
+  "figure/book-lonmel": {
+    "subject": "an old physician of sixty-one with a purple-veined nose, watery eyes and a stained white beard, in a long black gown with a greasy fur collar, holding a round glass flask of yellow water up to the light with an unsteady hand",
+    "setting": "in a dark sickroom, with a curtained bed dim behind his shoulders and one candle burning near by",
+    "mood": "Learned, drunk, and paid by three of them. Candlelight through yellow glass."
+  },
+  "figure/book-tilka": {
+    "subject": "a gaoler's wife of forty-six with a broad tired face, kind brown eyes and grey hair under a white kerchief, in a faded blue wool gown and a linen apron, carrying a steaming wooden bowl with a cloth folded under it",
+    "setting": "in a vaulted castle kitchen, with a cooking fire and a barred window dim behind her shoulders",
+    "mood": "Kind, prudent, and keeping a list. Warm kitchen firelight from one side."
+  },
+  "figure/book-grimbald": {
+    "subject": "an old sword-master of sixty-four, lean and bent, with a white beard plaited short and a scarred brow, in a patched grey quilted coat, holding a blunt old sword upright before him, his blue-veined hands quite still on the grip",
+    "setting": "in a swept practice yard, with two wooden posts hacked thin and a low brick wall dim behind his shoulders under a pale cold morning sky with thin cloud",
+    "mood": "The shaking has stopped, as it always does. Clear cold light on old steel."
+  },
+  "figure/book-leonidis": {
+    "subject": "an old woman, an abbess of sixty with a heavy handsome face, tight lips and wide shocked eyes, in a black habit and a stiff white wimple, a great iron barn key in her hand, staring past us",
+    "setting": "in the door of a vast empty tithe barn, with a few grains on a bare floor and falling snow dim behind her shoulders",
+    "mood": "She had done it every year, and then it snowed. White snow light from behind, and a grey face."
+  },
+  "figure/book-svernar": {
+    "subject": "an old marshal of fifty-seven with cropped white hair, a broken nose and deep frost scars on both cheeks, in a black quilted coat and a sheepskin cloak, leaning his weight on a thick ash stick, his jaw set",
+    "setting": "on a stone stair up to a wall, with spears in a rack and snow blowing dim behind his shoulders in blue dusk",
+    "mood": "Three toes short, and on his fourth earl. Blue dusk light, and a little fire from below."
+  },
+  "figure/book-erka": {
+    "subject": "a stewardess of fifty, a lean grey woman with hollow cheeks, pale careful eyes and iron-grey hair under a brown hood, in a dark brown wool gown with a ring of keys, letting a thin stream of rye run from her hand back into a wooden measure",
+    "setting": "in a great stone granary that is almost empty, with a low heap of grain and a ladder dim behind her shoulders",
+    "mood": "She knows the week in which it ends. One shaft of dusty light on falling rye."
+  },
+  "figure/book-ranask": {
+    "subject": "a wheelwright turned levy man, a stocky man of forty-one with a blunt honest face, sandy stubble and a split lip, in a grey quilted coat with a rust-red hood, his mouth open to call out, one thick finger raised",
+    "setting": "at an evening roll in a snowy yard, with a long row of hooded men dim behind his shoulders in torchlight",
+    "mood": "Two hundred, said aloud. Torchlight on one cheek, blue snow behind."
+  },
+  "figure/book-brannok": {
+    "subject": "a sergeant of fifty-two with a broad creased face, a short pepper-grey beard and steady brown eyes, in a dented iron hat and a black quilted coat, a coil of rope over one shoulder, holding a small folded sheet near a flame to read it",
+    "setting": "in a guardroom under a stone vault, with bunks and a banked fire dim behind his shoulders",
+    "mood": "She asked him about the sea. Small warm firelight on iron."
+  },
+  "figure/book-varnek": {
+    "subject": "an outlaw captain of thirty-nine, a lean tall man with a hollow bearded face and ashamed dark eyes, in a soldier's good black coat gone ragged, emptying a small purse into his open hand",
+    "setting": "on a windy moor road, with three hooded men by a thorn tree dim behind his shoulders under a torn red evening sky",
+    "mood": "It is too little again. Low red light, wind, and very few coins."
+  },
+  "figure/book-thalis": {
+    "subject": "an old abbess of fifty-six with a long calm face, earth under her nails and grey eyes with red rims, in a black habit with the sleeves tied back and a muddy white apron, holding a dead man's wooden spoon and a small bundle of string",
+    "setting": "in a crypt full of tall unlit candles, with a row of sewn linen shrouds dim behind her shoulders",
+    "mood": "She has seen no difference, and goes on. One candle burning among hundreds that are not."
+  },
+  "figure/book-podian": {
+    "subject": "a hunting bishop of sixty-one, a big ruddy man with a broken vein on each cheek and a white tonsure, in a purple mantle over a muddy leather hunting coat, a hooded falcon on his gloved fist",
+    "setting": "before a stone church porch in the snow, with a groom and two grey hounds dim behind his shoulders in clear cold light",
+    "mood": "Hearty, spiteful, and good to have on one's side. Clear winter light on purple and feathers."
+  },
+  "figure/book-idevesse": {
+    "subject": "a dyer's widow of forty-three, a tall dark woman with a proud straight nose and black hair under a white linen band, in a deep blue gown, her bare hands stained dark blue to the wrist and folded in plain sight before her",
+    "setting": "in a dye-house, with long blue cloths hanging from a rafter and steam over a vat dim behind her shoulders",
+    "mood": "She could wear gloves. Cool daylight through steam and blue cloth."
+  },
+  "figure/book-garlace": {
+    "subject": "an alderman of fifty-two, a gaunt man with a grey beard, burnt-out eyes and a twitch at the mouth, in a dark blue gown with squirrel fur, holding a heavy gate bar upright against his shoulder like a man on guard",
+    "setting": "before a tall town gate shut behind new timber scaffolding, with thin smoke over roofs dim behind his shoulders under a sick yellow sky",
+    "mood": "It is only repairs. Sour yellow light on raw new wood."
+  },
+  "figure/book-madovesse": {
+    "subject": "an alderwoman of twenty-nine with a smooth oval face, bold black eyes and reddish-brown hair coiled under a pearl net, in a gown of sea-green silk, laying one fingertip on a line in a great red book and looking up at us with raised brows",
+    "setting": "at a council table, with old men in dark blue gowns dim behind her shoulders under a hanging lamp",
+    "mood": "She has asked twice. Warm lamplight on green silk and a red cover."
+  },
+  "figure/book-theobace": {
+    "subject": "an alderman of fifty-nine, a smooth fleshless man with a bald brow, folded lips and half shut grey eyes, in a dark blue gown, turning a house key, a vineyard knife and a small carved grave cross over on the table before him with one finger",
+    "setting": "in a dim counting room, with iron chests and a shuttered window behind his shoulders",
+    "mood": "He says nothing, and has bought three ways out. One thin bar of light from the shutter."
+  },
+  "figure/book-drogace": {
+    "subject": "an alderman of fifty-six, a weather-beaten broad man with a salt-stained grey beard and a sleepless puffy face, in a dark blue gown open at the neck, a wet silver coin held up between finger and thumb, an open herring cask in front of him",
+    "setting": "on a night quay, with masts and a hooded clerk standing very still dim behind his shoulders in cold fog",
+    "mood": "The clerk's breath does not show. One lantern in blue fog."
+  },
+  "figure/book-sylveran": {
+    "subject": "a bishop of sixty, a neat small man with a changer's quick eyes, a clipped white beard and thin lips, in a violet cope over a plain black gown, a little brass balance in one hand, a wine cup in the other",
+    "setting": "at a supper table laid for three, with candles and two empty chairs dim behind his shoulders",
+    "mood": "He knows what each of them owes, and is good company. Warm candlelight on violet silk and brass."
+  },
+  "figure/book-ursesse": {
+    "subject": "a keeper of accounts of thirty-five, a pale woman with round shoulders, shadowed grey eyes and brown hair cropped under a linen coif, in a dark brown gown with stained cuffs, a goose quill behind her ear, both hands flat on a great smooth red book",
+    "setting": "in a small stone room without a window, with an iron door dim behind her shoulders and one lamp over the desk",
+    "mood": "She forgets nothing, so she may not go out. One small lamp on red leather."
+  },
+  "figure/book-trelock": {
+    "subject": "a hostage of twenty-two, a broad dark young man with sunken dark eyes, black stubble and a lazy mouth, in an unlaced violet silk doublet, a dull gold crown held loosely in both hands at his chest, frowning at the weight of it",
+    "setting": "in a vault with an open iron chest, with two old men in dark blue gowns and a lantern dim behind his shoulders",
+    "mood": "It is heavier than he had thought. Lantern light on gold, and no smile."
+  },
+  "figure/book-permelosse": {
+    "subject": "an old physician, a stately woman of fifty-one with a high forehead, cold grey eyes and white hair under a black velvet hood, in a spotless black gown with the sleeves pinned back, a small thin steel knife held like a quill",
+    "setting": "in an anatomy room, with a covered table and a hanging skeleton dim behind her shoulders under a high round window",
+    "mood": "Honest, exact, and short of three. Cold clear light from above."
+  },
+  "figure/book-rambace": {
+    "subject": "an old fencing master of sixty-six, a stiff proud man with a dyed black beard, a hawk nose and a sash of office, in a close black doublet, a long narrow sword held level at his chest in both gloved hands",
+    "setting": "in a guild hall with polished boards, with young men in white shirts practising dim behind his shoulders",
+    "mood": "He teaches it now, and under another name. Slanting window light over swept boards."
+  },
+  "figure/book-humlace": {
+    "subject": "the last warden of a coast, a stout old man of sixty with a pouched sad face and a long grey beard, in a splendid dark red gown worn through at the elbows, a cup of wine in one hand, in the other a small wooden model of a broken harbour wall",
+    "setting": "on a terrace above a grey sea, with waves over the stump of a stone mole dim behind his shoulders under a windy grey sky with silver cloud",
+    "mood": "He built it twice. Wind, silver light, and wine."
+  },
+  "figure/book-marlian": {
+    "subject": "a bishop of fifty-five, a strong square man with a broken nose, grey cropped hair and wise blue eyes, in a yellow ochre cope with the sleeves pushed up over thick forearms, a law book under one arm",
+    "setting": "in a stone cloister by the sea, with a boy's sandbag hanging from an arch dim behind his shoulders in bright windy light",
+    "mood": "One of them wants a reason, and one wants none. Bright sea light in a grey arch."
+  },
+  "figure/book-ealdred": {
+    "subject": "an earl of forty-four, a fair broad-faced man with straw-coloured hair, tired blue eyes and a short yellow beard, in a plain brown gown, counting silver pennies into a soldier's iron hat that stands before him",
+    "setting": "at a long table in a castle yard, with a patient line of spearmen dim behind his shoulders under a mild grey sky",
+    "mood": "Every quarter, to the day, and everybody suspects him. Mild daylight on silver."
+  },
+  "figure/book-edmer": {
+    "subject": "a verderer of sixty with a brown face like bark, deep-set hazel eyes and a white beard full of leaf dust, in a moss-green hood and coat, a long yew bow unstrung in the crook of his arm, one finger laid on his lips",
+    "setting": "among the grey trunks of old hazels, with one thin hind standing dim behind his shoulders in green shade",
+    "mood": "There are thirty-one, and he has a name for each. Green forest light, and stillness."
+  },
+  "figure/book-penda": {
+    "subject": "a bridge-breaker of thirty-six, a huge calm man with a flat nose, cropped yellow hair and a neck like a bull, in a sleeveless leather jerkin, his bare forearms crossed over his chest",
+    "setting": "at the end of a stone bridge, with brown water and a toll hut on the far bank dim behind his shoulders under a low ochre sky",
+    "mood": "He takes no toll, on principle, and nobody may pay one. Flat yellow light on bare arms."
+  },
+  "figure/book-ealdhere": {
+    "subject": "a peaceful old king of fifty with a thick red beard going white and mild wet blue eyes, in a yellow ochre gown with a fur collar and a thin gold circlet, a quill in his hand and a small bridal shoe standing before him on the table",
+    "setting": "in a study above a harbour, with a long stone breakwater and a winter sea dim in the window behind his shoulders",
+    "mood": "He writes about the dowry because he cannot write about her. Cold sea light on one small shoe."
+  },
+  "figure/book-osthryth": {
+    "subject": "a queen of fifty, a tall grave woman with faded red hair under a black veil, a strong nose and tired blue eyes, in a dark violet gown with silver clasps, one hand resting on the shoulder of someone outside our view",
+    "setting": "in a cold stone hall of the hills, with a silver lamp and a narrow window dim behind her shoulders under violet dusk",
+    "mood": "Born by the sea, buried in the hills. Cold violet light, one small silver lamp."
+  },
+  "figure/book-berenna": {
+    "subject": "a young queen of thirty-one with a pale heart-shaped face, a high forehead and heavy chestnut hair under a silver net, in a dark violet wool gown, holding a small bunch of elm leaves and listening with her head a little on one side",
+    "setting": "in a window seat, with a dark hill town and its towers dim behind her shoulders in autumn evening light",
+    "mood": "Gentle, ill, and married to a man who still talked. Amber evening light on silver."
+  },
+  "figure/book-seleth": {
+    "subject": "a novice of fifteen with a broad pale face, sunken dark eyes and black brows under a white novice's veil, in a plain grey habit, holding a small lit taper before her with both hands, her lips parted to sing",
+    "setting": "in a dark stone choir, with a row of veiled nuns dim behind her shoulders and deep cracks in the wall",
+    "mood": "It is matins, in the ninth week of autumn. One small flame, and a great dark."
+  },
+  "figure/book-lenveck": {
+    "subject": "an old mine-master of sixty-five with a grey stubbled face, blue coal scars on his brow and eyes screwed shut, in a stained leather cap and a brown coat, his ear laid close to a wet rock wall, one palm spread flat on it",
+    "setting": "in the mouth of a flooded adit, with black water and rotten props dim behind his shoulders in weak morning light",
+    "mood": "He can tell the voices apart by now. Grey morning light on wet rock."
+  },
+  "figure/book-meloweth": {
+    "subject": "a miller's wife of forty-seven, a sturdy woman with flour on her arms, a closed tired face and grey-brown hair under a white kerchief, in a rust-red gown, a long knotted string wound round her hand, a linen label between her fingers",
+    "setting": "in a tithe barn, with long rows of sewn white shrouds on straw dim behind her shoulders",
+    "mood": "Two hundred and sixteen, washed and waiting for a priest. Dusty evening light through barn boards."
+  },
+  "figure/book-gwennock": {
+    "subject": "a marshal of thirty-eight, a broad man with a black beard, sunken dark eyes and a cheerful crooked mouth, in a dented breastplate over a violet coat, his helmet under his arm, looking back with one eyebrow raised",
+    "setting": "at the edge of a field of ripe barley at first light, with tents and sleepy spearmen dim behind his shoulders under a pink dawn sky",
+    "mood": "Could it not be tomorrow. Soft dawn light on gold barley."
+  },
+  "figure/book-bronora": {
+    "subject": "an old lady of fifty-eight, a judge with a long brown face, silver braids and hard green eyes, in a dark violet cloak fastened with an iron pin, a peeled white rod held upright in her fist",
+    "setting": "under a great ragged elm, with a ring of hill people dim behind her shoulders under a gusty grey sky",
+    "mood": "She always sits on the other side of it. Broken light through old branches."
+  },
+  "figure/book-tegissa": {
+    "subject": "a mountain guide of thirty-two with a narrow sunburnt face, a peeling nose and short black hair, in a grey goat-hair hood and a worn sheepskin jacket, tying a knot in a short thick rope, her eyes on us",
+    "setting": "on a steep stone stair in the cliffs by night, with an old priest in a hood dim behind her shoulders under a thin moon",
+    "mood": "Eleven shillings a priest, and she ties it herself. Blue moonlight on grey rock."
+  },
+  "figure/book-anoweth": {
+    "subject": "a weaver of forty-one, a cheerful straight-backed woman with a round brown face and big strong hands, in an undyed wool gown laced at the back, a knotted rope scourge hanging over her shoulder, a wooden shuttle in her fingers",
+    "setting": "beside a tall loom, with a barley field and a low sun dim in the open door behind her shoulders",
+    "mood": "She saw the hour it began, and has told nobody. Low gold light through threads."
+  },
+  "figure/book-naneck": {
+    "subject": "an old hedge-priest of seventy-two with a toothless kind face, a fringe of white hair and earth-brown hands, in a sexton's patched brown smock, a spade held upright before him, his other hand raised in a hesitant blessing",
+    "setting": "beside a fresh grave at the edge of a wood by night, with three mourners and a shaded lantern dim behind his shoulders",
+    "mood": "He knew the words, and there was nobody else. Hooded lantern light on old hands."
+  },
+  "figure/book-plarian": {
+    "subject": "a bishop in exile of sixty-nine, a frail man with a long melancholy face and a soft white beard, in a darned violet cope, holding a bundle of knotted day-strings up close to his weak eyes",
+    "setting": "in a narrow room behind kitchens, with copper pots and a small high window dim behind his shoulders",
+    "mood": "At home it would be a feast today. Kitchen firelight from a doorway, thin grey light above."
+  },
+  "figure/book-cyrian": {
+    "subject": "a canon of fifty-four, a dry tall man with hollow temples, weak red eyes and a grey tonsure, in a teal cassock, a tall stack of silver coins before him and one coin lifted in his fingers, staring at it without seeing it",
+    "setting": "in a treasury at night, with iron-bound chests dim behind his shoulders and a low candle",
+    "mood": "He has counted the burials too. Low candlelight on silver, and no sleep."
+  },
+  "figure/book-ursian": {
+    "subject": "an archdeacon of forty-two, a hard handsome man with a broad jaw and cropped brown hair, in a teal cassock over a mail coat, a riding whip under his arm, his eyes fixed on something over our heads",
+    "setting": "in a church porch, with the sound of a service and candles dim behind his shoulders",
+    "mood": "It is on account of his voice, he says. Cold porch light on mail, warm light behind."
+  },
+  "figure/book-elanis": {
+    "subject": "a precentor of thirty, a thin sharp-chinned woman with burning light eyes and cropped red-brown hair, in a coarse undyed gown, one hand raised to beat time, a small bronze bell in the other, her mouth open on a long note",
+    "setting": "on the steps of a ruined church, with many singing faces dim behind her shoulders under a cold violet dawn sky",
+    "mood": "Perfect pitch, and no patience. Cold dawn light on a raised hand."
+  },
+  "figure/book-generine": {
+    "subject": "an old mother superior of fifty-six with a plain broad face, chapped red hands and calm grey eyes, in a grey habit and a white apron, a sealed letter held unopened against her breast",
+    "setting": "in a long hospital hall, with rows of low beds and grey sisters dim behind her shoulders in lamplight",
+    "mood": "It has lain under her hand since winter. Low lamplight on grey wool and one red seal."
+  },
+  "figure/book-helmeran": {
+    "subject": "a prior of sixty-four, a portly man with a shining bald head, damp eyes and a false smile, in a black habit, both arms spread to keep us from a long closed oak chest behind him",
+    "setting": "in a candlelit crypt, with pilgrims' staves and a dark open window dim behind his shoulders",
+    "mood": "The saint is resting. Warm candlelight, and a cold breath from the window."
+  },
+  "figure/book-coralis": {
+    "subject": "an abbess of fifty-three, a handsome stern woman with a high nose and a small frightened mouth, in a black habit and a crisp white wimple, holding a long iron measuring chain doubled over her two hands",
+    "setting": "at the edge of ploughed abbey fields, with boundary stones and a grey abbey dim behind her shoulders under a low cloudy morning sky",
+    "mood": "It was short, and it has become hard to mention. Even grey light on iron links."
+  },
+  "figure/book-hinian": {
+    "subject": "a bishop in exile of seventy-four with a fine courteous old face, white silk hair and trembling eyelids, in a faded crimson cope, leaning on a gilded crozier, one hand laid on a stack of corded chests",
+    "setting": "in a rented room, with seven chests and a rain-streaked window dim behind his shoulders",
+    "mood": "He has said that he left at once. Grey rain light on faded red."
+  },
+  "figure/book-bascian": {
+    "subject": "an old canon of fifty-nine, a stubborn hunched man with a great bald skull, a wild white fringe and fierce eyes, in a violet gown, a long notched counting stick laid across four fingers of his spread hand",
+    "setting": "in a library at Orrangate, with shelves of thick books and arguing canons dim behind his shoulders in late lamplight",
+    "mood": "Four are missing, and nobody wants to hear it. Yellow lamplight on a bald head."
+  },
+  "figure/book-philisan": {
+    "subject": "a bishop of the old time, a broad brown-bearded man of fifty-nine with a farmer's hands and careful eyes, in a plain white cope, laying his right palm flat on a thick closed book with iron clasps",
+    "setting": "in a smoky hall of warriors' shields, with a bar of dark iron on the table and seven standing lords dim behind his shoulders",
+    "mood": "The iron was cold, he said afterwards. Firelight on iron, and a hand that is not on it."
+  },
+  "figure/book-cleveran": {
+    "subject": "an old bishop of sixty-two, a big gentle man with sagging cheeks and bright wet eyes, in a teal cope sprinkled with snow, pouring grain from a wooden scoop into a held-out sack",
+    "setting": "in the wide doors of a tithe barn in winter, with a long hungry line of hooded people dim behind his shoulders under a white snow sky with drifting flakes",
+    "mood": "The chapter had voted against it. White snow light and yellow grain."
+  },
+  "figure/book-caldian": {
+    "subject": "an old man of sixty-eight, the head of a whole Church, with a feverish drawn face, a red nose and a stubbled white chin, in a soaked white cloak over a plain grey habit, hugging a flat leather bag to his chest",
+    "setting": "in a wet ditch by a road at nightfall, with the camp fires of two armies dim behind his shoulders on two hills",
+    "mood": "It is quite a good peace. Cold rain, and two far red lights."
+  },
+  "figure/book-tette": {
+    "subject": "a dead countess, a tall sunken figure with grey papery skin, dark hollow eyes and a long colourless braid, in a rotted purple gown sewn with dull gold, her head turned aside towards a door",
+    "setting": "at a long table in a dark hall, with stiff seated shapes and unlit candles dim behind her shoulders in blue cold light",
+    "mood": "She is the only one there who sometimes looks at it. A blade of pale daylight on her cheek."
+  },
+  "figure/book-leofsige": {
+    "subject": "a blind clerk of ninety with milk-white eyes, a beard to his belt and skin like old paper, in a brown gown with a goose quill behind his ear, his head lifted as if somebody had just come in, one finger touching the next on his other hand as he counts",
+    "setting": "by a small hearth, with a boy bent over a desk dim behind his shoulders",
+    "mood": "He has been waiting to be told whether he is one of them. Low hearth light on white eyes."
+  },
+  "figure/book-heorstan": {
+    "subject": "a reeve of forty-nine, a heavy slow-spoken man with a grey-blond beard and careful small eyes, in a good brown wool coat, a stack of little wooden receipts threaded on a cord in his hand",
+    "setting": "on the steps of a market cross, with a street of shuttered houses dim behind his shoulders under a green-black evening sky",
+    "mood": "The rent has not gone up in thirty years. Cold evening light, one lit window far back."
+  },
+  "figure/book-elvine": {
+    "subject": "a dead saint, a very thin upright woman with a grey shrunken face, closed eyes and a crown of dried white flowers, in an abbess's rotted black habit, a lit candle standing between her stiff hands",
+    "setting": "in a small stone chapel by night, with a cracked empty tomb and kneeling townspeople dim behind her shoulders",
+    "mood": "They prayed to her for thirty years, and she got up. One steady flame on grey skin."
+  },
+  "figure/book-cenwalh": {
+    "subject": "a lord of an old seacoast, a thick-necked man of forty with bristling black hair, small angry eyes and two boar tusks sewn to his collar, in a scale hauberk and a purple mantle, going down on one knee with his jaw thrust out",
+    "setting": "on the packed earth of a great hall, with other lords standing dim behind his shoulders in the smoke of a fire",
+    "mood": "He knelt, and never said that he liked it. Red firelight on bronze scales."
+  },
+  "figure/book-ketil": {
+    "subject": "a sea captain of forty-four, a clean polite man with combed grey-blond hair, a shaved upper lip and pale friendly eyes, in a grey sealskin coat with silver buttons, holding a set of open iron wrist shackles over his arm like a folded cloth",
+    "setting": "on a shingle beach, with a low stone pen and a waiting ship dim behind his shoulders under a flat white-grey sky",
+    "mood": "Civil, and he never forgets a name. Flat cold sea light on iron."
+  },
+  "figure/book-vestulf": {
+    "subject": "a sea captain of forty, a fleshy man with a yellow plaited beard and comfortable eyes, in a sealskin coat over another man's good blue tunic, a toll box under his arm and a slice of bread in his hand",
+    "setting": "at the door of a neat toll house by a fen crossing, with a silent woman in black dim behind his shoulders under a brown misty sky",
+    "mood": "It is her house, and her husband's chair. Brown fen light."
+  },
+  "figure/book-gunnhild": {
+    "subject": "a sea captain of forty, a hard lean woman with a shaved head and many white scars on her scalp and cheek, in black sealskin, one bare arm hooked round a tarred rope, grinning with her teeth shut",
+    "setting": "at the steering oar of a racing longship, with spray and a slanting brown sail dim behind her shoulders under a storm sky",
+    "mood": "The fastest ship there is. Hard silver light and flying water."
+  },
+  "figure/book-oskvar": {
+    "subject": "an old sea captain of sixty-four, a lean man with one white blind eye, a thin grey beard and a neck like rope, in a cracked sealskin coat, sitting very still with a knife and a half carved bone in his hands",
+    "setting": "on a beached ship by a driftwood fire, with a grey empty sea dim behind his shoulders at nightfall",
+    "mood": "Quiet, he says, when they ask him what it was like at home. Low driftwood firelight."
+  },
+  "figure/book-brannulf": {
+    "subject": "a huge sea captain of forty-one with a great red beard, wet eyes and a flushed face, in a bearskin over a rough brown tunic, a drinking horn hugged against his chest with both arms",
+    "setting": "in a low hall of turf and ship timbers, with two men reaching to lead him away dim behind his shoulders",
+    "mood": "He wants to go home, and by morning he will not have said it. Red hearth light."
+  },
+  "figure/book-styrr": {
+    "subject": "a sea captain of twenty-six, a wiry brown young man with sun-white hair, bare feet tucked under him and a bold gap-toothed face, in a loose blue shirt and sealskin breeches, perched on a ship's rail with one hand in the rigging",
+    "setting": "above green water, with a bare yellow coast dim behind his shoulders under a clear windy sky with small clouds",
+    "mood": "He has never owned a thing that did not float. Bright sea light."
+  },
+  "figure/book-hradan": {
+    "subject": "a sea-king's son of twenty-six, a lean young man with a long sallow face, heavy eyelids and dark brown hair tied back with a cord, in a sealskin coat and a clean linen shirt, a rope end in his hands, watching us from under his brows",
+    "setting": "on the deck of a longship, with oarsmen's bent backs dim behind his shoulders under a slate-grey sky with one yellow break",
+    "mood": "He has the face, and nobody has said what he is. Grey sea light from one side."
+  },
+  "figure/book-isembent": {
+    "subject": "a young lieutenant of thirty-three with a lean eager face, a cropped brown beard and restless eyes, in a clean breastplate over a red coat, one fist on the table before him, caught in the moment after speaking",
+    "setting": "in a mess hall of soldiers, with a dozen faces turned towards him dim behind his shoulders in candlelight",
+    "mood": "He has said it aloud, and now it is very quiet. Candlelight on turned heads."
+  },
+  "figure/book-brihtnoth": {
+    "subject": "a dead knight, a tall broad figure in rusted plate without a helmet, his bare skull grey and cobwebbed with a few long hairs, standing stiffly to attention with a notched sword held upright before him",
+    "setting": "in the open gate of a roofless slate hall, with fallen beams and a cold moon dim behind his shoulders",
+    "mood": "Nobody has come to relieve him. Cold moonlight on rust and bone."
+  },
+  "figure/book-sighelm": {
+    "subject": "a dead knight in rusted plate with briars grown through every joint, wild pink roses in flower at his throat and out of his open visor, one gauntlet closed on the hilt of a sword",
+    "setting": "in the doorway of a ruined hunting hall all overgrown with thorns, dim green and brown behind his shoulders in June daylight",
+    "mood": "In June he is in flower. Green leaf light, and small pink roses on rust."
+  },
+  "figure/book-swithun": {
+    "subject": "a dead judge, a lean dried figure with papery skin over the bones, a white beard and patient empty eyes, in a faded scarlet robe and a black coif, a peeled rod of office in his hand, his other hand raised to grant somebody leave to speak",
+    "setting": "under an old oak at a crossroads, with a grey horse and silent country people dim behind his shoulders in white mist",
+    "mood": "His judgements are still sound. White mist and faded red."
+  },
+  "figure/book-asa-of-redham": {
+    "subject": "a reeve of forty-five, a short strong woman with a weathered merry face, a scar through the lip and grey-streaked brown hair, in a patched coat made from three armies' colours, red, yellow and violet, a ladle stuck in her belt like a dagger",
+    "setting": "at the gate of a small stockaded village, with washing and many raised hands dim behind her shoulders under a mild blue evening sky",
+    "mood": "She knows which side each of them was on. Mild evening light on patched cloth."
+  },
+  "figure/book-orran": {
+    "subject": "a wandering preacher of the oldest time, a lean weather-beaten man of fifty with a loud open mouth, a rain-soaked grey beard and a broken nose, in a muddy undyed wool cloak, a thick book in a leather bag held under his arm, leaning to one side on a bad hip",
+    "setting": "on a cattle road in heavy rain, with two companions and a mule dim behind his shoulders before a walled hill town",
+    "mood": "Loud, limping, and not riding the mule. Grey rain light, wet wool."
+  },
+  "figure/book-mosk": {
+    "subject": "an old gatekeeper, a squat man with a flat suspicious face, a wet moustache and tufted eyebrows, in a leather cap and a brown sheepskin, one hand on the bar of a wooden gate, the other held out open for a penny that is not coming",
+    "setting": "in the gateway of a small hill town, with rain and lowing cattle dim behind his shoulders",
+    "mood": "He let him in for nothing, and it cost him a penny. Dull rain light under a dark arch."
+  },
+  "figure/book-wend": {
+    "subject": "an old ferryman with a broad silent face, a grizzled beard and eyes that look only at the water, in a soaked brown hood, his weight leaning on a long wooden pole held slantwise before him",
+    "setting": "in the middle of a wide brown river at dusk, with a hunched passenger hiding his face dim behind his shoulders",
+    "mood": "A farthing each, and no questions. Yellow dusk on flat water."
+  },
+  "figure/book-hild": {
+    "subject": "a miner's wife of thirty with a strong plain face and dark hair tied under a grey cloth, in a rust-red wool gown, holding a small burning oil lamp on a rope before her breast, looking down into the dark below",
+    "setting": "at the edge of a mine shaft, with silent men in leather caps and a timber windlass dim behind her shoulders",
+    "mood": "She has only gone to look. One small flame under her chin, black shaft below."
+  },
+  "figure/book-ysmere": {
+    "subject": "a landholder who would take no husband, a tall bony woman of fifty with a hawk's face and grey braids, in an undyed wool gown with an iron belt, both arms wrapped round a rough boundary stone that she carries against her chest",
+    "setting": "on a windy headland, with sheep and a line of standing stones dim behind her shoulders under a hard blue sky with torn cloud",
+    "mood": "This far, and not a foot less. Hard wind light on grey stone."
+  },
+  "figure/book-sidran": {
+    "subject": "a pilgrim monk of thirty-four with a hollow unshaven face and bright guilty eyes, in a dusty black habit, a long heavy sack over his shoulder, his head bent close to it as if talking",
+    "setting": "on a moonlit road between bare hedges, with a far abbey tower and one lit window dim behind his shoulders",
+    "mood": "He has been talking to it since the gate. Blue moonlight, and a long white sack."
+  },
+  "figure/book-beadohild": {
+    "subject": "a shipmaster's daughter of thirty-six with a brown sea-weathered face, level blue eyes and sun-bleached braids, in a blue wool cloak with a bronze pin, one palm laid flat on an old iron anchor before her",
+    "setting": "on a stone quay, with three small ships and their striped sails dim behind her shoulders under a clear cold morning sky with gulls",
+    "mood": "A hand on iron makes a marriage. Clear sea light on iron and blue wool."
+  },
+  "figure/book-cynethryth": {
+    "subject": "a queen of twenty-seven with a pale still face, grey eyes and brown hair hidden under a white wimple, in a dark green gown with river mud on the hem of its sleeves, holding a wet gold crown and looking at us without any expression",
+    "setting": "on a river bank, with men hauling a long net out of brown water dim behind her shoulders under a low dull sky",
+    "mood": "She had the river dragged, and said nothing about it. Dull river light on wet gold."
+  },
+  "figure/book-drenreth-of-kelvern": {
+    "subject": "a hill king of forty-three, a shaggy broad man with black braids and a puzzled scowl, in a red cattle hide over a rough tunic, a round stone as big as a loaf weighed in both hands",
+    "setting": "at the top of a steep grassy slope, with a wall of piled stones and hill men dim behind his shoulders under a grey windy sky",
+    "mood": "Nobody has liked to say that he did not understand. Grey wind light on wet grass."
+  },
+  "figure/book-harek-the-wall-warden": {
+    "subject": "a northern king of forty, a tall frost-burned man with pale grey eyes, a square face and ice in a long fair beard, in a black bearskin, a mason's hammer in one fist, a square block of stone under his other arm",
+    "setting": "before a low wall of turf in the snow, with masons and one lit lantern dim behind his shoulders at nightfall",
+    "mood": "Somebody has to be up there at night. Blue snow dusk, one yellow lantern."
+  },
+  "figure/book-heahbert": {
+    "subject": "a law-giving king of forty with a narrow high forehead, watering short-sighted grey eyes and a thin brown beard, in a dark blue mantle and a plain iron crown, leaning forward with his chin in his hand, listening hard",
+    "setting": "at a table between two clerks who read at the same time, dim at both his shoulders, in the light of three candles",
+    "mood": "He writes down only where they differ. Warm candlelight on a screwed-up face."
+  },
+  "figure/book-sigebeald": {
+    "subject": "a warden of the south, a thickset man of forty with a broad calm face, blue eyes and a red-gold beard, in a yellow ochre tunic and a grey cloak, a worn horseshoe held against his chest in one hand",
+    "setting": "on a harbour street of wet paving stones, with fish stalls and boats dim behind his shoulders under a mild pearl-grey sky",
+    "mood": "The elder son, or the other thing, and he never raised it. Mild harbour light."
+  },
+  "figure/book-frithuwald": {
+    "subject": "a hunting king of thirty-two with a narrow high forehead, a wind-reddened laughing face, grey eyes and loose brown hair, in a green hunting coat and a plain iron crown pushed back, a coin purse in one hand and a hound's leash in the other",
+    "setting": "at the edge of trampled corn, with lean white hounds and a farmer dim behind his shoulders in gold autumn light",
+    "mood": "He knows every hound by name. Gold autumn sun on green cloth."
+  },
+  "figure/book-aelfwaru": {
+    "subject": "a queen who rules for a child, a straight-backed woman of thirty with a long clever face, dark level brows and black hair under a white veil, in a dark red gown, one finger on a pile of reckoning stones, looking up coldly at whoever has just stopped reading",
+    "setting": "at the head of a long table, with eight uneasy lords dim behind her shoulders in tall window light",
+    "mood": "Read that line again. High cold window light on red wool."
+  },
+  "figure/book-ceolmund": {
+    "subject": "a road-building king of thirty-two with a narrow high forehead, tired grey eyes and a frozen brown beard, in a dark blue hooded cloak thick with snow and a plain iron crown, a surveyor's knotted cord in his mittened hand",
+    "setting": "on a long straight road in a snowstorm, with a marking post half buried dim behind his shoulders in white dusk",
+    "mood": "Six miles from the next roof, and inspecting. White driven snow, blue dusk."
+  },
+  "figure/book-herebeorht": {
+    "subject": "a fighting king of thirty-six with a narrow high forehead, angry grey eyes and a salt-crusted brown beard, in a wet mail shirt and a dark blue cloak, a plain iron crown over a mail hood, gripping a ship's rail with both fists",
+    "setting": "on a pitching war ship, with a low green island and raiders' sails dim behind his shoulders under a black squall",
+    "mood": "The eleventh year, and he cannot swim. Storm light on wet mail."
+  },
+  "figure/book-tidhelm": {
+    "subject": "a haunted king of twenty-eight with a narrow high forehead, sleepless grey eyes and an untrimmed thin beard, in a creased dark blue gown and a plain iron crown, kneeling upright with his hands clasped at his chin, looking past us at something in the room",
+    "setting": "in a small chapel full of burning candles, with the faint grey shapes of many people standing dim behind his shoulders",
+    "mood": "The hall is full, he says. Candlelight in front, grey breath behind."
+  },
+  "figure/book-aelfthryth": {
+    "subject": "a king's sister of thirty-nine with a narrow high forehead, dry grey eyes and brown hair under a white wimple, in a blood-red wool cloak drawn tight against the cold, one hand stretched out to feel the air",
+    "setting": "in a vast empty hall, with a tall chair and a crown on a table dim behind her shoulders in blue winter light",
+    "mood": "Draughty, she says. Blue winter light and blown ash."
+  },
+  "figure/book-vuldel-of-ormbrook": {
+    "subject": "a river king of fifty-six, a fat easy man with wet grey curls and a big ringed hand, in a fine dark green tunic and a heavy gold crown, scattering silver from an open bag towards someone beside us",
+    "setting": "on a wooden bridge over a broad brown river, with a herd of horses dim behind his shoulders in low evening sun",
+    "mood": "He paid for the horses himself. Low gold sun on brown water."
+  },
+  "figure/book-gruld": {
+    "subject": "a king of the last ice country, a very tall old man with a white braided beard to his belt, slant pale eyes and a necklace of walrus teeth, in a long white reindeer coat, his arm stretched out to show the way ahead",
+    "setting": "on a frozen river under green northern lights, with a whole household walking out behind his shoulders, dim on the ice",
+    "mood": "He said one word, and nobody has worked it out. Green sky light on white fur."
+  },
+  "figure/book-kalock": {
+    "subject": "a kneeling hill king, a broad squat man of thirty-four with a black beard, sunken dark eyes and a silver ring in one ear, in a shaggy goat-hair cloak over a violet tunic and a thin silver circlet, one knee bent and one hand still holding the circlet firmly on his head",
+    "setting": "at the mouth of a mountain pass, with a grey old mother and hill men with axes dim behind his shoulders under a low violet sky",
+    "mood": "He kneels, and goes on being a king. Violet hill light on silver."
+  },
+  "event/book-badge-stag": {
+    "shot": "close",
+    "subject": "an old heavy wooden shield painted blood-red with one gold stag's head seen from the front, antlers wide and no neck beneath it, its paint cracked and its iron rim dented",
+    "setting": "hanging on a white stone wall between two lit wall candles",
+    "mood": "Proud, old, and a little chipped. Warm candlelight on red and gold."
+  },
+  "event/book-badge-raven": {
+    "shot": "close",
+    "subject": "a round wooden shield with an iron boss, painted snow-grey with one black raven standing in profile, its edge hacked and mended with rawhide stitches",
+    "setting": "leaning against a wall of rough stone in drifted snow, beside an iron basket of glowing coals",
+    "mood": "Watchful, and hungry. Blue snow light and a little red from the coals."
+  },
+  "event/book-badge-eagle": {
+    "shot": "close",
+    "subject": "a tall old kite-shaped shield of yellow ochre with one dark brown eagle spread across it, wings raised and head turned to the side, its rim bound with dull lead",
+    "setting": "hanging from a beam in a timbered hall among other dim old shields, in a shaft of morning light",
+    "mood": "The oldest and proudest there is. Gold morning light and dust."
+  },
+  "event/book-badge-badger": {
+    "shot": "close",
+    "subject": "a small square-cornered shield of dark violet with the striped black and white head of a badger beaten out of silver in the middle of it, tarnished in the hollows",
+    "setting": "set in a niche of grey mountain stone, with a small silver lamp burning before it",
+    "mood": "Low to the ground, and it does not let go. A small silver flame on violet."
+  },
+  "event/book-badge-boar": {
+    "shot": "close",
+    "subject": "a long heavy shield of rotted purple leather over wood with one bristling bronze boar fixed on it, tusks forward, the bronze gone green and cobwebs in its bristles",
+    "setting": "standing against a cold church pillar on a floor of frost, in pale blue window light",
+    "mood": "Nobody has carried it for thirty years, and it has been polished. Pale blue frost light on green bronze."
+  },
+  "event/book-badge-rope": {
+    "shot": "close",
+    "subject": "a square patched ship's sail of faded rose-red with a gold stag's head on it and a thick tarred rope painted straight across its jaws, swelling in the wind",
+    "setting": "on a dark wet mast above a grey running sea, under a low storm sky with one silver gap",
+    "mood": "The same head, and somebody has put a rope on it. Silver sea light on wet red cloth."
+  },
+  "event/book-badge-high-kings": {
+    "shot": "thing",
+    "subject": "a plain iron crown lying on the end of a long bare oak table beside a tall empty chair, grey dust thick on the wood around it",
+    "setting": "in a vast roofless timber hall with snow on the floorboards and a far open doorway, under a cold blue evening sky",
+    "mood": "Each of them would rather leave it than see another carry it out. Blue evening light on iron."
+  },
+  "place/book-barley": {
+    "subject": "a sea of dark gold barley higher than a man, with a hard-trodden path as wide as a cart leading into it between straight walls of stalks, and far inside a round bare place where nothing grows, under a still yellow evening sky",
+    "mood": "Ripe, silent, and trodden by somebody. Heavy gold evening light."
+  },
+  "place/book-outer-stairs": {
+    "subject": "a huge wall of old grey stone seen from the snowfield outside, and worked into its face a steep narrow flight of stairs leading up from the ground to a walled-up arch near the top, the steps clean and dark between drifts of snow, under a low slate-blue sky",
+    "mood": "Somebody has swept them. Cold even light on bare steps."
+  },
+  "place/book-counting-posts": {
+    "subject": "a low turf farmhouse half sunk in snow with a heavy wooden door, its two thick door posts daubed with rows of short red strokes, and red paint still wet on the last of them, before an empty white plain under a black sky with a thin green glow",
+    "mood": "They keep count here, and it is one more than last year. Green glow on snow, red paint."
+  },
+  "place/book-drow-hole": {
+    "subject": "the high black mouth of a sea cave with green waves running into it, and on a wet shelf of rock before it one small three-legged stool set well back from the edge, under a ragged grey sky with a strip of cold light over the sea",
+    "mood": "The stool has been moved back twice. Cold sea light on black rock."
+  },
+  "place/book-bustard-ground": {
+    "subject": "an immense flat meadow of pale grass at daybreak with a low white mist over it, and very small in the far middle four great birds with their wings and tail fans spread, under a wide sky of rose and grey",
+    "mood": "Two armies ate them. Rose dawn light on wet grass."
+  },
+  "place/book-trench-of-the-wagons": {
+    "subject": "a sunken lane between two high wild hedges, its bottom filled with long straight rows of low green mounds, a smooth round post at the head of every one, rain standing between them, under a heavy dark grey sky",
+    "mood": "Numbered, and the names are in another town. Dull green rain light."
+  },
+  "place/book-weir-of-531": {
+    "subject": "a broken timber weir across a slow green river, water sliding through the gap, and along the bank above it one very long single row of old leaning gravestones, under a quiet pale gold autumn sky",
+    "mood": "The eels have come back. Quiet gold light on green water."
+  },
+  "place/book-turf-table": {
+    "subject": "a great round table cut out of living green turf on a hilltop, with a deep ring-shaped trench round it for the feet, and frost lying white on all of it but for one bare wet green place at the edge, under a wide violet morning sky over far hills",
+    "mood": "The ninth place is always warm. Violet morning light on frost."
+  },
+  "place/book-bench-at-boarwatch": {
+    "subject": "a very long stone bench along the outer wall of a dark timber hall, its top worn into a row of shallow hollows, snow lying on all of them but one, torches unlit beside a great shut door, under a low blue-grey evening sky",
+    "mood": "It is open to everybody, and it takes time. Blue evening light on worn stone."
+  },
+  "place/book-wall-at-snow-gap": {
+    "subject": "a narrow pass between two black cliffs choked with deep snow, a low rough wall of stones across it, and sticking out of the drift before the wall a few old broken sledges and one small wooden cooking pot, under a pale hard winter sky streaked with pink",
+    "mood": "They were looking for food. Pink winter light on old snow."
+  }
+}

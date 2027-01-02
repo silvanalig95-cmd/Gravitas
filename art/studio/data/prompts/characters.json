@@ -67,6 +67,11 @@
   "setting": "standing before the closed doors of a timber hall at night, with firelight along the gap between the doors behind him and deep snow in front",
   "mood": "He stands outside on purpose. Blue night, and a line of fire he does not go near."
  },
+ "hero/gamester": {
+  "subject": "a once handsome man of forty with tired eyes and stubble, a good plum-coloured coat worn through at the elbows, a small leather bag hanging from a cord round his neck, his right hand closed hard round it, a sheathed sword at his side",
+  "setting": "standing outside the lit window of a tavern at night, in rain, with the blurred shapes of players behind the glass",
+  "mood": "He has walked past this window three times. Warm window light on one side, rain on the other."
+ },
  "hero/rollbearer": {
   "subject": "a wiry long-legged lay brother of thirty with a shaved crown, a short dust-brown habit tucked up into his belt, bare muddy legs in sandals, an enormous rolled parchment strapped across his back, a stout walking stick in one hand",
   "setting": "running on a raised track through wet fields, with a small abbey tower far behind him under a pink early sky",
@@ -126,6 +131,11 @@
   "subject": "a long lean man of thirty with windblown black hair and yellowish eyes, a short brown leather jerkin, bare scratched shins, a sealed message bag strapped tight to his chest, two short knives crossed at his belt, a ragged grey wolf pelt rolled and tied on his back",
   "setting": "on a moonlit heath track at a run, with the lights of a town very small behind him under a wide silver-black sky",
   "mood": "He arrives before he should. Hard moonlight."
+ },
+ "hero/thimblerigger": {
+  "subject": "a little old rat-man with white whiskers and one chipped front tooth, a mustard-yellow waistcoat under a long dark coat with many pockets, three brass thimbles on the long fingers of his raised left hand, a thin knife half hidden in his right sleeve",
+  "setting": "standing behind an upturned crate at a street corner at dusk, with the legs of a passing crowd blurred behind him",
+  "mood": "He is smiling at your other hand. Low brown dusk light."
  },
  "hero/turnkey": {
   "subject": "a thickset bald man of fifty with a grey walrus moustache, a stained ochre jerkin with a great iron ring of keys at his belt, a small iron-rimmed shield on his left forearm and a short cudgel in his right hand",
@@ -187,6 +197,11 @@
   "setting": "at the gate of a low stone sheepfold at night with pale sheep huddled on the far side, under a large yellow moon",
   "mood": "The flock knows, and stays anyway. Yellow moonlight on wool and stone."
  },
+ "hero/bankkeeper": {
+  "subject": "a heavy grey-green orc woman of fifty with two short polished tusks and a gold ring through one ear, a good dark green gown with wide sleeves, a small iron-bound chest under her left arm, a carved bone cup in her right hand",
+  "setting": "standing behind a low table in a smoky back room with two lanterns, with the shapes of bent players along the walls",
+  "mood": "She pays out every won penny, and waits. Smoky amber light from two lanterns."
+ },
  "hero/bravo": {
   "subject": "a handsome lean man of thirty with slicked dark hair and one gold tooth, a short midnight-blue cape over a laced leather doublet, a wide-brimmed hat pulled low, a thin stiletto held loosely point down in his gloved hand",
   "setting": "leaning in the archway of a canal town at night, with one lamp mirrored in black water behind him",
@@ -236,6 +251,11 @@
   "subject": "a thin unshaven man of thirty with a torn ear and narrow yellow-brown eyes, a hooded coat of greasy dark grey wool patched with strips of wolf fur, bare hands with long dirty nails, a short curved knife held behind his thigh",
   "setting": "at the black end of a steep wet alley with a far lantern and slops running down the middle of the stones",
   "mood": "He walks a little behind you, and has done so for a while. Wet stones, one far lantern."
+ },
+ "hero/sharper": {
+  "subject": "a tall beautiful elf-woman with long pale gold hair, a close dark red gown, seen half from the side so that the bark-edged hollow of her open back shows, four small carved bones balanced along the back of her raised hand",
+  "setting": "standing beside a round table in the corner of a dim inn, with a mirror behind her in which only her gown can be seen",
+  "mood": "Charming, exact, and perfectly honest if you ask. Dim rose-gold light."
  },
  "hero/woundbearer": {
   "subject": "a pale young nun of twenty-four with a shaved head and dark rings under her eyes, a coarse white habit, both open palms held out to us with a dark wound in each, thin linen strips hanging loose from her wrists, a small hooked knife at her cord belt",
@@ -287,6 +307,11 @@
   "setting": "standing at the edge of a dark oak wood with a little lit chapel window far behind her, under a green-black evening sky",
   "mood": "She has four years left, and prays the whole time. One tiny lit window in green dark."
  },
+ "hero/lotpriest": {
+  "subject": "a round-shouldered cleric of forty-five with a shaved crown and anxious brows, a plain white robe with a broad green stole, both cupped hands held out with four small carved bones lying in them",
+  "setting": "standing before a low stone altar spread with a white cloth, with two tall candles burning unevenly behind him",
+  "mood": "He is afraid of the answer, and throws. Two uneven candles, deep green shadow."
+ },
  "hero/pitfighter": {
   "subject": "a muscular woman of thirty with a shaved scalp and a broken nose, many old scars over bare arms, studded leather straps and a ragged ox-blood kilt, a short hooked sword in each hand",
   "setting": "standing in a sunken sand pit ringed by rough timber with a dark torchlit crowd above and behind her",
@@ -337,6 +362,11 @@
   "setting": "standing in the doorway of a barn by night with a small child’s shawl on the straw behind him, under a full white moon",
   "mood": "It has healed much too quickly. Hard white moonlight."
  },
+ "hero/debtor": {
+  "subject": "a stocky chest-high dwarf woman of thirty with slate-grey skin and two thick dark braids, a patched miner’s coat, an iron pick in her belt, a tally stick with very many notches held in one fist and a small bone in the other",
+  "setting": "standing at the head of a mine shaft with a wooden winch and a ledger on a post behind her, in cold blue evening light with one small lamp on her brow",
+  "mood": "She is going to win it back, a tooth at a time if need be. Cold blue evening, one small lamp."
+ },
  "hero/harpooner": {
   "subject": "a huge weather-burnt man of forty-five with a white-blond beard plaited in two, a long coat of dark sealskin, a heavy iron barbed harpoon as long as himself over his shoulder with a thick coil of rope running from it to his belt",
   "setting": "in the bow of an open boat on a grey swell with a strip of ice along the horizon behind him, under a pale sea-green sky",
@@ -376,6 +406,11 @@
   "subject": "a short thickset man of forty with a black beard full of frost and a limp, a cap and jerkin of mixed furs, an open toothed iron trap on a chain hanging from his hand, a deep healed ring of scars round his bare left shin",
   "setting": "standing among snow-loaded firs with a line of dark drops leading away behind him, in flat blue morning shade",
   "mood": "He still works the same woods. Blue snow shade."
+ },
+ "hero/knifethrower": {
+  "subject": "a lean black-furred rat-woman standing upright with a long scarred snout, a spangled red showman’s waistcoat over a dark shirt, a fan of six thin knives in one hand, one more knife balanced by its point on a fingertip of the other",
+  "setting": "before a tall round painted board stuck with knives around the empty outline of a person, in torchlight at a night fair",
+  "mood": "Her hand is sure. It is the luck that comes and goes. Torchlight on steel."
  },
  "hero/hillwoman": {
   "subject": "an immense old giantess with long white hair in which small birds’ nests hang, a broad brown weathered face, a cloak of turf and sacking, a boulder as large as a cart lifted onto one shoulder with both hands",
@@ -447,6 +482,11 @@
   "setting": "standing before a small log cabin whose door is hung with a heavy outside bar, among tall stumps and snow, under an early green winter dusk",
   "mood": "Please go home before dark. Early green winter dusk."
  },
+ "hero/strongman": {
+  "subject": "a colossal bald man of forty with a curled black moustache, a leopard-spotted faded tunic over one shoulder and wide studded wrist bands, an egg-shaped boulder gripped against his chest with both arms",
+  "setting": "standing on a trodden ring of sawdust between two fairground wagons at evening with strings of small lamps behind him",
+  "mood": "It has never been heavier than today. Small coloured lamps, blue evening."
+ },
  "hero/mare": {
   "subject": "a thin pale grey moth-woman with very large black eyes and long feathered feelers, ragged dust-coloured wings with dark eye marks spread wide behind her, a torn night-blue veil, both long hands reaching forward",
   "setting": "perched on the foot of a wooden bed in a dark room with a small just-extinguished candle on the sill and moonlight through the window",
@@ -477,6 +517,11 @@
   "setting": "standing on a rock spur above a deep dark valley without a single light, under a very large low orange moon",
   "mood": "She is calling, and something answers. Low orange moon."
  },
+ "hero/gallowsdicer": {
+  "subject": "a tall austere woman of forty-five with a black scarf bound over her hair, a long straight coat of dark grey with a red sash, a plain horn cup held upside down on her flat left palm, a coil of rope over her right shoulder",
+  "setting": "standing beneath a lone broad linden tree with two bareheaded prisoners kneeling small behind her, under a low overcast sulphur-yellow sky",
+  "mood": "She has never looked at who it was going to be. Sulphur-coloured light."
+ },
  "hero/covenmother": {
   "subject": "a stately grey-eyed woman of sixty with long loose silver hair, a wide cloak of dark plum wool fastened with a bone pin, a forked staff with a bunch of dried mistletoe and a raven sitting in the fork, one hand resting on the air as if on someone’s head",
   "setting": "on a bald hilltop at night with a half circle of hooded women’s shapes around a low blue-burning fire behind her",
@@ -491,6 +536,11 @@
   "subject": "a pale young nobleman of twenty with long dark hair and a broad mark of grey fur grown across one cheek, a torn court tunic of deep blue with gold thread, bare hands, a single old wolf-hide glove hanging from his belt",
   "setting": "standing on the steps of a dark hall with a tall woman’s shape in a lit window high behind him, under a cloudy moonlit sky",
   "mood": "He goes home once a year, and nobody opens. Torn moonlight, one lit window."
+ },
+ "hero/illluck": {
+  "subject": "a barefoot woman of forty with long wet grey-black hair and round black eyes without any white, a rough brown fisherman’s coat over a linen shift, a string of knuckle bones and small shells wound round her hand, a purse of coins at her belt",
+  "setting": "standing beside a mooring post at the end of a harbour wall with a row of masts behind her, in thin rain under a pewter sky",
+  "mood": "She would rather sail. Thin rain, pewter light."
  },
  "hero/generalsdaughter": {
   "subject": "a keen-faced woman of twenty-four with brown hair in a severe crown braid, a man’s white officer’s coat with blue facings taken in at the waist, a rolled map under one arm, a small painted lead figure held up between finger and thumb",
@@ -507,6 +557,11 @@
   "setting": "on a flat hilltop at the exact moment of sunrise, with the first ray falling through the hole in its chest across the wet grass",
   "mood": "It knew that you were coming. One ray of sun through stone."
  },
+ "hero/reckoner": {
+  "subject": "a rumpled man of thirty-eight with black-stained lips and round eyeglasses, a long faded orange coat with paper sticking out of every pocket, a wax tablet covered in strokes in one hand, one small bone tossed up in the air above the other",
+  "setting": "standing in an attic room with sheets of tally marks hung on lines behind him and a skylight full of stars",
+  "mood": "It is not luck, he says, and throws again. Starlight and one short candle."
+ },
  "hero/drillmistress": {
   "subject": "a wiry woman of forty-five with a scarred chin and short iron-grey hair, a faded blue quilted jacket with rolled sleeves, a long practice staff held horizontally at shoulder height in both hands, mouth open in a command",
   "setting": "standing on a muddy village green with a crooked row of young men holding poles behind her, under low rain clouds with a bright gap",
@@ -516,6 +571,11 @@
   "subject": "a broad warm-faced woman of forty with a long brown plait over one shoulder and light golden eyes, a big coat made of many different furs, a bone whistle between her fingers, a short spear leaning in the crook of her arm, a lean grey wolf with three legs leaning against her knee",
   "setting": "in the mouth of a dry cave with a small fire and several pairs of eyes at different heights shining behind her, in falling snow",
   "mood": "Wipe your feet. Small orange fire, blue snow."
+ },
+ "hero/recruiter": {
+  "subject": "a jovial big-bellied man of forty-five with a waxed ginger moustache, a splendid red coat with tarnished braid, a hat with long ribbons, a brimming tankard in one hand and a bone cup in the other with a coin balanced on its rim",
+  "setting": "standing at a long tavern table in the open air under a chestnut tree with a few dazed young men in new coats behind him, in late gold sunlight",
+  "mood": "The first drink is free. Late gold sunlight."
  },
  "hero/grovepriest": {
   "subject": "a haggard bearded man of forty with a crown of oak leaves slipping over unslept eyes, a long stained white robe slit for running, a bare straight sword held ready in his right hand, his left hand against the trunk of a tree",
@@ -527,10 +587,25 @@
   "setting": "standing on a terrace with a long stone balustrade above a darkening park, with the first star in a clear blue-pink evening sky",
   "mood": "He sees the moon rise, and excuses himself. Clear blue-pink evening."
  },
+ "hero/hazarder": {
+  "subject": "a rakish man of thirty with curly black hair and a thin scar through one eyebrow, an open-necked white shirt and a worn claret velvet coat, a pair of small bones rattling in his left fist, a long basket-hilted sword swinging in his right",
+  "setting": "standing on top of an overturned table in a wrecked tavern room with a swinging lantern behind him",
+  "mood": "He likes this part better. One swinging lantern."
+ },
  "hero/lambtaker": {
   "subject": "a lithe brown-skinned woman of twenty-eight with black hair hung with small bones and bright yellow eyes, a long pale hide dress with red thread spirals, a live white lamb carried across her shoulders, a flint knife in one hand",
   "setting": "standing beside a tall rough stone hung with wool tufts at the forest’s edge with torches of the village going away far behind her, under a deep rose dusk",
   "mood": "She says thank you, which they do not hear. Deep rose dusk."
+ },
+ "hero/stavecaster": {
+  "subject": "a very old upright man with a clean-shaven brown face and a long white plait, a spotless white wool cloak pinned at one shoulder, one arm flung out as a handful of small bones and cut twigs leaves his fingers, his face turned up",
+  "setting": "over a white cloth spread on dark grass between three standing stones, with a raven sitting on the nearest stone and geese crossing a bright cloudy sky",
+  "mood": "He does not ask twice about the same thing. Bright cloud light on white cloth."
+ },
+ "hero/skingambler": {
+  "subject": "a bare-chested rawboned man of thirty-five with a nervous grin and mismatched eyes, one brown and one yellow, patches of reddish fur over shoulders and back like a badly fitting coat, a fistful of small bones held out",
+  "setting": "standing by a dying campfire at a crossroads with one empty log opposite him and a black signpost behind, under a starless night",
+  "mood": "He is still looking for the man with the cup. Dying campfire, starless dark."
  },
  "hero/hearthguard-wolf": {
   "subject": "a heavy-shouldered grey wolf with pale eyes and a dark mane, standing guard with its legs apart, a round limewood shield and a short axe lying in the snow before its paws",
@@ -601,6 +676,11 @@
   "subject": "a lithe black she-wolf with bright yellow eyes and small bones hanging in the fur of her neck, a white tuft of wool between her teeth",
   "setting": "beside a tall rough stone hung with wool tufts at the edge of a forest, with torches going away far off under a deep rose dusk",
   "mood": "The bargain is kept. Rose light and black fur."
+ },
+ "hero/skingambler-wolf": {
+  "subject": "a rawboned red-furred wolf with one brown and one yellow eye, its pelt patched and loose as if it belonged to another animal, small bones scattered before its paws",
+  "setting": "by a dying campfire at a crossroads with a black signpost behind it, under a starless night",
+  "mood": "It is not its own skin, and it shows. Last red light of the fire."
  },
  "hero/wolf-grey": {
   "subject": "a lean grey wolf with a pale muzzle and a notched ear, standing side-on with its head turned towards us",
@@ -681,5 +761,105 @@
   "subject": "a wolf of rough grey standing stone with yellow lichen on its flanks and deep hollow eyes, one paw lifted from the grass",
   "setting": "on a moor at daybreak with a ring of tall stones behind it, one gap in the ring",
   "mood": "It has moved for the first time in a thousand years. Cold first light."
+ },
+ "hero/skin-bear": {
+  "subject": "a huge brown bear on all four feet, very broad in the shoulder, with small pale eyes and old scars across its muzzle, a torn strip of a man’s grey tunic still knotted round its neck",
+  "setting": "standing in the broken doorway of a high timber hall with a long red fire scattered over the floor behind it, snow on the threshold, under a deep blue night sky",
+  "mood": "It does not hurry. It has never had to. Red firelight along brown fur, cold blue in front."
+ },
+ "hero/skin-raven": {
+  "subject": "a raven as large as a grown man, its black wings half open, one eye pale and grey like a man’s, a thin silver ring round one leg",
+  "setting": "standing on a low leaning stone on a bare hilltop of yellow grass, single long black feathers lying round the stone, under a rolling storm-blue sky with one pale gap in it",
+  "mood": "It has already seen what you are going to do. Pale storm light on black feathers."
+ },
+ "hero/skin-old": {
+  "subject": "a huge four-footed beast of no known kind, heavy as a bull, with a long narrow skull, and a loose hide of grey and black that hangs in folds and still has old iron nails in its edges",
+  "setting": "stepping out of the low stone mouth of a grave mound at night, wet grass and a fallen burning lantern before its feet, under a dark green cloudy sky",
+  "mood": "Whatever wore this last was not a man either. One low yellow light from below, and far too many shadows."
+ },
+ "hero/cupbearer": {
+  "subject": "a slender woman of twenty-eight with a pale calm face and fair hair under a net, a wine-red court gown with long sleeves, a silver cup with a lid held in both hands before her chest, a small knife at her girdle",
+  "setting": "standing in a dim feasting hall with a long empty table and burnt-down candles behind her",
+  "mood": "Composed, and listening to her own stomach. Warm candle light from below, dark above."
+ },
+ "hero/fireeater": {
+  "subject": "a lean young woman with skin like cracked black charcoal and a dull red glow in the cracks along her throat, short ash-white hair, a showman’s open green waistcoat, a burning torch held high in one hand and a small flask in the other",
+  "setting": "standing in the middle of an empty fairground at night with dark canvas booths behind her and drifting sparks",
+  "mood": "The show is over, and she goes on. Torch fire above, red glow within."
+ },
+ "hero/bathkeeper": {
+  "subject": "a big rosy woman of forty with wet red hair tied up in a white cloth, a wet linen shift and a leather apron, a round wooden tub lid held before her like a shield, a long copper ladle smoking in her other hand",
+  "setting": "standing in a low vaulted bath-house full of steam, with wooden tubs and a glowing copper boiler dim behind her",
+  "mood": "Hot water, strong arms, and no patience. Copper glow in white steam."
+ },
+ "hero/poisoner": {
+  "subject": "a graceful woman of forty-five in deep widow’s black with a small lace veil pushed back from a kind round face, four thin gold rings on one hand, a steaming blue bowl held out to us in both hands, a small glass vial at her belt",
+  "setting": "standing in a tidy kitchen with copper pans along the wall and one laid place at the table behind her",
+  "mood": "You look hungry. Homely warm light, and something wrong in the steam."
+ },
+ "hero/infirmarian": {
+  "subject": "a tired strong-boned woman of forty in a dove-grey habit with a white apron full of pockets, a wooden rack of small brown bottles hanging from her shoulder, a clay cup held out in one hand and a string of beads wound round the other wrist",
+  "setting": "standing between two long rows of narrow beds in a dim vaulted hall, with a single brazier burning far behind her",
+  "mood": "She has not slept properly since autumn. Low red brazier light, grey linen."
+ },
+ "hero/mountebank": {
+  "subject": "a yellow-skinned gaunt man of fifty with a high black hat and dyed black moustache, a long worn coat of bright green with brass buttons, a tray of small bottles hung from his neck, one bottle lifted to his lips",
+  "setting": "standing on the step of a painted wagon with a red curtain behind him, in a muddy market under a rainy sky",
+  "mood": "His hand shakes, his voice does not. Rainy daylight, one red curtain."
+ },
+ "hero/leechgatherer": {
+  "subject": "a grey-haired long-faced woman of fifty with her dark blue skirts tied up above bare white legs on which several black leeches hang, a wide straw hat, a wicker-covered glass jar in one hand, a long peeled stick in the other",
+  "setting": "knee-deep in a brown moorland pool with cotton grass round it, under a high overcast milk-white sky",
+  "mood": "Patient, poor, and never ill. Milky light on brown water."
+ },
+ "hero/brewster": {
+  "subject": "a mighty broad woman of thirty-eight with flushed cheeks and fair hair under a knotted yellow cloth, a wide apron over rolled-up sleeves, a long wooden mash paddle held like a two-handed mace across her shoulders",
+  "setting": "standing in a brewhouse with a huge open copper vat steaming and barrels stacked to the roof behind her",
+  "mood": "Nobody has ever left without paying. Copper glow and sweet steam."
+ },
+ "hero/ratcatcher": {
+  "subject": "a crooked old rat-man with patchy brown fur and one milky eye, a tall battered hat hung round with bundles of dried herbs, a long striped coat with many pockets, a smoking iron censer on a chain in one hand, three brown rats sitting up at his feet",
+  "setting": "in a cobbled street at dawn with yellow smoke rolling low along the ground and shut doors behind him",
+  "mood": "He lets them out at the other gate. Yellow smoke in grey dawn."
+ },
+ "hero/philtreseller": {
+  "subject": "a lovely slender elf-woman with auburn hair and freckled gold skin, a trailing dress of pale rose, a cloak that does not quite cover the dark hollow of her back, three small stoppered glass bottles held between the fingers of one raised hand",
+  "setting": "standing at a small table with a white cloth under blossoming trees at night with paper lamps behind her",
+  "mood": "Choose. Rosy lamplight and white blossom, and the dark behind her."
+ },
+ "hero/dosepriest": {
+  "subject": "a precise thin man of fifty-five with a trimmed white beard and a square black cap, a clean sand-coloured gown with a row of tiny pockets, a small pair of brass scales held level at eye height, a sheathed knife at his belt",
+  "setting": "standing behind a counter with hundreds of labelled drawers reaching up into the dark behind him and one green glass lamp",
+  "mood": "One grain more would have been too much. Green lamplight on brass."
+ },
+ "hero/campcook": {
+  "subject": "an enormous pot-bellied green-grey orc of fifty with one broken tusk and one whole one, a greasy white apron over an old mail shirt, a huge black iron ladle in his fist like a mace, a string of onions round his neck",
+  "setting": "standing behind a great steaming iron cauldron on a tripod with rows of tents behind him in the early dark",
+  "mood": "Line up. Red embers under black iron, blue early dark."
+ },
+ "hero/perfumer": {
+  "subject": "a refined olive-skinned woman of thirty-eight with dark hair in a jewelled net, a gown of iris blue with long close sleeves, a tiny crystal flask tilted over the flat of a narrow blade held across her body",
+  "setting": "standing in a sunny room with rows of coloured glass bottles in the window behind her throwing coloured light on the wall",
+  "mood": "You will not smell it until later. Coloured light through glass."
+ },
+ "hero/meadpourer": {
+  "subject": "a big-boned serene woman of fifty-five with white braids wound round her head, a long saffron gown with a wide woven belt, a great two-handled bronze bowl held out before her in both arms with something dark and steaming in it",
+  "setting": "standing before a low round stone with a cup-shaped hollow, in a ring of birch trees with yellow leaves falling, under a mild autumn sky",
+  "mood": "Drink, or do not, but be polite. Falling yellow leaves, mild low sun."
+ },
+ "hero/salvewoman": {
+  "subject": "a stout earthy woman of forty-eight with loose grey-brown hair and a broad amused face, a simple moss-green dress half unlaced at the neck, a small clay pot of dark ointment in one hand, grey paste smeared over the other hand and up her forearm where coarse hair has begun to grow",
+  "setting": "standing under a great hollow oak with a tiny fire and a hanging pot beside it, in a moonlit clearing",
+  "mood": "It itches at first. Moonlight and one tiny fire."
+ },
+ "hero/salvewoman-wolf": {
+  "subject": "a stout shaggy grey-brown she-wolf with a broad face, a small clay pot of ointment tipped over beside her paw",
+  "setting": "under a great hollow oak with a simple moss-green dress hanging neatly from a branch and a tiny fire on the ground, in a moonlit clearing",
+  "mood": "She will want the dress again in the morning. Silver light, one small fire."
+ },
+ "hero/tavernkeeper": {
+  "subject": "a stout chest-high dwarf woman of sixty with slate-grey skin and white hair in a bun, a starched dark red apron with a bunch of keys, a small lamp on a band round her brow, a steaming mug in one hand and a horn cup turned over under the other",
+  "setting": "standing behind a low stone bar in a cellar tavern cut into rock with a big kettle over the hearth behind her",
+  "mood": "House rules. Hearth fire on polished stone."
  }
 }

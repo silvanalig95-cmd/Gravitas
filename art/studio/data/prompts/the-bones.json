@@ -1,0 +1,370 @@
+{
+ "_thread": {
+  "school": "The Bones: you throw four knucklebones and then decide. This file also holds The Tallyman and his father's bones",
+  "things": "the bones are always sheep's knucklebones, yellowed, a thumb's width, with small dark holes burnt in for the number, never dice and never cubes; the cup is a plain black leather cup; the cloth, where there is one, is dark red",
+  "people": "the people of the land, a different one each time, in rust-red, brown, grey, green or blue wool. The Tallyman himself is only on his own picture; on his card there is his hand",
+  "light": "gamblers sit by candles, but also on a drum in the field, on a church step, on a ferry and in the snow: no more than a third of the school is lit by a flame"
+ },
+ "hero/tallyman": {
+  "subject": "a dwarf of fifty, broad and only chest-high, with slate-grey skin and a heavy shaven jaw, two round eyepieces of smoked horn before pale eyes, a wide black leather brim on his cap with a small burning oil lamp at its front, in a long grey wool coat, a short iron hammer held low in one fist, a small brown leather bag in the other",
+  "setting": "standing on the worn stone step of a shut tavern door, a wide road and bare fields going off behind him, under a low dull violet evening sky",
+  "mood": "He has come about a debt, and he knows the sum. One small yellow lamp flame, and the last grey light of the day."
+ },
+ "gear/kb-old-mans-bones": {
+  "subject": "four sheep's knucklebones brown with handling, small dark holes burnt into their sides and one of them worn smooth on one face, lying on a small brown leather bag with a drawn string",
+  "setting": "on a worn slab of grey slate, beside a small oil lamp",
+  "mood": "Thirty years in one man's pocket, and three in another's. Low yellow lamp light on brown bone."
+ },
+ "card/kb_number": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a broad man in a quilted linen coat and a wide-brimmed iron hat swinging a long-handled hammer up over his shoulder, a single yellowed knucklebone lying on the skin of the drum before him",
+  "setting": "on trampled wet grass in front of a line of sharpened stakes, under a pale grey overcast sky",
+  "mood": "He has looked, and now he knows how hard. Flat silver daylight on wet grass."
+ },
+ "card/kb_behind": {
+  "shot": "back",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a man in a brown wool coat crouching behind a tall rust-red shield planted in the earth, looking past its edge at a far row of dark riders",
+  "setting": "on a stubble field glowing yellow in the low evening sun, under a clear orange sky",
+  "mood": "It is not a large shield, and it will do. Long gold light on stubble."
+ },
+ "card/kb_turn": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a thick finger in a grey glove with its tip cut off, pushing a single yellowed knucklebone over onto its other side",
+  "setting": "on a dark oak table top, close beside a low candle",
+  "mood": "The smallest movement in the room. Warm candle light on old bone."
+ },
+ "card/kb_again": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an elderly gambler in a moss-green wool coat and a drawn hood sweeping four yellowed knucklebones together into a black leather cup, his head bent low",
+  "setting": "at a rough tavern table with a lantern standing at one end, the room behind him in brown shadow",
+  "mood": "He looks at nobody, and nobody says a word. Yellow lantern light on a green sleeve."
+ },
+ "card/kb_pair": {
+  "shot": "pair",
+  "who": "two",
+  "light": "snow",
+  "subject": "two brothers in the same grey fur caps and rust-red coats, the near one large with a short club lifted in his fist, the other ten paces behind him with his club lifted in the same way",
+  "setting": "coming down a white village lane between low snowed-in roofs, under a pale blue winter sky",
+  "mood": "One would have been enough to talk to. Cold white light on two red coats."
+ },
+ "card/kb_keep": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "window",
+  "subject": "one yellowed knucklebone held down under the thumb of a hand in a blue linen sleeve, three more bones lying free around it on pale boards",
+  "setting": "on a scrubbed wooden table beside a window, with a square of white daylight across the boards",
+  "mood": "This one stays where it is. Clean morning light on scrubbed wood."
+ },
+ "card/kb_small": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "an open weathered palm with one small copper coin and one yellowed knucklebone lying on it",
+  "setting": "held out over a low camp fire, the dark heath out of focus behind it",
+  "mood": "Not much, and still something. Red firelight on copper."
+ },
+ "card/kb_low": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fog",
+  "subject": "a man in a mud-brown coat kneeling low behind a knee-high wall of flat field stones, one arm laid along the top of it",
+  "setting": "on an open moor in thick white fog, with three dim figures standing far off",
+  "mood": "Nobody sees him unless he trips over him. White fog and wet stone."
+ },
+ "card/kb_rattle": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a woman in a blue kerchief and an ochre gown shaking a black leather cup high beside her ear, a plain knife held low behind her back in the other hand",
+  "setting": "on a sunlit market bench before a bright white plastered wall, under a strip of deep blue noon sky",
+  "mood": "Everybody is looking at the cup. Hard noon sun on white plaster."
+ },
+ "card/kb_notcount": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a heavy man in a rust-red coat throwing a whole table over with both arms, the cup and the bones sliding off it, and three paces away a thin man in a grey coat staggering back from his stool",
+  "setting": "in a low tavern room, one oil lamp swinging on its chain under the beams",
+  "mood": "It was the draught, or the light, or the table. Swinging lamp light and long shadows."
+ },
+ "card/kb_corners": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "four yellowed knucklebones set down at the four corners of a square of trodden snow, a small heap of grey ashes in the middle of it",
+  "setting": "on a white snow field marked by one line of footprints that leads away",
+  "mood": "Somebody slept inside these four corners, and woke again. Blue-white morning snow."
+ },
+ "card/kb_dogluck": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a thin yellow dog lying on a worn stone doorstep with two yellowed knucklebones between its front paws, looking up without lifting its head",
+  "setting": "before a house door of cracked green paint, in warm low evening sun",
+  "mood": "It has had worse days. Long gold light on a yellow coat."
+ },
+ "card/kb_loser": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a broad man in a black wool coat walking forward with a short cudgel in his fist, and five paces before him a man in a pale linen shirt holding out an empty purse",
+  "setting": "in a narrow lane behind a tavern, one lit window above them, under a dark blue dusk sky",
+  "mood": "It is paid tonight, one way or the other. Blue dusk, and one yellow window."
+ },
+ "card/kb_three": {
+  "shot": "below",
+  "who": "many",
+  "light": "storm",
+  "subject": "three men in the same black iron hats and grey quilted coats standing side by side, each with the same long axe raised high above his head",
+  "setting": "seen against a black storm sky split by one line of pale yellow light",
+  "mood": "The same, and the same, and the same. Storm light on three edges."
+ },
+ "card/kb_sixes": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a shepherd boy in an undyed wool shirt whirling a leather sling above his head, six round white stones laid in a row at his feet",
+  "setting": "on a bare chalk hill in bright noon light, under a deep blue sky with one long white cloud",
+  "mood": "All six are meant for the same man. Bright noon on white chalk."
+ },
+ "card/kb_fours": {
+  "shot": "close",
+  "who": "many",
+  "light": "overcast",
+  "subject": "four men in quilted linen coats standing shoulder to shoulder behind four tall rust-red shields, only their iron hats and eyes to be seen over the rims",
+  "setting": "on a wet earth bank, under a heavy pale grey overcast sky",
+  "mood": "They stood there yesterday as well. Flat grey daylight on wet red paint."
+ },
+ "card/kb_threes": {
+  "shot": "through",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall hooded ferryman in a long black cloak standing in a flat boat with one open palm held out",
+  "setting": "on still water in white fog, seen from under the dark planks of a jetty",
+  "mood": "He does not say how much. White fog on black water."
+ },
+ "card/kb_cup": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a black leather cup standing mouth down on a dark red cloth, two stools pushed back from it",
+  "setting": "on an oak table in an empty room, one tall window throwing pale daylight across the cloth",
+  "mood": "Nobody has lifted it yet. Cool daylight on black leather."
+ },
+ "card/kb_read": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "an old woman in a grey wool shawl with four yellowed knucklebones lying before her, her head raised from them and turned toward the door",
+  "setting": "in a white-washed kitchen beside a small window with winter daylight in it",
+  "mood": "She has read it, and now she is listening. Pale winter daylight on a white wall."
+ },
+ "card/kb_never": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a man in a deep black hood with one finger laid across his lips, a single yellowed knucklebone in his other open hand",
+  "setting": "under a bare thorn tree at night, a thin moon in a black-blue sky",
+  "mood": "Who says it aloud has to keep it. Thin moonlight on bone."
+ },
+ "card/kb_nothing": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a dark red coat standing up behind a bare table and swinging a heavy oak stool back over his shoulder",
+  "setting": "in a low cellar with one thick candle on a barrel, the black leather cup lying empty on the floor",
+  "mood": "He has nothing left to lay down. One steady candle flame on a red sleeve."
+ },
+ "card/kb_knee": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a man in an ochre wool coat sitting back with folded arms and a calm look, one knee pushed up hard under the edge of a tilted board, yellowed knucklebones sliding down across it",
+  "setting": "at a table of planks in an open inn yard, under a flat pale grey sky",
+  "mood": "He has not touched anything. Flat daylight on ochre wool."
+ },
+ "card/kb_dogsout": {
+  "shot": "deed",
+  "who": "many",
+  "light": "snow",
+  "subject": "two lean grey hounds running at full stretch side by side, and far behind them a man in a dark green coat with two slack leashes in his hand",
+  "setting": "across a wide white snow field, under a pale violet winter sky",
+  "mood": "The bad throw was for somebody else. Cold bright snow under grey bellies."
+ },
+ "card/kb_streak": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a grey-faced unshaven man in a creased dark blue coat getting up from a table with a short club in his fist, a row of burnt-out candles before him",
+  "setting": "in an emptied tavern room, a pale pink dawn sky in the open door behind him",
+  "mood": "Seven nights, and this one is the eighth. Pale pink dawn on cold wax."
+ },
+ "card/kb_shirt": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a thin man bare to the waist standing upright with his folded linen shirt held out before him in both arms, his breath white in the air",
+  "setting": "outside a tavern door in deep snow, under a pale blue winter sky",
+  "mood": "It was a good shirt. Cold blue light on bare shoulders."
+ },
+ "card/kb_teeth": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "an open leathery palm with two long yellow teeth and three yellowed knucklebones lying on it",
+  "setting": "held out over a dark tavern table, a candle burning down behind it",
+  "mood": "Two of them were sound. Low candle light on bone and tooth."
+ },
+ "card/kb_count": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a stern clerk in a black wool gown and a black cap standing behind a counting table, an iron-bound staff raised in one hand, four yellowed knucklebones laid in a line on the chequered cloth before him",
+  "setting": "in a stone counting room, tall white daylight falling through a barred window",
+  "mood": "He counts them twice, and then he strikes. White daylight on black wool."
+ },
+ "card/kb_venus": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "four yellowed knucklebones fallen in a ring on a dark red cloth, each of them lying on a different side, a black leather cup on its side next to them",
+  "setting": "on a round table with four candles burning round its edge",
+  "mood": "All four faces at once. Four small flames on red cloth."
+ },
+ "card/kb_table": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "two farm men in brown smocks heaving a long oak table over onto its top, its heavy legs already in the air",
+  "setting": "in a yellow-lit inn yard, low evening sun on a pale wall behind them, under a clear orange sky",
+  "mood": "What lay underneath lies on top. Long gold light on pale wood."
+ },
+ "card/kb_house": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a thick oak board hanging beside a low door, seven rows of plain notches cut into it, a short club hung on a nail under the last row",
+  "setting": "on a white-washed tavern wall in cool daylight from one side",
+  "mood": "Nobody reads it before he has lost. Cool daylight on old cuts."
+ },
+ "card/kb_fifth": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "a hand in a wide brown sleeve dropping one more yellowed knucklebone beside four that lie there already",
+  "setting": "on the flat top of a garden wall in low evening sun, a green orchard out of focus behind it",
+  "mood": "Four came out of the bag. Warm low sun on bone and stone."
+ },
+ "card/kb_double": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a barefoot gambler in a torn rust-red coat standing on a wall with one arm thrown straight up, a single yellowed knucklebone just leaving his open hand",
+  "setting": "against a racing black storm sky with one rift of pale light in it",
+  "mood": "One bone, and everything he has on it. Storm light behind a red coat."
+ },
+ "card/kb_friend": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a thin man in a grey hood standing with folded hands close behind a seated player in a dark red coat, looking down over his shoulder at the bones",
+  "setting": "at a tavern table with one candle on it, the third player opposite them only a dark shape",
+  "mood": "He does not play. One candle, and a grey hood just outside its light."
+ },
+ "card/kb_bag": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a small brown leather bag with a torn seam lying on trodden snow, a line of yellowed knucklebones leading back from it along the footprints",
+  "setting": "on a white road between bare black hedges, under a pale grey winter sky",
+  "mood": "He felt each one go. Cold light on snow and bone."
+ },
+ "card/kb_split": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a single yellowed knucklebone split clean in two along an old crack, both halves lying with their marked faces up",
+  "setting": "on a dark oak table top close to a low lantern, a fine white dust around it",
+  "mood": "It shows both, and nobody can say that it does not. Warm lantern light on a fresh white break."
+ },
+ "card/kb_field": {
+  "shot": "pair",
+  "who": "two",
+  "light": "low sun",
+  "subject": "an old farmer in a brown smock kneeling large and near before a flat boundary stone with four yellowed knucklebones on it, and six paces behind him a man in black armour standing with his arms folded",
+  "setting": "at the edge of a wide yellow barley field with a stone well and a long wall, under a clear evening sky",
+  "mood": "A wall, a well, and eleven acres. Long low sun over ripe barley."
+ },
+ "card/kb_ninety": {
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a grey wool shirt scratching one more stroke with a nail into a wall that is covered with rows of strokes from the floor to the beams",
+  "setting": "in a narrow stone cell, one oil lamp standing on the floor beside him",
+  "mood": "Ninety-eight is worth nothing. Low lamp light on scratched plaster."
+ },
+ "card/kb_loaded": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dusk",
+  "subject": "a hand in a fingerless black glove pouring a thin drop of dull grey lead from a small iron ladle into a hollowed yellowed knucklebone",
+  "setting": "on a window sill at dusk, a deep blue sky behind the small panes",
+  "mood": "It will fall the way a cat falls. Blue dusk, and one dull bead of lead."
+ },
+ "card/kb_throwown": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a pale man in an undyed linen shirt with his left hand wrapped in clean white bandage, laying two small white finger bones beside four yellowed knucklebones with the other",
+  "setting": "at a bare table under a small window with grey morning daylight in it",
+  "mood": "They are his, so he may stake them. Grey daylight on white linen."
+ },
+ "card/kb_seen": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a woman in a black hood and a dark green gown sitting quite still behind a table with her palm laid flat over the mouth of a black leather cup",
+  "setting": "in a room gone dark at dusk, one window behind her full of violet evening sky",
+  "mood": "The same wrist, and the same side up. Violet dusk on a still face."
+ },
+ "card/kb_steady": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "an outstretched hand in a dark brown sleeve with one yellowed knucklebone balanced on its back, a few snowflakes lying on the skin",
+  "setting": "before a white snow slope, under a pale winter sky",
+  "mood": "It does not shake. Cold clear light on a still hand."
+ },
+ "card/kb_stone": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a broad flat altar stone with four huge yellowed knucklebones lying on it, each on a different side, a ring of tall grey standing stones around it",
+  "setting": "on a bare hilltop, under a deep red and violet dusk sky",
+  "mood": "He leaves them out overnight. Last red light on old bone."
+ },
+ "card/kb_thrand": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old northern jarl with a braided grey beard and a fur-rimmed iron cap, in a wolf-fur cloak over mail, sitting upright at a long table and laying down the last of four yellowed knucklebones in a straight row",
+  "setting": "in a smoky longhouse with a fire pit burning behind him, the black shapes of men with axes waiting in the open door",
+  "mood": "He lays them down one by one, and takes his time. Red firelight, and four bones in a row."
+ },
+ "card/kb_father": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a broad slate-grey hand tipping four knucklebones, brown with handling, out of a small brown leather bag",
+  "setting": "over a worn slab of grey slate, a small oil lamp burning beside it",
+  "mood": "He knows each of them by the touch. Low yellow lamp light on brown bone."
+ }
+}

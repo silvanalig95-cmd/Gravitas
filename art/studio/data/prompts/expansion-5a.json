@@ -1,0 +1,667 @@
+{
+ "_thread": "Expansion 5, part A (design/cards/expansion-5a.js): two cards or three for each of the older schools, one mythic for each of them, eighteen of no school, and the other ways to win. The mythics show the person or the thing they are named after: Redward, Torga, Faucane, Varnek, Roquesse, Eskar, Calixene, Skorvald, Kedrene, Ormbrook, Skalm. The ways to win show the moment before the end, never a fight.",
+ "card/v_swing": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a broad man in a rust-red hood at the end of a great two-handed swing, his long axe low behind him, and three paces before him a man in a grey quilted coat staggering back with half a round wooden shield on his arm, splinters in the air between them",
+  "setting": "on a trampled field of pale stubble, under a low sky of long white and grey cloud",
+  "mood": "The blow went through and did not stop there. Flat grey daylight on pale straw."
+ },
+ "card/v_anvil": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a huge black anvil standing on an oak stump, a half-forged axe head lying on it and glowing a dull deep red",
+  "setting": "in a smithy without a roof, snow on the floor and along the broken walls, a dark blue evening sky above",
+  "mood": "It has waited a long time and it can wait longer. Cold blue snow, and one red piece of iron."
+ },
+ "card/v_breaths": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean thief in a dark green hood with her mouth closed and a narrow knife held upright before her chest, her last breath hanging white in the cold air beside her face",
+  "setting": "before a frosted hedge, under a pale yellow dawn sky",
+  "mood": "Between one breath and the next there is room enough. Thin cold yellow light."
+ },
+ "card/v_small": {
+  "shot": "below",
+  "who": "many",
+  "light": "fire",
+  "subject": "a small boy in a brown smock crouching under a heavy tavern table with a short knife in his fist, tall muddy boots and the legs of benches standing all round him",
+  "setting": "on a straw-covered floor, in the orange light of a hearth behind the boots",
+  "mood": "Nobody looks down. Warm firelight between black boots."
+ },
+ "card/v_family": {
+  "shot": "close",
+  "who": "many",
+  "light": "window",
+  "subject": "three people of one family standing close one behind the other, an old man, a woman of forty and a small girl, all in the same dull violet wool, all with the same grey patch spreading over the left cheek",
+  "setting": "in a low farm kitchen with a small window, pale daylight on their faces and dark rafters above",
+  "mood": "The same mark on all three, and nobody speaks of it. Cool window light."
+ },
+ "card/v_grows": {
+  "shot": "back",
+  "who": "one",
+  "light": "clear",
+  "subject": "an old woman in a black shawl seen from behind, scattering white salt from her apron over a garden of grey dead stalks",
+  "setting": "inside a low stone wall, under a hard clear blue sky at noon, the salted ground white as chalk",
+  "mood": "She does it row by row, as others sow. Hard white noon light."
+ },
+ "card/v_scar": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad bareheaded man in a torn sleeveless linen shirt standing with his thick bare arm raised before his face, the arm covered with rows of old white scars",
+  "setting": "before a wall of stacked logs, in low orange sun from one side",
+  "mood": "There is room for one more. Late orange light on old scars."
+ },
+ "card/v_below": {
+  "shot": "through",
+  "who": "one",
+  "light": "fire",
+  "subject": "a wounded man in a dull red coat sitting on the lowest step of a cellar stair, a bandage round his head, a short sword leaning beside him and his eyes wide awake",
+  "setting": "seen through a low broken arch, a single candle on the step beside him and wet stone behind",
+  "mood": "He is at his best down here. One small flame and much dark."
+ },
+ "card/v_vigil": {
+  "shot": "back",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a woman in a grey habit kneeling upright and seen from behind, one low candle burned almost to its foot before her",
+  "setting": "in a bare stone chapel, the tall window before her just turning pale rose before sunrise, with dawn in the glass",
+  "mood": "One more hour, and then it is morning. Candlelight giving way to cold rose light."
+ },
+ "card/v_bell": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "a great green bronze bell hanging high in a ruined stone arch, tilted far to one side as if it had just been rung, no rope hanging from it",
+  "setting": "over grave mounds with pale bones in the grass, in drifting yellow-white fog",
+  "mood": "It rings, and nobody pulls it. Pale fog and wet bronze."
+ },
+ "card/v_spend": {
+  "shot": "back",
+  "who": "many",
+  "light": "overcast",
+  "subject": "an old officer in a long blue coat seen from behind, walking calmly out of a broken town gate with his hands on his back, and far before him a low dark line of men with spears waiting across the road",
+  "setting": "on a wide bare field, under a white and grey overcast sky",
+  "mood": "He has nothing left to lose but his pace, and he keeps it. Flat pale daylight."
+ },
+ "card/v_stare": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a grey-eyed woman in a dark brown leather coat standing quite still and looking straight ahead, her chin a little lowered, a lantern hanging beside her head",
+  "setting": "in front of a black timber door at night",
+  "mood": "She has not blinked yet. One lantern, close, and everything else black."
+ },
+ "card/v_comein": {
+  "shot": "through",
+  "who": "one",
+  "light": "window",
+  "subject": "a tall man in a mail hood waiting behind a great iron-bound shield in the middle of a dim hall, only his eyes above the rim",
+  "setting": "seen through a low arched doorway with a broken edge, pale daylight falling through a window onto the shield",
+  "mood": "The door was left open for a reason. Cool daylight on a shield, and nobody asks twice."
+ },
+ "card/v_breaks": {
+  "shot": "close",
+  "who": "two",
+  "light": "storm",
+  "subject": "a plain round shield standing upright in the mud with a man in a grey hood kneeling behind it, and before it on the ground a great sword broken in three pieces",
+  "setting": "on a hilltop of wet black grass, under a dark blue storm sky with a torn bright gap",
+  "mood": "Six times it came down, and the shield is still there. Wet blue storm light."
+ },
+ "card/v_trail": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a long line of dark red drops running across fresh snow, and beside it one line of deep footsteps that begin to drag",
+  "setting": "between the thin white trunks of birches, in pale blue winter light",
+  "mood": "It gets easier to follow all the time. Clean snow and a dark thread across it."
+ },
+ "card/v_drop": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "an empty leather wineskin hanging flat and wrinkled from an iron hook, one last dark red drop at its mouth",
+  "setting": "over a stone trough stained dark, before a wall of soot-black boards in low red lantern light",
+  "mood": "Nothing more will come out of it. Dim red light on wet stone."
+ },
+ "card/v_talk": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "three men in brown and grey hoods bent close together over a tavern table, the middle one with a bandage round his head and his eyes wide, one thick candle between them",
+  "setting": "in a low dark taproom, the candle lighting their chins from below",
+  "mood": "By morning the whole valley has heard it. A single candle and three faces."
+ },
+ "card/v_nobody": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a lone man in a pale quilted coat standing in the middle of an empty field, his arms hanging, a hunting horn lying in the grass before him",
+  "setting": "a wide flat land without a house or a light, under a dull red dusk with a long dark bar of cloud",
+  "mood": "He has blown it three times. Red evening, and no answer."
+ },
+ "card/v_stayed": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "an old grey-bearded man in a rust-red hood and a worn mail shirt standing upright beside a dead camp fire, a tall spear in his hand",
+  "setting": "among five flattened bedrolls in white frosted grass, under a pale green dawn sky",
+  "mood": "The others are gone. He made tea and waited. Cold clear morning light."
+ },
+ "card/v_lots": {
+  "shot": "above",
+  "who": "many",
+  "light": "fire",
+  "subject": "a wooden table with five long yellow straws laid in a row, one of them cut short, the folded arms and brown hoods of four people round its edge",
+  "setting": "in the light of a single lantern standing on the table",
+  "mood": "Somebody will have to go. Warm light on five straws."
+ },
+ "card/v_sworn": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a tall white shield hanging on a wall, six small coloured shapes set upon it in two rows, a red tower, a blue wave, a green oak leaf, a black boar, a yellow sheaf and a white star, the star still wet",
+  "setting": "in a bare whitewashed hall, daylight falling on it from a window out of sight",
+  "mood": "One more land, one more promise. Clear quiet window light."
+ },
+ "card/v_release": {
+  "shot": "back",
+  "who": "one",
+  "light": "window",
+  "subject": "a knight in a white surcoat kneeling on one knee and seen from behind, a plain gold ring lying on the floor before him, and beyond him a high empty chair",
+  "setting": "in a long stone hall, a bar of pale daylight falling across the chair",
+  "mood": "Nobody is left to take it back. Cold daylight on an empty seat."
+ },
+ "card/v_books": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a thin clerk in a black cap sitting between two smooth red books that lie shut on his desk, his hands flat on both of them, two small piles of coin before him, one high and one low",
+  "setting": "in a narrow room, lit by one candle that stands behind the coins",
+  "mood": "One is for the lord, and one is for himself. A yellow flame and a careful face."
+ },
+ "card/v_crowd": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "clear",
+  "subject": "a market crowd in brown, blue and yellow hoods packed shoulder to shoulder, and in its middle one laughing man in a red cap whose right hand is hidden in his coat",
+  "setting": "between stalls with striped awnings, under a bright blue noon sky",
+  "mood": "Everybody is glad to see him. Bright noon, and one hand nobody watches."
+ },
+ "card/v_mistake": {
+  "shot": "deed",
+  "who": "two",
+  "light": "window",
+  "subject": "a thin man in a black doublet leaning a little aside with his arms folded, and three paces before him a young man in a mustard coat at the end of a long thrust into empty air",
+  "setting": "in a bare fencing room with a scuffed wooden floor, a row of high windows pouring pale light",
+  "mood": "He has seen this one before. Calm white daylight."
+ },
+ "card/v_half": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "two footsteps left in smooth wet sand, the rear one pressed deeper than the other, and the grey tip of a sword resting on the sand a hand's breadth before them",
+  "setting": "on a wide flat shore with thin sheets of silver water, in grey daylight",
+  "mood": "It fell short by exactly that much. Silver light on wet sand."
+ },
+ "card/v_third": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a grey-haired fencing master, an old man in a padded white jacket, standing side-on with his sword held low before him, looking along it at us",
+  "setting": "in a wooden loft with open rafters, warm dawn light falling through gaps in the boards",
+  "mood": "He has stood like this every morning for forty years. Gold dust in the morning light."
+ },
+ "card/v_never": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "eight old swords hanging on a dark timber wall, every one of them at a different slant, and a ninth peg that is empty",
+  "setting": "in a fencing loft at night, lit from one side by a lantern",
+  "mood": "Never twice the same. Warm lantern light on worn steel."
+ },
+ "card/v_water": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a woman in a moss-green cloak pouring water from a dark clay jug over the foot of a tall standing stone, thick roots coming out of the ground round it",
+  "setting": "on a grassy hill, in low golden evening sun under a pale yellow sky",
+  "mood": "It drinks, and it stands a little taller. Long golden light on wet stone."
+ },
+ "card/v_ring": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "seven tall black standing stones in a ring on a bare round hill, with one gap in the ring, and the long shadow of an eighth stone lying in the gap",
+  "setting": "under a deep violet dusk with one narrow band of orange along the land",
+  "mood": "One is missing, and it is on its way. Violet evening and long shadows."
+ },
+ "card/v_run": {
+  "shot": "back",
+  "who": "one",
+  "light": "night",
+  "subject": "a broad man in a wolf-fur collar seen from behind, standing in front of a closed wooden gate with both arms spread, the tracks of many paws in the snow before him",
+  "setting": "before a dark palisade, at night, blue moonlight on deep snow",
+  "mood": "They may go by. They may not come in. Blue snow and a shut gate."
+ },
+ "card/v_run-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "night",
+  "subject": "six grey wolves running one behind the other along the ridge of a snow hill, the last one much larger than the others",
+  "setting": "under a night sky with a thin moon and racing silver cloud",
+  "mood": "There were five yesterday. Cold moonlight on fur and snow."
+ },
+ "card/v_skin": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "an open cottage door seen from inside, bare human footsteps in the mud of the floor leading to the sill, and beyond it in the frost the tracks of a large wolf going on",
+  "setting": "with a still dark room around and a white frosted field outside, under a pale rose dawn sky",
+  "mood": "It was never a skin. Rose light on frost, and two kinds of tracks."
+ },
+ "card/v_redward": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a man in a faded grey cloak laying one more rough stone on a long low wall of stacked stones, the wall higher at the end where he stands",
+  "setting": "on a wide white snowfield, under a heavy pearl-grey sky",
+  "mood": "Nobody told him to stop, so he has not. White silence and dark stone."
+ },
+ "card/v_torga": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "a broad old woman in a long coat of iron scales standing with her feet apart and both hands on an upright spear, her grey plaits stiff with ice, the trampled track of many horses parting to either side of her",
+  "setting": "knee-deep in snow on an open plain, under a white snowing sky",
+  "mood": "The charge went round her. Flat white light and falling snow."
+ },
+ "card/v_faucane": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a tall thin man with a black eyepatch and a long faded plum-coloured coat standing motionless in a low fencing guard, his slim sword before him, grass grown over one of his boots",
+  "setting": "in the burnt black shell of a wooden fencing loft, ash in the air, a dark green storm sky where the roof was",
+  "mood": "The lesson ended years ago. Nobody has told his sword. Dull green storm light on black timber."
+ },
+ "card/v_sixty": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a narrow plain knife lying on a white linen cloth, and beside it rows of short dark red strokes in groups of ten, the last group one stroke short",
+  "setting": "on a table under a window, in cool clear daylight",
+  "mood": "Fifty-nine. Cool clean light on white linen."
+ },
+ "card/v_varnek": {
+  "shot": "through",
+  "who": "one",
+  "light": "fire",
+  "subject": "a big bearded man in a dark coat asleep on a camp bed with his boots on, a sword hanging on the post behind him, a thin line of yellow lantern light lying on his beard",
+  "setting": "seen through the torn flap of a tent, at night, the tent dark round him",
+  "mood": "He sleeps once, and only once. A line of yellow light in the dark."
+ },
+ "card/v_paid": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a huge headsman in a black leather apron sitting on his own block with his hands hanging open between his knees, a small leather purse on the boards before him, a great axe stuck in the planks behind",
+  "setting": "on a wooden scaffold above an empty square, under a red and brown dusk sky",
+  "mood": "The work is done. He could not lift a spoon now. Tired red evening light."
+ },
+ "card/v_bowl": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a wide shallow clay bowl filled to the rim with dark red, standing by itself on a worn stone doorstep, one ring spreading on its surface",
+  "setting": "before a shut grey door, in the blue light before sunrise with a thin rose line above the roof",
+  "mood": "Somebody fills it, and always before sunrise. Nobody at Ormbrook has asked who. Blue half-light."
+ },
+ "card/v_doll": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a small cloth doll with real braided brown hair sitting against a small window, three iron pins in its side, and a fresh dark red stain spreading on its chest where there is no pin",
+  "setting": "on a wooden sill, pale winter daylight behind it",
+  "mood": "What is done to one is done to the other. Thin grey window light."
+ },
+ "card/v_roquesse": {
+  "shot": "close",
+  "who": "many",
+  "light": "storm",
+  "subject": "a woman captain in a long wine-red coat sitting on a dark horse in the rain, a long pale scroll hanging from her hand, and behind her a thin line of men in grey cloaks from which five have stepped forward",
+  "setting": "on a flooded field, under a slate-blue storm sky",
+  "mood": "She reads every name. Not everybody answers. Blue rain and one red coat."
+ },
+ "card/v_twofires": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "two tall bonfires burning side by side on the bare top of one dark round hill, their sparks rising into one column",
+  "setting": "under a black night sky with torn red-lit smoke, the land below dark",
+  "mood": "One fire is for the dead. Nobody lights two. Hard orange light on dark grass."
+ },
+ "card/v_eskar": {
+  "shot": "through",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a plain white shirt kneeling before three broad stone steps, a shield on the first, a folded cloak on the second, and on the third a sword pushed away to the far edge",
+  "setting": "seen through a broken stone arch, in a bare hall, pale daylight falling from high above",
+  "mood": "He gave up one of the three, and kept the word. Cold white light from above."
+ },
+ "card/v_calixene": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "an old black-stained hand lying on three loose yellow sheets, the sheets set side by side on a dark desk beside a thick open book with a torn edge",
+  "setting": "lit by a stub of candle at the edge of the desk, the sheets covered with faint grey lines",
+  "mood": "She wrote the end first, and then chose what came before it. Warm yellow light on old skin."
+ },
+ "card/v_prayer": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "night",
+  "subject": "the empty choir of a ruined church, two rows of dark carved stalls with a small candle burning on each, every flame leaning the same way",
+  "setting": "beneath broken arches open to a night sky with a pale moon",
+  "mood": "The voices went on after the throats. Many small flames, all bent by one breath."
+ },
+ "card/v_skorvald": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a huge old man in a black bearskin with a grey plaited beard, holding up his scarred and crippled left hand, a short stump where the last fingers were, and looking at it",
+  "setting": "before a hall fire burned down to red embers",
+  "mood": "The right hand fights. The other one pays. Dull red ember light."
+ },
+ "card/v_kedrene": {
+  "shot": "back",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a traveller in a long dark cloak and a wide hat seen from behind, walking into a market street, and before him people in red and yellow kerchiefs pulling their shutters closed",
+  "setting": "between tall narrow houses, a strong orange dusk sky at the end of the street, his long shadow on the cobbles",
+  "mood": "They know the name here. Orange evening light and doors falling shut."
+ },
+ "card/v_debt": {
+  "shot": "above",
+  "who": "two",
+  "light": "fire",
+  "subject": "a split tally stick lying in two halves on a tavern table, a spilled cup beside it, the green sleeve of one drinker and the black sleeve of another resting at either side",
+  "setting": "in the light of a low candle, dark boards all round",
+  "mood": "Tonight is free. Warm light on two halves of one stick."
+ },
+ "card/v_wrong": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a stocky man in a mustard coat leaping forward with a round iron-rimmed shield thrust out before him like a ram, his sword hanging unused on his back",
+  "setting": "over a muddy field of puddles, under a dark purple storm sky with a yellow gap",
+  "mood": "Nobody guards against the wrong hand. Yellow storm light."
+ },
+ "card/v_trade": {
+  "shot": "back",
+  "who": "many",
+  "light": "fog",
+  "subject": "a man in a torn blue coat seen from behind, looking across a field at a row of men in red coats, one of whom wears the same torn blue as he does",
+  "setting": "in thick white morning fog with the dark points of lances above it",
+  "mood": "Ask him again whose man he is. White fog, and one blue coat on the wrong side."
+ },
+ "card/v_holding": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "overcast",
+  "subject": "a large stiff closed fist in a mud-stained leather glove resting on wet grass, the end of a small brass key showing between the fingers",
+  "setting": "in flat grey daylight, the grass trampled round it",
+  "mood": "He held on to it to the end. It must be worth something. Dull silver light."
+ },
+ "card/v_law": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a tall carved stone slab standing upside down in the middle of a square, its carved hand pointing at the ground, and a fat judge in a scarlet robe before it with his head tilted to one side",
+  "setting": "among white-walled houses, under a bright blue sky",
+  "mood": "Read it that way, and he owes you. Bright noon on white stone."
+ },
+ "card/v_share": {
+  "shot": "pair",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a woman in a grey mail shirt standing with her feet braced, one end of a taut rope tied round her waist, and at its other end, some paces off, a man in a red coat falling stiffly backwards",
+  "setting": "on a plank bridge over brown water, under a pale overcast sky",
+  "mood": "If one goes, both go. Flat daylight and a tight rope."
+ },
+ "card/v_lastword": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a small old woman in a black dress and a white cap with one finger raised and her mouth just closed",
+  "setting": "in the doorway of a whitewashed house, pale daylight on her face, the room behind her dark",
+  "mood": "They will think of it on the way home. Clear white daylight."
+ },
+ "card/v_burn": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a brown travelling cloak walking towards us with empty hands, and far behind him a long wooden bridge burning in the middle, two packs left lying before the flames",
+  "setting": "over a black river, under a night sky lit red by the fire",
+  "mood": "He did not look back. He counted instead. Hard red firelight and black water."
+ },
+ "card/v_chair": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "an old woman in a white cap seen from behind, standing with a jug before a long supper table, a high carved chair empty at its near end with a full cup before it, and eight people in brown wool at the far end looking down at their plates",
+  "setting": "in a dim hall lit by two thick candles",
+  "mood": "Everybody knows whose it was. Two small flames and a long silence."
+ },
+ "card/v_onehand": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a thin man in a dark red coat sitting with one arm in a sling, a fan of five small wooden gaming tiles held close to his chest in his good hand, a crooked smile",
+  "setting": "beside a hearth, in warm moving firelight",
+  "mood": "He will not need the other hand tonight. Close orange light."
+ },
+ "card/v_first": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a tall woman in a long black coat standing on a wet stone causeway with her sword half out of its scabbard, her whole dark shape mirrored upside down in the still water before her",
+  "setting": "over a wide flooded meadow, under a bright yellow dawn sky",
+  "mood": "Once to begin, and once to end. Yellow morning and a second woman in the water."
+ },
+ "card/v_grave": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a lean gravedigger in a sack-brown smock and a wide black hat leaning on his spade, his other palm held out open towards us",
+  "setting": "beside a row of four fresh earth mounds on a pale hillside, under a white and grey sky",
+  "mood": "He gives a better price the more you bring. Flat pale daylight."
+ },
+ "card/v_second": {
+  "shot": "close",
+  "who": "many",
+  "light": "window",
+  "subject": "a man in a fur-trimmed green robe and a man in a long red robe standing at either side of a high bed, both looking at us, a pale figure asleep under a white blanket between them",
+  "setting": "in a whitewashed sickroom with a tall window",
+  "mood": "One says the leg, and one says the prayers. Cool daylight on white linen."
+ },
+ "card/v_nails": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "a short thick wooden club studded with old bent iron nails of every size, two of them new and grey, leaning beside a door",
+  "setting": "against a sunlit wall of yellow plaster, on a stone step",
+  "mood": "Each one has a story, and the two new ones are short. Hard noon sun on yellow plaster."
+ },
+ "card/v_hill": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a stooped man in a sackcloth shirt climbing a steep stony path with a great square bundle wrapped in sacking on his back",
+  "setting": "towards a small chapel on the top of the hill, under a wide pale gold sky",
+  "mood": "Nobody has told him what is in it. Low gold light along the slope."
+ },
+ "card/v_crown": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a heavy gold crown lying deep under clear black water in a round stone well, one small star mirrored beside it",
+  "setting": "between rings of wet dark stone, in faint blue light from far above",
+  "mood": "It is not lost. Somebody put it there. One gleam of gold in black water."
+ },
+ "card/v_name": {
+  "shot": "back",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a man in a long grey coat seen from behind, his hat held in his hand, standing before a tall fresh gravestone with a garland of red berries on it",
+  "setting": "in a village churchyard with leaning old stones under a low grey sky full of crows",
+  "mood": "He reads it twice. It is his own. Pale morning light on new stone."
+ },
+ "card/v_year": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a thick old book lying open on a slanted desk, one leaf cut out close to the binding so that only a narrow strip stands up, a small knife and a pressed white flower lying in the gap",
+  "setting": "under a narrow church window, in one bar of cold daylight",
+  "mood": "The year before is there, and so is the year after. A single bar of light with dust in it."
+ },
+ "card/v_sevennails": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a weathered hand holding a long black iron nail upright over a heavy plank, six more nails standing in a straight row beside it, already driven in",
+  "setting": "lit from one side by a lantern, sawdust on the plank",
+  "mood": "Slowly, and always the same number of blows. Warm light on six nail heads."
+ },
+ "card/v_tires": {
+  "shot": "pair",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a huge man in full plate armour down on one knee, both hands on the hilt of his upright sword and his head hanging, and farther back a slight woman in a brown hood still standing behind a dented shield",
+  "setting": "on a wide field of trampled barley, in low orange evening sun",
+  "mood": "She has not struck him once. Long orange light and heavy breath."
+ },
+ "card/v_stair": {
+  "shot": "through",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a steep narrow stair of pale stone steps going down into the dark, and at its foot one last step of wet black stone that does not belong to it",
+  "setting": "seen through a broken arch in a cellar, lit by a lantern standing on the upper steps",
+  "mood": "Count them twice. Yellow light that ends one step too soon."
+ },
+ "card/v_nothing": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a big bald man in a rust-brown coat and a dented breastplate holding both his empty palms out at his sides, an empty scabbard at his belt and an empty quiver at his hip",
+  "setting": "on an open heath littered with broken arrows, under a dull violet dusk",
+  "mood": "He had a plan, and a second plan. Violet light and empty hands."
+ },
+ "card/v_field": {
+  "shot": "above",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a large drum lying on trampled grass with small piles of silver coin set out on its skin, two rolled banners beside it, one red and one blue, and the brown boots of four people in red and blue coats standing round",
+  "setting": "in flat grey daylight on muddy green grass",
+  "mood": "Nobody had to die for it today. Dull silver light."
+ },
+ "card/v_bread": {
+  "shot": "pair",
+  "who": "two",
+  "light": "clear",
+  "subject": "a woman in a faded green dress and a white kerchief sitting very still on the ground with a piece of bread on her open palm, and some paces off a great scarred brown bear in the open stretching its neck towards her",
+  "setting": "on a forest floor of bright moss, bars of morning sun between tall trunks",
+  "mood": "She has come every day. He has come one step closer. Green light and sunbeams."
+ },
+ "card/v_page": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "the last leaf of a thick old book standing half turned, and behind it nothing but the bare brown board of the cover",
+  "setting": "on a dark desk, beside a candle burned down to a puddle of wax",
+  "mood": "After this one there is no other. A last small flame."
+ },
+ "card/v_snow": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a lone man in a dark red coat sitting against a rough standing stone in a blizzard, the snow up to his chest, his head sunk forward",
+  "setting": "on an open white plain, under a sky white with driving snow",
+  "mood": "Nobody laid a hand on him. White wind, and one dark red shape."
+ },
+ "card/v_witness": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "twelve country people of every age in brown and grey smocks standing in a half circle, each with one arm stretched out and pointing at the same armed man in the middle",
+  "setting": "in a mown hayfield, under a wide rose and grey dusk sky",
+  "mood": "Twelve of them saw it. He could have taken one. Rose evening light and twelve long shadows."
+ },
+ "card/v_wax": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a small pale wax figure of a man held upright by an old hand over the flame of a thick candle, its feet already soft and dripping",
+  "setting": "in a dark room, only the flame giving light",
+  "mood": "It does not hurt the wax. One close flame."
+ },
+ "card/v_rest": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "a priest in an undyed white robe standing with a raised taper beside a stone bier, on which a dead knight in old grey armour lies under a white cloth, nine tall candles round them",
+  "setting": "in a dark vaulted crypt",
+  "mood": "He has walked long enough. Nine flames, and it is quiet."
+ },
+ "card/v_give": {
+  "shot": "pair",
+  "who": "two",
+  "light": "fog",
+  "subject": "a stooped man in a ragged brown coat walking away with both hands empty and his back a little straighter, and behind him a rider in a black cloak holding a great wet sack in his arms and looking down at it",
+  "setting": "on a muddy road, in grey morning fog",
+  "mood": "It is heavier than it looks. Cold fog and one lighter step."
+ },
+ "card/v_followed": {
+  "shot": "ally",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a great scarred grey-brown beast with a broad head and a torn ear walking straight towards us through the snow, its head a little lowered and its eyes calm",
+  "setting": "on a white road between dark firs, in blue evening light",
+  "mood": "Nobody called it. Blue snow and quiet yellow eyes."
+ },
+ "card/v_present": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a plain young man in a patched brown cloak with a walking staff held against his shoulder and his chin raised, rain running from his hood",
+  "setting": "before a blurred grey line of other people, under a dark blue rain sky",
+  "mood": "He heard his name, and here he is. Blue rain light on a plain face."
+ },
+ "event/v5-the-last-of-the-trade": {
+  "shot": "wide",
+  "subject": "a wide empty fencing loft with one sword of every kind hanging in a row along the wall, and a very old woman in a black jacket standing in the middle of the bare floor with a broom in one hand and a wooden practice sword in the other",
+  "setting": "under open rafters, dusty pale light falling through a long window full of snow",
+  "mood": "No pupil has come for years. Pale winter light on worn boards."
+ },
+ "event/v5-the-deep-well": {
+  "shot": "close",
+  "subject": "a round stone well with three ropes tied to its rim, all three cut off short and frayed, its walls going down very far into the dark, and a small gold gleam in the black water below",
+  "setting": "in an empty courtyard with two travel packs leaning against the stones, under a cold pink dawn sky",
+  "mood": "It looks up. Cold dawn light on old stone."
+ },
+ "event/v5-a-stone-nobody-fetched": {
+  "shot": "wide",
+  "subject": "a stonemason's yard with a dozen bare grey gravestones leaning in the long grass, and in front of them one that is finished, clean and new, with a dry wreath on it",
+  "setting": "beside a wooden shed with an open door, under a pale overcast sky with long grey cloud, a mason in a dusty apron looking on from the shed",
+  "mood": "It was ordered and paid for, and nobody came. Pale flat light."
+ },
+ "event/v5-the-register": {
+  "shot": "person",
+  "subject": "a thin old priest in a black robe with a grey stubbled chin, one folded yellowed leaf showing from his wide sleeve, looking at us as if he had been found out",
+  "setting": "in a cold vestry with a narrow window and a thick shut book on the desk behind him",
+  "mood": "He has never told anybody. One bar of grey light."
+ }
+}
