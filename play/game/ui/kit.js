@@ -371,7 +371,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'broken': add('Broken: half', p.n); break;
     case 'wf': add(p.name, p.n); break;   // WOLFSKIN B (added line)
     case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
-    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a wolf (the bear’s skin)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a wolf (the raven’s skin)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
+    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a bear (wolf form)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a raven (wolf form)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -425,7 +425,9 @@ function standFor(id) { const D = (root.Run && root.Run.D) || {}, r = ((D.wander
 // THE PAIRS: a character, be it one with a story of its own or one made for a pair of schools. Until hero/<id> is painted it stands there in the painting of somebody else (stand). As a wolf (hero/<id>-wolf) it has
 // a painting of its own, or else the wolf that is always its own (wolf: hero/wolf-<kind>), or else the Wolfcoat's.
 const heroRec = id => { const D = (root.Run && root.Run.D) || {}; return (D.heroes || {})[id] || (D.pairs || {})[id] || null; };
-const heroStand = id => { const w = /^(.+)-wolf$/.exec(id), H = heroRec(w ? w[1] : id); return !H ? [] : w ? [H.wolf && H.wolf !== 'own' ? 'hero/wolf-' + H.wolf : '', 'hero/wolfcoat-wolf'] : [H.stand]; };
+// The three skins of The Wolfskin that are no wolf's have a painting each, whoever wears them (hero/skin-bear, hero/skin-raven, hero/skin-old); until it is painted, the one of the card that gives the skin stands there.
+const SKINS = { 'skin-bear': 'card/ws_gundrask-wolf', 'skin-raven': 'card/ws_kraddik-wolf', 'skin-old': 'card/ws_murth-wolf' };
+const heroStand = id => { if (SKINS[id]) return [SKINS[id]]; const w = /^(.+)-wolf$/.exec(id), H = heroRec(w ? w[1] : id); return !H ? [] : w ? [H.wolf && H.wolf !== 'own' ? 'hero/wolf-' + H.wolf : '', 'hero/wolfcoat-wolf'] : [H.stand]; };
 // name: 'enemy/tollmen' ('foe/tollmen' is the same thing). key: a caller's own key in place of the run's seed (see above).
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
   if ((!p || !p.file) && kind === 'enemy') { const n = standFor(name.slice(i + 1)), f = n && final(n, key); return f ? Object.assign({}, f, { name: own, kind }) : null; }
@@ -514,14 +516,17 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
     if (box && box.classList) { box.classList.remove('noart'); if (box.classList.contains('kit-fig')) { box.classList.add('final'); const bw0 = box.offsetWidth; box.classList.toggle('slight', bw0 > 0 && bw0 < 110); box.classList.toggle('mid', bw0 >= 110 && bw0 < 190); const hc = cv.previousElementSibling; if (hc && hc.classList.contains('kit-halo')) hc.remove(); } }
     cut(cv); }
   const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || (f.kind === 'follower' && ih > iw))));
+  const wide = cw > 0 && ch > 0 && !!box && !!box.classList && box.classList.contains('k-scene') && box.classList.contains('wide');   // runs out into the window: the fade is painted into the picture, so that no edge of a mask can show
   let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); if (f.box) { sx = iw * hold(f.box[0], f.box[2], sw / iw); sy = ih * hold(f.box[1], f.box[3], sh / ih, true); } }
+  else if (wide) { const r = Math.max(cw / iw, ch / ih); sw = Math.min(iw, cw / r); sh = Math.min(ih, ch / r); const b = f.box || [.5, .5, .5, .5]; sx = iw * hold(b[0], b[2], sw / iw); sy = ih * hold(b[1], b[3], sh / ih, true); }
   else if (f.box && cw && ch && !cv.closest('.c-win')) aim(cv, f.box, cw / iw, ch / ih);
   // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to about 1.36)
   const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
-  const ed = box && box.dataset ? box.dataset.ed || '' : '', key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy), ed].join('|'); if (cv._key === key) return;
+  const ed = box && box.dataset ? box.dataset.ed || '' : '', key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy), ed, wide ? 'fade' : ''].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
   const full = toned(r, level), src = smaller(r, String(level), full, bw * iw / (sw * (full.width || iw))), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); if (ed && root.EditionLook) root.EditionLook.paint(ed, g, bw, bh, f.src); cv._key = key; }
+  if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); if (ed && root.EditionLook) root.EditionLook.paint(ed, g, bw, bh, f.src); if (wide) fade(g, bw, bh); cv._key = key; }
+function fade(g, w, h) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; for (const [x, y, stops] of [[w, 0, [[0, 0], [.02, 0], [.12, .14], [.28, .5], [.44, .87], [.56, 1], [1, 1]]], [0, h, [[0, 1], [.56, 1], [.8, .5], [.98, 0], [1, 0]]]]) { const l = g.createLinearGradient(0, 0, x, y); for (const [at, a] of stops) l.addColorStop(at, `rgba(0, 0, 0, ${a})`); g.fillStyle = l; g.fillRect(0, 0, w, h); } g.globalCompositeOperation = 'source-over'; }
 // Where a picture is cut, its figure stays in view (GRAVITAS_FOCUS, data/focus.js: where the figure stands, in thousandths). a, b: from where to where it stands; part: how much
 // of the picture is seen, both of 1. A figure that fits stands in the middle; of one that does not, the upper part is shown (top), or its middle. Returns where the cut begins.
 function hold(a, b, part, top) { a /= 1000; b /= 1000; const s = top && b - a > part * .94 ? a - part * .05 : (a + b - part) / 2; return Math.max(0, Math.min(1 - part, s)); }

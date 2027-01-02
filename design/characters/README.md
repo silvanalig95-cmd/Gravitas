@@ -2,8 +2,9 @@
 
 One character for every pair of schools that may stand together and has nobody with a story of their own. They can be chosen in the Gauntlet only; the characters with a story (`design/cards/cards.js`, ORIGINS) can be chosen in both modes.
 
-- `list-1.js`, `list-2.js`, `list-3.js`: who they are. Two schools, name, people, Health, coin, attributes, the line under the name, how they look, a card of each school, and the four or five things of which one is drawn as the starting item.
+- `list-1.js`, `list-2.js`, `list-3.js`: who they are. Two schools, name, people, Health, coin, attributes, the line under the name, how they look, a card of each school, and the four or five things of which the player chooses one at the start.
 - `items.js`: the same pools for the characters with a story.
+- `hallmarks.js`: what each character always begins with, beside the thing the player chooses. Everyone of The Sworn Sword has Oathbound; most others have a trait of their own (`own-<character>`), written there with its rule. `play/game/marks.test.js` tries each.
 - `names.js`, `places.js`: personal names, where they come from, whose lines out of old books fit them, the painting that stands in until theirs is painted, the wolf they become.
 - `lines-1.txt` to `lines-3.txt`: what they say in a fight, and their exchanges with single enemies.
 - `talks-story.txt`, `talks-kinds.txt`, `talks.js`: exchanges of the characters with a story, and exchanges between a kind of character and a kind of enemy.
@@ -16,7 +17,7 @@ Oath and Foul never stand together: one Foul card played turns every Oath card o
 
 After a change: `node play/game/data/build.js`, `node design/characters/make-prompts.js`, `node art/studio/data/make-assets.js`, `node design/characters/check.js`.
 
-A new school needs: one character for each school it may stand with (a line in a `list-*.js`, lines in a `lines-*.txt`), and nothing else here.
+A new school needs: one character for each school it may stand with (a line in a `list-*.js`, lines in a `lines-*.txt`, a thing of their own in `hallmarks.js`), and nothing else here.
 
 ## Exchanges in a fight
 

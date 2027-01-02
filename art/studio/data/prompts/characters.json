@@ -59,7 +59,7 @@
  },
  "hero/lawspeaker": {
   "subject": "a strong old woman with long white hair tied back with a leather band, a heavy undyed wool cloak with a large bronze pin, both hands resting on a tall staff bound with iron rings",
-  "setting": "standing on a flat grey rock above a bare valley, with a ring of low stones behind her grown round with black thorn bushes in white flower, under a wide pale blue sky with one dark cloud",
+  "setting": "standing on a flat grey rock above a bare valley, with a ring of low stones behind her grown round with black thorn bushes in white flower, under a wide pale blue sky with long thin clouds",
   "mood": "People stop talking when she begins. Clear high light, and wind."
  },
  "hero/hearthguard": {
@@ -204,8 +204,8 @@
  },
  "hero/bravo": {
   "subject": "a handsome lean man of thirty with slicked dark hair and one gold tooth, a short midnight-blue cape over a laced leather doublet, a wide-brimmed hat pulled low, a thin stiletto held loosely point down in his gloved hand",
-  "setting": "leaning in the archway of a canal town at night, with one lamp mirrored in black water behind him",
-  "mood": "Well dressed, well paid, and waiting for you in particular. One lamp on black water."
+  "setting": "leaning in the archway of a canal town at night, with black water, a moored boat, and dark house fronts behind him, and a pale moon low above the roofs",
+  "mood": "Well dressed, well paid, and waiting for you in particular. Cold moonlight on black water."
  },
  "hero/bodysnatcher": {
   "subject": "a bony woman of thirty-five with a soot-smeared face and a man’s cap pulled over dark hair, a long mud-brown greatcoat with the collar up, a short wooden spade in one hand and a covered lantern showing a single slit of light in the other",
@@ -368,8 +368,8 @@
   "mood": "She is going to win it back, a tooth at a time if need be. Cold blue evening, one small lamp."
  },
  "hero/harpooner": {
-  "subject": "a huge weather-burnt man of forty-five with a white-blond beard plaited in two, a long coat of dark sealskin, a heavy iron barbed harpoon as long as himself over his shoulder with a thick coil of rope running from it to his belt",
-  "setting": "in the bow of an open boat on a grey swell with a strip of ice along the horizon behind him, under a pale sea-green sky",
+  "subject": "a huge weather-burnt man of forty-five with a white-blond beard plaited in two, a long coat of dark sealskin, one raised fist gripping a long straight wooden spear shaft that ends in a large black iron point with two hooked barbs, a thin rope tied to the iron and lying in loops at his feet",
+  "setting": "standing in the bow of an open boat on a grey swell with a strip of ice along the horizon behind him, under a pale sea-green sky",
   "mood": "He has never let go of the rope. Pale sea-green light."
  },
  "hero/questioner": {
@@ -413,9 +413,9 @@
   "mood": "Her hand is sure. It is the luck that comes and goes. Torchlight on steel."
  },
  "hero/hillwoman": {
-  "subject": "an immense old giantess with long white hair in which small birds’ nests hang, a broad brown weathered face, a cloak of turf and sacking, a boulder as large as a cart lifted onto one shoulder with both hands",
-  "setting": "sitting upright against a green hillside with a tiny farm and its stone walls far below her elbow, under a slow bank of grey cloud",
-  "mood": "Nothing she does is quick, and nothing stops it. Slow grey daylight, one gap of sun on the hill."
+  "subject": "an immense old giant with long white hair and a long white beard, a small bird’s nest sitting on the crown of his head, a broad brown weathered face, a mantle of moss and turf over one shoulder, a boulder as large as a cart held up in one arm",
+  "setting": "sitting on a green hillside with a tiny stone farm beside his knee, under a slow bank of grey cloud",
+  "mood": "Nothing he does is quick, and nothing stops it. Slow grey daylight, one gap of sun on the hill."
  },
  "hero/silentwoman": {
   "subject": "a straight-backed woman of fifty with iron-grey hair parted in the middle and unblinking grey eyes, a high-necked slate dress buttoned to the chin, hands folded over the pommel of a plain sword standing before her",
@@ -464,7 +464,7 @@
  },
  "hero/ramcaptain": {
   "subject": "a towering brown-skinned orc woman with two broad tusks bound in iron and grey-streaked hair in many short plaits, a rust-brown mail coat, a big flat hand drum at her hip, a one-handed mace raised high to give the signal",
-  "setting": "standing before the shadowy front of a great iron-headed battering ram with many crouching figures behind it, under a smoky dull red sky",
+  "setting": "standing beside a long thick tree trunk that hangs on ropes under a low roof of planks, its front end carved as a ram’s head with curled horns and bound in iron, and a row of stooping men along both its sides, under a smoky dull red sky",
   "mood": "On three, as always. Dull red light, and twenty backs bent."
  },
  "hero/doublepay": {
@@ -553,8 +553,8 @@
   "mood": "And one, and two. Pale cool morning in tall windows."
  },
  "hero/sunstone": {
-  "subject": "a tall narrow standing figure of warm yellow-grey stone in the shape of a person with a round hole worn clean through its chest, shallow carved spirals over its shoulders, one blunt arm raised to shade where the eyes would be",
-  "setting": "on a flat hilltop at the exact moment of sunrise, with the first ray falling through the hole in its chest across the wet grass",
+  "subject": "a broad heavy figure of rough yellow-grey stone with a round head, two deep hollows for eyes, thick stone arms and legs, and a round hole worn clean through the middle of its chest, shallow carved spirals over both shoulders, one great stone hand lifted to its brow against the light",
+  "setting": "standing on a flat hilltop at the exact moment of sunrise, with the first ray falling through the hole in its chest across the wet grass",
   "mood": "It knew that you were coming. One ray of sun through stone."
  },
  "hero/reckoner": {
@@ -618,7 +618,7 @@
   "mood": "The letter will arrive before morning. Silver light and long shadows."
  },
  "hero/foldkeeper-wolf": {
-  "subject": "a tall lean black-grey she-wolf with light amber eyes standing across the gate of a low stone sheepfold, a cream felt cloak and a shepherd’s crook on the ground beside her",
+  "subject": "one large black-grey wolf with light amber eyes on all four paws, standing guard in the open gap of a low stone wall, head turned towards us, a cream felt cloak lying in the grass before it",
   "setting": "at night with pale sheep standing calm on the far side of the wall, under a large yellow moon",
   "mood": "The sheep know her. Yellow moonlight, quiet."
  },
@@ -668,7 +668,7 @@
   "mood": "Nobody gets past her. Warm light behind, snow in front."
  },
  "hero/fencingtutor-wolf": {
-  "subject": "a sleek elegant silver-grey wolf with very pale blue eyes standing with one forepaw set forward, a pair of kid gloves and a polished straight sword lying neatly before it",
+  "subject": "a sleek elegant silver-grey wolf with very pale blue eyes standing on all four paws with one forepaw set forward, a polished straight sword lying neatly on the flagstones before it",
   "setting": "on a terrace with a long stone balustrade above a darkening park, in clear blue-pink evening light",
   "mood": "Its manners are still perfect. The first star, and cold clear colours."
  },
@@ -703,7 +703,7 @@
   "mood": "Strong, plain, and in no hurry. Red morning light along its back."
  },
  "hero/wolf-red": {
-  "subject": "a narrow rust-red wolf with black legs and a white chest, looking back over its shoulder",
+  "subject": "a big heavy-boned timber wolf with rust-red fur, a broad grey muzzle, thick neck, and long strong legs, looking back over its shoulder with bared teeth",
   "setting": "on a slope of dead orange bracken under a heavy violet evening sky",
   "mood": "Quick and clever. Rust red against violet."
  },
@@ -753,8 +753,8 @@
   "mood": "It is burning, and it will not last. Black and dull red."
  },
  "hero/wolf-slate": {
-  "subject": "a low broad wolf with slate-grey hide, short stiff bristles, and a small lamp-like glow on its brow",
-  "setting": "in a low mine gallery with cracked beams overhead and wet rock on both sides",
+  "subject": "one broad short-legged wolf on all four paws with slate-grey fur and a small round yellow glow on its forehead, head lowered",
+  "setting": "filling a low mine gallery with cracked beams overhead and wet rock on both sides",
   "mood": "It knows the way out. One small yellow light in the rock."
  },
  "hero/wolf-stone": {

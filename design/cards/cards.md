@@ -1425,7 +1425,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 *Cards with two sides, one for a human and one for a wolf. When you change form, they turn over.* Leans on Might. Its word: **Change**, with Claim. Id `wolf`.
 
-**How it plays.** You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 2 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.
+**How it plays.** You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 1 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.
 
 **What beats it.** Weak against: long fights, in which the Claim rises until coming back costs more than the enemy does. Enemies that attack in every round, because a wolf has little Guard. Enemies with Armour, which takes the 3 damage away again. A first hand with nothing in it that changes you.
 
@@ -1497,8 +1497,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Skin of Gundrask | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the bear’s. In wolf form, your cards give their full Guard. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. **Change**. *It took four men to lift it off the wall.* | Costs 0 in place of 1. |
-| **The Feathers of Kraddik** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. **Change** beside your character costs 1 Effort. Each time you change, draw 1 card. **Change**. *The cloak weighs nothing at all.* | Costs 0 in place of 1. |
+| The Skin of Gundrask | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the bear’s. In wolf form, your cards give their full Guard. Your attack cards that cost 2 Effort or more deal 9 more damage, not 3. Your other attacks deal their normal damage. **Change**. *It took four men to lift it off the wall.* | Costs 0 in place of 1. |
+| **The Feathers of Kraddik** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. **Change** beside your character costs no Effort. Each time you change, draw 1 card. **Change**. *The cloak weighs nothing at all.* | Costs 0 in place of 1. |
 | **Beorflaed’s Needle** ◆ | trick | 1 | **Once in a fight**. The next time the **Claim** would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken. *She stitched eleven men into their skins, and never herself.* | Costs 0 in place of 1. |
 | Ulfgyth Goes Out | trick | 1 | **Once in a fight**. **Change**. The **Claim** begins 4 higher. *She left the door open behind her.* | Costs 0 in place of 1. |
 
@@ -1918,7 +1918,7 @@ In your deck while you carry the gear, keep the follower or have the trait, and 
 | The Flint Knife | Flint Knife | uncommon | attack | 1 | Deal 6. This round you can **release** your **Rite** even if it is not **Ripe** and the enemy attacks. *Older than iron. The Church will not touch it to bless it.* | Deal 8. This round you can **release** your **Rite** even if it is not **Ripe** and the enemy attacks. Each time you release a Rite this round, gain 5 Guard. |
 | One More Finger | The Bone Box | uncommon | trick | 0 | **Litany**. Gain 3 Guard. A copy of this card is added to your discard pile for this fight, if there are fewer than 11 of it in the fight. *Saint Velian had ten fingers. The abbeys have eleven.* | **Litany**. Gain 5 Guard. A copy of this card is added to your discard pile for this fight, if there are fewer than 11 of it in the fight. |
 | The Same Herd | The Same Road | uncommon | rite | 1 | Each round: deal 2 damage, and 1 more for each Companion card you have played in this fight (up to 5 more). **Released**: gain 6 Guard. **Ripe** after 2 rounds: deal 12 damage instead, and this card comes back into your hand at the start of next round. *Forty-one cattle. He sells every one of them in every town, and walks on with forty-one.* | Each round: deal 3 damage, and 1 more for each Companion card you have played in this fight (up to 6 more). **Released**: gain 6 Guard. **Ripe** after 2 rounds: deal 16 damage instead, and this card comes back into your hand at the start of next round. |
-| The Belt, Done Up | The Wolf Belt | common | guard | 1 | Gain 7 Guard. **Change** beside your character costs 1 Effort less this round. *A hand’s breadth of grey hide, and a buckle with the tongue filed blunt.* | Gain 10 Guard. **Change** beside your character costs 1 Effort less this round. |
+| The Belt, Done Up | The Wolf Belt | common | guard | 1 | Gain 7 Guard. **Change** beside your character costs no Effort this round. *A hand’s breadth of grey hide, and a buckle with the tongue filed blunt.* | Gain 10 Guard. **Change** beside your character costs no Effort this round. |
 
 - *What Is Owed.* The second doubler in the game, and the reason Blight should be one to a deck.
 
@@ -2509,9 +2509,9 @@ Engine: 949 cards carry `fx`, 10 carry `wants`. Every effect, question and count
   - ws_gundrask-wolf: the text says 0, 2, 9, 3 and the effects do not
   - ws_gundrask-wolf+: the text says 2, 9, 3 and the effects do not
   - ws_kraddik: the text says 3 and the effects do not
-  - ws_kraddik+: the text says 1, 3, 1, 1 and the effects do not
+  - ws_kraddik+: the text says 1, 3, 1 and the effects do not
   - ws_kraddik-wolf: the text says 0, 3 and the effects do not
-  - ws_kraddik-wolf+: the text says 1, 3, 1, 1 and the effects do not
+  - ws_kraddik-wolf+: the text says 1, 3, 1 and the effects do not
   - ws_murth: the text says 3, 1 and the effects do not
   - ws_murth+: the text says 3 and the effects do not
   - ws_murth-wolf: the text says 3, 1 and the effects do not

@@ -486,7 +486,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Footpad
 
-`footpad` · stage 1 · ordinary · 2 cards a round · Health 36 and 4 a level · breaks at 13 (36% of its Health, at every level) · first met at level 0
+`footpad` · stage 1 · ordinary · 2 cards a round · Health 36 and 4 a level · breaks at 10 (28% of its Health, at every level) · first met at level 0
 
 > A knife and an apology.
 
@@ -520,7 +520,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Starved Deserter ◆
 
-`deserter` · stage 1 · ordinary · 2 cards a round · Health 46 and 7 a level · breaks at 17 (37% of its Health, at every level) · first met at level 0
+`deserter` · stage 1 · ordinary · 2 cards a round · Health 46 and 7 a level · breaks at 14 (30% of its Health, at every level) · first met at level 0
 
 > He ran from the war, and then from the war’s rations.
 
@@ -560,7 +560,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Cutpurse and Her Brother
 
-`cutpurses` · stage 1 · ordinary · 2 cards a round · Health 42 and 4 a level · breaks at 16 (38% of its Health, at every level) · first met at level 0
+`cutpurses` · stage 1 · ordinary · 2 cards a round · Health 42 and 4 a level · breaks at 13 (31% of its Health, at every level) · first met at level 0
 
 > He apologises for bumping into you. She is already gone.
 
@@ -597,7 +597,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Resurrection Men
 
-`resurrection` · stage 1 · ordinary · 2 cards a round · Health 47 and 2 a level · breaks at 18 (38% of its Health, at every level) · first met at level 0
+`resurrection` · stage 1 · ordinary · 2 cards a round · Health 47 and 2 a level · breaks at 14 (30% of its Health, at every level) · first met at level 0
 
 > The physicians of Valosse pay by the body and are not particular about the date.
 
@@ -695,7 +695,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Beggar King’s Boys
 
-`beggars` · stage 1 · ordinary · 2 cards a round · Health 44 and 6 a level · a band of 5 · breaks at 18 (41% of its Health, at every level) · first met at level 0
+`beggars` · stage 1 · ordinary · 2 cards a round · Health 44 and 6 a level · a band of 5 · breaks at 14 (32% of its Health, at every level) · first met at level 0
 
 > Five of them. None over twelve.
 
@@ -759,7 +759,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Poacher
 
-`poacher` · stage 1 · ordinary · 2 cards a round · Health 48 and 8 a level · breaks at 17 (35% of its Health, at every level) · first met at level 0
+`poacher` · stage 1 · ordinary · 2 cards a round · Health 48 and 8 a level · breaks at 14 (29% of its Health, at every level) · first met at level 0
 
 > The forest is the lord’s. The bow is his.
 
@@ -793,7 +793,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Levy
 
-`levy` · stage 1 · ordinary · 2 to 3 cards a round · Health 52 and 6 a level · a band of 6 · breaks at 22 (42% of its Health, at every level) · first met at level 0
+`levy` · stage 1 · ordinary · 2 to 3 cards a round · Health 52 and 6 a level · a band of 6 · breaks at 18 (35% of its Health, at every level) · first met at level 0
 
 > Called up for forty days, some time last year.
 
@@ -828,7 +828,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Relic-Thief
 
-`relic-thief` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 15 (36% of its Health, at every level) · first met at level 0
+`relic-thief` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 12 (29% of its Health, at every level) · first met at level 0
 
 > He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.
 
@@ -899,7 +899,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Fair’s Champion
 
-`champion` · stage 1 · ordinary · 2 cards a round · Health 48 and 7 a level · breaks at 18 (38% of its Health, at every level) · first met at level 0
+`champion` · stage 1 · ordinary · 2 cards a round · Health 48 and 7 a level · breaks at 14 (29% of its Health, at every level) · first met at level 0
 
 > Undefeated, the banner says. The banner is new.
 
@@ -1096,7 +1096,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Leper
 
-`leper` · stage 1 · ordinary · 1 to 2 cards a round · Health 40 and 6 a level · breaks at 14 (35% of its Health, at every level) · first met at level 0
+`leper` · stage 1 · ordinary · 1 to 2 cards a round · Health 40 and 6 a level · breaks at 11 (28% of its Health, at every level) · first met at level 0
 
 > He rings the bell so that you can keep away. Most do.
 
@@ -1127,7 +1127,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The False Pilgrim
 
-`falsepilgrim` · stage 1 · ordinary · 2 cards a round · Health 37 and 6 a level · breaks at 14 (38% of its Health, at every level) · first met at level 0
+`falsepilgrim` · stage 1 · ordinary · 2 cards a round · Health 37 and 6 a level · breaks at 11 (30% of its Health, at every level) · first met at level 0
 
 > The cockle shell is real. He took it off a pilgrim.
 
@@ -1296,7 +1296,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Lamps of Arness
 
-`w4_lamps` · stage 1 · ordinary · 3 cards a round · Health 32 and 5 a level · breaks at 8 (25% of its Health, at every level) · first met at level 0
+`w4_lamps` · stage 1 · ordinary · 3 cards a round · Health 32 and 5 a level · breaks at 6 (19% of its Health, at every level) · first met at level 0
 
 > They hang a lamp where there is no harbour. In the morning they go down and collect what has come ashore.
 
@@ -1327,7 +1327,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Man With the Hair Inside
 
-`wf-inside` · stage 1 · ordinary · 2 to 3 cards a round · Health 38 and 5 a level · breaks at 8 (21% of its Health, at every level) · first met at level 0
+`wf-inside` · stage 1 · ordinary · 2 to 3 cards a round · Health 38 and 5 a level · breaks at 6 (16% of its Health, at every level) · first met at level 0
 
 > A farmer who says that he is a wolf. The only difference, he says, is that his hair grows inwards.
 
@@ -1358,7 +1358,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Men-at-Arms †
 
-`men-at-arms` · stage 2 · ordinary · 2 to 3 cards a round · Health 41 and 6 a level · a band of 3 · Armour 2 · breaks at 16 (39% of its Health, at every level) · first met at level 3
+`men-at-arms` · stage 2 · ordinary · 2 to 3 cards a round · Health 41 and 6 a level · a band of 3 · Armour 2 · breaks at 13 (32% of its Health, at every level) · first met at level 3
 
 > Paid, fed, armoured, and bored: there are not many left of whom all four are true.
 
@@ -1392,7 +1392,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Crossbowmen
 
-`crossbowmen` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · a band of 4 · breaks at 16 (38% of its Health, at every level) · first met at level 0
+`crossbowmen` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · a band of 4 · breaks at 13 (31% of its Health, at every level) · first met at level 0
 
 > Two of them, spanning in turn. One is always loaded.
 
@@ -1537,7 +1537,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Plague Cart
 
-`plaguecart` · stage 2 · ordinary · 2 to 3 cards a round · Health 45 and 4 a level · breaks at 19 (42% of its Health, at every level) · first met at level 0
+`plaguecart` · stage 2 · ordinary · 2 to 3 cards a round · Health 45 and 4 a level · breaks at 15 (33% of its Health, at every level) · first met at level 0
 
 > Two carters, paid by the load, in a town whose council says there is no plague.
 
@@ -1604,7 +1604,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Knife-Man
 
-`knifeman` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 6 a level · breaks at 14 (38% of its Health, at every level) · first met at level 0
+`knifeman` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 6 a level · breaks at 12 (32% of its Health, at every level) · first met at level 0
 
 > Small, quiet, and standing closer than he was.
 
@@ -1643,7 +1643,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Black Fletcher
 
-`fletcher` · stage 2 · ordinary · 2 to 3 cards a round · Health 35 and 6 a level · breaks at 14 (40% of its Health, at every level) · first met at level 0
+`fletcher` · stage 2 · ordinary · 2 to 3 cards a round · Health 35 and 6 a level · breaks at 12 (34% of its Health, at every level) · first met at level 0
 
 > He has never needed to be near anybody to earn his pay.
 
@@ -1707,7 +1707,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Sin-Eater
 
-`sineater` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 6 a level · breaks at 14 (38% of its Health, at every level) · first met at level 0
+`sineater` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 6 a level · breaks at 11 (30% of its Health, at every level) · first met at level 0
 
 > In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.
 
@@ -1769,7 +1769,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Canon’s Man
 
-`canonsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 17 (37% of its Health, at every level) · serves · first met at level 0
+`canonsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 14 (30% of its Health, at every level) · serves · first met at level 0
 
 > Canon Ulvan asks everything twice. So does the man he sends.
 
@@ -1801,7 +1801,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Summoner
 
-`summoner` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 17 (37% of its Health, at every level) · serves · first met at level 0
+`summoner` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 14 (30% of its Health, at every level) · serves · first met at level 0
 
 > He writes down what you do to him. The court reads it back.
 
@@ -1892,7 +1892,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Masterless Dogs
 
-`mdogs` · stage 2 · ordinary · 2 to 3 cards a round · Health 38 and 6 a level · a band of 5 · breaks at 9 (24% of its Health, at every level) · first met at level 0
+`mdogs` · stage 2 · ordinary · 2 to 3 cards a round · Health 38 and 6 a level · a band of 5 · breaks at 7 (18% of its Health, at every level) · first met at level 0
 
 > Five starving dogs from empty farms. They hunt whoever uses the road.
 
@@ -2092,7 +2092,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Tallow-Maker
 
-`tallowmaker` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 10 (24% of its Health, at every level) · first met at level 0
+`tallowmaker` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 8 (19% of its Health, at every level) · first met at level 0
 
 > He boils down whatever people give him, and he wants something from you.
 
@@ -2252,7 +2252,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Hunter With the Paw in His Bag
 
-`wf-paw` · stage 2 · ordinary · 2 cards a round · Health 52 and 7 a level · breaks at 11 (21% of its Health, at every level) · first met at level 0
+`wf-paw` · stage 2 · ordinary · 2 cards a round · Health 52 and 7 a level · breaks at 9 (17% of its Health, at every level) · first met at level 0
 
 > He cut off a wolf’s paw this morning and is on his way home with it. He has not looked at it since.
 
@@ -2415,7 +2415,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Shroud-Weaver
 
-`shroudweaver` · stage 3 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 15 (36% of its Health, at every level) · first met at level 0
+`shroudweaver` · stage 3 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 12 (29% of its Health, at every level) · first met at level 0
 
 > An old woman who weaves shrouds nobody may use.
 
@@ -2683,7 +2683,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Toll-Men
 
-`tollmen` · stage 1 · gatekeeper · 3 cards a round · Health 44 and 6 a level · a band of 3 · breaks at 17 (39% of its Health, at every level) · first met at level 0
+`tollmen` · stage 1 · gatekeeper · 3 cards a round · Health 44 and 6 a level · a band of 3 · breaks at 14 (32% of its Health, at every level) · first met at level 0
 
 > A chain, three staves, and a toll that has been sold on twice since it was last the king’s.
 
@@ -2716,7 +2716,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Bailiff’s Men
 
-`bailiffs` · stage 1 · gatekeeper · 2 to 3 cards a round · Health 40 and 8 a level · a band of 3 · breaks at 16 (40% of its Health, at every level) · serves · first met at level 0
+`bailiffs` · stage 1 · gatekeeper · 2 to 3 cards a round · Health 40 and 8 a level · a band of 3 · breaks at 13 (33% of its Health, at every level) · serves · first met at level 0
 
 > They have a warrant from a court that sells them. One of them can nearly read it.
 
@@ -2823,7 +2823,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Sergeant-at-Arms
 
-`sergeant` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 34 and 7 a level · breaks at 14 (41% of its Health, at every level) · serves · first met at level 0
+`sergeant` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 34 and 7 a level · breaks at 11 (32% of its Health, at every level) · serves · first met at level 0
 
 > Twenty years of other men’s mistakes, the first of them at Hoar Field.
 
@@ -2932,7 +2932,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Tax Farmer and His Guard †
 
-`taxfarmer` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 12 a level · a band of 4 · breaks at 20 (43% of its Health, at every level) · serves · first met at level 0
+`taxfarmer` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 12 a level · a band of 4 · breaks at 16 (35% of its Health, at every level) · serves · first met at level 0
 
 > He bought four years of the king’s tolls. This is the fourth, and he is short.
 
@@ -3012,7 +3012,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Grey Sister †
 
-`greysister` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 33 and 7 a level · breaks at 13 (39% of its Health, at every level) · first met at level 0
+`greysister` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 33 and 7 a level · breaks at 10 (30% of its Health, at every level) · first met at level 0
 
 > She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be.
 
@@ -3120,7 +3120,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Halberdiers
 
-`halberdiers` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 9 a level · a band of 3 · breaks at 17 (37% of its Health, at every level) · serves · first met at level 0
+`halberdiers` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 9 a level · a band of 3 · breaks at 14 (30% of its Health, at every level) · serves · first met at level 0
 
 > They know three movements. Nobody has needed the fourth.
 
@@ -3151,7 +3151,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Confessor
 
-`confessor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 39 and 7 a level · breaks at 14 (36% of its Health, at every level) · serves · first met at level 0
+`confessor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 39 and 7 a level · breaks at 12 (31% of its Health, at every level) · serves · first met at level 0
 
 > He will hear what you are afraid of. Then it is his.
 
@@ -3188,7 +3188,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Keeper of the Fingers
 
-`fingerkeeper` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 7 a level · breaks at 15 (38% of its Health, at every level) · serves · first met at level 0
+`fingerkeeper` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 7 a level · breaks at 12 (30% of its Health, at every level) · serves · first met at level 0
 
 > Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.
 
@@ -3225,7 +3225,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Ceolwulf
 
-`ceolwulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · Armour 2 · breaks at 14 (33% of its Health, at every level) · first met at level 0
+`ceolwulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · Armour 2 · breaks at 12 (29% of its Health, at every level) · first met at level 0
 
 > The one knight of the Vigil who walked home. He has not said how.
 
@@ -3300,7 +3300,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Ingeld Landless
 
-`r-ingeld` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 43 and 8 a level · breaks at 15 (35% of its Health, at every level) · first met at level 0
+`r-ingeld` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 43 and 8 a level · breaks at 12 (28% of its Health, at every level) · first met at level 0
 
 > He had four farms and a mill in Aldricmark. He has the sword still.
 
@@ -3339,7 +3339,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Yrsa Eel-Knife
 
-`r-yrsa` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 45 and 7 a level · breaks at 16 (36% of its Health, at every level) · first met at level 0
+`r-yrsa` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 45 and 7 a level · breaks at 13 (29% of its Health, at every level) · first met at level 0
 
 > Gutted eels at nine on the Reaver Coast. Found that the wrist is the same.
 
@@ -3377,7 +3377,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Faucane the Courteous
 
-`r-faucane` · stage 2 · gatekeeper · 2 cards a round · Health 36 and 7 a level · breaks at 14 (39% of its Health, at every level) · first met at level 0
+`r-faucane` · stage 2 · gatekeeper · 2 cards a round · Health 36 and 7 a level · breaks at 11 (31% of its Health, at every level) · first met at level 0
 
 > Struck from the fencing guild at Valosse for being right.
 
@@ -3416,7 +3416,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Gwinoss Black-Thread
 
-`r-gwinoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 16 (35% of its Health, at every level) · first met at level 0
+`r-gwinoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 13 (28% of its Health, at every level) · first met at level 0
 
 > Read at the college in Hendreth until they found out what.
 
@@ -3455,7 +3455,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Sister Basilene
 
-`r-basilene` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · breaks at 16 (38% of its Health, at every level) · first met at level 0
+`r-basilene` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · breaks at 13 (31% of its Health, at every level) · first met at level 0
 
 > Her house at Thessane burned. She did not wait for it to be built again.
 
@@ -3493,7 +3493,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Torga Snow-Foot
 
-`r-torga` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 15 (36% of its Health, at every level) · first met at level 0
+`r-torga` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 12 (29% of its Health, at every level) · first met at level 0
 
 > Walked out of Varsk in midwinter. The four sent after her did not walk back.
 
@@ -3532,7 +3532,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Pravel and His Three
 
-`r-pravel` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 48 and 8 a level · a band of 4 · breaks at 18 (38% of its Health, at every level) · first met at level 0
+`r-pravel` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 48 and 8 a level · a band of 4 · breaks at 14 (29% of its Health, at every level) · first met at level 0
 
 > A sergeant of Sevar with three men left of sixty. He has not disbanded them.
 
@@ -3609,7 +3609,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Lamidor the Helpful
 
-`r-lamidor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 16 (36% of its Health, at every level) · first met at level 0
+`r-lamidor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 13 (30% of its Health, at every level) · first met at level 0
 
 > Knows a shorter way, a better inn, and what you owe him for it.
 
@@ -3690,7 +3690,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Madoss and His Hounds
 
-`h-madoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · a band of 4 · breaks at 17 (37% of its Health, at every level) · first met at level 0
+`h-madoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · a band of 4 · breaks at 14 (30% of its Health, at every level) · first met at level 0
 
 > Three dogs and a man on one rope. The dogs decide where it goes.
 
@@ -3728,7 +3728,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Bastane the Reasonable
 
-`h-bastane` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 16 (36% of its Health, at every level) · first met at level 0
+`h-bastane` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 13 (30% of its Health, at every level) · first met at level 0
 
 > He has brought in forty, and quarrelled with none of them.
 
@@ -3772,7 +3772,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Tervesse of the Questions
 
-`h-tervesse` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 16 (36% of its Health, at every level) · first met at level 0
+`h-tervesse` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 13 (30% of its Health, at every level) · first met at level 0
 
 > She buys a cup at every inn, and lets people talk. They always do.
 
@@ -3810,7 +3810,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Ulden the Exact
 
-`h-ulden` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · breaks at 17 (37% of its Health, at every level) · first met at level 0
+`h-ulden` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · breaks at 14 (30% of its Health, at every level) · first met at level 0
 
 > He has your word here, in writing, with the date.
 
@@ -4466,7 +4466,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Dyke-Reeve of Elderhithe
 
-`w4_reeve` · stage 3 · gatekeeper · 2 to 3 cards a round · Health 50 and 8 a level · breaks at 10 (20% of its Health, at every level) · first met at level 0
+`w4_reeve` · stage 3 · gatekeeper · 2 to 3 cards a round · Health 50 and 8 a level · breaks at 8 (16% of its Health, at every level) · first met at level 0
 
 > His law is old and short: whoever will not mend the dyke is built into it.
 
@@ -4545,7 +4545,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Drunk Knight †
 
-`drunkknight` · stage 1 · boss · 2 cards a round · Health 48 and 10 a level · Armour 3 · breaks at 19 (40% of its Health, at every level) · first met at level 0
+`drunkknight` · stage 1 · boss · 2 cards a round · Health 48 and 10 a level · Armour 3 · breaks at 15 (31% of its Health, at every level) · first met at level 0
 
 > He lost his lord at the ford and his horse at dice.
 
@@ -4592,7 +4592,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Hedge Knight ◆
 
-`hedgeknight` · stage 2 · boss · 2 to 3 cards a round · Health 46 and 12 a level · Armour 3 · breaks at 20 (43% of its Health, at every level) · first met at level 0
+`hedgeknight` · stage 2 · boss · 2 to 3 cards a round · Health 46 and 12 a level · Armour 3 · breaks at 16 (35% of its Health, at every level) · first met at level 0
 
 > The war took his land and left him a horse, a harness, and no reason to be civil.
 
@@ -4638,7 +4638,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Reavers
 
-`reavers` · stage 2 · boss · 2 to 3 cards a round · Health 53 and 15 a level · a band of 4 · breaks at 20 (38% of its Health, at every level) · first met at level 0
+`reavers` · stage 2 · boss · 2 to 3 cards a round · Health 53 and 15 a level · a band of 4 · breaks at 16 (30% of its Health, at every level) · first met at level 0
 
 > Sea-king Tavrel promised every crew land. These have come to look at theirs.
 
@@ -4683,7 +4683,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Reeve’s Champion
 
-`reeves-champion` · stage 2 · boss · 2 to 4 cards a round · Health 46 and 9 a level · Armour 2 · breaks at 17 (37% of its Health, at every level) · first met at level 0
+`reeves-champion` · stage 2 · boss · 2 to 4 cards a round · Health 46 and 9 a level · Armour 2 · breaks at 14 (30% of its Health, at every level) · first met at level 0
 
 > Trial by combat is still law in all eight realms, and every town keeps a man for it.
 
@@ -4903,7 +4903,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain Who Ploughs
 
-`ploughcaptain` · stage 2 · boss · 2 to 3 cards a round · Health 59 and 9 a level · breaks at 21 (36% of its Health, at every level) · first met at level 0
+`ploughcaptain` · stage 2 · boss · 2 to 3 cards a round · Health 59 and 9 a level · breaks at 17 (29% of its Health, at every level) · first met at level 0
 
 > He landed with forty men and a plough. The field belongs to somebody.
 
@@ -5034,7 +5034,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Free Company’s Captain †
 
-`captain` · stage 3 · boss · 2 to 4 cards a round · Health 42 and 6 a level · a band of 5 · breaks at 16 (38% of its Health, at every level) · first met at level 3
+`captain` · stage 3 · boss · 2 to 4 cards a round · Health 42 and 6 a level · a band of 5 · breaks at 13 (31% of its Health, at every level) · first met at level 3
 
 > Three kings hired him to hold Ironwall. He has written to all of them about the money.
 
@@ -5181,7 +5181,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Winter Pack
 
-`the-pack` · stage 3 · boss · 2 to 3 cards a round · Health 79 and 9 a level · a band of 5 · breaks at 31 (39% of its Health, at every level) · first met at level 7
+`the-pack` · stage 3 · boss · 2 to 3 cards a round · Health 79 and 9 a level · a band of 5 · breaks at 24 (30% of its Health, at every level) · first met at level 7
 
 > They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.
 
@@ -6015,7 +6015,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain of the Wall
 
-`wallcaptain` · stage 3 · boss · 2 to 4 cards a round · Health 55 and 10 a level · a band of 5 · breaks at 21 (38% of its Health, at every level) · first met at level 2
+`wallcaptain` · stage 3 · boss · 2 to 4 cards a round · Health 55 and 10 a level · a band of 5 · breaks at 17 (31% of its Health, at every level) · first met at level 2
 
 > Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.
 
@@ -6058,7 +6058,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain of the Chain
 
-`chaincaptain` · stage 3 · boss · 2 to 4 cards a round · Health 57 and 9 a level · a band of 4 · breaks at 21 (37% of its Health, at every level) · first met at level 2
+`chaincaptain` · stage 3 · boss · 2 to 4 cards a round · Health 57 and 9 a level · a band of 4 · breaks at 17 (30% of its Health, at every level) · first met at level 2
 
 > Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.
 
@@ -6199,7 +6199,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The One Who Lends Names
 
-`namelender` · stage 3 · boss · 2 to 3 cards a round · Health 58 and 10 a level · breaks at 10 (17% of its Health, at every level) · first met at level 0
+`namelender` · stage 3 · boss · 2 to 3 cards a round · Health 58 and 10 a level · breaks at 8 (14% of its Health, at every level) · first met at level 0
 
 > He buys a part of you for the length of a fight, and he pays well.
 

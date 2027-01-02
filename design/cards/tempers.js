@@ -80,7 +80,7 @@ t('h-cynewulf', 'stand', 'tale', ['s_bothcheeks e_rod', 'e_sermon e_pilgrimstaff
 require('./expansion-3a.js').tempers(t);   // EXPANSION 3A: The Long Winter
 
 // Every breaking point is this share of the number written with the enemy (foes.js and the files beside it). It was 1 until 30 December: with cards that apply Fear nearly every enemy broke in its second round. A last stand keeps the number as written: most of them stand low already.
-const BREAKS = .85;
+const BREAKS = .68;
 // ==== EXPANSION 3C begin ====
 require('./expansion-3c.js').tempers({ t });   // The Old Things: the two that can break
 // ==== EXPANSION 3C end ====

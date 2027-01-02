@@ -427,6 +427,18 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   have to scroll, or the one that scrolls least. An offer is one row: sign, name, what it does, price, button. The buttons of neighbours stand on one line, because the text above them takes the room that is left over.
 - **The strip at the top gives way**: its signs shrink from 36 to 21 pixels, and the name of the stretch goes on two lines, before anything lies over anything else.
 
+### The choice of a character (pairs-view.js, pairs-view.css; the Journey's own choice stays in run-view.js)
+
+`pairs-view.js` draws the Gauntlet's choice: the schools to choose two of at the left, the painting in the middle, and at the right name, line, quote, Health and coin, schools, attributes, the first cards as coloured
+chips, **Always begins with** (`H.always`) and **Choose one more** (`H.items`, three to five). A school that does not go with the chosen one is dimmed and says why on hover. `data-do`: `school:<id>`, `item:<id>`,
+`anybody` (chance), `allopen` / `allshut` (the window with every character), `alls:<school>`, `allf:<other|fresh>`, `begin`.
+
+### Markets (stands-view.js, stands-view.css)
+
+A market is a list of its people at the left and one of them open at the right. Each row shows the large sign of the trade, the name, and one small plate for each offer with its kind and price; an offer you cannot have
+is dimmed, and a person with nothing for you is grey and says so (*You cannot pay*, *Nothing for you*, *Nothing left*, *Gone*). The stranger, a day with offers, and a place you hear of stand below under *Here today*.
+`data-do`: `stand:<key>` opens, `buy:<offer>` takes. Nothing scrolls at 1534x862, 1534x740, and 1366x657 (measured on 33 stored markets).
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies

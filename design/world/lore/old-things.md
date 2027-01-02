@@ -54,7 +54,7 @@ They tap in the rock before a fall, once for each man who will be under it. `[kn
 
 - They do not come into dead mines. At Scarlode, given up in 541, they still tap. The lodge at Menock has therefore entered in its book that Scarlode is not dead.
 - No whistling. No crosses drawn in chalk. No saying aloud that a day has been good.
-- At Cragseam, in 588, in the week before the floor gave way, they tapped so long that the overseer had the count taken down: 254. There were 211 people on the shift that night, and 43 nuns above. He did not add it up until later. `[true]`
+- At Cragseam, in 591, in the week before the floor gave way, they tapped so long that the overseer had the count taken down: 254. There were 211 people on the shift that night, and 43 nuns above. He did not add it up until later. `[true]`
 - At Stormsump, in 596, they were silent. Ten days before the water came they had stopped, and the men had said that it was a good sign.
 
 **The Knocker** that has come up through the rock and strikes people is something of which the lodges have only heard. `[known]` that it does. They think that it is one that was not given anything for a long time.
@@ -234,7 +234,7 @@ It is higher. On the Saint Cuthred coast by a hand’s width in ten years, by th
 
 **The People of Ravensey** went under on a Sunday with their houses. `[known]` The bell can be heard from the shore. At low spring tides they come up the beach in their Sunday clothes, in the order in which they had seats in church. They have been answered once, with a hand-bell, from the dyke. It was a mistake. [[places#Gone from the map]].
 
-**Lagvar Half-Tide**, a sea-king of the time before Aldric’s son, drowned off Arness with eleven ships. `[known]` See [[persons#Lagvar]]. He says that all the land that the sea covers is his, and is bringing the sea. On the coast one says: *the king is visiting*, when the tide does not go out.
+**Lagvar Half-Tide**, a sea-king, drowned off Arness in 451 with eleven ships. `[known]` See [[persons#Lagvar]]. He says that all the land that the sea covers is his, and is bringing the sea. On the coast one says: *the king is visiting*, when the tide does not go out.
 
 **The Lamps of Arness.** Two sorts of lights there: those which the wreckers hang on a cow `[known]`, and three on the headland that the village itself keeps burning against the wreckers. In the winter of 599 there was a fourth. It is further out than the headland goes. `[true]`
 

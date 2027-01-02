@@ -182,7 +182,7 @@ Their names, their land, and who holds it now:
 | Istard of the Sevar | the east | the Kingdom of Sevar |
 | Harek the Wall-Warden | the north and the wall | the Varsk March |
 | Josserace of Valosse | the west shore | the League |
-| Hunfrith, Aldric’s captain | the south, until Aldric’s second son was old enough | Aldricmark |
+| Hunfrith, Aldric’s captain | the south, until Aldric’s son Sigebeald was old enough | Aldricmark |
 | [[persons#Kalock]] of the hills | the silver hills. He was allowed to go on being called a king. | Hendreth |
 | Cenwalh the Boar | the north-western peninsula | the Barrow Realm |
 | Skeggi of the Isle | the island and the south-eastern sea | the Reaver Coast |

@@ -1333,11 +1333,10 @@
      "Stay Behind It",
      "First Watch"
     ],
-    "beginsWith": "Not One Sheep",
     "mayBeginWith": [
+     "Not One Sheep",
      "Drover’s Sheepskin",
      "Shepherd’s Bell",
-     "The Cattle Dog",
      "Linden Shield",
      "Pine Torch"
     ]
@@ -2540,9 +2539,9 @@
    "id": "hero/hillwoman",
    "class": "figure",
    "group": "gauntlet-characters",
-   "name": "The Hill-Woman",
+   "name": "The Old Man of the Hill",
    "facts": {
-    "line": "She raises the stone in the morning. By noon one should be somewhere else.",
+    "line": "He raises the stone in the morning. By noon one should be somewhere else.",
     "schools": [
      "Cold Nerve",
      "The Headsman’s Trade"
@@ -26531,7 +26530,7 @@
    "id": "card/u5_nowolves",
    "class": "card",
    "group": "cards-foul",
-   "name": "No Wolves in a Town",
+   "name": "There Has Never Been a Wolf Here",
    "facts": {
     "type": "trick",
     "cost": 1,

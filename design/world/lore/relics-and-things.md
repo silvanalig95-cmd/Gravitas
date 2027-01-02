@@ -66,7 +66,7 @@ By this sheet, black with age and grease, Aldric gave the Church the land betwee
 
 ### The Deed of the Twelve
 
-In a chest in a hen-house at Esclane. Three families guard it by turns. See [[wars-and-treaties#Treaties and papers]]. It is a dull paper. Only the third line is of interest, in which the buyers take on the wardenship “with all its duties”. A hen has been sitting on it since February.
+In the strong-room at Valosse, in a chest of its own. The key is at Esclane, in a hen-house, and three families guard it by turns. See [[wars-and-treaties#Treaties and papers]]. It is a dull paper. Only the third line is of interest, in which the buyers take on the wardenship “with all its duties”. A hen has been sitting on the key since February.
 
 ### The Boundary Chain
 
@@ -98,7 +98,7 @@ Dorvel, cupboard 211. According to it Sevar has 190,000 hearths. People may be l
 
 ### Hargund’s Axe, Hargund’s Shield, and the Raven Banner
 
-*In the game.* The **axe** was made in 484 for Skalorn from the lock of the old gate of Coldmuster. It has a notch for each of the three earls who died with it in hand. The **shield**, lime wood, one half black, has thirty holes, and Kelda counted them against his wounds. Four were extra. The **banner** was lost at the Sable Lea. `[known]` that it was lost with him. A tailor in Morvar has it as the lining of a coat. He found out what it was when he unpicked the seam, sewed it up again, and has not slept well since. `[true]` A banner of the March is hung up by women; that is why the countess has said that she wants it back and does not ask how. She has nothing to give for it.
+*In the game.* The **axe** was made in 501 for Skalorn from the lock of the old gate of Coldmuster. It has a notch for each of the three earls who died with it in hand. The **shield**, lime wood, one half black, has thirty holes, and Kelda counted them against his wounds. Four were extra. The **banner** was lost at the Sable Lea. `[known]` that it was lost with him. A tailor in Morvar has it as the lining of a coat. He found out what it was when he unpicked the seam, sewed it up again, and has not slept well since. `[true]` A banner of the March is hung up by women; that is why the countess has said that she wants it back and does not ask how. She has nothing to give for it.
 
 ### Hereward’s Cloak and Horn, Brihtnoth’s Helm and Gauntlet
 
@@ -146,7 +146,7 @@ Dorvel, cupboard 211. According to it Sevar has 190,000 hearths. People may be l
 
 ### Saint Hild’s Lamp and Shoes
 
-*In the game.* She gave the lamp to the miners of Cragseam, and walked to every mine in Hendreth in the shoes. `[known]` The **lamp** is a clay bowl with a lip. It went from shift to shift for two hundred years, was stolen in 588 on the evening before the abbey sank by a boy who wanted to sell it, and thus was the only thing that was saved. He is a man now, and can’t get rid of it. The **shoes** are resoled every ten years at Menock, each time from the old leather, as is said; they are said to fit everybody, and one of the lodge puts them on at Hild’s Hour to make sure.
+*In the game.* She gave the lamp to the miners of Cragseam, and walked to every mine in Hendreth in the shoes. `[known]` The **lamp** is a clay bowl with a lip. It went from shift to shift for two hundred years, was stolen in 591 on the evening before the abbey sank by a boy who wanted to sell it, and thus was the only thing that was saved. He is a man now, and can’t get rid of it. The **shoes** are resoled every ten years at Menock, each time from the old leather, as is said; they are said to fit everybody, and one of the lodge puts them on at Hild’s Hour to make sure.
 
 ### Saint Edran’s Staff and Scrip
 

@@ -211,7 +211,9 @@ function newRun(seed, hero, o) { const w = D.world; let S; D.world = null; try {
 const points = S => (S.stats.fights - S.stats.bosses) * RULES.growth.fight + S.stats.bosses * RULES.growth.lord;
 const grown = S => Math.floor(points(S) / RULES.growth.per);
 function level(S) { const p = points(S), n = grown(S), per = RULES.growth.per; return { n, points: p, left: per - p % per, text: n ? `All enemies are ${plural(n, 'level')} stronger than at the start.` : 'Enemies are as strong as at the start.',
-  rule: `Every fight adds ${RULES.growth.fight} points, and a beaten lord ${RULES.growth.lord}. ${per} points raise all enemies by 1 level. ${per - p % per} more are needed for the next level.\nA stronger enemy is ${plural(RULES.up.elite, 'level')} above the others, and a lord ${RULES.up.lord}.` }; }
+  rule: `Every fight adds ${RULES.growth.fight} points, and a beaten lord ${RULES.growth.lord}. ${per} points raise all enemies by 1 level. ${per - p % per} more are needed for the next level.\nA stronger enemy is ${plural(RULES.up.elite, 'level')} above the others, and a lord ${RULES.up.lord}.\n${lateText(S)}` }; }
+// what the later stretches add beside the level (fight.js, RULES.late)
+function lateText(S) { const L = Fight.lateOf(S), pc = x => Math.round(100 * x); return L.n ? `From stretch ${Fight.RULES.late.from} on, enemies also hold out longer. In this stretch they have **${pc(L.health - 1)}%** more Health, and those that can break do so at a Health **${pc(1 - L.breaks)}%** lower.` : `From stretch ${Fight.RULES.late.from} on, enemies also have more Health, and break later.`; }
 const roleOf = k => k === 'lord' || k === 'hunt' ? 'lord' : k === 'elite' ? 'elite' : 'fight';
 // How many cards more the enemy plays each round in this stretch, and the terms that make it so (fight.js, terms.pace): they come from the plan of the enemy (its `more`). `job` is a job of yours that asks for a harder fight, `hard` a hardship you took on.
 const never = n => Math.max(0, n);   // 4E: no level below 0

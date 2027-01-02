@@ -20,7 +20,6 @@
 /* the lord makes ready */
 .g4ready { border-left-color: var(--acc); } .g4ready .t-label { color: var(--acc); } .g4ready ul { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 6px; } .g4ready li { display: grid; grid-template-columns: 1fr; gap: 1px; font-size: 16px; line-height: 1.32; } .g4ready li i { font-size: 15px; color: var(--muted); } .g4ready li.undone span { text-decoration: line-through; opacity: .55; } .g4ready li.undone i { color: var(--good); } .g4ready li.past i { color: var(--bad); }
 .g4names b .ic { font-size: 20px; } .deckpick .g4say { font: 400 17px/1.4 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--text); }
-.gstand.gone { opacity: .34; filter: saturate(.3); } .gstand.gone .buy em { display: none; } .gstand.gone header h4::after { content: ' · gone'; color: var(--bad); }
 .g4fog { width: 268px; height: 340px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--accd); font-size: 84px; color: var(--accd); }
 .gdraft .gset.gtr.several { width: auto; } .gset.several .gduo > .gone { opacity: .4; } .gset.several .gst p { min-height: 0; margin: 0; } .gdraft.of-g4 .gset.several .gduo { margin-top: 0; }
 .g4t { width: 158px; } .g4if { margin: 0; min-height: 72px; font-size: 13.5px; line-height: 1.32; text-align: center; color: var(--dim, #9aa0a6); } .g4if > span:first-child { display: block; font: 600 10px/1.4 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }

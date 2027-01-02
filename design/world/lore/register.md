@@ -772,7 +772,7 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **Sable Mead** | land | the League | the League’s victory in the rain | [[realm-valosse]] |
 | **Saint Cuthred’s Mile** | land | Aldricmark | the coast that was let off its tithe; Sweyn’s furrows | [[realm-aldricmark]] |
 | **Saint Edran’s Way** | land | Sevar | the ash tree in its cage, ship ribs at Venard | [[realm-sevar]] |
-| **Saint Hild’s Abbey** | place, gone | the Hild Seams, by Cragseam | 588: sank | [[places]] |
+| **Saint Hild’s Abbey** | place, gone | the Hild Seams, by Cragseam | 591: sank | [[places]] |
 | **Saint Velian’s Mile** | land | the See | Hazel Priory, tin saints at Lystrene | [[realm-thessane]] |
 | **Saint Velian’s Way** | land | Sevar | Larkwell, and one of the two graves | [[realm-sevar]] |
 | **Salt Causeway** | land | Aldricmark | seven ships in the salt, and a cellar of sorted bones | [[realm-aldricmark]] |
@@ -974,14 +974,14 @@ Every name in this book, with one line and the file in which it is told. The nam
 | **The Book of Six** | knotted strings | Hendreth | from the Old Folk; catalogued as a fishing net | [[old-things]] |
 | **The Boundary Chain** | thing | — | Forty links; it measured every field in the hundred and moved a few. | [[relics-and-things]] |
 | **The crowns of the realms** | thing | — | - Sevar’s, the Stag: gold over tin since 594. | [[relics-and-things]] |
-| **The Deed of the Twelve** | thing | — | In a chest in a hen-house at Esclane. | [[relics-and-things]] |
+| **The Deed of the Twelve** | thing | — | In the strong-room at Valosse. The key is in a hen-house at Esclane. | [[relics-and-things]] |
 | **The Drowned King’s Ring** | thing | — | It was cut off his hand, and grew back tighter. | [[relics-and-things]] |
 | **Drowned Man’s Mail, Burial Mail, the Hollow Mail** | thing | — | Three mail shirts that ought to have stayed where they were. | [[relics-and-things]] |
 | **Eadgyth’s Veil and Ring** | thing | — | She was walled in with the veil on, and came to Boarwatch to be married. | [[relics-and-things]] |
 | **Even-Hand** | thing | — | The sword of Swithun, the Justiciar of Ormund. | [[relics-and-things]] |
 | **The fingers of Saint Velian** | thing | — | Eleven in the See alone. All genuine. | [[relics-and-things]] |
 | **Hand of Glory** | thing | — | A hanged man’s hand with a candle of his own fat. | [[relics-and-things]] |
-| **Hargund’s Axe, Hargund’s Shield, and the Raven Banner** | thing | — | The axe was made in 484 for Skalorn from the lock of the old gate of Coldmuster. | [[relics-and-things]] |
+| **Hargund’s Axe, Hargund’s Shield, and the Raven Banner** | thing | — | The axe was made in 501 for Skalorn from the lock of the old gate of Coldmuster. | [[relics-and-things]] |
 | **The Headsman’s Axe** | thing | — | Dorvel’s. It was never meant for anyone who could move. | [[relics-and-things]] |
 | **The Hearth List of 547** | thing | — | Dorvel, cupboard 211. According to it Sevar has 190,000 hearths. | [[relics-and-things]] |
 | **Hereward’s Cloak and Horn, Brihtnoth’s Helm and Gauntlet** | thing | — | From the three knights whom Ormund set at his doors. | [[relics-and-things]] |
