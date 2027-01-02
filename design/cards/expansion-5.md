@@ -1,13 +1,13 @@
 # Card expansion 5: proposals
 
-156 cards, proposed on 1 January 2027 and shown on a page of mock-ups where each can be marked as wanted or not. Nothing here is in the game. The numbers are first guesses. What is wanted is built with the next content update, one new school at a time, together with enemies, gear, events, and its share in the Gauntlet.
+173 cards, proposed on 1 January 2027 and shown on a page of mock-ups where each can be marked as wanted or not. Nothing here is in the game. The numbers are first guesses. The designer approved them on the same day ("other than that, new cards all sound great"), and the building has begun. They are built one new school at a time, together with enemies, gear, events, and its share in the Gauntlet.
 
 ## For the Schools There Are
 
 Two each, and every one opens a way to play that its school does not have yet.
 
 - **Swing Through** (uncommon, attack, cost 2, heavy): Deal 17. What the enemy’s Guard blocks of it is dealt once more at the start of the next round.
-- **The Anvil of Dun** (legendary, attack, cost 4, heavy): **Held**. Deal 72. Costs 1 Effort less for each round you have held it.
+- **The Anvil of Dun** (legendary, attack, cost 3, heavy): **Held**. Deal 36. At the end of each round you hold it, it takes the Effort you have left: 8 more damage for each (up to 40 more). *You forge the blow yourself. Corrected on 1 January: it was 72 damage after one round of waiting, which slays 95 of 100 enemies other than lords at level 2, and 65 of 100 at level 4.*
 - **Between Two Breaths** (uncommon, attack, cost 0, quick): Deal 3. If this was the second, fourth, or sixth card you played this round, it returns to your hand.
 - **Too Small to Notice** (legendary, trick, cost 1, quick): **Once in a fight**. For the rest of the fight, each card you play that costs 0 takes effect 2 times, 3 times a round.
 - **It Runs in the Family** (uncommon, curse, cost 1, curse): The enemy gains 4 **Hex**. If you win this fight, the next enemy begins with half the **Hex** that was left (up to 8).
@@ -38,6 +38,28 @@ Two each, and every one opens a way to play that its school does not have yet.
 - **The Ring Closes** (legendary, rite, cost 2, rite): **Rite**. It ripens for as long as it stands. Released after 9 rounds or more: you win the fight. *Another way to win.*
 - **Run With Them** (uncommon, trick, cost 1, wolf): Wolf: draw 1 card for each **Claim** mark on the enemy (up to 3). Human: gain 8 Guard.
 - **It Was Never a Skin** (legendary, trick, cost 1, wolf): **Once in a fight**. You stay a wolf for the rest of this fight, and pay nothing for it when it ends. You cannot use gear until then.
+
+## One Mythic for Every School
+
+So far only the Wolfskin has one of its own. Each of these changes a rule for the whole run, and asks a price for it. Asked for by the designer on 1 January.
+
+- **What Was Sworn at Eskar** (mythic, trick, cost 1, The Sworn Sword): **Oath**. **Once in a fight**. Choose attack, Guard, or Trick. For the rest of the fight you play no card of that type, and the first card you play each round takes effect 2 times. *You give something up, and the rest of you grows.*
+- **The Stones of Redward** (mythic, guard, The Wall): Cannot be played. The Guard you have left when a fight ends is there when the next begins (up to 30). While this card is in your deck, all healing gives you half as much. *A wall you go on building for the whole run.*
+- **The Sixtieth Cut** (mythic, attack, A Thousand Cuts): Cannot be played. Every attack you make in this run is counted. Every 60th slays the enemy. A lord loses half his Health instead. A **Heavy** attack sets the count back to 0. *The card shows the count, so that you can save the last cut for a lord.*
+- **Varnek Is Asleep** (mythic, trick, The Knife in the Dark): Cannot be played. In the first round of every fight the enemy plays no card and is **Open**. From then on its attacks deal 3 more damage. *Kill him in his bed, or meet him awake and angry.*
+- **The Prayer That Did Not Stop** (mythic, trick, The Penitent): Cannot be played. Your count of **Litany** cards does not end with the fight: the next begins with half of it (up to 8). If you win a fight without playing a **Litany** card, lose 3 maximum Health.
+- **Skorvald’s Other Hand** (mythic, trick, The Red Ledger): Cannot be played. If you are short of Effort for a card, you can pay 4 Health for each Effort that is missing. You cannot heal during a fight. *As much Effort as you like, for as long as you live.*
+- **The Bowl at Ormbrook** (mythic, trick, The Bleeder): Cannot be played. **Bleed** takes Health with every card that is played, not only with attacks, and then goes down by 1 instead of by half. This is true for both sides, and you begin every fight with 2 **Bleed**.
+- **Torga Has Not Moved** (mythic, trick, Cold Nerve): Cannot be played. Up to 3 cards left in your hand when a fight ends are in your hand when the next begins, besides the cards you draw. You have no **Nerve** to spend.
+- **Paid When the Work Is Done** (mythic, trick, The Headsman’s Trade): Cannot be played. You can play a card you are short of Effort for, by up to 3. What is missing is taken from your Effort next round, and you lose 2 Health for each.
+- **The Name They Use in Kedrene** (mythic, trick, The Terror): Cannot be played. Every enemy begins with 1 **Fear** for each enemy you have slain in this run (up to 15). One that never breaks deals 2 less damage instead. Every keeper has 1 offer fewer for you. *What they tell about you walks ahead of you, into the shops as well.*
+- **The Doll From Skalm** (mythic, curse, The Evil Eye): Cannot be played. Each time an attack makes you lose Health, the enemy gains 1 **Hex** for each 3 Health you lost. You begin every fight with 3 **Hex**.
+- **Calixene’s Last Chapter** (mythic, trick, The Reader): Cannot be played. When a fight begins, you see the cards the enemy will play in the first 3 rounds, and you choose which round comes first. You draw 2 cards fewer in the first round.
+- **Roquesse Calls the Roll** (mythic, companion, The Company): Cannot be played. Each follower who travels with you is also a **Companion** card that costs 0, and all of them are in your hand when a fight begins. If you lose 15 Health or more in one round, one of them leaves you.
+- **The Guard Faucane Never Left** (mythic, guard, The Fencing Loft): Cannot be played. The **Stance** effect that happened last happens again at the end of every round, until another one happens. You draw 1 card fewer each round.
+- **Two Fires on One Hill** (mythic, rite, The Stone Rite): Cannot be played. You can have 2 **Rites** at a time. Each time one of them is broken, your maximum Health is 2 lower for the rest of the run.
+- **The Kettle That Was Never Washed** (mythic, trick, The Still-Room): Cannot be played. What is in the **Kettle** stays there from fight to fight and never spills, and the Kettle holds 6. You can **Pour** only once in a fight. *You cook one brew for the whole run.*
+- **Thrand’s Last Throw** (mythic, trick, cost 1, The Bones): **Once in a fight**. Choose what each of your bones shows. Next round, every bone you throw shows **1**. *The best throw there is, and then the worst.*
 
 ## Rare Cards of No School
 
@@ -154,7 +176,7 @@ A new school: you throw first, and then decide.
 - **Never Say the Number** (uncommon, curse, cost 1): The enemy gains **Hex** for the lowest bone before you, and 2 more.
 - **Paid in Teeth** (rare, attack, cost 2): Spend as many bones as you like. Each deals its number, and 2 more. *Each bone is a hit of its own, so everything that helps an attack helps it four times.*
 - **Count Them Up** (rare, attack, cost 2): Deal as much damage as your bones add up to. **Venus**: 2 times.
-- **Venus** (rare, attack, cost 2): Deal 14. **Venus**: deal 52 instead. *The throw everybody waits for. Turning and keeping bones brings it home.*
+- **Venus** (rare, attack, cost 2): Deal 14. **Venus**: deal 40 instead. *The throw everybody waits for. Turning and keeping bones brings it home.*
 - **The Table Turns** (rare, trick, cost 0): Turn all your bones. If that makes a **Venus**, gain 2 Effort.
 - **House Rules** (rare, trick, cost 1): **Lasting**. Only bones you have spent are thrown again at the start of a round.
 - **A Fifth Bone** (rare, trick, cost 1): **Once in a fight**. For the rest of the fight, you throw 1 bone more.

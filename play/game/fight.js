@@ -154,7 +154,7 @@ const OPS = {
   effortNext(S, a, c, n) { S.fight.nx.effort += n; }, drawNext(S, a, c, n) { S.fight.nx.draw += n; }, guardNext(S, a, c, n) { const M = mods(S.me); S.fight.nx.guard += num(S, n, a, c) + (def(c).type === 'companion' ? M.c : M.g); },
   breakGuard(S, a, c, n) { const T = side(S, other(a)), x = Math.min(T.guard, n == null ? T.guard : n); T.guard -= x; say(S, 'broken', { who: other(a), n: x }); },
   spoil(S) { S.fight.foe.shown.forEach(k => { if (windsUp(def(k))) spoil(S, k); }); }, stall(S) { const f = S.fight.foe; if (f.natures.includes('mindless')) return say(S, 'immune', { what: 'stall' }); f.stalled = true; say(S, 'stall', {}); },
-  burden(S, a, c, id, lasting) { give(S, id, lasting); }, toss(S, a, c, id) { const F = S.fight, i = F.hand.findIndex(k => k.id === id); if (i < 0) return; F.spent.push(F.hand.splice(i, 1)[0]); say(S, 'gone', { id }); },
+  burden(S, a, c, id, lasting) { give(S, id, lasting, a === 'foe' ? `${S.fight.foe.name} gave it to you with the card ${def(c).name}.` : `It came with your card ${def(c).name}.`); }, toss(S, a, c, id) { const F = S.fight, i = F.hand.findIndex(k => k.id === id); if (i < 0) return; F.spent.push(F.hand.splice(i, 1)[0]); say(S, 'gone', { id }); },
   mend(S, a, c, id) { const F = S.fight, i = F.hand.findIndex(k => k.id === id); if (i < 0) return; F.hand.splice(i, 1); const j = S.me.deck.findIndex(k => k.id === id); if (j >= 0) S.me.deck.splice(j, 1); say(S, 'mended', { id }); },
   nerve(S, a, c, n) { S.me.nerve = Math.max(0, Math.min(S.me.nerveMax, S.me.nerve + n)); say(S, 'nerve', { n }); }, coin(S, a, c, n) { const had = S.me.coin; S.me.coin = Math.max(0, had + num(S, n, a, c)); const x = S.me.coin - had; if (x < 0 && a === 'foe') S.fight.foe.took = (S.fight.foe.took || 0) - x; say(S, 'coin', { n: x }); },
   power(S, a, c, k, n) { S.fight.pw[k] = (S.fight.pw[k] || 0) + (n == null ? 1 : n); say(S, 'power', { k }); }, turn(S, a, c, k, v) { S.fight.turn[k] = v == null ? true : v; }, litany(S, a, c, n) { S.fight.litany += n * (S.fight.pw.litany2 ? 2 : 1); },
@@ -207,7 +207,7 @@ function run(S, a, c, fx) { for (const e0 of fx || []) { if (S.fight.done) retur
 const term = (S, k, d) => { const t = S.fight.terms; return t && t[k] != null ? t[k] : d; };
 const ATTR = ['might', 'finesse', 'wits', 'will', 'presence'];
 // the piles of an unbroken march, brought in line with a deck that may have changed since
-function lay(S, piles) { const F = S.fight, left = S.me.deck.map(c => Object.assign({ id: c.id, up: c.up, hold: c.hold }, c.ed ? { ed: c.ed } : null)), out = { draw: [], discard: [], spent: [] };
+function lay(S, piles) { const F = S.fight, left = S.me.deck.map(c => Object.assign({ id: c.id, up: c.up, hold: c.hold }, c.ed ? { ed: c.ed } : null, c.from ? { from: c.from, at: c.at } : null)), out = { draw: [], discard: [], spent: [] };
   for (const k of ['draw', 'discard', 'spent']) for (const c of piles[k] || []) { const i = left.findIndex(d => d.id === c.id && !d.up === !c.up); if (i >= 0) out[k].push(Object.assign({ uid: F.uid++ }, left.splice(i, 1)[0])); }
   out.discard.push(...left.map(c => Object.assign({ uid: F.uid++ }, c))); return out; }
 // ---- two laws of the land that act inside a fight (run.js, LAND). Each lies over the plain function, whose own lines stay as they are. ----
@@ -249,7 +249,8 @@ function close(S) { const F = S.fight; F.closing = true; F.turn.odds = (flight(S
 function finish(S, how) { const F = S.fight; F.done = how; say(S, 'end', { how }); if ((how === 'slain' || how === 'broke') && F.pw.ledger && F.paid) { const n = Math.min(F.paid, S.me.max - S.me.body); S.me.body += n; say(S, 'heal', { who: 'me', n }); } if (F.attr0) S.me.attr = F.attr0; if (how === 'slain') (S.slain = S.slain || {})[F.foe.id] = true; else if (how === 'broke') S.letgo = (S.letgo || 0) + 1; if (how === 'broke' && F.pw.tell) S.tale = Math.floor(F.foe.fear * F.pw.tell); if (how !== 'dead' && how !== 'left') { S.met = S.met || {}; S.met[F.foe.id] = true; } }
 
 // ---- your cards ----
-function give(S, id, lasting) { const F = S.fight; if (lasting) S.me.deck.push({ id }); F.discard.push({ uid: F.uid++, id }); say(S, 'burden', { id, lasting: !!lasting }); }
+const inText = n => String(n).replace(/^The /, 'the ');   // a name in the middle of a sentence
+function give(S, id, lasting, why) { const F = S.fight, from = why ? { from: why } : null; if (lasting) S.me.deck.push(Object.assign({ id }, from)); F.discard.push(Object.assign({ uid: F.uid++, id }, from)); /* why: origins.js */ say(S, 'burden', { id, lasting: !!lasting }); }
 function take(S, c) { const F = S.fight; c.held = 0; F.hand.push(c); say(S, 'draw', { uid: c.uid }); const K = def(c); if (K.onDraw) run(S, 'me', c, K.onDraw); }
 // When the draw pile is empty the discard pile is shuffled into it, except for the cards played this round: free cards that draw could otherwise go round without end.
 function draw(S, n) { const F = S.fight; for (let i = 0; i < n; i++) { if (!F.draw.length) { const back = F.discard.filter(c => c.playedIn !== F.round); if (!back.length) break; F.discard = F.discard.filter(c => c.playedIn === F.round); F.draw = shuffle(S, back); say(S, 'shuffle', {}); } take(S, F.draw.pop()); }
@@ -418,7 +419,7 @@ function begin(S, id, lvl, terms) { if (RULES.exchange) terms = Object.assign({}
   F.luck = (Math.imul(F.foe.seed ^ 0x5bd1e995, 0x2c1b3c6d) >>> 0) / 4294967296;   // the lot of this fight, from 0 to 1: whether the enemy carries its trophy (run.js, trophyOf). Cast as the fight begins, so that the screen can say it
   F.foe.draw = shuffle(F.foe, list.map(c => ({ uid: F.uid++, id: c }))); if (D.opens) { const i = F.foe.draw.findIndex(c => c.id === D.opens); if (i >= 0) F.foe.draw.push(F.foe.draw.splice(i, 1)[0]); }
   if (T.wounds) { const f = F.foe; f.body = Math.max(Math.ceil(f.max * .3), breaksAt(f) + 1, f.body - T.wounds); }   // the Hunt of the Gauntlet: never so many wounds that the fight is over before it begins
-  if (T.piles) Object.assign(F, lay(S, T.piles)); else { F.draw = shuffle(S, S.me.deck.map(c => Object.assign({ uid: F.uid++, id: c.id, up: c.up, hold: c.hold }, c.ed ? { ed: c.ed } : null))); for (const c of F.draw.filter(c => has(def(c), 'opening'))) { F.draw.splice(F.draw.indexOf(c), 1); F.hand.push(c); } }
+  if (T.piles) Object.assign(F, lay(S, T.piles)); else { F.draw = shuffle(S, S.me.deck.map(c => Object.assign({ uid: F.uid++, id: c.id, up: c.up, hold: c.hold }, c.ed ? { ed: c.ed } : null, c.from ? { from: c.from, at: c.at } : null))); for (const c of F.draw.filter(c => has(def(c), 'opening'))) { F.draw.splice(F.draw.indexOf(c), 1); F.hand.push(c); } }
   for (const id of T.startHand || []) { const i = F.draw.findIndex(c => c.id === id); if (i >= 0) F.hand.push(F.draw.splice(i, 1)[0]); }
   delete S.tale; if (T.ring) F.attr0 = Object.assign({}, S.me.attr); F.me.keep = !!T.guard; nextRound(S); return F; }
 function nextRound(S) { const F = S.fight, N = F.nx, k = S.me.kit || {}; F.round++; F.guardPlayed = 0; F.foe.lostLast = F.foe.lostNow; F.foe.lostNow = 0; F.foe.landed = 0; F.foe.stalled = false;
@@ -500,7 +501,7 @@ function foeCard(S, c) { const F = S.fight, f = F.foe, K = def(c), hit = strikes
 // everything that happens when the round ends, up to the next one
 function settle(S) { const F = S.fight, f = F.foe; stand(S); if (F.done) return; for (const c of F.hand.slice()) if (def(c).unplayed) for (let i = 0; i < (F.pw.still ? 2 : 1) && !F.done; i++) run(S, 'me', c, def(c).unplayed);
   if (!f.stalled) for (const c of f.shown) { if (F.done) return; if (!c.gone && !c.acted) foeCard(S, c); } const attacked = !!F.turn.struck;
-  if (F.done) return; if (F.turn.lost >= (F.pw.scar || RULES.woundAt) && !F.turn.noWound) give(S, 'wound', true);
+  if (F.done) return; if (F.turn.lost >= (F.pw.scar || RULES.woundAt) && !F.turn.noWound) give(S, 'wound', true, `You lost ${F.turn.lost} Health in one round against ${inText(F.foe.name)}.`);
   for (let i = 0; f.hex && i < (F.pw.hexTwice ? 2 : 1); i++) { lose(S, 'foe', f.hex, 'hex'); check(S); if (F.done) return; } if (F.me.hex) { lose(S, 'me', F.me.hex, 'hex'); F.me.hex = Math.max(0, F.me.hex - 1); check(S); if (F.done) return; }
   for (const d of F.doom.filter(d => d.at <= F.round)) { lose(S, d.on, d.on === 'me' && !d.half ? dull(S, 'foe', d.n) : d.n, 'doom'); check(S); if (F.done) return; } F.doom = F.doom.filter(d => d.at > F.round);
   if (F.pw.punish && attacked && !F.turn.lost) { lose(S, 'foe', F.pw.punish, 'punish'); if (F.pw.punishWeak) { f.weak = Math.max(f.weak, 2); f.weakBy = RULES.weak + mods(S.me).h; } check(S); if (F.done) return; }
@@ -747,7 +748,7 @@ const xNames = (S, l) => { const seen = {}; return l.filter(k => !seen[k.id + !!
     if (how === 'broke' && F.spared) { gain((F.pw.ransom || 0) + Math.min(F.pw.ransomCap || 0, Math.floor((F.pw.ransomFear || 0) * (F.foe.fear || 0)))); if (F.pw.parole) { S.me.nerve = Math.min(S.me.nerveMax, S.me.nerve + 1); say(S, 'nerve', { n: 1 }); } }
     if (how === 'slain' || how === 'broke') gain(F.pw.wager || 0); }; }
 // The Marrowall Stone: no Wound joins the deck in a fight; the maximum Health pays for each
-{ const give0 = give; give = function (S, id, lasting) { if (lasting && id === 'wound' && S.me.deck.some(k => def(k).noWound)) { OPS.maxHealth(S, 'me', null, -def(S.me.deck.find(k => def(k).noWound)).noWound); return say(S, 'stone', {}); } return give0(S, id, lasting); }; }
+{ const give0 = give; give = function (S, id, lasting, why) { if (lasting && id === 'wound' && S.me.deck.some(k => def(k).noWound)) { OPS.maxHealth(S, 'me', null, -def(S.me.deck.find(k => def(k).noWound)).noWound); return say(S, 'stone', {}); } return give0(S, id, lasting, why); }; }
 // A choice among cards that are not in the hand (Try It Again, Antiphon, One More Trick), answered with no card at all, takes the first one: as a wrong card always did
 { const choose0 = choose; choose = function (S, uids) { const A = S.fight && S.fight.ask; return choose0(S, A && A.do === 'pick' && A.n === 1 && !uids.length && A.opts.length ? [A.opts[0].uid] : uids); }; }
 
@@ -1627,7 +1628,7 @@ const d4Cap = S => { const F = S.fight, K = d4(S).stakes; if (K) F.turn.foeCap =
 //   S.fight.ws = { wolf: bool, claim: n, changes, taken (Health the Claim took in this fight), humanRounds, wolfRounds (rounds ended in each form), begin (what the next wolf form's Claim begins at, on top),
 //     ease, half, all (what the next taking of the Claim is spared), skin: null | 'bear' | 'raven' | 'old', when: promises for "when you next become a wolf" [{ c, fx }], aside: cards laid by, plate: the deck holds a two-sided card }
 //   S.fight.turn.ws* are of this round alone: wsChanged, wsTook, wsFresh, wsStay, wsPlate, wsCheap, wsWhen, wsWhenWolf, wsBack, wsEnd, wsHome, wsRest, wsBoth, wsAllFours, wsStruck, wsMan, wsTurned
-RULES.wolfHit = 3; RULES.wolfPlate = 2; RULES.wolfClaim = 1; RULES.wolfBear = 9; RULES.wolfRaven = 1; RULES.wolfOldClaim = 3;   // wolfRaven: what the raven’s attacks deal more, and what its plate costs
+RULES.wolfHit = 3; RULES.wolfGuard = .75; RULES.wolfPlate = 2; RULES.wolfClaim = 1; RULES.wolfBear = 9; RULES.wolfRaven = 1; RULES.wolfOldClaim = 3;   // wolfRaven: what the raven’s attacks deal more, and what its plate costs
 const wsOf = S => S.fight.ws || (S.fight.ws = { wolf: false, claim: 0, changes: 0, taken: 0, humanRounds: 0, wolfRounds: 0, begin: 0, ease: 0, half: false, all: 0, skin: null, when: [], aside: [], plate: S.me.deck.some(k => !!def(k).other) });
 const wsWolf = S => !!(S && S.fight && S.fight.ws && S.fight.ws.wolf), wsClaim = S => (S.fight.ws || {}).claim || 0, wsTwo = k => !!(k && CARDS[k.id] && CARDS[k.id].other), wsSide = id => id.slice(-5) === '-wolf' ? 'wolf' : 'human';
 const wsFull = S => { const F = S.fight; return !!F.pw.wsFull || ['bear', 'old'].includes((F.ws || {}).skin); };   // the Guard your cards give is not halved
@@ -1698,14 +1699,15 @@ Object.assign(COUNT, { claim: wsClaim, claimNow: S => S.fight.turn.wsTook || 0, 
 // ---- the wolf form: what your attacks deal and what your Guard cards give ----
 const wsHit = (S, K) => { const F = S.fight, W = F.ws; if (!W || !W.wolf) return 0; return (W.skin === 'bear' ? (K.type === 'attack' && K.cost >= 2 ? RULES.wolfBear : 0) : W.skin === 'raven' ? RULES.wolfRaven : RULES.wolfHit) + (F.pw.wsGrown ? Math.min(F.pw.wsGrown, W.claim) : 0); };
 { const atk1 = atkBonus; atkBonus = function (S, a, c) { return atk1(S, a, c) + (a === 'me' ? wsHit(S, def(c)) : S.fight.foe.wolf ? RULES.wolfHit : 0); }; }
+const wsShare = x => Math.ceil(x * RULES.wolfGuard - 1e-9);   // what is left of the Guard a card gives in wolf form, rounded up
 const wsFirst = (S, K) => { let w = wsWolf(S); for (const e of K.fx || []) { if (e[0] === 'change' && !S.fight.turn.wsStay && (S.fight.ws || {}).skin !== 'old') w = !w; else if (e[0] === 'guard' || e[0] === 'guardNext') break; } return w; };   // the form in which the card's Guard comes: a card that changes you first gives it in the other one
 { const worth1 = worth; worth = function (S, who, c, K, k, n, g, whole) { const w = worth1(S, who, c, K, k, n, g, whole), F = S && S.fight && S.fight.turn ? S.fight : null; if (!F) return w; const more = (from, x) => { if (x) { w.parts.push({ from, n: x }); w.value = Math.max(0, w.value + x); } };
     if (who === 'me' && (k === 'a' || (k === 'c' && K.type === 'companion' && x2Hits(K.fx)))) { if (F.turn.capHit == null || w.value < F.turn.capHit) more('wolf', wsHit(S, K)); } else if (who === 'foe' && k === 'a' && F.foe.wolf && !whole) more('wolf', RULES.wolfHit);
-    if (who === 'me' && k === 'g' && wsFirst(S, K) && !wsFull(S)) more('wolfhalf', halfUp(w.value) - w.value); return w; }; }
+    if (who === 'me' && k === 'g' && wsFirst(S, K) && !wsFull(S)) more('wolfhalf', wsShare(w.value) - w.value); return w; }; }
 { const guard1 = OPS.guard, next1 = OPS.guardNext, halved = S => wsWolf(S) && !wsFull(S);
-  OPS.guard = function (S, a, c, n) { const F = S.fight; if (a !== 'me' || !F.ws || !F.turn) return guard1(S, a, c, n); if (!wsWolf(S)) F.turn.wsMan = true; if (!halved(S)) return guard1(S, a, c, n); const was = F.me.guard, ev = F.ev.length; guard1(S, a, c, n); const x = F.me.guard - was, y = x - halfUp(x); if (x <= 1 || !y) return;
+  OPS.guard = function (S, a, c, n) { const F = S.fight; if (a !== 'me' || !F.ws || !F.turn) return guard1(S, a, c, n); if (!wsWolf(S)) F.turn.wsMan = true; if (!halved(S)) return guard1(S, a, c, n); const was = F.me.guard, ev = F.ev.length; guard1(S, a, c, n); const x = F.me.guard - was, y = x - wsShare(x); if (x <= 1 || !y) return;
     F.me.guard -= y; F.guardPlayed -= y; const l = F.me.guardFrom || [], g = l[l.length - 1], e = F.ev.slice(ev).reverse().find(e => e.t === 'guard' && e.who === 'me'); if (g) g.n -= y; if (e) e.n -= y; };
-  OPS.guardNext = function (S, a, c, n) { const N = S.fight.nx, was = N.guard; next1(S, a, c, n); if (a === 'me' && halved(S)) { const x = N.guard - was; N.guard -= x - halfUp(x); } }; }
+  OPS.guardNext = function (S, a, c, n) { const N = S.fight.nx, was = N.guard; next1(S, a, c, n); if (a === 'me' && halved(S)) { const x = N.guard - was; N.guard -= x - wsShare(x); } }; }
 { const hit1 = OPS.hit; OPS.hit = function (S, a, c, n, o) { if (a === 'me' && wsWolf(S)) S.fight.turn.wsStruck = true; return hit1(S, a, c, n, o); }; }
 { const pay1 = OPS.pay; OPS.pay = function (S, a, c, n) { if (a === 'me' && wsWolf(S) && S.fight.pw.wsNumb) { wsRise(S, S.fight.pw.wsNumb); return; } return pay1(S, a, c, n); }; }   // It Does Not Hurt
 { const lose1 = lose; lose = function (S, a, n, why) { const x = lose1(S, a, n, why), F = S.fight; if (a === 'me' && x > 0 && F.pw.wsScab && !F.closing && !F.done && S.me.body > 0) OPS.fieldGuard(S, 'me', { uid: 0, id: 'ws_hurts' }, F.pw.wsScab * x); return x; }; }   // It Will Hurt Tomorrow
@@ -1903,7 +1905,7 @@ function foeForm(S) { const F = S && S.fight; if (!F || !F.foe || !F.turn) retur
     const l = S.me.deck.filter(c => !['burden', 'curse'].includes(def(c).type)).sort((a, b) => (def(b).tier || 0) - (def(a).tier || 0) || (b.up ? 1 : 0) - (a.up ? 1 : 0)), b = S.me.deck.find(c => def(c).type === 'burden');
     return begin0(S, id, lvl, Object.assign({}, terms, { startHand: ((terms && terms.startHand) || []).concat(l.slice(0, n).map(c => c.id), b ? [b.id] : []) })); }; }
 // ==== THE EIGHT PIECES end ====
-const api = { lifted: (S, c) => lifted(S, c), lend, ahead, forecast, /* EXPANSION 4F */ law, tools, toolWhy, useTool, TOOLS, veiled, unveil, freeze, spoilBlowAt, /* EXPANSION 3A */ planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, windsUp, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
+const api = { inText, lifted: (S, c) => lifted(S, c), lend, ahead, forecast, /* EXPANSION 4F */ law, tools, toolWhy, useTool, TOOLS, veiled, unveil, freeze, spoilBlowAt, /* EXPANSION 3A */ planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, windsUp, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
 // ---- the entrances: what the screen, the bots and the tests call. Each is the function above, and after a step the words are chosen (voice
 // lines). Inside this file the plain functions are used, so a look ahead on a copy (preview) says nothing.
 { const steps = { play, choose, nerve, endRound, yieldNow, letGo, block, release, friendPlay, useTool /* EXPANSION 3A */ };

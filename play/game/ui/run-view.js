@@ -69,7 +69,7 @@ function start(el, opts) {
   const box = (cls, inner, cap, tip, tag) => `<span class="tl ${cls}"${K.tip(tip)}><span class="sq">${inner}${tag ? `<i class="tg">${tag}</i>` : ''}</span>${cap ? `<span class="cap">${cap}</span>` : ''}</span>`;
   const gearSpec = id => { const G = D.gear[id] || {}, c = cardsOf(G)[0]; return Object.assign({ rvGear: id }, c ? { card: c } : null); };
   const cardTile = (id, up, o) => { o = o || {}; if (!X.CARDS[id]) return ''; const ref = { id, up: !!up, ed: o.ed || undefined }, C = X.def(ref);
-    return `<span class="tl c${o.bad ? ' bad' : ''}${o.dim ? ' dim' : ''}"${K.tip({ card: id, up: !!up, ed: o.ed || undefined, t: o.t })}><span class="cd">${K.card(ref, S, { tips: false })}${o.n > 1 ? `<i class="tg n">×${o.n}</i>` : ''}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(C.name)}</span></span>`; };
+    return `<span class="tl c${o.bad ? ' bad' : ''}${o.dim ? ' dim' : ''}"${K.tip({ card: id, up: !!up, ed: o.ed || undefined, t: o.t, from: o.from, at: o.at })}><span class="cd">${K.card(ref, S, { tips: false })}${o.n > 1 ? `<i class="tg n">×${o.n}</i>` : ''}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(C.name)}</span></span>`; };
   // a card face down: its rarity is told by its colour, its name is not
   const backTile = (tier, cap, text) => `<span class="tl c back r${tier == null ? 'x' : tier}"${K.tip({ h: cap, k: 'Not shown until you take it', t: text })}><span class="cd">${K.back({ scale: .25 })}</span><span class="cap">${esc(cap)}</span></span>`;
   const gearTile = (id, o) => { o = o || {}; const G = D.gear[id]; return G ? pic(`g r${G.tier || 0}${o.dim ? ' dim' : ''}`, 'gear', id, G.name, gearSpec(id), o.tag) : ''; };
@@ -167,7 +167,7 @@ function start(el, opts) {
         case 'coin': case 'body': case 'max': case 'nerve': case 'nerveMax': return o.n ? worded([o.k, o.n]) : '';
         case 'attr': return o.n ? worded(['attr', o.id, o.n]) : '';
         case 'card': return cardTile(o.id, o.up, { tag: 'Added', ed: o.ed });
-        case 'burden': return cardTile(o.id, false, { n: o.n, bad: true, tag: 'Added' });
+        case 'burden': { const c = S && S.me ? S.me.deck.filter(c => c.id === o.id && c.from).pop() : null; return cardTile(o.id, false, Object.assign({ n: o.n, bad: true, tag: 'Added' }, c ? { from: c.from, at: c.at } : null)); }
         case 'mended': case 'lost': return cardTile(o.id, o.up, { tag: 'Removed', dim: true, t: `${name(o.id)} is removed from your deck.` });
         case 'left': return D.followers[o.id] ? followerTile(o.id, { tag: 'Left you', dim: true }) : cardTile(o.id, o.up, { tag: 'Left here', dim: true, t: `${name(o.id)} is no longer in your deck.` });
         case 'upgraded': return cardTile(o.id, true, { tag: 'Upgraded', ed: o.ed });
@@ -180,7 +180,7 @@ function start(el, opts) {
         case 'untrait': return traitTile(o.id, { tag: 'Lost', dim: true });
         case 'turned': return cardTile(o.id, false, { bad: true, t: o.text });
         case 'school': return schoolTile(o.id, 'This school is open to you now. Its cards are among the cards you are offered.');
-        default: return ''; } }).join(''), favs = (out || []).filter(o => o.k === 'favour').map(o => favWord(o, o.text)).join(''), says = (out || []).filter(o => o.say).map(o => `<p class="say">${esc(o.say)}</p>`).join('');
+        default: return ''; } }).join(''), favs = (out || []).filter(o => o.k === 'favour').map(o => favWord(o, o.text)).join(''), says = (out || []).filter(o => o.say || (o.k === 'burden' && o.why)).map(o => `<p class="say">${esc(o.say || `${(X.CARDS[o.id] || {}).name || 'A Burden'}: ${o.why}`)}</p>`).join('');
     return (l ? `<div class="gives outs">${l}</div>` : '') + (favs ? `<p class="efav">${favs}</p>` : '') + says; }
   // What came of it, in the head of a result: the tiles, and beside them, where there is room, every line that says more (else under them, in two columns if they are wide enough).
   // So a result with many lines stays low, and what you choose next stands on the same screen.
@@ -339,6 +339,8 @@ function start(el, opts) {
     const k = sort || (known && !gone && PIC_KIND[s.kind] ? PIC_KIND[s.kind](s) : null), key = 'site ' + s.id + (sort ? ' ' + sort : '');
     for (const n of [k && !sort && s.name ? 'site/' + slugOf(s.name) : null, k && P ? `site/${k}-${P.family}` : null, k ? 'site/' + k : null, L && !sort ? 'place/' + L.kind : null]) if (n && K.final(n, key)) return { name: n, key };
     return null; }
+  // a service that nobody keeps (a pond, a chapel, a hut by the road): its own painting (place/svc-<id> or figure/svc-<id>), else the one of its kind in this kind of country
+  const svcPic = (id, sort, land) => { const fam = (D.places[land] || {}).family, n = ['figure/svc-' + id, 'place/svc-' + id, sort && fam ? `site/${sort}-${fam}` : null, sort ? 'site/' + sort : null].find(n => n && K.final(n)); return n ? { name: n, key: 'svc ' + id } : null; };
   const placePlate = (p, w, h, cls) => p ? K.plate(p.name.slice(0, p.name.indexOf('/')), p.name.slice(p.name.indexOf('/') + 1), w, h, { look: p.key, cls }) : '';
   // the one line that says what a return finds, with its rule on hover: in the panel of the map, and on the sheet of a town or a service
   const retLine = (r, cls) => r && r.text ? `<p class="rv-ret s-${r.fresh ? 'new' : r.state || 'open'}${cls ? ' ' + cls : ''}"><i></i><span${r.rule ? ` class="term"${K.tip({ h: r.state === 'quiet' || r.state === 'back' ? 'An enemy that ran' : 'New offers', t: r.rule })}` : ''}>${esc(r.text)}</span></p>` : '';
@@ -577,7 +579,7 @@ function start(el, opts) {
   // where your favour changes the price, the usual price stands struck through beside it
   const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
   let keeperLine = () => '';   // what a keeper is like and what they take: the block KEEPERS below
-  function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em${o.price && /^Costs \d+ coin\.?$/.test(o.off) ? ' class="dear"' : ''}>${esc(o.off)}</em>` : ''}</div>`;
+  function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`}<span class="unit"> coin</span>` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em${o.price && /^Costs \d+ coin\.?$/.test(o.off) ? ' class="dear"' : ''}>${esc(o.off)}</em>` : ''}</div>`;
     if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up, ed: o.ed }, S)}${buy('Buy')}</div>`;
     if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}${buy('Buy')}</div>`;
     const G = givesOf(o);
@@ -716,7 +718,7 @@ function start(el, opts) {
     try { mountFight(pl, P, T); hear(); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.given || S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
-      terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
+      terms: T ? T.items ? T : { name: T.name, rule: T.rule || T.line, what: 'condition on this fight', terms: T.terms } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
   function closeFight() { const v = fight; fight = null; dropFloat(); if (v) v.destroy(); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); if (S && S.fight && S.fight.done) R.fightOver(S); settle(); }
   // a game saved by an older build is brought to the shape this one plays (a door once named an event with all its options)
   const tidy = s => s && R.tidy ? R.tidy(s) : s;
@@ -792,7 +794,7 @@ function start(el, opts) {
       describe = s => { const out = told(s); return S && S.map && onMap() ? LV.describe(R, S, s, out) : out; };
       showMap = () => { shown(); if (mapView && !mapView.ink) { mapView.ink = env => { if (S && S.map) LV.ink(R, S, env); }; mapView.legendMore = () => LV.legend(); mapView.landNow = s => { const v = S && S.map && R.know(S, s.id) >= 1 ? R.sight(S, s.id) : null; return v && v.land && v.land.usual ? { grade: v.land.grade, usual: v.land.usual } : null; }; mapView.refresh(); } }; } }
   // gauntlet: the mode without a map lays its own screens and steps over these functions (ui/gauntlet-view.js). A run on the map is left as it is
-  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), gearCard: (id, foot) => gearCard(id, foot) /* 4E */, artFit, keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
+  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), gearCard: (id, foot) => gearCard(id, foot) /* 4E */, artFit, svcPic, placePlate, keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
     ({ front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } = root.GauntletView.lay(g)); }   // gauntlet:
   render();
   // ==================================================================================================================================================

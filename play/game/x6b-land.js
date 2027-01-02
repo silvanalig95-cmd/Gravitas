@@ -50,7 +50,7 @@ const has = (S, k) => S.me.traits.find(t => (X.TRAITS[t] || {})[k]), firstOf = (
 HOOK.terms.push((S, s) => { const l = (own6(S).boons || []).map(b => b.terms), t = firstOf(S, s); if (t) l.push(X.TRAITS[t].first); return l.length ? G.joined(l) : null; });
 Run.ALSO.after.push((S, F0, how, c, out) => { if (!S.g) return; const o = own6(S); here(S).fought = true; for (const b of o.boons || []) { b.left--; if (b.heal && (how === 'slain' || how === 'broke') && S.me.body > 0) Run.apply(S, [['heal', b.heal]], out); } if (o.boons) { o.boons = o.boons.filter(b => b.left > 0); if (!o.boons.length) delete o.boons; } });
 HOOK.sheet.push((S, s, M) => { const l = M.notes = M.notes || [], t = M.g === 'ways' ? null : firstOf(S, s); if (t) l.push({ k: D.traits[t].name, t: X.TRAITS[t].text + '.' }); for (const b of own6(S).boons || []) l.push({ k: b.from, t: `${boonWords(b)} This holds for ${b.left === 1 ? 'this fight' : `${b.left} more fights`}.` }); });
-HOOK.says.push(S => (own6(S).boons || []).map(b => ({ name: b.from, rule: boonWords(b) })));
+HOOK.says.push(S => (own6(S).boons || []).map(b => ({ name: b.from, rule: boonWords(b), terms: b.terms, short: b.heal ? ['body', `After a win: {body} [+${b.heal}]`] : undefined })));
 HOOK.dealt.push(S => { if (has(S, 'sees')) S.g.scout = Math.max(S.g.scout || 0, S.g.n); });
 
 // one effect as the map has it, and as it is here: coin and maximum Health are worth more, and a stretch has room for fewer cards at once
@@ -184,5 +184,6 @@ MORE.lay.push((S, M) => { const o = own6(S); if (!o.home || !['start', 'land'].i
 
 Object.assign(O6, { LAND: { X, TR, human, deedsOf, stateOf, nameOf, kindOf, deed, deedSheet, leadSheet, leadOf, placeLead, hear, ends, offers, workOption, CAMP, AWAY, asks, scaled, say, boonWords, traitText, home } });
 O6.ground.trouble = S => { const id = stateOf(S); return id ? [STATES[id].trouble] : S.g.shape === 'siege' ? ['war'] : []; };
+{ const OG = node ? require('./origins.js') : root.Origins; if (OG) { OG.watch(Run); OG.watch(G, ['step']); } }   // ORIGINS (added line): once more, behind what the Gauntlet has changed
 if (node) module.exports = O6;
 })(typeof self !== 'undefined' ? self : this);

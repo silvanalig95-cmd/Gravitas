@@ -604,7 +604,7 @@ The designer's rules (30 December): they come every now and then, never so often
   - **By events**: an upgrade may carry a look (`['upgrade', { n: 1, ed: 'blood' }]`), and so may a card that is given (`['card', id, { ed: 'gilded' }]`). The option names the look. Today: the Quenching Trough, the Bone-Fire, the Vigil of Arms, the Sleeper in the Chalk, the Ice Standard, and the Thief-Taker's Rope.
   - **By a stranger**: the Limner in a town paints over a card of your choice (`['edition', { n: 1 }]`; each card is shown in the look it would get).
   A run of about 30 fights ends with one to three of them in a deck of 20 to 28 cards.
-  In 7 of 10 cases it is one that fits the card, by its school or its words (`suits`). The dice are read from the run's seed and never move it: a run deals the same cards with or without editions.
+  Which of the ten it is, is chance alone: every card can have every look, at the same odds. The dice are read from the run's seed and never move it: a run deals the same cards with or without editions.
 - The mark is on the one card you hold: `{ id, up, ed: 'gilded' }`. It is kept through the upgrade, the shop, the fight, and the save. Whoever copies a card must copy `ed`. A Burden has none.
 - The looks: Gilded, Moonlit, Blood print, Woodcut, Oil sheen, Full painting, Beryl, Negative print, Gold dust, Shattered. The painting is changed once, when it is drawn (`EditionLook.paint`, blend modes alone: no reading of points, no filters);
   the border and the words get their colours from `.fF.ed-<id>`; the moving light lies in two layers over the painting (`.ed-a` goes by itself, `.ed-b` crosses once when the pointer comes).

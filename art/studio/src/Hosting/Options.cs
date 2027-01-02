@@ -21,7 +21,7 @@ public sealed record Options
 
     /// <summary>
     /// Started to play: the browser shows the game from the repository, beside its pictures, in place of the program's
-    /// own page (the start file "Play Gravitas.cmd"). The program runs as always.
+    /// own page (the start file "Play Gravitas.cmd"). The Studio itself stays closed until something asks for it (Workshop).
     /// </summary>
     public bool Play { get; init; }
 

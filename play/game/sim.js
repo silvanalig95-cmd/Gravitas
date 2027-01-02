@@ -154,9 +154,9 @@ const ASKS3B = { on: true };
 // A step 'change' uses the plate. The bot tries the round as it stands, with the change first, and with the change after each card of the hand; it plans again after every step.
 const WOLFBOT = { form: 1, pay: 1 };   // how much the bot thinks of the form it is in, and of Health the Claim will take
 { const long0 = S => Math.min(1, S.fight.foe.body / 40), uses = new Map(), grows = id => { if (!uses.has(id)) uses.set(id, /"claim",(?:1|2|3|\.5)/.test(JSON.stringify([X.CARDS[id].fx, X.CARDS[id].lasts])) || /"claim":[4-9]/.test(JSON.stringify(X.CARDS[id].fx))); return uses.get(id); };
-  // what a form is worth in the coming round, with the hand that lies there: a wolf's attacks deal more and its Guard cards give half
+  // what a form is worth in the coming round, with the hand that lies there: a wolf's attacks deal more and its Guard cards give less
   function formWorth(S) { const F = S.fight, W = F.ws, hand = F.hand.map(c => X.def(c)), long = long0(S); let hit = 0, grd = 0; for (const K of hand) { if (K.type === 'attack') hit++; if (K.type === 'guard') grd++; } const more = W.skin === 'raven' ? 1 : 3, comes = F.foe.shown.some(c => !c.gone && X.foeHit(S, c) > 0);
-    return Math.max(-9, Math.min(9, Math.min(3, hit) * more * 1.1 - (F.pw.wsFull || W.skin === 'bear' || W.skin === 'old' || !comes ? 0 : Math.min(2, grd) * 4))) * long; }
+    return Math.max(-9, Math.min(9, Math.min(3, hit) * more * 1.1 - (F.pw.wsFull || W.skin === 'bear' || W.skin === 'old' || !comes ? 0 : Math.min(2, grd) * 8 * (1 - X.RULES.wolfGuard)))) * long; }
   const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight, W = F.ws; if (!W || !F.turn || F.done) return v; const long = long0(S), P = F.pw; let x = 0;
     const pays = X.brokenNow(F.foe) ? 12 : 2.2, takes = P.wsFree ? .3 * W.claim : W.wolf || W.claim ? X.wsPrice(S, true).takes : 0; x -= WOLFBOT.pay * pays * takes; if (X.brokenNow(F.foe)) return v + x;
     if (W.claim) { let n = 0; for (const c of S.me.deck) { const o = X.CARDS[c.id].other; if (o && grows(o)) n++; } x += W.claim * Math.min(1.7, .3 * n) * long; }

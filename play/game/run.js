@@ -117,7 +117,7 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'upgrade': if (a && a.random) { for (const c of shuffle(S, m.deck.filter(c => upgradable(c) && (!a.type || Fight.def(c).type === a.type))).slice(0, a.n || 1)) { c.up = true; if (a.ed) c.ed = a.ed; out.push(Object.assign({ k: 'upgraded', id: c.id }, c.ed ? { ed: c.ed } : null)); } } else push(S, Object.assign({ kind: 'deck', why: 'upgrade', n: (a && a.n) || 1, type: a && a.type }, a && a.ed ? { ed: a.ed } : null)); break;   // `ed`: the upgraded card becomes this edition
       case 'edition': push(S, { kind: 'deck', why: 'edition', n: (a && a.n) || 1 }); break;   // a special edition for a card of your choice
       case 'hold': push(S, { kind: 'deck', why: 'hold', n: 1 }); break;
-      case 'burden': if (Fight.CARDS[a]) { if (a === 'dread' && (S.carry.noDread || coNoDread(S))) break; for (let i = 0; i < (b || 1); i++) m.deck.push({ id: a }); out.push({ k: 'burden', id: a, n: b || 1 }); coBurden(S, a, out); } break;
+      case 'burden': if (Fight.CARDS[a]) { if (a === 'dread' && (S.carry.noDread || coNoDread(S))) break; for (let i = 0; i < (b || 1); i++) m.deck.push(Object.assign({ id: a }, c ? { from: c } : out.length && out[out.length - 1].say && !out[out.length - 1].ordeal ? { hint: out[out.length - 1].say } : null)); out.push(Object.assign({ k: 'burden', id: a, n: b || 1 }, c ? { why: c } : null)); coBurden(S, a, out); } break;   // c: why it is given (origins.js)
       case 'mend': mend(S, a, b, out); break;
       case 'gear': equip(S, a, out); break;
       case 'gears': { const ids = a && a.ids ? a.ids.filter(id => D.gear[id] && !Object.values(m.gear).includes(id)) : drawGear(S, a); if (ids.length) push(S, { kind: 'gear', title: (a && a.title) || 'Something to carry', ids }); break; }
@@ -1119,7 +1119,7 @@ function keepErrand(S, id) { const M = S.map, i = openErrands(S).findIndex(e => 
 const BROKEN = { late: e => `Day ${e.last} has passed.`, given: () => 'You gave the errand up.', yield: () => 'You yielded.', left: () => 'The fight ended, and you did not win it.', chosen: () => '' };
 // A promise is broken. With `out` (a fight's result, a choice's result) it is told there. Otherwise it has a sheet of its own.
 function breakErrand(S, id, why, out) { const M = S.map, i = openErrands(S).findIndex(e => e.id === id); if (i < 0) return false; const e = M.errands[i], w = errandWords(S, e), m = S.me, l = []; M.errands.splice(i, 1);
-  const c = m.deck.find(c => c.id === ERRANDS.card && c.errand === id); if (c) { c.id = ERRANDS.broken; delete c.errand; delete c.up; delete c.hold; } else m.deck.push({ id: ERRANDS.broken });
+  const c = m.deck.find(c => c.id === ERRANDS.card && c.errand === id); if (c) { c.id = ERRANDS.broken; delete c.errand; delete c.up; delete c.hold; delete c.at; c.from = `You broke a promise: ${w.title}.`; } else m.deck.push({ id: ERRANDS.broken, from: `You broke a promise: ${w.title}.` });
   l.push({ k: 'turned', id: ERRANDS.broken, was: ERRANDS.card, text: 'A Promise in your deck has become a Broken Oath.' }); moveFavour(S, e.realm, -1, l); S.stats.unkept = (S.stats.unkept || 0) + 1;
   const lead = (BROKEN[why] || BROKEN.chosen)(e), text = `${lead ? lead + ' ' : ''}The promise is broken: ${w.title}.`;
   if (out) { out.push({ say: text }); for (const x of l) out.push(x); return true; }
@@ -1175,7 +1175,7 @@ function coJoined(S, id, out) { const G = D.followers[id], m = S.me, me = co(S, 
   const foe = m.followers.find(f => f !== id && (D.followers[f].drives || []).includes(id)); if (foe) { out.push({ say: `${G.name} does not stay near ${D.followers[foe].name}.` }); apply(S, [['unfollow', id]], out); return; }
   for (const f of m.followers.slice()) if (f !== id && ((G.shuns || []).includes(f) || (G.drives || []).includes(f) || (D.followers[f].shuns || []).includes(id))) { out.push({ say: `${D.followers[f].name} does not travel with ${G.name}.` }); apply(S, [['unfollow', f]], out); }
   const T = G.takesIn; if (T && m.followers.includes(T.who)) { out.push({ say: `${G.name} takes ${D.followers[T.who].name} in, and is paid for it.` }); apply(S, [['unfollow', T.who], ['coin', T.coin]], out); }
-  if (G.loan) apply(S, [['coin', G.loan.coin], ['burden', 'debt', G.loan.debt]], out);
+  if (G.loan) apply(S, [['coin', G.loan.coin], ['burden', 'debt', G.loan.debt, `You took the coin that ${G.name} lent you.`]], out);
   if (G.favour && S.map) { const R = realmAt(worldOf(S), S.map.at); if (R) moveFavour(S, R.id, G.favour, out); } else if (G.favour && S.g && api.X6 && api.X6.favour) api.X6.favour(S, G.favour, out); /* EXPANSION 6a */ coSees(S, id); }
 function coLeaves(S, id, out) { const G = D.followers[id], m = S.me; if (!G || !m.followers.includes(id)) return true; if (G.stays) { out.push({ say: `${G.name} does not leave you.` }); return false; }
   if (G.slot && m.gear[G.slot]) { out.push({ say: `${D.gear[m.gear[G.slot]].name} goes with ${G.name}.` }, { k: 'dropped', id: m.gear[G.slot] }); delete m.gear[G.slot]; } return true; }
@@ -1205,7 +1205,7 @@ function coYield(S, out) { const m = S.me, took = out[1] && out[1].k === 'coin' 
   for (const G of things(S)) { if (!withYou(S, G)) continue;
     if (isFollower(G) && (G.leaves || []).includes('yield')) { out.push({ say: `${G.name} leaves you, because you yielded.` }); apply(S, [['unfollow', G.id]].concat(G.takes ? [['coin', -G.takes]] : []), out); }
     else if (!isFollower(G) && (G.lost || []).includes('yield')) { out.push({ say: `${G.name} is taken from you, because you yielded.` }); loseGear(S, G.id, out); }
-    else if (G.sings && G.sings.shame) apply(S, [['burden', 'shame', G.sings.shame]], out); } }
+    else if (G.sings && G.sings.shame) apply(S, [['burden', 'shame', G.sings.shame, `You yielded, and ${G.name} sang of it in every house.`]], out); } }
 function coWon(S, F, how, c, out) { const m = S.me, f = F.foe, lord = c.kind === 'boss', free = m.followers.some(x => D.followers[x].noWages);
   if (Fight.FOES[f.id].yields && !(F.terms && F.terms.noYield) && !(F.pw && F.pw.noYield) && mendable(S, 'shame').length) mend(S, 'shame', 'all', out);   // Shame: “removed when you next win a fight in which you could have yielded”
   for (const G of things(S)) { if (!withYou(S, G)) continue; const id = G.id, me = co(S, id), k = G.kit || {}; me.won = (me.won || 0) + 1; const nth = n => me.won % n === 0;
@@ -1213,7 +1213,7 @@ function coWon(S, F, how, c, out) { const m = S.me, f = F.foe, lord = c.kind ===
     if (G.mends && mendable(S, G.mends).length) mend(S, G.mends, 1, out);
     if (G.grows && !me.grown && ((G.grows.by === 'lord' && lord) || (G.grows.by === 'won' && me.won >= G.grows.n))) coGrow(S, G, out);
     if (G.gifts && nth(G.gifts.every) && m.followers.length) { out.push({ say: `${G.name}: you give ${G.gifts.coin} coin to each follower with you.` }); apply(S, [['coin', -G.gifts.coin * m.followers.length]], out); }
-    if (G.interest && nth(G.interest.every)) { out.push({ say: `${G.name}: the interest has fallen due.` }); apply(S, [['burden', 'debt', G.interest.debt]], out); }
+    if (G.interest && nth(G.interest.every)) { out.push({ say: `${G.name}: the interest has fallen due.` }); apply(S, [['burden', 'debt', G.interest.debt, `The interest on ${G.name} fell due.`]], out); }
     if (G.wage && nth(G.wage.every) && !free) push(S, wageSheet(S, G));
     if (G.work && nth(G.work.every) && m.deck.some(upgradable)) push(S, workSheet(S, G));
     if (G.eats && nth(G.eats.every)) { if (m.deck.length <= G.eats.floor) { out.push({ say: `${G.name} finds too little in your deck, and eats of you.` }); apply(S, [['max', G.eats.max]], out); } else push(S, { kind: 'deck', why: 'remove', n: 1, burden: true, must: true, title: `${G.name} eats 1 card` }); }
@@ -1235,7 +1235,7 @@ DEEDS.worked = (S, out, id) => { const G = D.followers[id], me = co(S, id); if (
 // ways: the days a way takes you
 function daysOf(S, e) { const k = (S && S.me && S.me.kit) || {}, d = e.days || 1; if (d < 2) return d; if (k.swift) return 1; return Math.max(1, d - (e.kind === 'ferry' ? 0 : k.days || 0) - (ROUGH.includes(e.kind) ? k.rough || 0 : 0)); }
 // travel: what a way does to what you carry
-function coMoved(S, w, out) { for (const G of things(S)) if ((G.wet || []).includes(w.way) && Fight.CARDS.fenwater) { out.push({ say: `${G.name} takes in water at the crossing.` }); apply(S, [['burden', 'fenwater', 1]], out); } }
+function coMoved(S, w, out) { for (const G of things(S)) if ((G.wet || []).includes(w.way) && Fight.CARDS.fenwater) { out.push({ say: `${G.name} takes in water at the crossing.` }); apply(S, [['burden', 'fenwater', 1, `${G.name} took in water at a crossing.`]], out); } }
 // camp: a thing that forbids it, and what a night does besides healing
 const coNoCamp = S => { const G = things(S).find(G => G.kit && G.kit.noCamp); return G ? `${carrying(G)} You cannot make camp.` : null; };
 function coNight(S, out) { for (const G of things(S)) if (G.night) { const id = (G.night.mend || []).find(b => mendable(S, b).length); if (id) mend(S, id, 1, out); } }
@@ -1554,4 +1554,6 @@ Object.assign(api, { recalled, needs, gives, turnable });
 { const over = api.fightOver; api.fightOver = S => { const ok = over(S); if (ok && S && !S.over && !S.fight && !S.pending) takeUp(S); return ok; }; }
 // ==== WOLFSKIN B (added block): a bed that is paid for ends the wish of somebody who wanted to sleep outside (wish.nights) ====
 { const buy1 = api.buy; api.buy = function (S, j) { const X = S.modal, rest = X && X.kind === 'shop' && sortHere(X) === 'rest', was = S.me.body, ok = buy1.apply(this, arguments); if (ok && rest && S.me.body > was) for (const f of S.me.followers.slice()) { const w = wishOf(S, f); if (w && w.nights) { apply(S, [['unfollow', f]], Array.isArray(S.note) ? S.note : []); if (Array.isArray(S.note)) S.note.push({ say: `${D.followers[f].name} leaves you in the night, because you paid for a bed.` }); } } return ok; }; }
+// ==== ORIGINS (added line): a Burden says why it is in the deck, and since when. This stands behind everything that changes a call of the page ====
+{ const OG = typeof module !== 'undefined' && module.exports ? require('./origins.js') : root.Origins; if (OG) OG.watch(api); }
 })(typeof self !== 'undefined' ? self : this);

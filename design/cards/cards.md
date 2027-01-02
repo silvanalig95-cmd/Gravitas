@@ -1425,13 +1425,13 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 *Cards with two sides, one for a human and one for a wolf. When you change form, they turn over.* Leans on Might. Its word: **Change**, with Claim. Id `wolf`.
 
-**How it plays.** You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give only half as much Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 2 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.
+**How it plays.** You begin each fight as a human. When you change, every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard. At the end of each round you end as a wolf, the Claim rises by 1. When you become a human again, or when the fight ends, you lose Health equal to the Claim. Cards with the word Change change you. You can also change once a round for 2 Effort, with Change beside your character. Play your Guard first, then change, then attack with the same hand.
 
 **What beats it.** Weak against: long fights, in which the Claim rises until coming back costs more than the enemy does. Enemies that attack in every round, because a wolf has little Guard. Enemies with Armour, which takes the 3 damage away again. A first hand with nothing in it that changes you.
 
 **Goes well with** The Reader: Who knows the enemy’s next round knows which round to spend as a wolf. And Cold Nerve: Cards held back for the round in which they turn over.
 
-**Goes badly with** The Wall: The Wall wants Guard in every round, and a wolf has only half of it.
+**Goes badly with** The Wall: The Wall wants Guard in every round, and a wolf has a quarter less of it.
 
 **Against the first pass.** New. The first school whose cards have two sides. The Claim is a price that you choose the size of: nothing of it is paid until you come back.
 
@@ -1479,7 +1479,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **Until Morning** ◆ | guard | 2 | Gain 17 Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to 15). *They stand back to back and do not talk.* | Gain 20 Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to 20). |
-| Let It Out at the Shoulders | trick | 1 | **Once in a fight**. For the rest of the fight, the Guard your cards give in wolf form is not halved. *The skin was cut for a smaller man.* | Costs 0 in place of 1. |
+| Let It Out at the Shoulders | trick | 1 | **Once in a fight**. For the rest of the fight, your cards give their full Guard in wolf form. Draw 1 card. *The skin was cut for a smaller man.* | Costs 0 in place of 1. |
 | A Fair Trade | trick | 1 | **Once in a fight**. For the rest of the fight, each time the **Claim** takes Health from you, the enemy loses 5 Health for each Health it took. When you next become a wolf, the **Claim** begins 2 higher. *His hand first, and then theirs.* | Costs 0 in place of 1. |
 | One Night Out | trick | 1 | **Change**. When you end this round, you become a human again before the enemy’s cards take effect. *For three whole days in every week her lord was absent from her side.* | Costs 0 in place of 1. |
 | Until the Tenth Day | trick | 1 | **Lasting**. At the end of each round you end as a human, this card counts 1 (up to 3). When you become a wolf, gain 1 Effort and draw 1 card for each 1 it has counted. Then this card leaves play. *Every tenth day they might come out of those skins.* | **Lasting**. This card begins at 1. At the end of each round you end as a human, it counts 1 more (up to 4). When you become a wolf, gain 1 Effort and draw 1 card for each 1 it has counted. Then this card leaves play. |
@@ -1497,7 +1497,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Skin of Gundrask | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. **Change**. *It took four men to lift it off the wall.* | Costs 0 in place of 1. |
+| The Skin of Gundrask | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the bear’s. In wolf form, your cards give their full Guard. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. **Change**. *It took four men to lift it off the wall.* | Costs 0 in place of 1. |
 | **The Feathers of Kraddik** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. **Change** beside your character costs 1 Effort. Each time you change, draw 1 card. **Change**. *The cloak weighs nothing at all.* | Costs 0 in place of 1. |
 | **Beorflaed’s Needle** ◆ | trick | 1 | **Once in a fight**. The next time the **Claim** would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken. *She stitched eleven men into their skins, and never herself.* | Costs 0 in place of 1. |
 | Ulfgyth Goes Out | trick | 1 | **Once in a fight**. **Change**. The **Claim** begins 4 higher. *She left the door open behind her.* | Costs 0 in place of 1. |
@@ -1506,7 +1506,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **What They Took From Murth** ◆ | trick | 2 | **Once in a fight**. **Change**. For the rest of the fight, your skin is older than the wolf’s. In wolf form, the Guard your cards give is not halved, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the **Claim** rises by 3 instead of 1. *A wolf’s skin was hairy on the outside, his on the inside.* | Costs 1 in place of 2. |
+| **What They Took From Murth** ◆ | trick | 2 | **Once in a fight**. **Change**. For the rest of the fight, your skin is older than the wolf’s. In wolf form, your cards give their full Guard, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the **Claim** rises by 3 instead of 1. *A wolf’s skin was hairy on the outside, his on the inside.* | Costs 1 in place of 2. |
 
 ## Plain steel
 
@@ -2028,7 +2028,7 @@ Eight starting characters. Each opens two schools and starts with seven plain ca
 
 - Opens: The Wolfskin and The Reader.
 - Starts with: 4 Strike, 3 Guard, Into the Skin, The Good Knife, The Belt, Done Up. Its own card is The Belt, Done Up, from the The Wolf Belt.
-- Bad at: Weak against: long fights, because coming back costs more with every round you end as a wolf. Enemies that attack in every round, because a wolf’s cards give half as much Guard. Enemies with Armour. The Claim also takes its Health when you win a fight as a wolf.
+- Bad at: Weak against: long fights, because coming back costs more with every round you end as a wolf. Enemies that attack in every round, because a wolf’s cards give a quarter less Guard. Enemies with Armour. The Claim also takes its Health when you win a fight as a wolf.
 
 ## Rewards
 
