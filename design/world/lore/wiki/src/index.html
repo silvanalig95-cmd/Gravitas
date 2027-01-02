@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Book of the Land</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14171c">
+{{FONTS}}
+<link rel="stylesheet" href="book.css?{{V}}">
+</head>
+<body class="is-front" data-kind="{{KIND}}">
+<a class="skip" href="#b-page">To the text</a>
+<header class="bar"><div class="bi">
+<button class="ic menu" id="b-menu" aria-expanded="false" aria-controls="b-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v2H2zM2 9h16v2H2zM2 14h16v2H2z"/></svg><span>Contents</span></button>
+<a class="nm" href="#home">The Book of the Land</a>
+<form class="sr" id="b-form" role="search" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 2a6.5 6.5 0 0 1 5.2 10.4l4.2 4.2-1.4 1.4-4.2-4.2A6.5 6.5 0 1 1 8.5 2zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg><input id="b-q" type="search" placeholder="Search the book" aria-label="Search the book" role="combobox" aria-expanded="false" aria-controls="b-hits" aria-autocomplete="list" enterkeyhint="search" spellcheck="false"><kbd>/</kbd><div class="hits" id="b-hits" role="listbox" aria-label="Found" hidden></div></form>
+<nav class="tp" aria-label="Ways in"><a href="#map">Map</a><a href="#years">Years</a><a href="#a-z">A–Z</a></nav>
+<button class="ic find" id="b-find" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 2a6.5 6.5 0 0 1 5.2 10.4l4.2 4.2-1.4 1.4-4.2-4.2A6.5 6.5 0 1 1 8.5 2zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg></button>
+<button class="ic shut" id="b-shut" hidden>Close the book</button>
+</div></header>
+<div class="shell">
+<nav class="nav" id="b-nav" aria-label="Contents">{{NAV}}<div class="also"><a href="#map">The map</a><a href="#years">The years</a><a href="#a-z">A–Z</a><a href="#random">A page at random</a></div></nav>
+<main id="b-page" tabindex="-1">{{FRONT}}</main>
+</div>
+<div class="tip" id="b-tip" role="tooltip" hidden></div>
+<script src="book.js?{{V}}"></script>
+</body>
+</html>

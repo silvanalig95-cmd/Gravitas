@@ -1285,7 +1285,7 @@ const ORIGINS = {
   sworn: { name: 'The Sworn', fig: 'hedge-knight', line: 'The oath outlived the lord.', body: 26, coin: 8,
     attr: { might: 3, finesse: 1, wits: 1, will: 3, presence: 2 }, schools: ['oath', 'counter'], own: 'tr_oathbound', trait: 'Oathbound',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'vowshield', 'deflect', 'tr_oathbound'],
-    bad: 'Weak against: Armour, and enemies that do not attack. This character has high numbers and few special effects. With Finesse 1, Guard cards give only their printed Guard. This character is Oathbound and cannot take a Foul choice in an event or at a service. A Foul card played from this deck would turn every Oath card into a Broken Oath.' },
+    bad: 'Weak against: Armour, and enemies that do not attack. This character has high numbers and few special effects. With Finesse 1, Guard cards give only their printed Guard. A Foul card played from this deck would turn every Oath card into a Broken Oath.' },
   sellsword: { name: 'The Sellsword', fig: 'hired-blade', line: 'Loyal while the purse is heavy.', body: 22, coin: 14,
     attr: { might: 2, finesse: 3, wits: 2, will: 2, presence: 2 }, schools: ['quick', 'foul'], own: 'tr_forhire', trait: 'For Hire',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'twin', 'lowblow', 'tr_forhire'],
@@ -1309,11 +1309,11 @@ const ORIGINS = {
   sergeant: { name: 'The Sergeant', fig: 'sergeant', line: 'Twenty years of other men’s wars, and a voice to show for it.', body: 24, coin: 10,
     attr: { might: 2, finesse: 2, wits: 1, will: 2, presence: 4 }, schools: ['company', 'counter'], own: 'tr_drill', trait: 'Drilled',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'flank', 'deflect', 'tr_drill'],
-    bad: 'Weak against: a hand with no Companion card in it, because then no Order effect happens. Dread and other Burdens take up the places of Companion cards in the hand. Losing a follower also removes that follower’s card from the deck.' },
+    bad: 'Weak against: a hand with no Companion card in it, because then no Order effect happens. Dread and other Burdens take up the places of Companion cards in the hand.' },
   huntsman: { name: 'The Huntsman', fig: 'hound-keeper', line: 'He is not in a hurry. The dog is.', body: 22, coin: 8,
-    attr: { might: 3, finesse: 2, wits: 2, will: 2, presence: 1 }, schools: ['bleed', 'nerve'], own: 'hound', follower: 'The hound',
+    attr: { might: 3, finesse: 2, wits: 2, will: 2, presence: 1 }, schools: ['bleed', 'nerve'], own: 'hound',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'gash', 'waitopening', 'hound'],
-    bad: 'Weak against: the Dead, who cannot Bleed, and enemies that do not attack, because Bleed takes Health from the enemy only when the enemy attacks. If the hound is lost, its card leaves the deck, and that is the best card of this character.' },
+    bad: 'Weak against: the Dead, who cannot Bleed, and enemies that do not attack, because Bleed takes Health from the enemy only when the enemy attacks. With Presence 1, Companion cards such as The Hound have only their printed numbers.' },
 };
 // the ninth: the first character of design/cards/next, here for the playtest of Stance. The proposal pairs the Loft with a school that is not built yet, so this character opens A Thousand Cuts beside it.
 ORIGINS.boundswalker = { name: 'The Bounds-Walker', fig: 'pilgrim', line: 'He knows where every parish ends. He has buried somebody on most of the lines.', body: 24, coin: 8,

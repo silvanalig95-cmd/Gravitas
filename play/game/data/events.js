@@ -630,7 +630,7 @@ const DOORS_WILD_WATER_UNCANNY = [
       { label: 'Show him how a thing is done', hint: 'Removes 1 card of your choice\n**Health** [+5]', fx: [['remove', { n: 1, burden: false }], ['heal', 5]], text: 'He watches once and has it. You find you no longer do. He feeds you for the lesson.' },
       { label: 'Walk his traplines for him', hint: '**Health** [-4]\nChoose 1 of 2 pieces of gear', fx: [['body', -4], ['gears', { n: 2, tier: [0, 1] }]], text: 'A day in thorn and bog water. He pays in what he has made, and lets you choose.' },
       { label: 'Wrestle him for the hide coat', hint: 'Needs **Might** [3]\n**Health** [-2]\nChoose 1 of 2 pieces of gear (Worn slot)', need: { attr: ['might', 3] }, fx: [['body', -2], ['gears', { n: 2, tier: [0, 1], slot: 'body' }]], text: 'He laughs the whole time. He laughs when he loses.' },
-      { label: 'Let the hound make the introductions', hint: 'Needs The Stray Hound as a **follower**\n**Health** [+6]', need: { follower: 'hound' }, fx: [['heal', 6]], text: 'He likes the dog. You are fed because you came with it.' },
+      { label: 'Let the hound make the introductions', hint: 'Needs The Stray Hound as a **follower**, or The Hound in your deck\n**Health** [+6]', need: { follower: 'hound' }, fx: [['heal', 6]], text: 'He likes the dog. You are fed because you came with it.' },
       { label: 'Hold up empty hands and go', fx: [], text: 'He goes back to his spit.' },
     ], from: 'wildmans-barter' },
 
@@ -759,7 +759,7 @@ const UNKNOWNS_WILD_WATER = [
     text: 'Wolves, keeping to the trees. They are following the blood, not you. They have been behind you since noon, and they are in no hurry.',
     options: [
       { label: 'Cut the Wound clean and burn the rags', hint: 'Needs a **Wound**\n**Health** [-5]\n**Wound** in your deck [-1!]\nNo fight', need: { burden: 'wound' }, fx: [['body', -5], ['mend', 'wound', 1]], text: 'They lose the scent. You lose the Wound, and a strip of yourself with it.' },
-      { label: 'Set the hound on them', hint: 'Needs The Stray Hound as a **follower**\n**Nerve** [+1]\nNo fight', need: { follower: 'hound' }, fx: [['nerve', 1]], text: 'A short discussion in the trees. He comes back pleased with himself.' },
+      { label: 'Set the hound on them', hint: 'Needs The Stray Hound as a **follower**, or The Hound in your deck\n**Nerve** [+1]\nNo fight', need: { follower: 'hound' }, fx: [['nerve', 1]], text: 'A short discussion in the trees. He comes back pleased with himself.' },
       { label: 'Keep a fire all night, and your back to it', hint: '**Nerve** [-1]\nNo fight', need: { nerve: 1 }, fx: [['nerve', -1]], text: 'Eyes, at the edge of the light, until it is grey enough to see they have gone.' },
       { label: 'Throw them your meat', hint: '**Coin** [-4]\nNo fight', need: { coin: 4 }, fx: [['coin', -4]], text: 'They take it and consider the matter settled.' },
       { label: 'Walk on', hint: 'A fight\n> Damage of each of the enemy’s **attacks** [+1!]\n> _If you win:_ **Coin** [+6] more', fx: [['fight', 'local', { lvl: 0, terms: { extraHit: 1 }, win: [['coin', 6]] }]], text: 'They come in behind whatever else is waiting.' },
@@ -1114,7 +1114,7 @@ const UNKNOWNS_RUIN_UNDER_UNCANNY = [
     options: [
       { label: 'Walk on', hint: '_40 in 100:_ **Health** [-4]', fx: [['chance', 0.6, [['say', 'Your feet find the road again before you do.']], [['body', -4], ['say', 'You find the bog by going into it to the hip.']]]], text: 'One foot, then the other, each on trust.' },
       { label: 'Follow the lights', hint: '**Nerve** [-1]\nTests **Will** [3]\n> _Pass:_ **Coin** [+8]\n> _Fail:_ **Dread** in your deck [+1!]', need: { nerve: 1 }, fx: [['nerve', -1], ['test', 'will', 3, [['coin', 8], ['say', 'They lead you true, and past a drowned cart nobody had found.']], [['burden', 'dread', 1], ['say', 'They lead you true. You saw what carried them.']]]], text: 'They keep ahead of you, always the same distance.' },
-      { label: 'Let the hound find the road', hint: 'Needs The Stray Hound as a **follower**\nNothing happens', need: { follower: 'hound' }, fx: [], text: 'Nose down, tail up. He never left it.' },
+      { label: 'Let the hound find the road', hint: 'Needs The Stray Hound as a **follower**, or The Hound in your deck\nNothing happens', need: { follower: 'hound' }, fx: [], text: 'Nose down, tail up. He never left it.' },
       { label: 'Send the torch ahead', hint: 'Needs The Torchbearer as a **follower**\nNothing happens', need: { follower: 'torchbearer' }, fx: [], text: 'A yellow smear in the grey, and a voice calling the turns.' },
       { label: 'Sit down until it lifts', hint: 'You cannot be healed until you have won your next fight', fx: [['carry', 'noHeal', true]], text: 'It lifts. You are wet through and a day behind.' },
     ], from: 'fog-on-the-moor' },

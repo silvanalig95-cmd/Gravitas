@@ -1,0 +1,527 @@
+# chessplayer
+pick: I was nine when my father stopped playing with me.
+start: You begin. I insist. / White or black? It makes no difference to you, I think.
+hurt: I had allowed for that.
+blow: Nine moves. You could have had eleven. / You were so pleased with that pawn.
+wins: Mate. / Set them up again, if anybody else is here.
+low: I have won from worse. Not often.
+dies: I lay him down myself, thank you.
+@captain f: I have two hundred men. | m: And you put all of them on the left.
+@h-bastane f: Think about it. | m: I have. You take four moves for it, and the third is bad.
+@nightmother f: Which story did they tell you, child? | m: The one where somebody plays against death. I asked who kept the score.
+@r-gwinoss f: I count better when you are busy. | m: And I when you believe that.
+
+# bucklerclerk
+pick: One day somebody will write to me about the sixth guard. He will have survived it.
+start: Seven guards. I shall show you the first, and you may guess the rest. / You have read the book. I see it by your feet. Page nineteen?
+hurt: That one is not in the book. May I note it?
+blow: The sixth. You learned it from the drawing. / The hand is the target. Everybody looks at the head.
+wins: Errata: one. / I shall put that into the second edition.
+low: A small shield covers a small man. I ought to have stayed small.
+dies: The sixth is wrong on purpose. Tell them.
+@duellist f: I know all seven guards. | m: From the drawing? | f: From the drawing. | m: Oh dear.
+@r-faucane f: I have read you, sir. | m: Did you find the mistake? | f: It cost me a finger.
+@canonsman f: I shall ask again, to be sure. | m: I am a priest myself. Ask the Canon whether he has sent back my book.
+@confessor f: Begin anywhere. | m: I drew the sixth guard wrong. On purpose. Eleven people have died of it.
+
+# ninthstone
+pick: I looked at the same hill for two hundred years. I want to see what is behind it.
+start: There were nine of us. I am the one who got up. / Do not count. It does not end well if one counts.
+hurt: Rain does more than that. It takes longer.
+blow: That is what weight is. / I moved once. I can do it again.
+wins: Lie there. Somebody will put a ring round you. / I have stood in worse weather for less.
+low: A piece has come off. Leave it.
+dies: I shall stand now.
+@countedstone m: *The stone does not move. The ninth of the ring nods to it.*
+@stonebull m: They danced round you at midsummer. Round us they only counted.
+@cult-hierophant f: The stones wish to see you. | m: We never wished anything. We wanted you to go home.
+@yearking f: They crowned me at the ring. | m: I know. I stood behind you. You were cold.
+@revenant-knight f: The watch is not relieved. | m: Six thousand years. You?
+
+# foldkeeper
+pick: The dog left in the first winter. He had understood.
+start: They are counted. All of them. Now there is you. / You smell of wool. Not yours, I think.
+hurt: The ram does that in the autumn.
+blow: That is what the ewes never see. / I eat what comes for them. That is how it began.
+wins: Eleven years, and not one sheep. / The dog will not come near me. He is right.
+low: Shut the fold. Then let me out.
+dies: Count them again. Please.
+@shewolf m: *They look at each other across the fold. Neither of them is hungry enough.*
+@the-pack m: Not these. I have told you before.
+@poacher f: I saw no sheep. | m: Good. I have seen no poacher, and I have a very good nose.
+@wf-paw f: I took a paw off one this morning. | m: Show it to me. No. That was not one of mine.
+@levy f: We were told to take the sheep. | m: How many are you? | f: Six. | m: I have had six before.
+
+# bathkeeper
+pick: Without their clothes one cannot tell a lord from his groom. I do not try.
+start: Warm water is a penny. This is free. / You smell. I have been meaning to say it.
+hurt: I have had that from a man in a tub. He did not pay either.
+blow: Hold still. It is only a bone. / That one goes back in by itself. The next does not.
+wins: Out with him, before the water gets cold. / You owe me a towel.
+low: Somebody let the water out.
+dies: Put the fire out under the big kettle.
+@bailiffs f: We have a warrant. | m: I have had all three of you in my tub. I know what you cried about.
+@leper f: Unclean. Keep to the far side. | m: There is a tub at the back. Thursdays, when the others have gone.
+@knifeman f: No need for the whole street to know. | m: Drunk, in hot water, on a Friday. I know all of it.
+@champion f: Undefeated! | m: I set that shoulder twice this year.
+
+# bankkeeper
+pick: I do not play. I have only ever sat here.
+start: The table is open. What have you got to lose? / I gave my word to this house. You have given yours to nobody.
+hurt: The bank pays.
+blow: The bank collects. / You ought to have got up when you were ahead.
+wins: Next. / They always believe that one of them will be the one.
+low: The bank has been this low before. Once.
+dies: Pay them out. All of them. Exactly.
+@creditor f: In the end it is all mine. | m: We know each other. I always thought that you played against me.
+@taxfarmer f: I want a share of the table. | m: Sit down and win one.
+@captain f: I pay well for your kind. | m: I am hired already. Ask again when this house has burned down.
+@r-lamidor f: Let me help you with the stakes. | m: The last one whom you helped is washing my glasses.
+
+# bravo
+pick: I have nothing against anybody. I would not have the time.
+start: Two marks for the face. Somebody has paid four. / It is nothing to do with you. You only happen to be it.
+hurt: That goes on the bill.
+blow: That was the two-mark one. / I do left cheeks better.
+wins: It was four. I did count it. / Nobody looks at me, afterwards. They look at you.
+low: I take half of it in advance. Thank God.
+dies: They have not paid the second half.
+@fletcher f: Somebody paid for you. I did not ask who. | m: Nor did I. I wonder whether it was the same man.
+@duellist f: I need a cause. | m: I need a price. You would be surprised how alike that looks.
+@r-ingeld f: I have a price for you. | m: Is it a good one? | f: Forty. | m: I have asked less for dukes.
+@knifeman f: Hush. | m: What do you take for a face? | f: One mark. | m: You ruin it for all of us.
+
+# bodysnatcher
+pick: The physicians are very polite to me. It is always the back door, though.
+start: You are early. They are generally quieter when I come. / Nine hundred and ninety. I am nearly done counting.
+hurt: They do not hit, as a rule.
+blow: The physicians want it clean. Hold still. / There is a hole that will want explaining.
+wins: Fresh. I do not even need the spade. / Seven marks with the teeth, and six without.
+low: I know what you get for somebody like me. Not much.
+dies: Dig deep. I know whom they will send.
+@resurrection f: You are worth more whole. | m: This is my churchyard. We agreed on the wall. | f: The wall has fallen down.
+@spademan f: Stand still. I have a grave to dig. | m: I have always wondered who digs them so badly.
+@twiceburied f: They buried me twice. | m: The second time was my fault. Sorry.
+@greysister m: How many have you got for me this week? | f: She does not want to be sold. | m: They never do.
+
+# slaughterman
+pick: I talk to them first. It is not for their sake.
+start: Turn round. It is easier for both of us. / I do it quickly. Ask anybody. No, you cannot, of course.
+hurt: The bull did better.
+blow: Behind the ears. You moved. / There. You did not even look up.
+wins: Quick. I said so. / Hang him up by the feet. Force of habit.
+low: I always wondered whether they know. They do.
+dies: Was it quick? It is not.
+@headsman f: I am paid by the stroke. | m: How many do you need? | f: One. Mostly. | m: I have never needed two.
+@tithebeast m: Good boy. Come here. Good boy.
+@tallowmaker f: What have you got for the vat? | m: You have had everything I have for twenty years. You still owe me for the sheep.
+@boar m: *He holds out his left hand. The right one is behind his back.*
+
+# collector
+pick: I have never been rude to anybody. One needs people twice.
+start: Forty marks. Or the little finger. I have time. / I am very sorry to have to come again.
+hurt: That makes forty-one.
+blow: That was the interest. / You still have nine.
+wins: Paid. I shall write you a receipt. / People always find it, in the end. It was under the floor.
+low: I shall come back. I always come back.
+dies: Cross him out. It is paid.
+@creditor f: Your name is in the book. | m: So is yours. Different book. Forty marks.
+@beggars f: Spare a coin? | m: Whose corner is this? | f: His. | m: Then it is mine on Fridays.
+@bailiffs f: We have a warrant. | m: I have never needed one. That is the difference between us.
+@h-ulden f: The date has passed. | m: At last. Somebody who does it properly.
+@drunkknight f: What did you lose? | m: Nothing. You lost it. Eleven marks, in March.
+
+# fortuneteller
+pick: Nobody has ever come back to tell me that I was wrong.
+start: Give me your hand. Oh. Well. Let us get it over with. / I told somebody today that you would fall down the stairs.
+hurt: I knew it. I always say that, and this time it was true.
+blow: I saw that coming. I was holding it. / Did I not say so? On Tuesday, for a penny.
+wins: I am hardly ever wrong. / He should not have asked about the evening.
+low: I have never looked at my own.
+dies: I should have asked for the other hand.
+@hedgewitch f: A cure, or a quarrel? | m: A tall stranger comes to your hedge. She wants your customers.
+@knifeman f: I will not give you time to pray. | m: You meet a woman in an alley. It is the last thing in your hand.
+@h-tervesse f: They said that you would not sit down. | m: And I said that you would come. Who was asked first?
+@lastlord f: What comes of my county? | m: For a penny or for a mark? | f: For a mark. | m: The same. I only say it more slowly.
+
+# informer
+pick: They are so careful at the door. Then they sit down by the stove and talk.
+start: I know what you said to your brother on the stairs. / I was in the wall. I am always in the wall.
+hurt: Cats do that better.
+blow: And your mother knows nothing of it. Yet. / That is from the bailiff. He heard about it from me.
+wins: I shall tell nobody. Nobody has asked yet. / He talked in his sleep, too.
+low: I have things to sell. Good things. Wait.
+dies: There is a hole behind the stove. It is all in there.
+@h-tervesse f: Somebody told me all about you. | m: That was me. | f: And about me? | m: That was also me.
+@mute m: *He puts a finger on his lips. So does the mute.*
+@canonsman f: The Canon has questions. | m: The Canon has a woman in Ormden. Ask me something harder.
+@ratking f: They are mine. | m: I know where your nest is. So do the people upstairs.
+@confessor f: I hear everything in the end. | m: I hear it in the beginning. I am behind the curtain.
+
+# beggarking
+pick: We once had a blind man who really could not see. He earned very little.
+start: This is my corner. So is that one. So is the next. / Every tenth penny. You have had nine without me.
+hurt: One of you will remember that for me.
+blow: Thirty crutches. You counted one. / They limp when I tell them to.
+wins: Give his coat to Blind Morrec. He can see that it is a good one. / The tenth is mine. Today the other nine are, too.
+low: Where are they? I had thirty of them.
+dies: Divide it properly. I shall be watching.
+@beggars f: The Beggar King says the road is ours. | m: Does he? I do not remember it. | f: Which king are you? | m: The other one.
+@bailiffs m: Two of you take my penny each week. Which two?
+@leper f: Unclean. | m: You have the church door from noon on. Nobody else. I have said so.
+@taxfarmer f: I am short. Spears! | m: I take a tenth, and they thank me. What do you do wrong?
+
+# standin
+pick: I have been nine different gentlemen. Not one of them came to watch.
+start: I am not he. I am only here in his place. / He paid me to say that he is sorry. He is not.
+hurt: That was meant for him. Most of it is.
+blow: He told you that I was lame. I am sorry about that. / The sun was in your eyes. We had agreed on that with your second.
+wins: God has decided. I had it decided yesterday. / I shall tell him that he has won.
+low: I might tell you who he is. What is it worth?
+dies: He can do the next one himself.
+@trialchampion f: God gives the right to the winner. | m: And who gives the winner? | f: The lord. He pays me monthly. | m: I am paid by the piece.
+@tourney m: I have been you, once. In Valosse. | f: I have never been to Valosse. | m: No. You won there, though.
+@duellist f: You looked at me. | m: That was not me. I am only standing in.
+@kinsman f: You killed my brother. | m: No. I stood in for the man who did.
+
+# barrowrobber
+pick: They all took their gold with them. I have never found one who had spent any.
+start: It was eleven barrows. This one is not locked either. / I knock, out of politeness. Nobody has ever said "come in".
+hurt: The stone over the door does that too, if one is careless.
+blow: With your own sword. It was lying about. / They are always slower on the left. They lie on it.
+wins: I shall sleep here tonight. It is dry. / Rings first. Then the boots, if he has any.
+low: I still know the way out. It goes uphill.
+dies: Put nothing in with me. I know what happens to it.
+@wight f: Who comes with empty hands to my door? | m: I come with empty hands. That is rather the idea.
+@barrowking f: Bring gifts or be one. | m: I took a cup from here nine years ago. It leaks.
+@barrowsteward f: Take what you like. I keep the account. | m: I did not know that there was an account.
+@bone-saint f: I am listening. | m: I know. In the other two somebody was awake as well.
+
+# alleywolf
+pick: In the country they would have seen me long ago. Here everybody looks at the ground.
+start: There are no wolves in a town. Say it. People do. / You took the short way home. So did I.
+hurt: The butcher hits harder. He also feeds me.
+blow: Do you still say so? / They will say that it was a dog.
+wins: There is a lamp at the corner. Somebody should have told him. / I shall be at church on Sunday. I sit at the back.
+low: Over the roofs. I still have two good legs. Three.
+dies: Under the tannery. That is where I have slept.
+@wf-inside f: I am a wolf. Look at me. | m: Everybody could see you. That is not how one does it.
+@knifeman f: Hush. | m: You work this street on Fridays. I work it when there is a moon. Shall we look at the calendar?
+@mdogs m: *They know him. They let him go first.*
+@finder f: I know the marks. | m: In the country, perhaps. Here they say that it was a dog.
+
+# poisoner
+pick: I wept at every one of the funerals. People remember that.
+start: Sit down and eat something. You look thin. / Four husbands. They all said that it tasted wonderful.
+hurt: Gerolt used to do that as well. He had the leeks.
+blow: It takes a little while. Shall we talk? / That was not pepper.
+wins: He cleared his plate. / I shall bring flowers on Sunday. I always do.
+low: I cannot even keep soup down.
+dies: I know this taste. I know exactly what it is.
+@the-host f: You will stay to supper. | m: Let me help in the kitchen. | f: Nobody helps in the kitchen. | m: No. Nor at my house.
+@greysister f: I have eased worse than you. | m: With what? | f: Poppy and wine. | m: One can taste that. Come and see me.
+@r-lamidor f: Have a drink of mine. | m: Yew. And too much honey. Who taught you?
+@grave-bride f: I kept the dress. | m: I have worn mine four times. It is still good.
+@famine m: You need not look at me. I always had enough in the house.
+
+# sharper
+pick: I have never told a lie. You would not believe what it has cost people.
+start: Ask me anything you like. Anything but the one thing. / They are very old bones. They have been in my family since the hill.
+hurt: That hurt. You see? I do not lie.
+blow: I told you that somebody would lose. / Did you want to look at the bones? You did not ask.
+wins: I never said that they were fair. / You may ask me now.
+low: I would rather not say how I am.
+dies: Yes. They were.
+@creditor f: The gold is the King's, under the hill. | m: I know him. He asked me once whether I cheat. | f: And? | m: I left the hill.
+@canonsman f: Answer plainly. | m: I always do. That is the unpleasant part of it.
+@h-ulden f: You gave your word. | m: I did. Read it again. Every word of it is kept.
+@beggars f: You cheated me! | m: Did you ask? | f: No. | m: There you are.
+
+# woundbearer
+pick: They come a long way to see my hands. Nobody has asked yet how I am.
+start: Do not touch me. I am asking you for your own sake. / They have been open since the Long Night. I did not want them.
+hurt: Now look at your hands.
+blow: I have not touched you. / You did that. All of it.
+wins: I bound his hands. It did not help either. / They will call it a wonder. He had a mother.
+low: There is hardly any left.
+dies: They have closed. Look. They have closed.
+@flagellants f: Walk with us, sister. You bleed already. | m: I would give it to you, if I knew how.
+@palesaint f: You came to pray to me. | m: I came to ask you to take it back.
+@relic-thief f: The blood of a saint. Tenpence. | m: That is mine. | f: So it is real! | m: Fetch it out of your bag and wash the bag.
+@weepingsaint m: Yours are only tears. Be glad.
+
+# pillarsaint
+pick: It is quiet up there. One hears very clearly what one is like.
+start: I came down to see what the noise was. It was you. / I could see all this from up there. It looked smaller.
+hurt: The winter of the twelfth year was worse.
+blow: I have had a long time to think about that one. / Nineteen years, and only ever one direction to look in.
+wins: I should have liked to stay up there. / Be still now. It is the best part of it.
+low: I have not eaten since Friday. That is not the trouble.
+dies: It is not as high as I remember.
+@preacher f: I said so first! | m: I said nothing for nineteen years. They walked further to hear that.
+@madhermit f: Not now! We are in the middle of it. | m: Who is? | f: It and I. | m: I had that too. Seventh year. It goes away.
+@wildman f: Leave me in peace. | m: Have you thought about a pillar?
+@palerider m: I saw you coming for eleven days. Nobody asked me.
+
+# bellringer
+pick: I have rung for three bishops and for one child. I rang longest for the child.
+start: I shall ring for you afterwards. What was your name? / Mind your head. I always say it, and it is never necessary.
+hurt: The big one is called Maud. She hits harder.
+blow: That is the tenor. / You will hear that for a day or so.
+wins: Nine strokes for a man. I remember each of them. / I do not forget you. That is not a kindness.
+low: My ears ring. They have done since I was forty.
+dies: Who will ring it? It is a heavy rope.
+@icebell m: I know that bell. That is the one from Vauclent. She has a crack at the lip.
+@hangedmen f: What is all this uproar? | m: That was for you. Four of you, in October. It rained.
+@emptychoir f: Hark, now everything is still. | m: You have missed eleven hundred services.
+@knocker m: *He bends down to hear it. Three knocks. He knocks back, very gently.*
+@deacon f: Mind the new words. | m: I remember the old ones. I remember everybody who sang them.
+
+# hellpreacher
+pick: I preached on heaven once. Nobody came the next Sunday.
+start: It is warm where you are going. Let me tell you how warm. / There are seven doors. You would take the fourth.
+hurt: You should see what they do on the third stair.
+blow: That is how it begins. It goes on for longer there. / Did you smell that? That was only the yard.
+wins: Ask for a small man with a book. Say that I sent you. / He believes me now.
+low: I know this stair.
+dies: I have never been there. I made it all up.
+@preacher f: The end is coming! | m: You always stop at the good part. Let me.
+@wight f: There is nothing there. I have looked. | m: Do not say so in front of the people.
+@fallen-paladin f: I have seen it. | m: The real one? What colour is the door?
+@confessor f: Tell me what frightens you. | m: That somebody will ask me for the way.
+
+# bannpriest
+pick: The candle costs a farthing. I have put out a whole town with it.
+start: Bell. Book. Candle. I have brought all three. / From now on nobody may sell you bread.
+hurt: The candle is still burning. Only just.
+blow: And nobody may speak to you. / That was the book.
+wins: It is out. / You may not be buried here. I am sorry. I wrote that rule myself.
+low: It wants only a breath of wind.
+dies: Who puts mine out?
+@deacon f: The old hymns. | m: You have been put out since the spring. Did nobody tell you?
+@unabsolved f: Listen to me. | m: I know you. It was I who shut the book. | f: For a calf. | m: For a calf. Yes.
+@summoner f: You are cited to appear. | m: I signed that form. It wants a seal.
+@lastlord f: My county lies under your ban. | m: Eleven years. Has it helped?
+@tollmen f: Toll. | m: I shall read out your names on Sunday. All three.
+
+# hourkeeper
+pick: They gave me the candle because I never fall asleep. They did not ask why.
+start: It is the third hour. You should all be asleep. / Not so near. You make the flame move.
+hurt: The wax is hotter.
+blow: And that is the hour. / You came between me and the candle.
+wins: There is an hour of it left. / Hush. The others are sleeping.
+low: It has burned down so quickly tonight.
+dies: So bright. I may go in now.
+@fenlights f: Why do you follow us? | m: You are not burning. I can tell. You only shine.
+@ninthnight m: I know how long a night is. You have gone on for too long.
+@shroudweaver f: Hold still. | m: You work by a very poor light. Have you no wax?
+@nightmother f: They leave milk on the step. | m: They leave me a candle end. It is more than I ask for.
+
+# pilgrimguide
+pick: I tell them to leave the silver at home. They carry it up, and I carry them down.
+start: Forty set out. Nine did not listen to me. / Left of the cairn is the way. You are right of it.
+hurt: I have had snow come down on me. One waits, and digs.
+blow: Mind the edge. / Four of them went like that, and they had been told.
+wins: Keep together. Do not look down at him. / Thirty-one. Still thirty-one.
+low: It is only the last bit that is steep.
+dies: Left of the cairn. Left.
+@falsepilgrim f: A penny for the road to the shrine? | m: Which pass did you take? | f: The… high one. | m: It has been shut since Whitsun.
+@ferryman f: Everyone crosses. | m: I lost two on your boat. I want to know where they got off.
+@r-torga f: Everything has heard you. | m: I have thirty-one people behind me who sing. One gets used to it.
+@preacher f: It comes either way. | m: Good. Then you can wait here while I take them across.
+
+# advocate
+pick: The brothers have very clean hands. They are polite about mine.
+start: The abbey may not shed blood. So they have sent me. / I am hired until Vespers. You had better hurry.
+hurt: The brothers will have to pray for that one.
+blow: That was for the meadow. / I hold the abbey's sword. They hold the pen, and one does not know which is worse.
+wins: The case is settled. / That is a day's wage. I do not take more.
+low: I have been paid until Vespers. It is not Vespers yet.
+dies: Keep the half day. I have not earned it.
+@canonsman f: The Canon has questions. | m: Ask the abbot. I am only the part that hits.
+@captain f: What does an abbey pay? | m: Less than you, and on the day.
+@flayedprior f: It is for your soul. | m: You had an advocate once. He handed back his wages. I asked him why.
+@jarl f: There was a house here with silver in it. | m: There is. I stand in front of it.
+
+# twoaltars
+pick: The old one only wants milk. The other one wants everything.
+start: I shall say it in both. Then nobody can complain. / Amen. And the other thing.
+hurt: One of them was not looking.
+blow: That was from the old one. / The Lord gives. The stone takes. I only carry it back and forth.
+wins: A candle for him, and a bowl of milk. / I shall say that it was the Church, if the Church asks.
+low: I do not mind which of you. Only soon.
+dies: Now I shall find out which.
+@finder f: You have most of the marks. | m: I also have the keys to the church. Which do you want to see first?
+@cult-hierophant f: I was a canon once. | m: I still am. You should have kept the salary.
+@stonebull m: Good evening. I shall come out to you after Mass.
+@deacon f: Mind the new words. | m: I know newer ones. And much older.
+
+# sevenyearswolf
+pick: I had dough on the table. I think of that more than of all the rest.
+start: Seven years. I have done four of them. / It was one of two. My neighbour drew the other lot.
+hurt: I shall have that as a woman, too. It stays.
+blow: I have asked for forgiveness beforehand. / There are three years of this left.
+wins: I shall say his name in the church, when I am let in again. / The children sing about it. They do not know which of us it is.
+low: There is a house with a blue door. I only want to see it.
+dies: Somebody must do the rest of the years. Not my girl.
+@palesaint f: Pray. | m: Your sort cursed my village. Which of you was it? | f: I have cursed a good many villages.
+@wf-nine m: How many years have you done? *It looks at her for a long time.*
+@preacher f: Repent! | m: I have a date for it. Three years from Martinmas.
+@wf-jarna f: You will sit with the others. | m: I have a saint's word for where I sit, and for how long.
+
+# infirmarian
+pick: The ones who complained mostly lived. I used to listen for it.
+start: You are ill. Sit down. I have ninety like you. / Open your mouth. No? Then we do it the other way.
+hurt: They hit in the fever, too. I do not take it amiss.
+blow: It burns. That means that it helps. / A spoon for that, and a psalm.
+wins: Bed fourteen is free. / I cooked. I prayed. For this one it was not enough.
+low: I have had it on my hands for a month.
+dies: The pot is still on. Ninety of them will want supper.
+@greysister f: I have eased worse than you. | m: I have ninety, and I ease none of them. They go home, or they do not.
+@fevered f: I only wanted water. | m: I have water. Come here. No nearer than that. | f: You do not run away?
+@plaguecart f: Paid by the load. | m: Yesterday you took two who were asleep. I have come for them.
+@leper f: Unclean. | m: Bed nine, by the window. Thursdays there is meat.
+
+# lotpriest
+pick: I asked him once whether I should stop. It was the worst throw there is.
+start: I have asked. He says that it is to be you. / Not my will. I only threw them.
+hurt: That was one of the blank sides.
+blow: So He did mean it. / Six. He is rarely so clear.
+wins: I shall throw again, to thank Him. / He never says why. I have given up asking.
+low: Ask Him again. He may have been thinking of something else.
+dies: Throw for me. And do not tell me what it is.
+@preacher f: The end is coming! | m: When? I could ask. | f: Do not ask. | m: No. Nobody wants me to ask.
+@trialchampion f: God gives the right to the winner. | m: I use three bones for it. It takes less time, and less of a doctor.
+@confessor f: Begin anywhere. | m: Evens I tell you, odds I do not. Odds.
+@cult-acolytes f: The devil will begin giving you silver. | m: I have thrown for that as well. He does not keep it up.
+
+# pitfighter
+pick: I still wake at the hour when they used to open the gate.
+start: There is sand on the floor. That is for afterwards. / I have bought myself once. I was expensive.
+hurt: He paid with his left eye, the last one who did that.
+blow: That is what the sand is for. / They used to stand up for that one.
+wins: Nobody shouts. I still wait for it. / I do not have to wave any more.
+low: They always wanted to see it go down to here.
+dies: No crowd. Good.
+@pitfighter f: Nothing against you. They pay me by the bout. | m: I know the rate. It took me eleven years. | f: To do what? | m: To walk out.
+@champion f: A penny to watch! | m: Who gets the penny? | f: The fair. | m: I thought so.
+@headsman f: I am paid by the stroke. | m: We had one like you behind the gate. He waited for those of us who did not get up.
+@captain f: I could use you. | m: I have been used.
+
+# halfhanged
+pick: They only cut me down because they needed the rope.
+start: An hour. I know how long an hour is. / Take your time. I have been dead once today already.
+hurt: It does not go in so far any more.
+blow: You ought to see your face. I saw mine. / I have the rope in my pocket. Do you want to hold it?
+wins: It is not so bad. I would tell you, but you would not hear. / They always leave too early.
+low: I know this part. Now it grows quiet.
+dies: Right. Where were we?
+@hangedmen f: Nobody cut us down. | m: They cut me down, and I was the one who did it. | f: That is unfair. | m: Yes.
+@headsman f: No block today. | m: I have had the other kind. Your colleague went to lunch.
+@palerider m: We have met. You had somewhere else to be.
+@twiceburied f: They buried me twice. | m: I got out before that part. How is it?
+
+# wheelwalker
+pick: I have never seen the sea. I have walked as far as that several times.
+start: Six years in the wheel. I did not get anywhere. / One step after the other. One does not count them.
+hurt: A spoke does that, when the rope slips.
+blow: That was a keystone. It weighed what you weigh. / It goes up slowly. It comes down fast.
+wins: They have put up a stone with the bishop's name on it. / I am still walking. I do not know how to stop.
+low: If I stop, it runs backwards.
+dies: Is it finished? What does it look like?
+@siege-wright m: Yours throw them over the wall. Ours put them on top. It is the same rope.
+@flayedprior f: It is for your soul. | m: They told us that about the cathedral too. Eleven men fell off it.
+@tithebeast m: You pull as well? How long have they had you?
+@champion f: Your teeth to try! | m: I have moved eleven thousand tons. Put your banner down.
+
+# burningman
+pick: My father was careful. He sat in a cellar. He did not get a day more.
+start: Look at me. I have a year. / I was going to be careful with it. Then I thought, for what?
+hurt: Mind your hand. I am hot on the inside.
+blow: There. They saw that in the next village. / That cost me a week. It was worth a week.
+wins: Did anybody see it? / One year. Less nine days.
+low: I said that they would see it.
+dies: Bright enough?
+@choirbelow m: I saw your light from the road. Come up, and I shall show you a real one.
+@arnfrost f: Are you warm? | m: Come here. No, nearer. You wanted to know.
+@yearking f: I asked them for another year. | m: I have exactly one. We could share it out.
+@palerider m: You are early. I have until the spring.
+@preacher f: There is fire below! | m: There is fire here. Come and stand next to it.
+
+# pledged
+pick: She told me on my birthday. She had baked a cake.
+start: I belong to somebody already. He will not like this. / My mother got a good harvest for me. Eleven sacks.
+hurt: He felt that. I am sorry for you.
+blow: That was not me. He is getting impatient. / He says: not her.
+wins: He counts them, I think. / I do not know his name. My mother would not tell me.
+low: He says that I may not go yet. Not to you.
+dies: So he came after all.
+@creditor f: Your name is in the book. | m: I know. My mother put it there. What does it say behind it? | f: "On demand."
+@crossbride f: Choose one. You have to choose. | m: Somebody has chosen for me.
+@summoner f: You are cited to appear. | m: By whom? | f: It does not say. | m: No. It never says.
+@cult-acolytes f: You are not robed. | m: I do not need to be. I am what you ask for.
+
+# prizefighter
+pick: It is not that it does not hurt. I only know already how much.
+start: Two rounds are yours. Then we shall see. / Hit me. Go on. I want to see how you do it.
+hurt: Left first, and then a breath. Thank you.
+blow: You always drop the shoulder. / That was what the two rounds were for.
+wins: They had put money on the third. It was the fourth. / You told me everything, and you never said a word.
+low: I have let this go on for a round too long.
+dies: I did not see that one. Good.
+@champion f: Step up! | m: Two rounds for you, a shilling for me. | f: And then? | m: Then you will want your mother.
+@pitfighter f: Give them a show. | m: I used to. It was the nose that paid for it.
+@duellist f: After you. | m: No. After you. I learn nothing if I begin.
+@tourney f: Do try to fall where they can see. | m: I do fall. Twice. It is the third time that they remember.
+
+# ransomed
+pick: They had agreed to leave me there. One of them could not sleep.
+start: Eleven went home. I am the twelfth. / They took the irons off, and I still walk like this.
+hurt: They did that in the tower. Each evening, before the soup.
+blow: That is from Ulric. He asked me to. / There is somebody behind you. There always is, with us.
+wins: All here? Say your names. / They came back for me. I still do not know what to say to them.
+low: You have seen me lower. Ask the gaoler.
+dies: Go. All of you. This time you go.
+@captain f: I take ransom for your kind. | m: I know what I cost. Four hundred, and a horse. | f: For you? | m: The horse was good.
+@h-bastane f: I shall need you to walk. | m: The last one said so, too. He had a tower.
+@lostsoldier f: I hold this road alone. | m: Nobody came back for you? | f: Not yet.
+@r-pravel f: Form up! | m: I had eleven. They all came. Did yours?
+
+# student
+pick: They told me to come back when I am older.
+start: I have four years. I shall spend two minutes on you. / I have read what you are going to do. It is in the third book.
+hurt: I shall know that one next time.
+blow: Page forty. / The book says "the blood is to be spent, not saved".
+wins: I need to write that down before I forget it. / Three years, eleven months, and some days.
+low: There are still nine books.
+dies: I had just begun to see how it all…
+@madhermit f: We are in the middle of it. | m: Of which book? May I see?
+@cult-hierophant f: Then I read the other books. | m: So did I. They are not well argued.
+@r-gwinoss f: They burned my book. | m: Say it to me. I learn quickly. I have to.
+@fallen-paladin f: Do not look at the light. | m: I have not enough time not to.
+
+# spared
+pick: They greet me very kindly. Nobody sits down beside me.
+start: I lay on it already. I know what the sky looks like from there. / It did not rain for three months. Then it rained on me.
+hurt: The knife was this close. You are not.
+blow: The stone wants to be paid. I keep telling people. / Not me. It was to be somebody. Not me.
+wins: There. Will that do? It says nothing. / It rains whenever I do that. I have stopped wondering.
+low: I can hear them singing again.
+dies: It has waited very patiently.
+@yearking f: They crowned me to kill me. | m: They had the crown for me as well. Then it began to rain. | f: It has not rained here.
+@stonebull m: Somebody lay there before me. What was she called?
+@cult-hierophant f: Stand in the ring. | m: I have been in the ring. I did not care for the last part.
+@wychelm m: They tied ribbons to you. They tied one to me as well. I have it still.
+
+# bitten
+pick: The child sends me apples. Her mother leaves them at the gate.
+start: It was this arm. The child is well. Thank you for asking. / Do not come so near. I am still learning what it does.
+hurt: There is not much room left on that arm.
+blow: I did not want to do that. He did. / It pulls to the left. It always wants the throat.
+wins: I shall wash before I go home. / Her name is Wenna. She is six. She draws it with a smile.
+low: I held up the wrong arm today.
+dies: Say that it was a dog.
+@shewolf m: You bit me. Look. Do you remember? *She does.*
+@wf-paw f: I took a paw off one. | m: I thought of that. The barber would not do it.
+@changeling f: Please. I am lost. | m: I have helped a child on a road once.
+@wf-evening f: You should go home before dark. | m: I have a door with a bar on the outside. Have you?

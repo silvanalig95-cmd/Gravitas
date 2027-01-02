@@ -422,9 +422,14 @@ const OTHER_NAME = { enemy: 'foe', foe: 'enemy' };
 // The order is the one of looks() in ui/wanderers-view.js and of faceOf() in ui/ways-view.js. The name of the first that is painted, or null
 function standFor(id) { const D = (root.Run && root.Run.D) || {}, r = ((D.wanderers || {}).RIVALS || []).find(x => x.foe === id), h = r ? null : ((D.ways || {}).HUNTERS || []).find(x => x.id === id), x = r || h; if (!x) return null;
   return (r ? ['figure/road-' + r.id, r.look, 'figure/' + r.stand, 'follower/' + r.stand, 'hero/' + r.stand, 'enemy/' + r.stand] : [h.look, 'figure/' + h.stand, 'enemy/' + h.stand, 'hero/' + h.stand]).filter(Boolean).find(n => final(n)) || null; }
+// THE PAIRS: a character, be it one with a story of its own or one made for a pair of schools. Until hero/<id> is painted it stands there in the painting of somebody else (stand). As a wolf (hero/<id>-wolf) it has
+// a painting of its own, or else the wolf that is always its own (wolf: hero/wolf-<kind>), or else the Wolfcoat's.
+const heroRec = id => { const D = (root.Run && root.Run.D) || {}; return (D.heroes || {})[id] || (D.pairs || {})[id] || null; };
+const heroStand = id => { const w = /^(.+)-wolf$/.exec(id), H = heroRec(w ? w[1] : id); return !H ? [] : w ? [H.wolf && H.wolf !== 'own' ? 'hero/wolf-' + H.wolf : '', 'hero/wolfcoat-wolf'] : [H.stand]; };
 // name: 'enemy/tollmen' ('foe/tollmen' is the same thing). key: a caller's own key in place of the run's seed (see above).
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
   if ((!p || !p.file) && kind === 'enemy') { const n = standFor(name.slice(i + 1)), f = n && final(n, key); return f ? Object.assign({}, f, { name: own, kind }) : null; }
+  if ((!p || !p.file) && kind === 'hero') { for (const n of heroStand(name.slice(i + 1))) { const f = n && n !== own && final(n, key); if (f) return Object.assign({}, f, { name: own, kind, lent: n }); } return null; }   // THE PAIRS
   if (!p || !p.file) return null; let nth = 0; const by = key != null && key !== '' ? String(key) : LOOK;
   if (kind !== 'card' && by != null && Array.isArray(p.more) && p.more.length) { const all = [p].concat(p.more.filter(m => m && m.file)); nth = mixed(by + '|' + own) % all.length; p = all[nth]; }
   return { name: own, kind, nth, src: (p.file[0] === '/' ? '' : FIN.base) + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h, box: (root.GRAVITAS_FOCUS || {})[p.t] || null }; }
@@ -440,10 +445,10 @@ function things() { if (THINGS && THINGS.art === CFG.art) return THINGS; const b
 // the one thing a placeholder is the picture of ('place/heath'), or null where it is the picture of none or of several
 const thing = src => { const l = things().by.get(src); return l && l.length === 1 ? l[0] : null; };
 // what a thing is called: called('hero/sworn')
-function called(of) { const i = String(of || '').indexOf('/'), k = of.slice(0, i), id = of.slice(i + 1), D = (root.Run && root.Run.D) || {}, F = X(), l = k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? D.heroes : k === 'enemy' || k === 'foe' ? F && F.FOES : k === 'place' || k === 'ground' ? D.places : k === 'card' ? F && F.CARDS : null; return (l && l[id] && l[id].name) || ''; }
+function called(of) { const i = String(of || '').indexOf('/'), k = of.slice(0, i), id = of.slice(i + 1), D = (root.Run && root.Run.D) || {}, F = X(), l = k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? { [id]: heroRec(id) } : k === 'enemy' || k === 'foe' ? F && F.FOES : k === 'place' || k === 'ground' ? D.places : k === 'card' ? F && F.CARDS : null; return (l && l[id] && l[id].name) || ''; }
 // The address of the placeholder of a thing named by kind and id (for a caller that knows the thing and not its placeholder).
 function placeholder(kind, id, tier) { const F = X(), D = (root.Run && root.Run.D) || {}, of = (o, k) => o && o[id] ? o[id][k] : null;
-  switch (kind) { case 'card': { const c = F && F.CARDS[id]; return c && c.art != null ? CFG.art('card', c.art) : null; } case 'hero': return CFG.art('figure', of(D.heroes, 'fig'));
+  switch (kind) { case 'card': { const c = F && F.CARDS[id]; return c && c.art != null ? CFG.art('card', c.art) : null; } case 'hero': return CFG.art('figure', (heroRec(id) || {}).fig);
     case 'enemy': case 'foe': return CFG.art('figure', of(F && F.FOES, 'fig')); case 'follower': return CFG.art('figure', of(D.followers, 'who'));
     case 'gear': { const g = (D.gear || {})[id]; return g ? CFG.art('item', g.art, g.tier) : null; } case 'place': case 'ground': return CFG.art('place', id); default: return CFG.art(kind, id, tier); } }
 // The picture of a thing: { final: true, name, src, w, h } where art/final holds it, else { final: false, name, src: its placeholder }.
@@ -623,7 +628,7 @@ function stones(t) { const h = t === 4 ? 7 : 6.5; let x = '';
 // kind: 'gear' | 'follower' | 'hero' | 'enemy' | 'place'. o.size: the side in points (96; under 70 the small cut). o.tier: the rarity (read from
 // the data for gear and followers). o.name: the name, where the data does not hold the thing. o.look: see Kit.final. o.cls, o.attrs: for the element.
 const SLOT_SIGN = { hand: 'hand', off: 'guard', body: 'mail', feet: 'feet', charm: 'charm', pack: 'pack' };   // gear without a picture shows the sign of its slot
-function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || {}, F = X(), k = kind === 'foe' ? 'enemy' : kind, rec = (k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? D.heroes : k === 'enemy' ? F && F.FOES : k === 'place' ? D.places : null) || {}, R = rec[id] || {};
+function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || {}, F = X(), k = kind === 'foe' ? 'enemy' : kind, rec = (k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? { [id]: heroRec(id) } : k === 'enemy' ? F && F.FOES : k === 'place' ? D.places : null) || {}, R = rec[id] || {};
   const s = o.size || 96, sm = s < 70, t = Math.max(0, Math.min(4, o.tier != null ? o.tier : R.tier || 0)), name = o.name || R.name || '', of = k + '/' + id, fin = id != null && final(of, o.look), src = fin || id == null ? null : placeholder(k, id, t), inn = sm ? 2 : 3, w = s - 2 * inn, person = k === 'follower' || k === 'hero' || k === 'enemy';
   const pic = fin ? pix('', w, w, 1, '', '', of, o.look).replace('<canvas ', person ? '<canvas data-cut="head" ' : '<canvas ')
     : src && person ? `<span class="tp" style="left:${n2(-21 * w / 54)}px;top:${n2(-8 * w / 54)}px">${pix(src, 96, 128, n2(w / 54), '', '', false)}</span>`
@@ -881,7 +886,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
 const ZOOMS = !!(root.CSS && root.CSS.supports && root.CSS.supports('zoom', '.5'));
 function scaled(el, f) { const s = el.style; s.width = f.w + 'px'; s.height = f.h + 'px'; if (ZOOMS) { s.zoom = f.z === 1 ? '' : f.z; s.transform = 'translate(0)'; } else s.transform = `scale(${f.z})`; return f; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, lookAt, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit, scaled,
+const api = { heroRec, config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, lookAt, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, scene, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit, scaled,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { kept: IMGS.size, pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place

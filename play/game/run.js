@@ -13,7 +13,7 @@ const ATTRS = { might: 'Might', finesse: 'Finesse', wits: 'Wits', will: 'Will', 
 const SLOTS = { hand: 'Hand', off: 'Off hand', body: 'Worn', feet: 'Feet', charm: 'Charm', pack: 'Pack' };   // the key `body` is the slot for what is worn; nothing to do with Health
 const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const ODDS = { early: [70, 26, 4, 0, 0], mid: [56, 32, 9, 3, 0], late: [46, 34, 13, 6, 1] };
-const D = { heroes: {}, places: {}, events: [], terms: [], gear: {}, followers: {}, traits: {}, services: {}, schools: {}, prices: { card: [12, 20, 34, 60, 99] } };
+const D = { heroes: {}, pairs: {}, places: {}, events: [], terms: [], gear: {}, followers: {}, traits: {}, services: {}, schools: {}, prices: { card: [12, 20, 34, 60, 99] } };
 function use(d) { for (const k in d) D[k] = d[k]; WORLDS.clear(); LANDDATA = null; }   // { world, land } too: with a world handed in, a new run is on the map (see “the run on the map”)
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -44,6 +44,7 @@ function refresh(S) { const m = S.me, k = {}, want = []; const add = o => { for 
   for (const [src, id] of want) if (Fight.CARDS[id]) m.deck.push({ id, bound: src });
   m.nerveMax = Math.max(1, 2 + Math.floor((m.attr.will || 0) / 2) + (k.nerve || 0) + (m.nerve0 || 0)); m.nerve = Math.min(m.nerve, m.nerveMax); m.max = Math.max(1, m.max0 + (k.max || 0)); m.body = Math.min(m.body, m.max); }
 const room = S => 1 + Math.floor((S.me.attr.presence || 0) / 2) + ((S.me.kit || {}).room || 0) - S.me.followers.length - (api.workAway ? api.workAway(S) : 0);   // THE WORK (added words): whoever is away keeps their place
+const atHand = (S, f) => S.me.followers.includes(f) || S.me.deck.some(c => !c.bound && D.followers[f] && c.id === D.followers[f].card);   // THE PAIRS: the Huntsman's hound is a card of his deck, and no follower
 const hasTrait = (S, t) => S.me.traits.includes(t);
 const oathbound = S => S.me.traits.some(t => D.traits[t] && D.traits[t].oathbound);
 const burdens = (S, id) => S.me.deck.filter(c => !c.bound && Fight.def(c).type === 'burden' && (!id || id === 'any' || c.id === id));
@@ -60,11 +61,16 @@ const levelNow = S => S.map ? siteLevel(S) : S.lvl || 0;   // how hard a fight i
 // Letters, spaces, hyphens and apostrophes, 16 signs at most; anything else is dropped, and a name neither begins nor ends with a hyphen.
 function givenName(t) { return String(t == null ? '' : t).replace(/[^\p{L}\p{M}' \-]/gu, '').replace(/\s+/g, ' ').slice(0, 16).replace(/^[\s'\-]+|[\s\-]+$/g, ''); }
 function fullName(given, what) { return given ? given + ' ' + what.charAt(0).toLowerCase() + what.slice(1) : what; }
-function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero); const given = givenName(o && o.given);
+// THE PAIRS: a character with a story of its own, or one of those that are made for a pair of schools and play in the Gauntlet only (design/characters)
+const heroOf = id => (D.heroes || {})[id] || (D.pairs || {})[id] || null;
+// What a character begins with: one thing of its list (H.items). o.item: the id of one of them, or 'any': the dice decide, apart from those of the run. Without it the character has what always was its own (the first of the list for one of a pair): so the tests and the simulator know what they have
+function itemOf(H, seed, item) { const l = H.items || []; if (item === 'any' && l.length) { let h = Math.imul((seed | 0) ^ 0x5bd1e995, 0x2c1b3c6d) >>> 0; h = Math.imul(h ^ (h >>> 13), 0x297a2d39) >>> 0; return l[((h ^ (h >>> 16)) >>> 0) % l.length]; } return l.includes(item) ? item : H.pair ? l[0] : null; }
+function newRun(seed, hero, o) { const H = heroOf(hero); if (!H) throw new Error('No such character: ' + hero); const item = itemOf(H, seed, o && o.item), kind = item ? D.gear[item] ? 'gear' : D.followers[item] ? 'followers' : 'traits' : '', own = k => item ? kind === k ? [item] : [] : H[k] || []; const given = givenName(o && o.given);
   const S = { v: 5, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
-    me: { hero, name: fullName(given, H.name), given: given || null, what: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
-  for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
+    me: { hero, name: fullName(given, H.name), given: given || null, what: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: own('followers').slice(), traits: own('traits').slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
+  for (const g of own('gear')) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; if (item) S.begins = item;   // what chance gave you at the start: the first sheet of the run says it
+  refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
 function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, stats: Object.assign({}, st), score: st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; delete S.after; }
 
 // ---- what things cost and what is offered ----
@@ -153,7 +159,7 @@ function needs(S, o) { const m = S.me, n = o.need || {}, l = [], ask = (what, me
   if (n.card) ask('card', m.deck.some(c => { const K = Fight.def(c); return K.type !== 'burden' && !c.bound && (!n.card.type || K.type === n.card.type) && (!n.card.school || K.school === n.card.school) && (n.card.tier == null || K.tier >= n.card.tier); }),
     `Needs ${n.card.tier ? an(RARITY[n.card.tier]) + (n.card.type ? ' ' + n.card.type : '') + ' card or better' : n.card.type ? an(n.card.type) + ' card' : n.card.school === 'wolf' ? 'a Wolfskin card' : 'a card'} in your deck.`);
   if (n.burden) ask('burden', mendable(S, n.burden).length, n.burden === 'any' ? 'Needs a Burden in your deck.' : `Needs ${an(Fight.CARDS[n.burden] ? Fight.CARDS[n.burden].name : n.burden)} in your deck.`, { id: n.burden });
-  if (n.follower) ask('follower', n.follower === true ? m.followers.length : m.followers.includes(n.follower), n.follower === true ? 'Needs a follower.' : `Needs ${(D.followers[n.follower] || { name: n.follower }).name} as a follower.`);
+  if (n.follower) ask('follower', n.follower === true ? m.followers.length : atHand(S, n.follower), n.follower === true ? 'Needs a follower.' : `Needs ${(D.followers[n.follower] || { name: n.follower }).name} as a follower.`);
   if (n.room) ask('room', room(S) >= 1, 'Needs room for 1 more follower.');
   if (api.workNo) for (const e of o.fx || []) if (e[0] === 'follower' && api.workNo(S, e[1])) ask('away', false, api.workNo(S, e[1]));   // THE WORK (added line): whoever is away, and who does not travel with them
   if (n.gear) ask('gear', m.gear[n.gear] || Object.values(m.gear).includes(n.gear), SLOTS[n.gear] ? `Needs a piece of gear in your ${SLOTS[n.gear]} slot.` : `Needs ${(D.gear[n.gear] || { name: n.gear }).name}.`);
@@ -1316,7 +1322,7 @@ function wishTown(S, X) { const l = []; if (X.size !== 'city') return l; for (co
 const wishShort = (S, id) => { const w = (D.followers[id] || {}).wish; return !w ? '' : ((S.me.co || {})[id] || {}).wish ? w.done : w.short; };
 // ==== EXPANSION 4D end ====
 
-const api = { wishDone, wishTown, wishShort, /* EXPANSION 4D */ recalled, beast, gained, /* EXPANSION 3A */ choices, answer, clashes, fullOf, ODDS, weighted, push, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { atHand, heroOf, itemOf, wishDone, wishTown, wishShort, /* EXPANSION 4D */ recalled, beast, gained, /* EXPANSION 3A */ choices, answer, clashes, fullOf, ODDS, weighted, push, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour

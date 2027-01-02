@@ -1,0 +1,132 @@
+// Personal exchanges of the characters with a story of their own. Their single lines stand in design/cards/voices-heroes.js.
+# sworn
+@hedgeknight f: Your purse would see me through the winter. | m: Whose man were you? | f: Nobody's any more. | m: Mine is dead as well. One goes on all the same.
+@oathbreaker f: I swore too, once. | m: What was it? | f: I no longer know. | m: That would frighten me.
+@lastlord m: I have served a lord. He said thank you. | f: And what did that get him?
+@captain f: What does your dead man pay? | m: Nothing. He did not pay before, either.
+@r-faucane f: You still keep your word? How charming. | m: Put your glove back on. This is not a joke to me.
+@h-household f: We stayed. | m: So did I. | f: We are still serving at table. | m: I know. I can hear the plates.
+@crossbride f: He said that he would come back. | m: Did he swear it? | f: He said it. | m: That is not the same. I am sorry.
+@deserter f: I only ran. | m: From whom? | f: From somebody like you.
+# sellsword
+@captain f: You still owe me a winter. | m: You still owe me the pay for it. | f: Then we are quits. | m: We are not. I was cold.
+@taxfarmer f: The crown has sold me your debts. | m: How much for? | f: Nine. | m: I would have sold them to you for five.
+@tollmen f: One penny. | m: I killed a man for a penny once. It was not worth it, for either of us.
+@levy f: What do you get for this? | m: Three a day. You? | f: Soup. | m: Go home.
+@jarl f: Come and sit with us. We are always short of one at the oar. | m: What do you pay? | f: A song, when you are dead. | m: I had hoped for something sooner.
+@creditor f: I have your name here. | m: Which one?
+@r-lamidor f: I only want to help you. | m: What does it cost? | f: Nothing. | m: Then I cannot afford it.
+@the-host f: Stay the night. There is no charge. | m: I have never yet slept well for nothing.
+# penitent
+@confessor f: Tell me. | m: You have not got that long. | f: I have until Easter. | m: So had the last one.
+@flagellants f: Strike harder, brother! | m: You are doing it for the people in the square. | f: And you? | m: There was nobody in the square.
+@headsman f: You are early. | m: I have come every year. They always send me away.
+@leper f: They ring a bell when I come. | m: They ought to ring one for me.
+@hangedmen f: We know you. | m: I know. I have said your names every evening. | f: You say one of them wrong.
+@greysister f: I could take it from you. | m: No. It is mine.
+@preacher f: Repent! | m: I am in the middle of it. Do not shout.
+@fallen-paladin f: God does not see us here. | m: I have always hoped that He does not.
+# huntsman
+@h-madoss f: My dogs are better fed. | m: One sees it. They sit down when you are not looking.
+@poacher f: That was my deer. | m: It was the lord's deer. | f: And whose is it now? | m: The dog's.
+@the-pack m: *She stands in front of you, and for once she does not bark.*
+@wildman f: Dog. | m: Yes. Dog. | f: Good dog. | m: We do agree on that.
+@h-bastane f: Three days I have been behind you. | m: Four. You lost me at the ford, and then you stood in the nettles.
+@wf-paw f: I have a paw in my bag. It has a ring on it. | m: I know whose ring that is. I would not open the bag after dark.
+@lastlord f: I had you out of the forest for that hart. | m: You had me whipped for it. The dog has not forgotten.
+@fletcher f: I made the arrows you use. | m: They pull to the left. | f: They do not. | m: Then stand still.
+# executioner
+@headsman f: They took you on at Dorvel? | m: They took me on at once. Nobody else had come.
+@hangedmen f: You tied it too short. | m: I was new. I have felt bad about it.
+@lastlord f: You have my seal. You have my order. | m: I have it in my pocket. It has somebody else's name on it. That can be changed.
+@trialchampion f: You only strike at people who kneel. | m: Yes. Would you, please?
+@h-tervesse f: We used to work in the same house. | m: You were always so loud down there. I had to close the window.
+@grave-bride f: It was you. | m: It was a Thursday. He asked me to tell you something. I never knew where you lived.
+@palerider f: *The horse stops. He looks at the axe, and then at you, as one looks at an apprentice.* | m: I have only ever done one at a time.
+@duellist f: Draw! | m: I do not draw. I ask people to put their heads down.
+# crone
+@hedgewitch f: You taught me that. | m: I taught you half of it. I could see what you were like.
+@finder f: There she is. The oldest one. | m: I brought you into the world, boy. You did not want to come. I ought to have listened.
+@lastlord f: My mother sent for you, in the year of the plague. | m: She did. Did she tell you what for? | f: No. | m: Then ask me for something else.
+@nightmother f: They call us by the same name here. | m: I know. I had your milk from the step for a whole winter.
+@changeling f: Please. I am lost. | m: I laid you in that cradle myself. It was a good family.
+@preacher f: Witch! | m: Your mother said "midwife". She was in a hurry.
+@fevered f: Am I going to die? | m: Yes, dear. Not of the fever.
+@captain f: What do you want among soldiers, grandmother? | m: I am counting you. I do that on the way out, and then again on the way back.
+# sergeant
+@levy f: We do not know how. | m: I know. Left foot forward. The other left. | f: Like this? | m: Like that. And now you go home.
+@h-raedwulf f: You were a good sergeant. | m: You were not a good marshal. Somebody had to even it out.
+@captain f: I have a place for you. | m: You had a place for nineteen of mine. They are all still in it.
+@deserter f: You are going to report me? | m: To whom?
+@lostsoldier f: Who goes there? | m: Friend. What is the word? | f: I have forgotten it. | m: So have they, lad. Stand down.
+@jarl f: Your people stand in a line. | m: Yes. You should see what happens when they stay in it.
+@halberdiers f: Sergeant? | m: Third rank, blue cap. You were always late. | f: Yes, Sergeant.
+@vigilbearer f: The line holds. | m: I know. I saw it from the hill. I have told everybody.
+# deserter
+@h-raedwulf f: Nine hundred stayed. | m: And how are they?
+@sergeant f: I knew your sergeant. | m: I knew him as well. He was the first one over the wall.
+@deserter f: Where were you? | m: Hoar Field. And you? | f: I was behind you, I think. | m: Nobody was behind me.
+@ashenhost f: We waited for you. | m: I know. I heard you call.
+@hangedmen f: We ran on the same night. | m: I went left at the mill. | f: We went right.
+@r-pravel f: There were four of us. | m: I know. I was the fourth.
+@lastlord f: You swore an oath to me. | m: I said it along with the others. I was standing at the back. I moved my lips.
+@preacher f: Coward! | m: Yes. Where were you?
+# boundswalker
+@tollmen f: The chain hangs where it hangs. | m: It hangs eleven yards too far over. I measured it. Twice.
+@w4_reeve f: This is my dyke. | m: Up to the third post. After that it is nobody's, and that is where you are standing.
+@ploughcaptain f: My field goes up to the oak. | m: Which oak? | f: That one. | m: They moved it. I mean it. I was there.
+@barrowking f: All this was mine. | m: I have the map. It was yours to the brook. The rest you took.
+@r-ingeld f: I have no land. | m: I know a piece of it. Four feet wide, between two parishes. Nobody claims it. | f: What could one do with that? | m: Be buried.
+@fielddoor m: There was no door in this field in the spring. I walk here every spring.
+@lastlord f: How far does my land go? | m: As far as they still salute. I got to the second gate.
+@wychelm m: You stand in three parishes. I have never told any of them.
+# stonekeeper
+@countedstone m: Nineteen. I got to nineteen, and I know that I am right.
+@barrowking f: Who tends my hill? | m: I do. Thistles, every June. Nobody has ever said thank you. | f: Nobody has dared to ask.
+@wight f: You have woken me. | m: That was the sheep. I told him to keep them off.
+@stonebull m: I have put milk out for you for thirty years. And now you lower your head at me?
+@cult-hierophant f: The stones call for blood. | m: They want the moss off. That is all they have ever wanted.
+@resurrection f: Only the fresh ones. | m: I know them all by name. Go on. Ask for one.
+@preacher f: Heathen stones! | m: Your church stands on four of them. Have a look in the cellar.
+@r-hask f: I cannot lie still. | m: I know. I have a place for you, with a view. We shall try it again.
+# drover
+@countedstone m: Forty. And one. There is always one over, and it is always you.
+@secondshadow m: One for each beast, and one for me. Whose are you?
+@lastlord f: You drove for my grandfather. | m: And for his. They all wanted to have the brown one.
+@ferryman f: You again. | m: Forty head. | f: It was forty the last time. | m: It is always forty. I have stopped asking.
+@reavers f: Cattle! | m: Count them first. Everybody who took some had to bring them back.
+@tollmen f: A penny a head. | m: I have paid you that since before there was a chain.
+@wight f: I know that bell. | m: The brown one wears it. She knew you too. She would not come up the hill.
+@crossbride f: Have you seen him on the road? | m: Every year. He asks after you, and then he goes the other way.
+# reliccarver
+@bone-saint f: That is my finger. | m: I know. I did the other ten.
+@palesaint f: They kissed my hand. | m: That was pear wood. Yours is in my workshop.
+@relic-thief f: Genuine, from the crypt. | m: Turn it over. There is a small knife on it, at the back. | f: There is. | m: That is me.
+@weepingsaint m: There is a little pipe behind your eyes. I put it in. I do not know why it still runs.
+@twiceburied f: Something is missing. | m: The left shin. It is in three churches.
+@finder f: Is it real? | m: They were healed. Ask them. | f: I asked whether it was real. | m: And I have answered.
+@r-basilene f: We have one of Saint Velian's fingers. | m: Which one? | f: The seventh. | m: That was a good one.
+@deacon f: On your knees before the relic! | m: I do not kneel to that one. I was in a hurry with it.
+# wolfcoat
+@the-pack m: *They look at the coat. Then they look at what is in it. Nobody is quite sure.*
+@wf-skin m: So that is what it looks like from outside.
+@wf-evening f: You still take yours off. | m: In the mornings. | f: I did that too.
+@wf-inside f: Yours is on the outside. | m: For now.
+@poacher f: How much for the fur? | m: It does not come off. I have asked.
+@greysister f: Let me see to that. | m: It is not a wound. That is the seam.
+@shewolf m: *She smells at the sleeve. She knew him.*
+@wf-jarna f: It has gone midnight. | m: I know. I can hear it in the coat.
+# stillmaid
+@greysister f: What do you give them? | m: What helps. | f: And if nothing helps? | m: Then I sit with them. You ought to try it.
+@fevered f: I am so hot. | m: Feel my hand. You see? You are quite cool.
+@hedgewitch f: You boil it too long. | m: You do not boil it at all. They bring me your people afterwards.
+@lastlord f: How long do you live, your kind? | m: Thirty years. How long do you need?
+@plaguecart f: Nobody is sick in this house. | m: No. I was here.
+@drunkknight f: What is in the kettle? | m: Nothing for you. | f: They all say that.
+# tallyman
+@taxfarmer f: Thirty and seven make forty. | m: They do not. | f: They do with me.
+@barrowking f: I had a hundred men. | m: Ninety-four. I have them here. They rattle.
+@h-ulden f: I keep exact accounts. | m: Shall we throw for it? | f: That is not exact. | m: It is the only thing that is.
+@hangedmen f: We drew lots. | m: I know. Those were mine.
+@creditor f: I count what is owed. | m: I count what is left. We shall not get to the same sum.
+@knocker m: *Three knocks. He gives three back, from the old shaft at Kerrock. It was a long time before anything answered.*

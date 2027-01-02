@@ -1956,7 +1956,7 @@ Eight starting characters. Each opens two schools and starts with seven plain ca
 
 - Opens: The Sworn Sword and The Wall.
 - Starts with: 4 Strike, 3 Guard, Vow of the Shield, Deflect, By My Oath. Its own card is By My Oath, from the trait Oathbound.
-- Bad at: Weak against: Armour, and enemies that do not attack. This character has high numbers and few special effects. With Finesse 1, Guard cards give only their printed Guard. This character is Oathbound and cannot take a Foul choice in an event or at a service. A Foul card played from this deck would turn every Oath card into a Broken Oath.
+- Bad at: Weak against: Armour, and enemies that do not attack. This character has high numbers and few special effects. With Finesse 1, Guard cards give only their printed Guard. A Foul card played from this deck would turn every Oath card into a Broken Oath.
 
 **The Sellsword.** *Loyal while the purse is heavy.* Figure `hired-blade`. Body 22, coin 14. Might 2, Finesse 3, Wits 2, Will 2, Presence 2.
 
@@ -1992,13 +1992,13 @@ Eight starting characters. Each opens two schools and starts with seven plain ca
 
 - Opens: The Company and The Wall.
 - Starts with: 4 Strike, 3 Guard, Flank, Deflect, The Front Rank. Its own card is The Front Rank, from the trait Drilled.
-- Bad at: Weak against: a hand with no Companion card in it, because then no Order effect happens. Dread and other Burdens take up the places of Companion cards in the hand. Losing a follower also removes that follower’s card from the deck.
+- Bad at: Weak against: a hand with no Companion card in it, because then no Order effect happens. Dread and other Burdens take up the places of Companion cards in the hand.
 
 **The Huntsman.** *He is not in a hurry. The dog is.* Figure `hound-keeper`. Body 22, coin 8. Might 3, Finesse 2, Wits 2, Will 2, Presence 1.
 
 - Opens: The Bleeder and Cold Nerve.
-- Starts with: 4 Strike, 3 Guard, Gash, Wait for the Opening, The Hound. Its own card is The Hound, from the hound.
-- Bad at: Weak against: the Dead, who cannot Bleed, and enemies that do not attack, because Bleed takes Health from the enemy only when the enemy attacks. If the hound is lost, its card leaves the deck, and that is the best card of this character.
+- Starts with: 4 Strike, 3 Guard, Gash, Wait for the Opening, The Hound. Its own card is The Hound, in the deck from the start.
+- Bad at: Weak against: the Dead, who cannot Bleed, and enemies that do not attack, because Bleed takes Health from the enemy only when the enemy attacks. With Presence 1, Companion cards such as The Hound have only their printed numbers.
 
 **The Bounds-Walker.** *He knows where every parish ends. He has buried somebody on most of the lines.* Figure `pilgrim`. Body 24, coin 8. Might 2, Finesse 3, Wits 1, Will 3, Presence 1.
 
@@ -2016,13 +2016,13 @@ Eight starting characters. Each opens two schools and starts with seven plain ca
 
 - Opens: The Penitent and The Knife in the Dark.
 - Starts with: 4 Strike, 3 Guard, Rebuke, Low Blow, One More Finger. Its own card is One More Finger, from the The Bone Box.
-- Bad at: Weak against: the first 3 rounds of every fight, because the Litany count starts at 0 in each fight. Guilt, a Burden, stops this character playing Litany cards while it is in the hand. In a long fight the copies of One More Finger fill the draw pile, and attacks come more seldom. This character plays Foul cards, so Oath cards are of no use in this deck.
+- Bad at: Weak against: the first 3 rounds of every fight, because the Litany count starts at 0 in each fight. Guilt, a Burden, stops this character playing Litany cards while it is in the hand. This character plays Foul cards, so Oath cards are of no use in this deck.
 
 **The Drover.** *He has driven the same herd down the same road for longer than he can explain.* Figure `charcoal-burner`. Body 24, coin 8. Might 2, Finesse 2, Wits 1, Will 1, Presence 4.
 
 - Opens: The Stone Rite and The Company.
 - Starts with: 4 Strike, 3 Guard, Hired Spear, The Brock, The Same Herd. Its own card is The Same Herd, from the trait The Same Road.
-- Bad at: Weak against: the first two rounds of a fight, because The Same Herd deals little until you have played Companion cards and the Rite is Ripe. Enemies that attack with 2 cards in a round, because any Health an attack takes from you breaks your Rite. This character has Will 1, so there is little Nerve to redraw a bad hand.
+- Bad at: Weak against: the first two rounds of a fight, because Order effects need a Companion card first, and a Rite has to stand for some rounds before it is Ripe. Enemies that attack with 2 cards in a round, because any Health an attack takes from you breaks your Rite. This character has Will 1, so there is little Nerve to redraw a bad hand.
 
 **The Wolfcoat.** *He has put the skin on once too often. It goes on by itself now.* Figure `wildman`. Body 26, coin 6. Might 3, Finesse 2, Wits 2, Will 2, Presence 1.
 

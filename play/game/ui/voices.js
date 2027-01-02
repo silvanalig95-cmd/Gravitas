@@ -1,3 +1,6 @@
+// SWITCHED OFF (the designer, 1 January): lines are only read, and no new voices are made. The recordings stay in sound/voices/ until the designer says that they may go. window.GRAVITAS_SPOKEN = true,
+// set before this file is read, switches the voices on again, with their level in the sound settings and their note in the menu. voice.test.js does that.
+//
 // The recorded voices: a line that appears on the screen is heard, if the designer has kept a recording of it in the Art Studio (page "Voices").
 // window.GRAVITAS_VOICES, written by the Studio to sound/voices/manifest.js, lists them: { speakers: { 'hero/crone': { mark: seconds } } }. The mark
 // of a line is made from its text (Fight.voiceKey, to the base 36), so a line whose words were changed has no recording until a new one is made.
@@ -16,7 +19,7 @@
 (function (root) {
   'use strict';
   const doc = root.document, KEY = 'gravitas.spoken', PATIENCE = 2500, FADE = 220, BASE = root.GRAVITAS_VOICE_BASE || '../../sound/voices/';
-  const LIST = () => (root.GRAVITAS_VOICES && root.GRAVITAS_VOICES.speakers) || {}, any = () => Object.keys(LIST()).length > 0;
+  const LIST = () => (root.GRAVITAS_SPOKEN && root.GRAVITAS_VOICES && root.GRAVITAS_VOICES.speakers) || {}, any = () => Object.keys(LIST()).length > 0;
   const set = { vol: .9, off: false };
   try { const k = JSON.parse(root.localStorage.getItem(KEY) || 'null'); if (k) { if (typeof k.vol === 'number' && k.vol >= 0 && k.vol <= 1) set.vol = k.vol; set.off = !!k.off; } } catch (e) { /* no store here */ }
   const keep = () => { try { root.localStorage.setItem(KEY, JSON.stringify(set)); } catch (e) { /* it lasts as long as the page */ } };

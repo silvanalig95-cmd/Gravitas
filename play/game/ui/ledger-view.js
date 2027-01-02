@@ -92,7 +92,7 @@ function make(env) {
   const range = c => c.from >= c.to ? `${c.from}` : `${c.from}–${c.to}`;
 
   // ---------------------------------------------------------------------------------------------------------------- the frame of the book
-  function head(leaf) { const s = S(), n = L.counts(s), dead = !!s.over, name = s.me.given || (R.D.heroes[s.me.hero] || {}).name || s.me.name, M = s.modal, back = leaf === 'tidings' && M && M.title ? `Back to ${esc(M.title)}` : dead ? 'Back' : M && M.title ? `Back to ${esc(M.title)}` : 'Back to the map';
+  function head(leaf) { const s = S(), n = L.counts(s), dead = !!s.over, name = s.me.given || (R.heroOf(s.me.hero) || {}).name || s.me.name, M = s.modal, back = leaf === 'tidings' && M && M.title ? `Back to ${esc(M.title)}` : dead ? 'Back' : M && M.title ? `Back to ${esc(M.title)}` : 'Back to the map';
     return `<div class="lg-top"><header><h1>The ledger</h1><span class="t-label sub">${esc(name)} · day ${s.map.day} · only what you have learned is written here</span>${K.btn(`${back} <span class="key">Esc</span>`, { quiet: true, attrs: `data-do="${leaf === 'tidings' ? 'journal' : 'ledger:shut'}"` })}</header>
       <nav class="lg-leaves" role="tablist">${LEAVES.filter(l => !dead || l[0] !== 'tidings').map(([id, label, icon, k]) => `<button type="button" role="tab" aria-selected="${id === leaf}" class="lg-leaf${id === leaf ? ' on' : ''}" data-do="leaf:${id}">${ic(icon)}${label}${k ? ` <em>${n[k]}</em>` : ''}</button>`).join('')}</nav></div>`; }
   const book = (leaf, body) => `<div class="lg-veil"></div><section class="lg ${leaf}">${head(leaf)}<div class="lg-page">${body}</div></section>`;
@@ -208,7 +208,7 @@ function make(env) {
   for (const n of ['pointerup', 'pointercancel']) rv.addEventListener(n, () => { drag = null; });
 
   // ---------------------------------------------------------------------------------------------------------------- 6. the chronicle
-  function chronicleLeaf() { const C = L.chronicle(S()), s = S(), name = s.me.given || (R.D.heroes[s.me.hero] || {}).name || s.me.name, home = L.realms(s).list.find(r => { const q = R.world(s).sites[s.map.start]; return q && q.realm === r.id; });
+  function chronicleLeaf() { const C = L.chronicle(S()), s = S(), name = s.me.given || (R.heroOf(s.me.hero) || {}).name || s.me.name, home = L.realms(s).list.find(r => { const q = R.world(s).sites[s.map.start]; return q && q.realm === r.id; });
     const life = C.life.map(e => `<div class="lg-line${e.mine ? ' mine' : ''}${e.key ? ' key' : ''}${e.bad ? ' bad' : ''}${e.rumour ? ' rum' : ''}"${e.list ? K.tip({ h: 'These fights', t: e.list }) : ''}>${e.from != null && e.from !== e.day ? `<span class="d">Day <b>${e.from}–${e.day}</b></span>` : dayCell(e.day, e.day < 0)}${sym(e.icon, e.hue)}<span>${strong(e.text, e.strong)}${e.how ? `<i>${esc(e.how)}</i>` : ''}</span></div>`).join('');
     return `<section class="lg-col past">${h3('Before your time', home ? `years ago, as ${esc(home.short.replace(/^The /, 'the '))} tells it` : 'years ago')}<div class="lg-scroll" data-keep="past">${C.before.map(e => `<div class="lg-line yr"><span class="d">${e.years ? `<b>${e.years}</b>` : 'Last winter'}</span><span>${strong(e.text, e.key)}${e.how ? `<i>${esc(e.how)}</i>` : ''}</span></div>`).join('')}</div></section>
       <section class="lg-col life">${h3('This life', esc(name))}<div class="lg-scroll" data-keep="life" data-end>${life}</div></section>

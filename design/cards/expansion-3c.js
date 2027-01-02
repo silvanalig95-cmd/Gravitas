@@ -167,7 +167,7 @@ function cards(api) { const { c, ORIGINS, ENGINE } = api; for (const k of ['thri
   ORIGINS.drover = { name: 'The Drover', fig: 'charcoal-burner', line: 'He has driven the same herd down the same road for longer than he can explain.', from: 'the drove road above Kelvern', body: 24, coin: 8,
     attr: { might: 2, finesse: 2, wits: 1, will: 1, presence: 4 }, schools: ['rite', 'company'], own: 'tr_herd', trait: 'The Same Road',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'hiredspear', 'nr_brock', 'tr_herd'],
-    bad: 'Weak against: the first two rounds of a fight, because The Same Herd deals little until you have played Companion cards and the Rite is Ripe. Enemies that attack with 2 cards in a round, because any Health an attack takes from you breaks your Rite. This character has Will 1, so there is little Nerve to redraw a bad hand.' };
+    bad: 'Weak against: the first two rounds of a fight, because Order effects need a Companion card first, and a Rite has to stand for some rounds before it is Ripe. Enemies that attack with 2 cards in a round, because any Health an attack takes from you breaks your Rite. This character has Will 1, so there is little Nerve to redraw a bad hand.' };
 }
 
 // ------------------------------------------------------------------------------------------------------------------- the enemies

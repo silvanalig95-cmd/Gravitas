@@ -28,10 +28,12 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
     const panel = (k, sign, go, start) => `<section class="gm">${K.kind(sign, 'big')}<h2>${begins[k]}</h2><p>${LINE[k]}</p><div class="gmgo">${go}${start}</div></section>`;
     return `<div class="rv-front gmodes"><h1>GRAVITAS</h1><p class="sub">Two ways to play</p><div class="gmrow">${panel('journey', 'start', going ? K.btn(`Go on: ${esc(S.me.name)}, day ${S.map.day}`, { attrs: 'data-do="resume"' }) : '', K.btn('Take the road', { quiet: !!going, attrs: 'data-do="roads"' }))}
       ${panel('gauntlet', 'fight', g ? K.btn(`Go on: ${esc(g.me.name)}, stretch ${g.g.n}`, { attrs: 'data-do="gresume"' }) : '', K.btn('Enter the Gauntlet', { quiet: !!g, attrs: 'data-do="gauntlet"' }))}</div>
-      ${old ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. The game saves itself after every step.</p></div>`; }
+      ${root.GameBook ? `<div class="gmbook">${K.btn('The Book of the Land', { quiet: true, attrs: 'data-do="book"' })}</div>` : ''}${old ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. The game saves itself after every step.</p></div>`; }
   // the choice of a character is the same for both. At its head the mode, which can still be changed there
-  function choice() { let h = was.choice(); const g = kept(), tab = k => `<button type="button" class="gtab${mode() === k ? ' on' : ''}" aria-pressed="${mode() === k}" data-do="mode:${k}"${K.tip({ h: begins[k], t: LINE[k] })}>${K.kind(k === 'journey' ? 'start' : 'fight')}${begins[k]}</button>`;
-    h = h.replace('</header>', () => `<span class="gtabs">${tab('journey')}${tab('gauntlet')}</span></header>`);
+  const PV = root.PairsView && root.PairsView.lay(v);   // THE PAIRS: the choice by two schools (ui/pairs-view.js)
+  function choice() { const g = kept(), tab = k => `<button type="button" class="gtab${mode() === k ? ' on' : ''}" aria-pressed="${mode() === k}" data-do="mode:${k}"${K.tip({ h: begins[k], t: LINE[k] })}>${K.kind(k === 'journey' ? 'start' : 'fight')}${begins[k]}</button>`, tabs = `<span class="gtabs">${tab('journey')}${tab('gauntlet')}</span>`;
+    if (PV && mode() === 'gauntlet') return PV.choice(tabs, g && !K.final('screen/title') ? K.btn(`Go on: ${esc(g.me.name)}, stretch ${g.g.n}`, { attrs: 'data-do="gresume"' }) : '');
+    let h = was.choice(); h = h.replace('</header>', () => tabs + '</header>');
     if (mode() === 'gauntlet') { h = h.replace(/<button[^>]*data-do="resume"[^>]*>.*?<\/button>/, ''); const go = '<div class="cfoot"><div class="go">', name = 'data-do="begin"'; if (g && h.includes(go) && h.includes(name) && !K.final('screen/title')) h = h.replace(go, () => go + K.btn(`Go on: ${esc(g.me.name)}, stretch ${g.g.n}`, { attrs: 'data-do="gresume"' })); h = h.replace('Take the road as', 'Enter the Gauntlet as'); }
     return h; }
   const startRow = () => mode() === 'gauntlet' ? '' : was.startRow();
@@ -84,7 +86,7 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
       : M.fog ? lord(null, end, 'Somebody', '<p>You see who it is when you get there.</p>')
       : lord(M.lord, end, esc(L.title), `${how(M.lord)}${M.back ? `<p>You did not choose this lord in ${esc(M.back)}. The lord has followed you, and is 1 level higher.</p>` : ''}${M.name ? `<p>${K.rich(M.name)}</p>` : ''}`);
     return sheet('event gstart', `${K.scene('place/' + v.S.g.kind)}<div class="ehead"><div><div class="t-label">${esc(M.from.replace(' · ', ' begins · '))}</div><h3>${esc(M.title)}</h3><p class="fl">${esc(M.text)}</p></div></div>
-      ${X4.start(M) /* EXPANSION 4F */}${shapeBox(M.shape)}${N4 ? N4.rule(M.rule) + N4.ready(M.ready) : ''}${said()}${body}${M.lords ? '' : go('Set out')}`); }
+      ${X4.start(M) /* EXPANSION 4F */}${shapeBox(M.shape)}${N4 ? N4.rule(M.rule) + N4.ready(M.ready) : ''}${said()}${v.S.g.n === 1 && v.beganWith ? v.beganWith() : ''}${body}${M.lords ? '' : go('Set out')}`); }
   // ---- the draft: three sets, and three piles (draft.js). They stand under what the fight brought, on one sheet, and a trophy beside them ----
   // What you have taken stays where it was, marked, until the last choice on the sheet is made (S.modal.took: { [kind]: what the page needs to draw it again }).
   const signOf = n => K.icons['s-' + n] ? 's-' + n : n, DRAFT = ['sets', 'piles'].concat(root.GauntletNew ? ['g4', 'table'] : []) /* 4E */, THINGS = root.KIN ? root.KIN.THINGS : {};
@@ -177,11 +179,12 @@ function lay(v) { const X4 = root.X4FView || { strip: () => '', sign: () => null
     if (k === 'gdraft') { K.tip.hide(); const [q, j] = a.split(':'); if (q === 'none') { for (let n = v.S.modal.kind === 'result' ? R.choices(v.S).length : 1; n > 0; n--) draftDo(0, null); } else draftDo(+q, +j); return v.settle(); }
     if (k === 'gheld') { ui.gheld = null; K.tip.hide(); return v.render(); }
     if (k === 'roads') ui.mode = 'journey';
-    if (k === 'mode') { K.tip.hide(); ui.mode = a === 'gauntlet' ? a : 'journey'; return v.render(); }
-    if (k === 'gauntlet') { K.tip.hide(); v.S = null; ui.sheet = ui.gheld = null; ui.front = false; ui.mode = 'gauntlet'; return v.render(); }
+    if (k === 'mode') { K.tip.hide(); const to = a === 'gauntlet' ? a : 'journey'; if (PV && to !== mode()) PV.mode(to); ui.mode = to; return v.render(); }
+    if (PV && mode() === 'gauntlet' && choosing() && ['school', 'with', 'anybody', 'hero'].includes(k) && PV.act(k, a)) { K.tip.hide(); return v.render(); }   // THE PAIRS
+    if (k === 'gauntlet') { K.tip.hide(); v.S = null; ui.sheet = ui.gheld = null; ui.front = false; if (PV && mode() !== 'gauntlet') PV.mode('gauntlet'); ui.mode = 'gauntlet'; return v.render(); }
     if (k === 'gtitle') { K.tip.hide(); v.S = null; ui.sheet = null; ui.front = true; return v.render(); }
     if (k === 'gresume') { K.tip.hide(); const S = kept(); if (!S) return; ui.front = false; ui.mode = 'gauntlet'; ui.gheld = null; X4.wake(S, D); /* EXPANSION 4F */ v.S = S; return v.settle(); }
-    if (k === 'begin' && mode() === 'gauntlet') { K.tip.hide(); ui.front = false; v.S = G.newRun(Math.floor(Math.random() * 2147483647), ui.hero, X6.opts(X4.opts({ given: v.givenOf(ui.hero) })) /* EXPANSION 4F, 6b */); X4.begun(v.S); return v.settle(); }
+    if (k === 'begin' && mode() === 'gauntlet') { K.tip.hide(); ui.front = false; v.S = G.newRun(Math.floor(Math.random() * 2147483647), ui.hero, X6.opts(X4.opts({ given: v.givenOf(ui.hero), item: 'any' /* THE PAIRS */ })) /* EXPANSION 4F, 6b */); X4.begun(v.S); return v.settle(); }
     return was.act(d); }
   // Space or Enter goes on from a sheet that has one button and asks nothing
   v.doc.addEventListener('keydown', e => { if (!v.rv.isConnected || !on() || v.fighting() || ui.sheet || ui.fault || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'Enter' && e.key !== ' ')) return; const M = v.S.modal; if (ui.gheld) { e.preventDefault(); e.stopImmediatePropagation(); return v.act('gheld'); } if (!M || (M.g !== 'fight' && M.g !== 'start' && !(M.g === 'ordeal' && M.options[0].fx && M.options[0].fx[0] && M.options[0].fx[0][0] === 'o6go') /* EXPANSION 6b */) || M.options.length > 1 || (e.target && e.target.closest && e.target.closest('button, input'))) return; e.preventDefault(); e.stopImmediatePropagation(); v.act('choose:0'); });

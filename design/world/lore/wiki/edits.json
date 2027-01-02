@@ -1,0 +1,852 @@
+[
+ {
+  "file": "history.md",
+  "old": " A card, an event, or a person says “eleven years ago”",
+  "new": " People say “eleven years ago”"
+ },
+ {
+  "file": "history.md",
+  "old": "and seldom a number. The numbers are for the writers.",
+  "new": "and seldom a number."
+ },
+ {
+  "file": "history.md",
+  "old": "`[open]`, because every people of the land has its own answer, and a card is better off with the speaker’s.",
+  "new": "Every people of the land has its own answer. `[open]`"
+ },
+ {
+  "file": "history.md",
+  "old": " `[told]` in all its parts, `[known]` that he came on foot and that Orrangate let him in.",
+  "new": " `[told]`"
+ },
+ {
+  "file": "history.md",
+  "old": "`[true]`, except the truce itself, which is `[known]`.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": " `[known]` that he was a king and was killed by raiders; the rest is `[true]`.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": "`[true]`, and the second leaf is kept",
+  "new": "The second leaf is kept"
+ },
+ {
+  "file": "history.md",
+  "old": "What people say about it `[told]`: that he had been dead",
+  "new": "What people say about it: that he had been dead"
+ },
+ {
+  "file": "history.md",
+  "old": "`[true]` that they said it. `[open]` what happened.",
+  "new": "`[open]` what happened."
+ },
+ {
+  "file": "history.md",
+  "old": "`[true]`, and `[known]` that Ormund’s crown is at High Hall and that nobody has it.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": "`[true]`; `[known]` are the twelve aldermen and the locks.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": " It is here so that a writer who needs an old stone, a debt, a custom, or a grudge can take one that is already dated.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": " A stretch of the Gauntlet can stand in such a year: the names and the kings Castent and Kervan come from there (`play/game/data/x4f.js`). The years and what happened in them are `[true]`.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": " `[known]` that the grain was sold, that the statue weeps, and that The Famine was a man at that gate; the numbers are `[true]`.",
+  "new": ""
+ },
+ {
+  "file": "history.md",
+  "old": " That is where a run begins. What each side wants next",
+  "new": " What each side wants next"
+ },
+ {
+  "file": "history.md",
+  "old": " The writers will need it often. What follows was seen in one place each. `[known]` that it lasted nine days, that the bell of Candlestow struck thirteen, and that nobody has explained it; the rest is `[true]` unless it is marked.",
+  "new": " What follows was seen in one place each."
+ },
+ {
+  "file": "history.md",
+  "old": "A writer who wants a quarrel in an inn can take any two of these. `[told]`",
+  "new": "Any two of these make a quarrel in an inn. `[told]`"
+ },
+ {
+  "file": "persons.md",
+  "old": " Under each name stands one line that `check.js` reads: born, died or alive, realm. Then what one sees, what the person wants, whom he owes, what he hides.",
+  "new": ""
+ },
+ {
+  "file": "persons.md",
+  "old": "Ages count from today, the year 600. Order: the eight realms, nobody’s lands and the road, then the dead of older times.",
+  "new": ""
+ },
+ {
+  "file": "persons.md",
+  "old": "*The other three, for a scene that needs the whole table:*",
+  "new": "*The other three:*"
+ },
+ {
+  "file": "persons.md",
+  "old": " `[known]` that people say Domran had asked for her first.",
+  "new": " People say that Domran had asked for her first."
+ },
+ {
+  "file": "persons.md",
+  "old": "`[known]`; `[true]` that she was of Aldricmark.",
+  "new": ""
+ },
+ {
+  "file": "persons.md",
+  "old": "He had been given it to bring across. `[true]`, and he has told",
+  "new": "He had been given it to bring across, and he has told"
+ },
+ {
+  "file": "persons.md",
+  "old": " `[told]` all three. `[open]`: do not settle it without need, since the king’s silence is better with it open.",
+  "new": " `[open]` which of them is true."
+ },
+ {
+  "file": "persons.md",
+  "old": " A game text says “Carveth the Silent” of both, as people do.",
+  "new": " People say “Carveth the Silent” of both."
+ },
+ {
+  "file": "persons.md",
+  "old": " `[known]` as a rumour. He has never denied it",
+  "new": " It is a rumour. He has never denied it"
+ },
+ {
+  "file": "persons.md",
+  "old": "`[known]` that there is such a steward and that eighteen of the keys open something.",
+  "new": "Eighteen of the keys open something."
+ },
+ {
+  "file": "persons.md",
+  "old": "One line each, for those of whom the game already says enough. All `[known]`: ",
+  "new": ""
+ },
+ {
+  "file": "persons.md",
+  "old": "All `[known]` from the game; the years are new. ",
+  "new": ""
+ },
+ {
+  "file": "persons.md",
+  "old": "The characters whom a player leads have a trade and a country. Their names are drawn, and whatever is not said here about their past is `[open]`. The first sentence of each entry is `[known]`; the rest is `[true]`: what the trade means in the land, who would know such a person again, and what people hold against him. For events in which somebody has heard of you.",
+  "new": "Thirteen people with a trade and a country: what the trade means in the land, who would know such a person again, and what people hold against him."
+ },
+ {
+  "file": "persons.md",
+  "old": "`[known]` in a working copy of the game: from the wood above Askorn in the March; he has put the skin on",
+  "new": "From the wood above Askorn in the March. He has put the skin on"
+ },
+ {
+  "file": "persons.md",
+  "old": "- **Wants** `[open]`. He has been asked",
+  "new": "- **Wants:** `[open]` He has been asked"
+ },
+ {
+  "file": "persons.md",
+  "old": "The Flayed Prior. He had thirty monks. `[known]` `[told]` in the villages: that he asked each of the thirty",
+  "new": "The Flayed Prior. He had thirty monks. It is told in the villages that he asked each of the thirty"
+ },
+ {
+  "file": "persons.md",
+  "old": " `[told]` by [[persons#Lemdan]]’s enemies: that the crown of Sevar has a line in that book since the winter of 593. `[open]` whether it is so.",
+  "new": " [[persons#Lemdan]]’s enemies say that the crown of Sevar has a line in that book since the winter of 593. `[open]` whether it is so."
+ },
+ {
+  "file": "places.md",
+  "old": "**How to use this file.**\n\n- *What one sees first* is written so that it can stand under the name of a place on arrival, or open an event there. It is what there is in the spring of 600. It does not change with the lord, who is dealt anew in each run, so it never names one.\n- The realm files tell how each town lives, and what nobody else has.\n- A place that is not a named site of the map is marked *no name on the map*. It may be set on any nameless ruin, chapel, field, or stone of the land that is given.\n- Distances are days on foot by the ways of the map of today. If the map is baked again, this table has to be made again.\n",
+  "new": ""
+ },
+ {
+  "file": "places.md",
+  "old": " Each has its land, what happened there, what one sees today, and what a writer can do with it. Where a place is not a named site of the map, the line says “no name on the map”: it may stand at any nameless ruin, field, chapel, or stone of that land.",
+  "new": ""
+ },
+ {
+  "file": "places.md",
+  "old": " *Use:* `[known]` as a lead that can be followed.",
+  "new": ""
+ },
+ {
+  "file": "places.md",
+  "old": " *Use:* `[known]` a drowned bell is among the leads of the game, and it may be this one.",
+  "new": ""
+ },
+ {
+  "file": "places.md",
+  "old": "`[known]` as to neither oil nor men; `[true]`. A dead man holds",
+  "new": "A dead man holds"
+ },
+ {
+  "file": "places.md",
+  "old": "and no text may send a player to one by name as if it could be reached, except where the line says what is left. Old people still give directions by them.",
+  "new": "and old people still give directions by them."
+ },
+ {
+  "file": "places.md",
+  "old": "`[known]` that it is shut “for repairs”. Two masons",
+  "new": "It is shut “for repairs”. Two masons"
+ },
+ {
+  "file": "places.md",
+  "old": "| 588 | `[known]` sank |",
+  "new": "| 588 | sank |"
+ },
+ {
+  "file": "places.md",
+  "old": "`[true]`; `[known]` that the shrine burned a century ago.",
+  "new": ""
+ },
+ {
+  "file": "realm-sevar.md",
+  "old": "Who sits in a seat is dealt anew in every run; the families with a right to one stand in",
+  "new": "The families with a right to a seat stand in"
+ },
+ {
+  "file": "realm-sevar.md",
+  "old": "`[true]`, and it is under the bridge, and the bridge is closed",
+  "new": "It is under the bridge, and the bridge is closed"
+ },
+ {
+  "file": "realm-valosse.md",
+  "old": " `[known]` that two kings have had copies of a crown made; `[told]` as to this one, by the boy who dusts it.",
+  "new": " Two kings have had copies of a crown made. `[told]` by the boy who dusts it."
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": "if it can be done unhurt `[known]` that the countess pays more for that, and stands",
+  "new": "if it can be done unhurt, since the countess pays more for that, and stands"
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": " `[true]` that the oldest stairs go up from the north. `[open]` what it means.",
+  "new": " The oldest stairs go up from the north. `[open]` what it means."
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": " `[told]` See there.",
+  "new": " `[told]`"
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": " `[true]` that they do. `[open]` whether he does.",
+  "new": " `[open]` whether he does."
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "What it forbids, exactly, since the writers of cards will need it. `[known]` as a whole; `[true]` in detail.",
+  "new": "What it forbids, exactly:"
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": " `[true]` the first. `[open]` the second.",
+  "new": " `[open]`"
+ },
+ {
+  "file": "realm-thessane.md",
+  "old": "Some of it, for use:",
+  "new": "Some of it:"
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": "What each witness says about it, for use:",
+  "new": "What each witness says about it:"
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": " All `[true]` unless marked; and see [[faith-and-the-dead#The dead]] for the rest of the land.",
+  "new": " For the rest of the land see [[faith-and-the-dead#The dead]]."
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": " `[true]` that Leofsige has been told so by a tally man, as a matter that ought to be looked into. `[open]` who.",
+  "new": " Leofsige has been told so by a tally man, as a matter that ought to be looked into. `[open]` who it is."
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": "`[true]`; `[known]` are the steward and the unchanged rent.",
+  "new": ""
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": " `[known]` that he pays craftsmen; the midwife is `[true]`. They are paid",
+  "new": " They are paid"
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": "No writer need settle this; use what each of them says. `[told]` all, `[open]` as a whole; `[known]` that they say it is the same at home, and that this is why they came.",
+  "new": "They say that it is the same at home, and that this is why they came. `[open]` what it is."
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": " `[true]`; see [[relics-and-things#The Oath Iron]].",
+  "new": " See [[relics-and-things#The Oath Iron]]."
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": " `[true]`: it is [[persons#Tavra]], who buys back three a year.",
+  "new": " It is [[persons#Tavra]], who buys back three a year."
+ },
+ {
+  "file": "nobodys-lands.md",
+  "old": "may still be in the chair. `[known]` as a question the designer has kept open.",
+  "new": "may still be in the chair. `[open]`"
+ },
+ {
+  "file": "houses.md",
+  "old": "**The one table to have at hand: who could sit at High Hall, and by what law.** `[true]` except where `LORE.md` has it already.",
+  "new": "**Who could sit at High Hall, and by what law.**"
+ },
+ {
+  "file": "houses.md",
+  "old": " His name is not to be given without the designer, and what became of him is `[open]`.",
+  "new": " His name is not told. `[open]` what became of him."
+ },
+ {
+  "file": "houses.md",
+  "old": "Who *sits* in a seat is dealt anew in every run. These are the families who have the *right* to a seat",
+  "new": "These are the families who have the *right* to a seat"
+ },
+ {
+  "file": "houses.md",
+  "old": " A card may use both.",
+  "new": ""
+ },
+ {
+  "file": "factions.md",
+  "old": "**How to use an entry.** *Want of you* is an errand. *Pay* is the reward. *Do not* is what makes an enemy of them.",
+  "new": ""
+ },
+ {
+  "file": "factions.md",
+  "old": "`[known]` as to these. They work",
+  "new": " They work"
+ },
+ {
+  "file": "factions.md",
+  "old": " `[known]` that there is one; `[told]` that it is the one from 494.",
+  "new": " People say that it is the one from 494. `[told]`"
+ },
+ {
+  "file": "factions.md",
+  "old": "`[true]`; `[open]` what he found in the cupboard.",
+  "new": "`[open]` what he found in the cupboard."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "what people do about it, and forty cases to use.",
+  "new": "what people do about it, and forty cases."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "**Three rules, from `LORE.md`.** No text says why the dead walk. · Whatever helped in one place has failed in another. · The Night Mother is not explained.",
+  "new": "Whatever helped in one place has failed in another."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": " One line for the use of each, and what is told. All in the first column are `[known]` from the game.",
+  "new": ""
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "Ready for use. All are from old collections; names of persons that belong to our own faith have been changed for “the saint”. Say the source in the file of the card.",
+  "new": ""
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "She is not explained, and nothing may be added about who she is. What people do is known, and that is all. `[known]`: no spinning",
+  "new": "Nobody can say who she is. What people do is known, and that is all: no spinning"
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "Short, for events, letters, and rumours. Each has a place. `[true]` that it is told there; what lay behind it is `[open]`.",
+  "new": "Each is told in its own place. What lay behind it nobody knows."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "In the words in which one hears them in an inn. `[told]` all.",
+  "new": "In the words in which one hears them in an inn. `[told]`"
+ },
+ {
+  "file": "life.md",
+  "old": " For the small things on cards and in events, and to check a price or a day.",
+  "new": ""
+ },
+ {
+  "file": "life.md",
+  "old": "**Prices in the game are in coin and serve the balance.** The pence and marks below are for texts and stay out of rules. If a text needs a sum and the game shows coin, write “a few pennies” or “more than he had”.",
+  "new": ""
+ },
+ {
+  "file": "life.md",
+  "old": "Real ones from the lore: ",
+  "new": "Some that are remembered: "
+ },
+ {
+  "file": "life.md",
+  "old": "**Real entries, usable as they stand** (all from old court rolls; change the names to names of the land):",
+  "new": "**From the court rolls:**"
+ },
+ {
+  "file": "life.md",
+  "old": "| `[known]` in kind; at Dorvel",
+  "new": "| at Dorvel"
+ },
+ {
+  "file": "life.md",
+  "old": " All `[true]` as beliefs, whatever else they are.",
+  "new": " All are believed, whatever else they are."
+ },
+ {
+  "file": "life.md",
+  "old": "**What is no longer kept,** `[true]` since when:",
+  "new": "**What is no longer kept:**"
+ },
+ {
+  "file": "old-things.md",
+  "old": ", what has been seen of it lately, and what a writer may use.",
+  "new": ", and what has been seen of it lately."
+ },
+ {
+  "file": "old-things.md",
+  "old": "## Rules for the writer",
+  "new": "## What holds for all of them"
+ },
+ {
+  "file": "old-things.md",
+  "old": " What a writer may add is a custom, never a reason.",
+  "new": ""
+ },
+ {
+  "file": "old-things.md",
+  "old": " `[true]` that they have such words. No more shall be written about them than this.",
+  "new": ""
+ },
+ {
+  "file": "old-things.md",
+  "old": "For enemies and small events. What is wrong",
+  "new": "What is wrong"
+ },
+ {
+  "file": "old-things.md",
+  "old": "`[known]` at Stormsump and at Scarlode.",
+  "new": "They are known at Stormsump and at Scarlode."
+ },
+ {
+  "file": "old-things.md",
+  "old": " `[known]` as to him, in a working copy of the game.",
+  "new": ""
+ },
+ {
+  "file": "old-things.md",
+  "old": " `[true]` that she said so; `[open]` what it was.",
+  "new": " `[open]` what it was."
+ },
+ {
+  "file": "old-things.md",
+  "old": "Six figures, `[told]`, each with its use.",
+  "new": "Six figures, each with its use."
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": " For gear, trophies, legendary cards, and finds.",
+  "new": ""
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": "**Rules.** A legendary thing always belongs to somebody. `[known]` Where the game already has the thing, its line there is binding, and this file adds what went before. *In the game* says that it exists as gear, a card, or a trophy. Nothing in this file cures the land.",
+  "new": "A legendary thing always belongs to somebody."
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": "*In the game* there is a **Drowned Clapper**",
+  "new": "There is a **Drowned Clapper**"
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": "*In the game* there is a War Horn, which says",
+  "new": "There is a War Horn, which says"
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": " Nothing may be added.",
+  "new": ""
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": " *Whose it is may be decided by the place where it is found.*",
+  "new": ""
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": "For descriptions. Iron from",
+  "new": "Iron from"
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": "`[told]` by him; he has given up his post.",
+  "new": "So he says, and he has given up his post."
+ },
+ {
+  "file": "relics-and-things.md",
+  "old": " *Use:* `[open]` whether anybody has already begun to collect them.",
+  "new": " `[open]` whether anybody has already begun to collect them."
+ },
+ {
+  "file": "tensions.md",
+  "old": "This file says who wants what from whom, what each will do next if nobody hinders it, and where a traveller runs into it. Eighteen threads.",
+  "new": "Who wants what from whom, what each will do next if nobody hinders it, and where a traveller runs into it. Eighteen threads."
+ },
+ {
+  "file": "tensions.md",
+  "old": "**How to use a thread.** Each has the same parts: how it stands, what each side wants, what each does next, where one meets it, and what must not be settled. “Next” means: if a run has no other cause, this is what happens. The living map may do otherwise, and then the game is right.",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": " The game has both Tavrel and Tavra as heirs. `[known]`",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": " No text may confirm it. `[open]`",
+  "new": " `[open]`"
+ },
+ {
+  "file": "tensions.md",
+  "old": " `[known]` that it is left to the designer whether he is.",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": ", thread by thread. A run may contradict all of it. A writer who needs to know what people are talking about at an inn takes the line above the present date.",
+  "new": "."
+ },
+ {
+  "file": "tensions.md",
+  "old": "For any scene in which somebody has more money than he ought to have.",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": "## Smaller frictions, ready to use",
+  "new": "## Smaller frictions"
+ },
+ {
+  "file": "tensions.md",
+  "old": " A writer who feels that everything here is beginning to point in one direction should put something in that points in another.",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": "`[true]` in all its parts. None of them knows",
+  "new": "None of them knows"
+ },
+ {
+  "file": "tensions.md",
+  "old": "`[true]`; his age and his wish for the war are `[known]`.",
+  "new": ""
+ },
+ {
+  "file": "tensions.md",
+  "old": " `[told]` as far as anybody at Dorvel is concerned, `[true]` that he has thought of it.",
+  "new": " `[told]`"
+ },
+ {
+  "file": "trade-and-roads.md",
+  "old": " For carters, merchants, toll-men, smugglers, and every event that takes place between two towns.",
+  "new": ""
+ },
+ {
+  "file": "wars-and-treaties.md",
+  "old": "**Three clauses for an errand.**",
+  "new": "**Three clauses.**"
+ },
+ {
+  "file": "wars-and-treaties.md",
+  "old": "`[told]` on each side that it was the other.",
+  "new": "Each side says that it was the other."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "New, and of the same kind, from the villages of the Dry Stones and the Bleak Sisters. `[true]` that people do it:",
+  "new": "From the villages of the Dry Stones and the Bleak Sisters:"
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-sevar.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-thessane.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-valosse.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "nobodys-lands.md",
+  "old": "New, for whoever needs somebody in this country. `[true]`",
+  "new": ""
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": "## Names to use",
+  "new": "## Inns and bells"
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": "*Persons, all free:* men Wulfheard, Burgwine, Ealdwine, Aethelmod, Dunwine, Wulfmaer, Aelfmaer; women Cenflaed, Aethelburh, Beornflaed, Wulfwynn, Osthild, Frithswith, Leofgifu. For more, the high tongue in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-aldricmark.md",
+  "old": "**Ashstow** is where the pit fighters are. `[known]` that there are pits.",
+  "new": "**Ashstow** is where the pit fighters are."
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": "## Names to use",
+  "new": "## An inn"
+ },
+ {
+  "file": "realm-barrow.md",
+  "old": "*Of the dead, all free:* the oldest forms of the high tongue: men Hygeberht, Sigeferth, Beorhtwulf, Cuthgar, Wilmaer; women Tidburh, Eanswith, Ceolburh, Eadgifu. *Of the living:* the same, worn shorter in daily use: Heor, Tilly, Wig. *Places:* what a thing is. *Inn:* the Unchanged",
+  "new": "There is one inn, the Unchanged"
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "## Names to use",
+  "new": "## Inns"
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "*Persons, all free:* men Narloss, Tamveck, Tresveck, Uleck, Lannack, Carrannon; women Ternoweth, Keresa, Sennara. For more, the hill sound in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "**Burial**: see above. Whoever",
+  "new": "**Burial**: see [[realm-hendreth#The interdict]]. Whoever"
+ },
+ {
+  "file": "realm-hendreth.md",
+  "old": "- That Seleth is alive. See there.",
+  "new": "- That [[persons#Seleth]] is alive."
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": "## Names to use",
+  "new": "## Ships and an inn"
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": "*Of the crews, all free:* men Selthor, Yrgil, Gnamund, Hallgrim, Orril, Brennil, Svarron, Assgrim, Kolland, Gunnand, Dyrgrim; women Gudril, Thorunn, Ragnil, Borghil, Eyvil, Svanna. *Of the Isle people:* northern and shorter. *Of those from Sevar:* the eastern list. ",
+  "new": ""
+ },
+ {
+  "file": "realm-reavers.md",
+  "old": "- **The dead men’s oars.** See above.",
+  "new": "- **The dead men’s oars.** See [[places#The Wall of Oars]]."
+ },
+ {
+  "file": "realm-sevar.md",
+  "old": "## Names to use",
+  "new": "## Clerks, inns, and ships"
+ },
+ {
+  "file": "realm-sevar.md",
+  "old": "*Persons, all free:* men Hendel, Ennel; women Morla, Besna, Lursa, Vensa, Hadra, Estla, Ruska. For more, the eastern sound in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-thessane.md",
+  "old": "## Names to use",
+  "new": "## Inns and bells"
+ },
+ {
+  "file": "realm-thessane.md",
+  "old": "*Persons, all free:* men Sophran, Theodran, Gelasian, Hyacinan, Eusebian; women Irenis, Simothere, Octanere, Maririne, Theonine, Zenolis. For more, the book tongue in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-valosse.md",
+  "old": "## Names to use",
+  "new": "## Inns and ships"
+ },
+ {
+  "file": "realm-valosse.md",
+  "old": "*Persons, all free:* men Gerlent, Tornace, Bonface; women Marilesse, Lisosse, Ideane, Valevesse, Clarisse, Corinesse, Noventesse, Ophesse. For more, the western sound in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": "## Names to use",
+  "new": "## By-names, inns, and dogs"
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": "*Persons, all free:* men Rothgar, Frekar, Hjorek, Snorund; women Hilska, Uldra, Gauta. For more, the northern sound in `NAMES.md`. ",
+  "new": ""
+ },
+ {
+  "file": "realm-varsk.md",
+  "old": "- **The third horn.** See above.",
+  "new": "- **The third horn.** See [[realm-varsk#The wall]]."
+ },
+ {
+  "file": "life.md",
+  "old": "Real ones, by theme. **S** = *A Collection of Scotch Proverbs* (Pappity Stampoy, 1663); **E** = English proverbs, collected by Thomas Preston; **H** = *Hávamál*, tr. H. A. Bellows (1923); **T** = *The Triads of Ireland*, tr. Kuno Meyer (1906). Those that stand in the realm files are not repeated.",
+  "new": ""
+ },
+ {
+  "file": "life.md",
+  "old": "The songs that everybody knows, by title, `[true]`, texts to be written after real old ballads:",
+  "new": "The songs that everybody knows:"
+ },
+ {
+  "file": "life.md",
+  "old": "**Remedies,** all real, all old:",
+  "new": "**Remedies,** all old:"
+ },
+ {
+  "file": "life.md",
+  "old": "**Recipes,** for a cook to say aloud, all old:",
+  "new": "**Recipes,** all old:"
+ },
+ {
+  "file": "life.md",
+  "old": "Note for the third last: for “the devil” see [[conflicts#Words from our world]].",
+  "new": ""
+ },
+ {
+  "file": "life.md",
+  "old": "`[known]` that oaths and speech differ by realm; the forms are new.",
+  "new": ""
+ },
+ {
+  "file": "life.md",
+  "old": "**New trades since the war,** useful for keepers and strangers:",
+  "new": "**New trades since the war:**"
+ },
+ {
+  "file": "life.md",
+  "old": "Small facts, for a stranger’s mouth.",
+  "new": "Small facts."
+ },
+ {
+  "file": "houses.md",
+  "old": "- [[persons#Seleth]], born 576. See there.",
+  "new": "- [[persons#Seleth]], born 576"
+ },
+ {
+  "file": "old-things.md",
+  "old": "*See below, the fen.* They have been seen",
+  "new": "See [[old-things#The lights]]. They have been seen"
+ },
+ {
+  "file": "old-things.md",
+  "old": "with rivers is told below.",
+  "new": "with rivers is told under [[old-things#The sea]]."
+ },
+ {
+  "file": "wars-and-treaties.md",
+  "old": "- **589. Sable Lea.** See below.",
+  "new": "- **589.** See [[wars-and-treaties#Sable Lea, 589]]."
+ },
+ {
+  "file": "wars-and-treaties.md",
+  "old": "Four armies cross the middle of Aldricmark. See below.",
+  "new": "Four armies cross the middle of Aldricmark. See [[wars-and-treaties#The burning of the middle, 593]]."
+ },
+ {
+  "file": "factions.md",
+  "old": "Parties inside a court stand in the file of the realm; here are those who",
+  "new": "Parties inside a court stand with their realm; here are those who"
+ },
+ {
+  "file": "tensions.md",
+  "old": "and thread 4 ends in a week.",
+  "new": "and the matter of [[tensions#4. Three kings’ debts]] ends in a week."
+ },
+ {
+  "file": "faith-and-the-dead.md",
+  "old": "`[told]`; the boundaries are not firm.",
+  "new": "The boundaries are not firm."
+ },
+ {
+  "file": "old-things.md",
+  "old": "`[told]` in every realm that the hills were made",
+  "new": "It is told in every realm that the hills were made"
+ },
+ {
+  "file": "life.md",
+  "old": "in the order in which one comes to it. `[true]`: bran",
+  "new": "in the order in which one comes to it: bran"
+ },
+ {
+  "file": "life.md",
+  "old": "is `[told]` to be such a one",
+  "new": "is said to be such a one"
+ },
+ {
+  "file": "persons.md",
+  "old": "Beyond that `[open]`.",
+  "new": "Beyond that nobody knows."
+ },
+ {
+  "file": "houses.md",
+  "old": " Family trees are written as lists: a child stands indented below its parent. Years are of the Church’s count; today is 600. `r.` is the time somebody ruled.",
+  "new": " Years are of the Church’s count."
+ },
+ {
+  "file": "houses.md",
+  "old": "His name is Leofsige; see [[persons#Leofsige]].",
+  "new": "His name is [[persons#Leofsige]]."
+ }
+]

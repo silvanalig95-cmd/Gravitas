@@ -41,7 +41,7 @@ function make(E) { const { Run, Fight, Land, data: D } = E, mix = Fight.voiceMix
       if (c) { if (c.fever) add('fever'); else if (starve) add('hunger'); else if (near) add('war'); }
       if (b.land !== a.land && st.land && (st.kind !== 'town' || INSIDE.includes(st.land.kind))) add('land', null, st.land.kind); if (st.kind === 'town') add(st.sub === 'city' || st.sub === 'village' ? st.sub : 'town'); else if (st.kind === 'crossing' || st.kind === 'cache') add(st.kind); }
     return l; }
-  const linesOf = (S, who, occ, kind) => { const M = more(); if (who !== 'me') return ((M.followers || {})[who] || {})[occ] || []; const H = ((M.heroes || {})[S.me.hero] || {}).road || {}; return occ === 'land' ? (H.lands || {})[kind] || [] : H[occ] || []; };
+  const linesOf = (S, who, occ, kind) => { const M = more(); if (who !== 'me') return ((M.followers || {})[who] || {})[occ] || []; const by = h => { const H = ((M.heroes || {})[h] || {}).road || {}; return occ === 'land' ? (H.lands || {})[kind] || [] : H[occ] || []; }; return by(S.me.hero).concat(Fight.kinLines(S.me.hero, by) /* THE PAIRS */); };
   // one line for one thing that happened, by whoever has a fresh one: the follower it is about or your character, as the lot falls
   function say(S, V, occ, fol, kind) { const n = V.n = (V.n || 0) + 1, sides = fol ? mix(seed(S), n * 7) % 2 || occ === 'back' ? [fol, 'me'] : ['me', fol] : ['me'];
     for (const who of sides) { const L = linesOf(S, who, occ, kind).filter(t => !V.said.includes(Fight.voiceKey(t))).map(t => [t, Fight.voiceFill(S, t, null)]).filter(x => x[1]); if (!L.length) continue;

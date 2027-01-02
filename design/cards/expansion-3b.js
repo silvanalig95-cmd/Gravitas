@@ -196,7 +196,7 @@ function cards(api) { const { c, ORIGINS, ENGINE } = api; for (const k of FIELDS
   ORIGINS.reliccarver = { name: 'The Relic-Carver', fig: 'relic-thief', line: 'The See holds eleven fingers of Saint Velian. He carved all of them.', from: 'Kiteminster, in the See of Thessane', body: 24, coin: 12,
     attr: { might: 1, finesse: 2, wits: 3, will: 3, presence: 1 }, schools: ['faith', 'foul'], own: 'rc_finger', gear: 'The Bone Box',
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'rebuke', 'lowblow', 'rc_finger'],
-    bad: 'Weak against: the first 3 rounds of every fight, because the Litany count starts at 0 in each fight. Guilt, a Burden, stops this character playing Litany cards while it is in the hand. In a long fight the copies of One More Finger fill the draw pile, and attacks come more seldom. This character plays Foul cards, so Oath cards are of no use in this deck.' };
+    bad: 'Weak against: the first 3 rounds of every fight, because the Litany count starts at 0 in each fight. Guilt, a Burden, stops this character playing Litany cards while it is in the hand. This character plays Foul cards, so Oath cards are of no use in this deck.' };
 }
 
 // ================================================================ the enemies ================================================================

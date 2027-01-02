@@ -1,0 +1,4388 @@
+{
+ "links": [
+  [
+   "the Deacon",
+   "deacon"
+  ],
+  [
+   "The Deacon",
+   "deacon"
+  ],
+  [
+   "the Hierophant",
+   "hierophant"
+  ],
+  [
+   "The Hierophant",
+   "hierophant"
+  ],
+  [
+   "Hildeth",
+   "hildeth-of-the-bleak-sisters"
+  ],
+  [
+   "Asa",
+   "asa-of-redham"
+  ],
+  [
+   "the March",
+   "varsk-march"
+  ],
+  [
+   "The March",
+   "varsk-march"
+  ],
+  [
+   "the League",
+   "valosse-league"
+  ],
+  [
+   "The League",
+   "valosse-league"
+  ],
+  [
+   "the See",
+   "thessane-see"
+  ],
+  [
+   "The See",
+   "thessane-see"
+  ],
+  [
+   "Tavian",
+   "tavian-ii"
+  ],
+  [
+   "Domran",
+   "domran"
+  ],
+  [
+   "the Vigil",
+   "vigil"
+  ],
+  [
+   "The Vigil",
+   "vigil"
+  ],
+  [
+   "the Barefoot",
+   "barefoot"
+  ],
+  [
+   "The Barefoot",
+   "barefoot"
+  ],
+  [
+   "the Inquisition",
+   "inquisition"
+  ],
+  [
+   "the Grey Sisters",
+   "grey-sisters"
+  ],
+  [
+   "Grey Sisters",
+   "grey-sisters"
+  ],
+  [
+   "the Long Night",
+   "the-long-night"
+  ],
+  [
+   "The Long Night",
+   "the-long-night"
+  ],
+  [
+   "the Barrow-King",
+   "cenric"
+  ],
+  [
+   "the Hollow King",
+   "ormund"
+  ],
+  [
+   "the Grave-Bride",
+   "eadgyth"
+  ],
+  [
+   "the Flayed Prior",
+   "thelan"
+  ],
+  [
+   "the Oath-Breaker",
+   "valgar"
+  ],
+  [
+   "the Last Lord",
+   "waltheof"
+  ],
+  [
+   "Tatwine",
+   "brother-tatwine"
+  ],
+  [
+   "Saint Hild’s",
+   "garden-rim"
+  ],
+  [
+   "Saint Hild",
+   "hild"
+  ],
+  [
+   "Saint Edran",
+   "edran"
+  ],
+  [
+   "Saint Velian",
+   "velian"
+  ],
+  [
+   "Saint Orran",
+   "orran"
+  ],
+  [
+   "Saint Samarene",
+   "samarene"
+  ],
+  [
+   "Saint Wend",
+   "wend"
+  ],
+  [
+   "Saint Cuthred",
+   "cuthred"
+  ],
+  [
+   "Saint Ysmere",
+   "ysmere"
+  ],
+  [
+   "Saint Elvine",
+   "elvine"
+  ],
+  [
+   "Saint Sidran",
+   "sidran"
+  ],
+  [
+   "the Night Mother",
+   "night-mother"
+  ],
+  [
+   "The Night Mother",
+   "night-mother"
+  ],
+  [
+   "the Peace of Larkwell",
+   "short-war-and-the-peace-of-larkwell"
+  ],
+  [
+   "the Tithe War",
+   "tithe-war"
+  ],
+  [
+   "the Wall Penny",
+   "wall-penny-533-571"
+  ],
+  [
+   "the Bleak Sisters",
+   "bleak-sisters"
+  ],
+  [
+   "The Bleak Sisters",
+   "bleak-sisters"
+  ],
+  [
+   "Hoar Field",
+   "hoar-field"
+  ],
+  [
+   "Sable Lea",
+   "sable-lea"
+  ],
+  [
+   "Sable Mead",
+   "sable-mead"
+  ],
+  [
+   "the Old Folk",
+   "old-folk"
+  ],
+  [
+   "The Old Folk",
+   "old-folk"
+  ],
+  [
+   "the New Words",
+   "new-words"
+  ],
+  [
+   "Sigeric the Younger",
+   "sigeric-the-younger"
+  ],
+  [
+   "Carveth the Silent",
+   "carveth-the-silent"
+  ],
+  [
+   "Lagvar Half-Tide",
+   "lagvar-half-tide"
+  ],
+  [
+   "Lagvar",
+   "lagvar-half-tide"
+  ],
+  [
+   "Ravensey",
+   "people-of-ravensey"
+  ],
+  [
+   "the Fallow Furlongs",
+   "fallow-furlongs"
+  ],
+  [
+   "the Furlongs",
+   "fallow-furlongs"
+  ],
+  [
+   "the Deed of the Twelve",
+   "deed-of-the-twelve"
+  ],
+  [
+   "the King Under the Hill",
+   "king-under-the-hill"
+  ],
+  [
+   "The Kingdom of Sevar",
+   "sevar"
+  ],
+  [
+   "the Kingdom of Sevar",
+   "sevar"
+  ],
+  [
+   "Sevar",
+   "sevar"
+  ],
+  [
+   "The League of Valosse",
+   "valosse-league"
+  ],
+  [
+   "the League of Valosse",
+   "valosse-league"
+  ],
+  [
+   "The Varsk March",
+   "varsk-march"
+  ],
+  [
+   "the Varsk March",
+   "varsk-march"
+  ],
+  [
+   "The Realm of Aldricmark",
+   "aldricmark"
+  ],
+  [
+   "the Realm of Aldricmark",
+   "aldricmark"
+  ],
+  [
+   "Aldricmark",
+   "aldricmark"
+  ],
+  [
+   "The Kingdom of Hendreth",
+   "hendreth"
+  ],
+  [
+   "the Kingdom of Hendreth",
+   "hendreth"
+  ],
+  [
+   "Hendreth",
+   "hendreth"
+  ],
+  [
+   "The See of Thessane",
+   "thessane-see"
+  ],
+  [
+   "the See of Thessane",
+   "thessane-see"
+  ],
+  [
+   "The Barrow Realm",
+   "barrow-realm"
+  ],
+  [
+   "the Barrow Realm",
+   "barrow-realm"
+  ],
+  [
+   "The Reaver Coast",
+   "reaver-coast"
+  ],
+  [
+   "the Reaver Coast",
+   "reaver-coast"
+  ],
+  [
+   "Tavian II",
+   "tavian-ii"
+  ],
+  [
+   "Tavrel",
+   "tavrel"
+  ],
+  [
+   "Tavra",
+   "tavra"
+  ],
+  [
+   "Odrek",
+   "odrek"
+  ],
+  [
+   "Elivesse",
+   "elivesse"
+  ],
+  [
+   "Lemdan",
+   "lemdan"
+  ],
+  [
+   "Durdan",
+   "durdan"
+  ],
+  [
+   "Hadren",
+   "hadren"
+  ],
+  [
+   "Osmen",
+   "osmen"
+  ],
+  [
+   "Tilka",
+   "tilka"
+  ],
+  [
+   "Trameran",
+   "trameran"
+  ],
+  [
+   "Lonmel",
+   "lonmel"
+  ],
+  [
+   "Simard",
+   "simard"
+  ],
+  [
+   "Damleran",
+   "damleran"
+  ],
+  [
+   "Quidoran",
+   "quidoran"
+  ],
+  [
+   "Lorva",
+   "lorva"
+  ],
+  [
+   "Flaven",
+   "flaven"
+  ],
+  [
+   "Wulfrun of the Low Gate",
+   "wulfrun-of-the-low-gate"
+  ],
+  [
+   "Wulfrun",
+   "wulfrun-of-the-low-gate"
+  ],
+  [
+   "Tesra",
+   "tesra"
+  ],
+  [
+   "Ordgar",
+   "ordgar"
+  ],
+  [
+   "Grimbald",
+   "grimbald"
+  ],
+  [
+   "Othen",
+   "othen"
+  ],
+  [
+   "Tola",
+   "tola"
+  ],
+  [
+   "Thelan",
+   "thelan"
+  ],
+  [
+   "Hildeth of the Bleak Sisters",
+   "hildeth-of-the-bleak-sisters"
+  ],
+  [
+   "The King Under the Hill",
+   "king-under-the-hill"
+  ],
+  [
+   "Hulard III",
+   "hulard-iii"
+  ],
+  [
+   "Melta",
+   "melta"
+  ],
+  [
+   "Pelma",
+   "pelma"
+  ],
+  [
+   "Leonidis",
+   "leonidis"
+  ],
+  [
+   "Jorent",
+   "jorent"
+  ],
+  [
+   "Garlace",
+   "garlace"
+  ],
+  [
+   "Idevesse",
+   "idevesse"
+  ],
+  [
+   "Theobace",
+   "theobace"
+  ],
+  [
+   "Drogace",
+   "drogace"
+  ],
+  [
+   "Josserace",
+   "josserace"
+  ],
+  [
+   "Madovesse",
+   "madovesse"
+  ],
+  [
+   "Ancelent",
+   "ancelent"
+  ],
+  [
+   "Hamelent",
+   "hamelent"
+  ],
+  [
+   "Ursesse",
+   "ursesse"
+  ],
+  [
+   "Sylveran",
+   "sylveran"
+  ],
+  [
+   "Aubent",
+   "aubent"
+  ],
+  [
+   "Odelis",
+   "odelis"
+  ],
+  [
+   "Melisent",
+   "melisent"
+  ],
+  [
+   "Permelosse",
+   "permelosse"
+  ],
+  [
+   "Rambace",
+   "rambace"
+  ],
+  [
+   "Trelock",
+   "trelock"
+  ],
+  [
+   "Humlace",
+   "humlace"
+  ],
+  [
+   "Kelda",
+   "kelda"
+  ],
+  [
+   "Hargund",
+   "hargund"
+  ],
+  [
+   "Svernar",
+   "svernar"
+  ],
+  [
+   "Erka",
+   "erka"
+  ],
+  [
+   "Kolbrek",
+   "kolbrek"
+  ],
+  [
+   "Ranask",
+   "ranask"
+  ],
+  [
+   "Brannok",
+   "brannok"
+  ],
+  [
+   "Varnek",
+   "varnek"
+  ],
+  [
+   "Valgar",
+   "valgar"
+  ],
+  [
+   "Thalis",
+   "thalis"
+  ],
+  [
+   "Guthlac",
+   "guthlac"
+  ],
+  [
+   "Borek",
+   "borek"
+  ],
+  [
+   "Podian",
+   "podian"
+  ],
+  [
+   "Halda",
+   "halda"
+  ],
+  [
+   "Arrek",
+   "arrek"
+  ],
+  [
+   "Holek",
+   "holek"
+  ],
+  [
+   "Wynflaed",
+   "wynflaed"
+  ],
+  [
+   "Leofrun",
+   "leofrun"
+  ],
+  [
+   "Beorhtsige",
+   "beorhtsige"
+  ],
+  [
+   "Sigeric the Elder",
+   "sigeric-the-elder"
+  ],
+  [
+   "Eadgyth",
+   "eadgyth"
+  ],
+  [
+   "Waltheof",
+   "waltheof"
+  ],
+  [
+   "Marlian",
+   "marlian"
+  ],
+  [
+   "Ealdred",
+   "ealdred"
+  ],
+  [
+   "Edmer",
+   "edmer"
+  ],
+  [
+   "Leofwine",
+   "leofwine"
+  ],
+  [
+   "Penda",
+   "penda"
+  ],
+  [
+   "Ealdhere",
+   "ealdhere"
+  ],
+  [
+   "Osthryth",
+   "osthryth"
+  ],
+  [
+   "Sigeric I",
+   "sigeric-i"
+  ],
+  [
+   "Talek",
+   "talek"
+  ],
+  [
+   "Berenna",
+   "berenna"
+  ],
+  [
+   "Seleth",
+   "seleth"
+  ],
+  [
+   "Lenveck",
+   "lenveck"
+  ],
+  [
+   "Philene",
+   "philene"
+  ],
+  [
+   "Meloweth",
+   "meloweth"
+  ],
+  [
+   "Craldern",
+   "craldern"
+  ],
+  [
+   "Gwennock",
+   "gwennock"
+  ],
+  [
+   "Bronora",
+   "bronora"
+  ],
+  [
+   "Tegissa",
+   "tegissa"
+  ],
+  [
+   "Anoweth",
+   "anoweth"
+  ],
+  [
+   "Naneck",
+   "naneck"
+  ],
+  [
+   "Plarian",
+   "plarian"
+  ],
+  [
+   "Carveth the Elder",
+   "carveth-the-elder"
+  ],
+  [
+   "Maddern",
+   "maddern"
+  ],
+  [
+   "Kalock",
+   "kalock"
+  ],
+  [
+   "Ulvan",
+   "ulvan"
+  ],
+  [
+   "Cyrian",
+   "cyrian"
+  ],
+  [
+   "Ursian",
+   "ursian"
+  ],
+  [
+   "Oslac",
+   "oslac"
+  ],
+  [
+   "Elanis",
+   "elanis"
+  ],
+  [
+   "Generine",
+   "generine"
+  ],
+  [
+   "Helmeran",
+   "helmeran"
+  ],
+  [
+   "Brother Tatwine",
+   "brother-tatwine"
+  ],
+  [
+   "Coralis",
+   "coralis"
+  ],
+  [
+   "Quirene",
+   "quirene"
+  ],
+  [
+   "Basilene",
+   "basilene"
+  ],
+  [
+   "Osgeard",
+   "osgeard"
+  ],
+  [
+   "Ceolwulf",
+   "ceolwulf"
+  ],
+  [
+   "Calixene",
+   "calixene"
+  ],
+  [
+   "Cynewulf",
+   "cynewulf"
+  ],
+  [
+   "Tervesse",
+   "tervesse"
+  ],
+  [
+   "The Mute of the Iron Adit",
+   "mute-of-the-iron-adit"
+  ],
+  [
+   "the Mute of the Iron Adit",
+   "mute-of-the-iron-adit"
+  ],
+  [
+   "Hinian",
+   "hinian"
+  ],
+  [
+   "Bascian",
+   "bascian"
+  ],
+  [
+   "Philisan",
+   "philisan"
+  ],
+  [
+   "Cleveran",
+   "cleveran"
+  ],
+  [
+   "Caldian",
+   "caldian"
+  ],
+  [
+   "Cenric",
+   "cenric"
+  ],
+  [
+   "Tette",
+   "tette"
+  ],
+  [
+   "Ecgwine",
+   "ecgwine"
+  ],
+  [
+   "Leofsige",
+   "leofsige"
+  ],
+  [
+   "Heorstan",
+   "heorstan"
+  ],
+  [
+   "Elvine",
+   "elvine"
+  ],
+  [
+   "Cenwalh",
+   "cenwalh"
+  ],
+  [
+   "Thrand",
+   "thrand"
+  ],
+  [
+   "Sweyn",
+   "sweyn"
+  ],
+  [
+   "Sigrid",
+   "sigrid"
+  ],
+  [
+   "Ketil",
+   "ketil"
+  ],
+  [
+   "Vestulf",
+   "vestulf"
+  ],
+  [
+   "Gunnhild",
+   "gunnhild"
+  ],
+  [
+   "Oskvar",
+   "oskvar"
+  ],
+  [
+   "Brannulf",
+   "brannulf"
+  ],
+  [
+   "Styrr",
+   "styrr"
+  ],
+  [
+   "Hradan",
+   "hradan"
+  ],
+  [
+   "Dravent",
+   "dravent"
+  ],
+  [
+   "Isembent",
+   "isembent"
+  ],
+  [
+   "Hereward",
+   "hereward"
+  ],
+  [
+   "Brihtnoth",
+   "brihtnoth"
+  ],
+  [
+   "Sighelm",
+   "sighelm"
+  ],
+  [
+   "Swithun",
+   "swithun"
+  ],
+  [
+   "Asa of Redham",
+   "asa-of-redham"
+  ],
+  [
+   "Wihtred",
+   "wihtred"
+  ],
+  [
+   "Colern",
+   "colern"
+  ],
+  [
+   "Navesse",
+   "navesse"
+  ],
+  [
+   "Aldace",
+   "aldace"
+  ],
+  [
+   "Drusk",
+   "drusk"
+  ],
+  [
+   "Idumene",
+   "idumene"
+  ],
+  [
+   "Hereswith",
+   "hereswith"
+  ],
+  [
+   "Dudda",
+   "dudda"
+  ],
+  [
+   "Jorda",
+   "jorda"
+  ],
+  [
+   "Roquesse",
+   "roquesse"
+  ],
+  [
+   "Godgifu",
+   "godgifu"
+  ],
+  [
+   "Vaul",
+   "vaul"
+  ],
+  [
+   "Pertel",
+   "pertel"
+  ],
+  [
+   "Minvel",
+   "minvel"
+  ],
+  [
+   "Borlock",
+   "borlock"
+  ],
+  [
+   "Oska",
+   "oska"
+  ],
+  [
+   "Trenoss",
+   "trenoss"
+  ],
+  [
+   "Ingeld",
+   "ingeld"
+  ],
+  [
+   "Yrsa",
+   "yrsa"
+  ],
+  [
+   "Torga",
+   "torga"
+  ],
+  [
+   "Pravel",
+   "pravel"
+  ],
+  [
+   "Lamidor",
+   "lamidor"
+  ],
+  [
+   "Harka",
+   "harka"
+  ],
+  [
+   "Madoss",
+   "madoss"
+  ],
+  [
+   "Bastane",
+   "bastane"
+  ],
+  [
+   "Ulden",
+   "ulden"
+  ],
+  [
+   "Uthe",
+   "uthe"
+  ],
+  [
+   "Faucane",
+   "faucane"
+  ],
+  [
+   "Gwinoss",
+   "gwinoss"
+  ],
+  [
+   "Mardrek",
+   "mardrek"
+  ],
+  [
+   "Orran",
+   "orran"
+  ],
+  [
+   "Samarene",
+   "samarene"
+  ],
+  [
+   "Hild",
+   "hild"
+  ],
+  [
+   "Edran",
+   "edran"
+  ],
+  [
+   "Ysmere",
+   "ysmere"
+  ],
+  [
+   "Velian",
+   "velian"
+  ],
+  [
+   "Sidran",
+   "sidran"
+  ],
+  [
+   "Cuthred",
+   "cuthred"
+  ],
+  [
+   "Aldric",
+   "aldric"
+  ],
+  [
+   "Beadohild",
+   "beadohild"
+  ],
+  [
+   "Cynethryth",
+   "cynethryth"
+  ],
+  [
+   "Drenreth of Kelvern",
+   "drenreth-of-kelvern"
+  ],
+  [
+   "Drenreth",
+   "drenreth-of-kelvern"
+  ],
+  [
+   "Harek the Wall-Warden",
+   "harek-the-wall-warden"
+  ],
+  [
+   "Harek",
+   "harek-the-wall-warden"
+  ],
+  [
+   "Heahbert",
+   "heahbert"
+  ],
+  [
+   "Sigebeald",
+   "sigebeald"
+  ],
+  [
+   "Frithuwald",
+   "frithuwald"
+  ],
+  [
+   "Aelfwaru",
+   "aelfwaru"
+  ],
+  [
+   "Ceolmund",
+   "ceolmund"
+  ],
+  [
+   "Herebeorht",
+   "herebeorht"
+  ],
+  [
+   "Tidhelm",
+   "tidhelm"
+  ],
+  [
+   "Ormund",
+   "ormund"
+  ],
+  [
+   "Aelfthryth",
+   "aelfthryth"
+  ],
+  [
+   "Hulard I",
+   "hulard-i"
+  ],
+  [
+   "Vuldel of Ormbrook",
+   "vuldel-of-ormbrook"
+  ],
+  [
+   "Vuldel",
+   "vuldel-of-ormbrook"
+  ],
+  [
+   "Gruld",
+   "gruld"
+  ],
+  [
+   "Folcent of Aldricwell",
+   "folcent-of-aldricwell"
+  ],
+  [
+   "Folcent",
+   "folcent-of-aldricwell"
+  ],
+  [
+   "Olitace of Tesent",
+   "olitace-of-tesent"
+  ],
+  [
+   "Olitace",
+   "olitace-of-tesent"
+  ],
+  [
+   "Permace of Pontane",
+   "permace-of-pontane"
+  ],
+  [
+   "Permace",
+   "permace-of-pontane"
+  ],
+  [
+   "Humnent",
+   "humnent"
+  ],
+  [
+   "Dorvel",
+   "dorvel"
+  ],
+  [
+   "Bascor",
+   "bascor"
+  ],
+  [
+   "Dravar",
+   "dravar"
+  ],
+  [
+   "Rustel",
+   "rustel"
+  ],
+  [
+   "Weirstow",
+   "weirstow"
+  ],
+  [
+   "Pandrel Lodge",
+   "pandrel-lodge"
+  ],
+  [
+   "Dunton",
+   "dunton"
+  ],
+  [
+   "Gallowick",
+   "gallowick"
+  ],
+  [
+   "Hartden",
+   "hartden"
+  ],
+  [
+   "Dunmar",
+   "dunmar"
+  ],
+  [
+   "The Slate Circle",
+   "slate-circle"
+  ],
+  [
+   "the Slate Circle",
+   "slate-circle"
+  ],
+  [
+   "Slate Circle",
+   "slate-circle"
+  ],
+  [
+   "Hildcote",
+   "hildcote"
+  ],
+  [
+   "Skalm",
+   "skalm"
+  ],
+  [
+   "Candlestow",
+   "candlestow"
+  ],
+  [
+   "Kiteminster",
+   "kiteminster"
+  ],
+  [
+   "Sableham",
+   "sableham"
+  ],
+  [
+   "Narbor Steading",
+   "narbor-steading"
+  ],
+  [
+   "Lucor",
+   "lucor"
+  ],
+  [
+   "Tibar",
+   "tibar"
+  ],
+  [
+   "Saint Ysmere’s",
+   "saint-ysmeres"
+  ],
+  [
+   "Kettlethorpe",
+   "kettlethorpe"
+  ],
+  [
+   "Oldhithe",
+   "oldhithe"
+  ],
+  [
+   "Murel",
+   "murel"
+  ],
+  [
+   "Tolmar",
+   "tolmar"
+  ],
+  [
+   "Ulmor Toll",
+   "ulmor-toll"
+  ],
+  [
+   "Orranstead",
+   "orranstead"
+  ],
+  [
+   "The Boar Mile-fort",
+   "boar-mile-fort"
+  ],
+  [
+   "the Boar Mile-fort",
+   "boar-mile-fort"
+  ],
+  [
+   "Boar Mile-fort",
+   "boar-mile-fort"
+  ],
+  [
+   "Ormel",
+   "ormel"
+  ],
+  [
+   "Tessel",
+   "tessel"
+  ],
+  [
+   "Arnbridge",
+   "arnbridge"
+  ],
+  [
+   "Hostar Lodge",
+   "hostar-lodge"
+  ],
+  [
+   "Larkham",
+   "larkham"
+  ],
+  [
+   "Ormby",
+   "ormby"
+  ],
+  [
+   "Ormbrook",
+   "ormbrook"
+  ],
+  [
+   "Brevor",
+   "brevor"
+  ],
+  [
+   "Gallham",
+   "gallham"
+  ],
+  [
+   "Nemar",
+   "nemar"
+  ],
+  [
+   "Ostrel",
+   "ostrel"
+  ],
+  [
+   "Venard",
+   "venard"
+  ],
+  [
+   "Grim Priory",
+   "grim-priory"
+  ],
+  [
+   "Malvor",
+   "malvor"
+  ],
+  [
+   "Orranden",
+   "orranden"
+  ],
+  [
+   "Morvar",
+   "morvar"
+  ],
+  [
+   "Tirel Keep",
+   "tirel-keep"
+  ],
+  [
+   "Aldrictor",
+   "aldrictor"
+  ],
+  [
+   "Ardel",
+   "ardel"
+  ],
+  [
+   "Sirmel",
+   "sirmel"
+  ],
+  [
+   "Witherden",
+   "witherden"
+  ],
+  [
+   "Bram Crossing",
+   "bram-crossing"
+  ],
+  [
+   "Stormsump",
+   "stormsump"
+  ],
+  [
+   "Fallowcroft",
+   "fallowcroft"
+  ],
+  [
+   "Heronhithe",
+   "heronhithe"
+  ],
+  [
+   "Elderhithe",
+   "elderhithe"
+  ],
+  [
+   "Thorness",
+   "thorness"
+  ],
+  [
+   "Larkwell",
+   "larkwell"
+  ],
+  [
+   "Saint Sidran’s",
+   "saint-sidrans"
+  ],
+  [
+   "Tallowby",
+   "tallowby"
+  ],
+  [
+   "Chalk Barrow",
+   "chalk-barrow"
+  ],
+  [
+   "Keth",
+   "keth"
+  ],
+  [
+   "Wendhaven",
+   "wendhaven"
+  ],
+  [
+   "Marrowall",
+   "marrowall"
+  ],
+  [
+   "Hartcombe",
+   "hartcombe"
+  ],
+  [
+   "Lumar",
+   "lumar"
+  ],
+  [
+   "Hoar Crossing",
+   "hoar-crossing"
+  ],
+  [
+   "The Carrow Boat",
+   "carrow-boat"
+  ],
+  [
+   "the Carrow Boat",
+   "carrow-boat"
+  ],
+  [
+   "Carrow Boat",
+   "carrow-boat"
+  ],
+  [
+   "Valosse",
+   "valosse"
+  ],
+  [
+   "Belesse Keep",
+   "belesse-keep"
+  ],
+  [
+   "Pontane",
+   "pontane"
+  ],
+  [
+   "Tesent",
+   "tesent"
+  ],
+  [
+   "Narvent",
+   "narvent"
+  ],
+  [
+   "Durosse Toll",
+   "durosse-toll"
+  ],
+  [
+   "Gildesse",
+   "gildesse"
+  ],
+  [
+   "Limane",
+   "limane"
+  ],
+  [
+   "Quillane",
+   "quillane"
+  ],
+  [
+   "Loresse",
+   "loresse"
+  ],
+  [
+   "Mauresse",
+   "mauresse"
+  ],
+  [
+   "Vauclent",
+   "vauclent"
+  ],
+  [
+   "Isarne",
+   "isarne"
+  ],
+  [
+   "Juvane Castle",
+   "juvane-castle"
+  ],
+  [
+   "Embresse",
+   "embresse"
+  ],
+  [
+   "Fontesse",
+   "fontesse"
+  ],
+  [
+   "Marvane",
+   "marvane"
+  ],
+  [
+   "Carvosse Castle",
+   "carvosse-castle"
+  ],
+  [
+   "Arnthorpe",
+   "arnthorpe"
+  ],
+  [
+   "Monosse",
+   "monosse"
+  ],
+  [
+   "Lucrane",
+   "lucrane"
+  ],
+  [
+   "Pelvent",
+   "pelvent"
+  ],
+  [
+   "Cambrosse",
+   "cambrosse"
+  ],
+  [
+   "Rosvent",
+   "rosvent"
+  ],
+  [
+   "Stavane Tower",
+   "stavane-tower"
+  ],
+  [
+   "Wolfton",
+   "wolfton"
+  ],
+  [
+   "Aldricwell",
+   "aldricwell"
+  ],
+  [
+   "Corsane",
+   "corsane"
+  ],
+  [
+   "The Yew Mile-fort",
+   "yew-mile-fort"
+  ],
+  [
+   "the Yew Mile-fort",
+   "yew-mile-fort"
+  ],
+  [
+   "Yew Mile-fort",
+   "yew-mile-fort"
+  ],
+  [
+   "Aldricport",
+   "aldricport"
+  ],
+  [
+   "Esclane",
+   "esclane"
+  ],
+  [
+   "Marrow Crossing",
+   "marrow-crossing"
+  ],
+  [
+   "Ravorn",
+   "ravorn"
+  ],
+  [
+   "Ysgar",
+   "ysgar"
+  ],
+  [
+   "Oldby",
+   "oldby"
+  ],
+  [
+   "Uldar",
+   "uldar"
+  ],
+  [
+   "Rime Gate",
+   "rime-gate"
+  ],
+  [
+   "Durnask",
+   "durnask"
+  ],
+  [
+   "The Flint Mile-fort",
+   "flint-mile-fort"
+  ],
+  [
+   "the Flint Mile-fort",
+   "flint-mile-fort"
+  ],
+  [
+   "Flint Mile-fort",
+   "flint-mile-fort"
+  ],
+  [
+   "Harrowcote",
+   "harrowcote"
+  ],
+  [
+   "Skerr",
+   "skerr"
+  ],
+  [
+   "Urgar",
+   "urgar"
+  ],
+  [
+   "Orranton",
+   "orranton"
+  ],
+  [
+   "Torrek",
+   "torrek"
+  ],
+  [
+   "Candle Abbey",
+   "candle-abbey"
+  ],
+  [
+   "Fendrek",
+   "fendrek"
+  ],
+  [
+   "Marrowthorpe",
+   "marrowthorpe"
+  ],
+  [
+   "Wendwick",
+   "wendwick"
+  ],
+  [
+   "Askorn",
+   "askorn"
+  ],
+  [
+   "Volsk Toll",
+   "volsk-toll"
+  ],
+  [
+   "Nordask",
+   "nordask"
+  ],
+  [
+   "Stoneward",
+   "stoneward"
+  ],
+  [
+   "Eskar",
+   "eskar"
+  ],
+  [
+   "Meldar",
+   "meldar"
+  ],
+  [
+   "Stenorn Camp",
+   "stenorn-camp"
+  ],
+  [
+   "Kestrek",
+   "kestrek"
+  ],
+  [
+   "Scarfell",
+   "scarfell"
+  ],
+  [
+   "Hildness",
+   "hildness"
+  ],
+  [
+   "Coldmuster",
+   "coldmuster"
+  ],
+  [
+   "Orask Steading",
+   "orask-steading"
+  ],
+  [
+   "Aldricote",
+   "aldricote"
+  ],
+  [
+   "Crossby",
+   "crossby"
+  ],
+  [
+   "Sevar Ferry",
+   "sevar-ferry"
+  ],
+  [
+   "Redward",
+   "redward"
+  ],
+  [
+   "Brackmouth",
+   "brackmouth"
+  ],
+  [
+   "Broomhold",
+   "broomhold"
+  ],
+  [
+   "Gorsecombe",
+   "gorsecombe"
+  ],
+  [
+   "Longhaven",
+   "longhaven"
+  ],
+  [
+   "Widowick",
+   "widowick"
+  ],
+  [
+   "Bramstead",
+   "bramstead"
+  ],
+  [
+   "Eagle Priory",
+   "eagle-priory"
+  ],
+  [
+   "Elderwick",
+   "elderwick"
+  ],
+  [
+   "Ashstow",
+   "ashstow"
+  ],
+  [
+   "Cragmarch",
+   "cragmarch"
+  ],
+  [
+   "Halethorpe",
+   "halethorpe"
+  ],
+  [
+   "Harrowness",
+   "harrowness"
+  ],
+  [
+   "Varenth",
+   "varenth"
+  ],
+  [
+   "Sableminster",
+   "sableminster"
+  ],
+  [
+   "Arness",
+   "arness"
+  ],
+  [
+   "Dunstaithe",
+   "dunstaithe"
+  ],
+  [
+   "Halecote",
+   "halecote"
+  ],
+  [
+   "Vesmar",
+   "vesmar"
+  ],
+  [
+   "Hunfrith Castle",
+   "hunfrith-castle"
+  ],
+  [
+   "Blackwick",
+   "blackwick"
+  ],
+  [
+   "Elderden",
+   "elderden"
+  ],
+  [
+   "Thistleden",
+   "thistleden"
+  ],
+  [
+   "Gall Steading",
+   "gall-steading"
+  ],
+  [
+   "Sableby",
+   "sableby"
+  ],
+  [
+   "Vindar",
+   "vindar"
+  ],
+  [
+   "Bone Tower",
+   "bone-tower"
+  ],
+  [
+   "Coldwater Bridge",
+   "coldwater-bridge"
+  ],
+  [
+   "Cragpale",
+   "cragpale"
+  ],
+  [
+   "Iron Ring",
+   "iron-ring"
+  ],
+  [
+   "Wendbury",
+   "wendbury"
+  ],
+  [
+   "Eadwulf Tower",
+   "eadwulf-tower"
+  ],
+  [
+   "Bramton",
+   "bramton"
+  ],
+  [
+   "Candleton",
+   "candleton"
+  ],
+  [
+   "Orrangate",
+   "orrangate"
+  ],
+  [
+   "Meldreck",
+   "meldreck"
+  ],
+  [
+   "Dolreth",
+   "dolreth"
+  ],
+  [
+   "Hildstaithe",
+   "hildstaithe"
+  ],
+  [
+   "Rosmeth",
+   "rosmeth"
+  ],
+  [
+   "Ruthern",
+   "ruthern"
+  ],
+  [
+   "Bosvern",
+   "bosvern"
+  ],
+  [
+   "Ulvoss",
+   "ulvoss"
+  ],
+  [
+   "Carrowton",
+   "carrowton"
+  ],
+  [
+   "Melloss",
+   "melloss"
+  ],
+  [
+   "Lych Gate",
+   "lych-gate"
+  ],
+  [
+   "The Tarn Standard",
+   "tarn-standard"
+  ],
+  [
+   "the Tarn Standard",
+   "tarn-standard"
+  ],
+  [
+   "Tarn Standard",
+   "tarn-standard"
+  ],
+  [
+   "Lostreth",
+   "lostreth"
+  ],
+  [
+   "Ludock",
+   "ludock"
+  ],
+  [
+   "Lych Stair",
+   "lych-stair"
+  ],
+  [
+   "Hildbury",
+   "hildbury"
+  ],
+  [
+   "Tolgoss",
+   "tolgoss"
+  ],
+  [
+   "Kervoss",
+   "kervoss"
+  ],
+  [
+   "Cudreth",
+   "cudreth"
+  ],
+  [
+   "Tegreth",
+   "tegreth"
+  ],
+  [
+   "Cragseam",
+   "cragseam"
+  ],
+  [
+   "Menock",
+   "menock"
+  ],
+  [
+   "Bittermill",
+   "bittermill"
+  ],
+  [
+   "Porthoss",
+   "porthoss"
+  ],
+  [
+   "Lannoss",
+   "lannoss"
+  ],
+  [
+   "Marrowick",
+   "marrowick"
+  ],
+  [
+   "Ormden",
+   "ormden"
+  ],
+  [
+   "Thornton",
+   "thornton"
+  ],
+  [
+   "Kelvern",
+   "kelvern"
+  ],
+  [
+   "Halreck Keep",
+   "halreck-keep"
+  ],
+  [
+   "Carrowthorpe",
+   "carrowthorpe"
+  ],
+  [
+   "Eelden",
+   "eelden"
+  ],
+  [
+   "Rinnock",
+   "rinnock"
+  ],
+  [
+   "Raven Stair",
+   "raven-stair"
+  ],
+  [
+   "Pendrock Tower",
+   "pendrock-tower"
+  ],
+  [
+   "Bennoch",
+   "bennoch"
+  ],
+  [
+   "Kerrock",
+   "kerrock"
+  ],
+  [
+   "Nanreth",
+   "nanreth"
+  ],
+  [
+   "Wendness",
+   "wendness"
+  ],
+  [
+   "Thessane",
+   "thessane"
+  ],
+  [
+   "Patmene",
+   "patmene"
+  ],
+  [
+   "Aurelis",
+   "aurelis"
+  ],
+  [
+   "Averan",
+   "averan"
+  ],
+  [
+   "Laodis",
+   "laodis"
+  ],
+  [
+   "Ourn Bridge",
+   "ourn-bridge"
+  ],
+  [
+   "Ephane",
+   "ephane"
+  ],
+  [
+   "Clemere Abbey",
+   "clemere-abbey"
+  ],
+  [
+   "Brisane",
+   "brisane"
+  ],
+  [
+   "Crowport",
+   "crowport"
+  ],
+  [
+   "Cyprene",
+   "cyprene"
+  ],
+  [
+   "Zenore",
+   "zenore"
+  ],
+  [
+   "Kedrene",
+   "kedrene"
+  ],
+  [
+   "Lystrene",
+   "lystrene"
+  ],
+  [
+   "Hazel Priory",
+   "hazel-priory"
+  ],
+  [
+   "Ombrine",
+   "ombrine"
+  ],
+  [
+   "Smyrane",
+   "smyrane"
+  ],
+  [
+   "Galatene",
+   "galatene"
+  ],
+  [
+   "Flintpale",
+   "flintpale"
+  ],
+  [
+   "Fallowton",
+   "fallowton"
+  ],
+  [
+   "Slate Camp",
+   "slate-camp"
+  ],
+  [
+   "Carrowham",
+   "carrowham"
+  ],
+  [
+   "Gallowcombe",
+   "gallowcombe"
+  ],
+  [
+   "Old Gap",
+   "old-gap"
+  ],
+  [
+   "Emene Staithe",
+   "emene-staithe"
+  ],
+  [
+   "Yeld Ferry",
+   "yeld-ferry"
+  ],
+  [
+   "The Iron Adit",
+   "iron-adit"
+  ],
+  [
+   "the Iron Adit",
+   "iron-adit"
+  ],
+  [
+   "Iron Adit",
+   "iron-adit"
+  ],
+  [
+   "The Winter Minster",
+   "winter-minster"
+  ],
+  [
+   "the Winter Minster",
+   "winter-minster"
+  ],
+  [
+   "Winter Minster",
+   "winter-minster"
+  ],
+  [
+   "The White Ice",
+   "white-ice"
+  ],
+  [
+   "the White Ice",
+   "white-ice"
+  ],
+  [
+   "White Ice",
+   "white-ice"
+  ],
+  [
+   "Hoar Holdfast",
+   "hoar-holdfast"
+  ],
+  [
+   "North Watch",
+   "north-watch"
+  ],
+  [
+   "Hollowness",
+   "hollowness"
+  ],
+  [
+   "Boarwatch",
+   "boarwatch"
+  ],
+  [
+   "The Ice Standard",
+   "ice-standard"
+  ],
+  [
+   "the Ice Standard",
+   "ice-standard"
+  ],
+  [
+   "Ice Standard",
+   "ice-standard"
+  ],
+  [
+   "Stag Undercroft",
+   "stag-undercroft"
+  ],
+  [
+   "The Wych Chain",
+   "wych-chain"
+  ],
+  [
+   "the Wych Chain",
+   "wych-chain"
+  ],
+  [
+   "Wych Chain",
+   "wych-chain"
+  ],
+  [
+   "Garvik",
+   "garvik"
+  ],
+  [
+   "Fen Crossing",
+   "fen-crossing"
+  ],
+  [
+   "Ormness",
+   "ormness"
+  ],
+  [
+   "Brodd Lodge",
+   "brodd-lodge"
+  ],
+  [
+   "Kolgrim",
+   "kolgrim"
+  ],
+  [
+   "Skarde",
+   "skarde"
+  ],
+  [
+   "High Hall",
+   "high-hall"
+  ],
+  [
+   "Stag Stair",
+   "stag-stair"
+  ],
+  [
+   "Slatehall",
+   "slatehall"
+  ],
+  [
+   "The Briar Hall",
+   "briar-hall"
+  ],
+  [
+   "the Briar Hall",
+   "briar-hall"
+  ],
+  [
+   "Briar Hall",
+   "briar-hall"
+  ],
+  [
+   "North Ring",
+   "north-ring"
+  ],
+  [
+   "Eel Landing",
+   "eel-landing"
+  ],
+  [
+   "Marrowstaithe",
+   "marrowstaithe"
+  ],
+  [
+   "Wolfham",
+   "wolfham"
+  ],
+  [
+   "Holl Ferry",
+   "holl-ferry"
+  ],
+  [
+   "The Mourn Boat",
+   "mourn-boat"
+  ],
+  [
+   "the Mourn Boat",
+   "mourn-boat"
+  ],
+  [
+   "Mourn Boat",
+   "mourn-boat"
+  ],
+  [
+   "The Chalk Mile-fort",
+   "chalk-mile-fort"
+  ],
+  [
+   "the Chalk Mile-fort",
+   "chalk-mile-fort"
+  ],
+  [
+   "Chalk Mile-fort",
+   "chalk-mile-fort"
+  ],
+  [
+   "Scarlode",
+   "scarlode"
+  ],
+  [
+   "Hild Stair",
+   "hild-stair"
+  ],
+  [
+   "Ironwall",
+   "ironwall"
+  ],
+  [
+   "Snow Watch",
+   "snow-watch"
+  ],
+  [
+   "Snow Gap",
+   "snow-gap"
+  ],
+  [
+   "The Scar Stones",
+   "scar-stones"
+  ],
+  [
+   "the Scar Stones",
+   "scar-stones"
+  ],
+  [
+   "Scar Stones",
+   "scar-stones"
+  ],
+  [
+   "Redham",
+   "redham"
+  ],
+  [
+   "Holl Steading",
+   "holl-steading"
+  ],
+  [
+   "Alderton",
+   "alderton"
+  ],
+  [
+   "Gallport",
+   "gallport"
+  ],
+  [
+   "Ganth",
+   "ganth"
+  ],
+  [
+   "Naur",
+   "naur"
+  ],
+  [
+   "The Frost Hearth",
+   "frost-hearth"
+  ],
+  [
+   "the Frost Hearth",
+   "frost-hearth"
+  ],
+  [
+   "Frost Hearth",
+   "frost-hearth"
+  ],
+  [
+   "Frostgate Vaults",
+   "frostgate-vaults"
+  ],
+  [
+   "The Rime Hearth",
+   "rime-hearth"
+  ],
+  [
+   "the Rime Hearth",
+   "rime-hearth"
+  ],
+  [
+   "Rime Hearth",
+   "rime-hearth"
+  ],
+  [
+   "Winter Holdfast",
+   "winter-holdfast"
+  ],
+  [
+   "Ice Crossing",
+   "ice-crossing"
+  ],
+  [
+   "Rime Crossing",
+   "rime-crossing"
+  ],
+  [
+   "The Vale of Dorvel",
+   "vale-of-dorvel"
+  ],
+  [
+   "the Vale of Dorvel",
+   "vale-of-dorvel"
+  ],
+  [
+   "Morvar Hundred",
+   "morvar-hundred"
+  ],
+  [
+   "Ormbrook Fields",
+   "ormbrook-fields"
+  ],
+  [
+   "Yarth Heath",
+   "yarth-heath"
+  ],
+  [
+   "The Sedge Levels",
+   "sedge-levels"
+  ],
+  [
+   "the Sedge Levels",
+   "sedge-levels"
+  ],
+  [
+   "Sedge Levels",
+   "sedge-levels"
+  ],
+  [
+   "The Rust Street",
+   "rust-street"
+  ],
+  [
+   "the Rust Street",
+   "rust-street"
+  ],
+  [
+   "Rust Street",
+   "rust-street"
+  ],
+  [
+   "Red Abbeylands",
+   "red-abbeylands"
+  ],
+  [
+   "Dry Common",
+   "dry-common"
+  ],
+  [
+   "The Dry Stones",
+   "dry-stones"
+  ],
+  [
+   "the Dry Stones",
+   "dry-stones"
+  ],
+  [
+   "Dry Stones",
+   "dry-stones"
+  ],
+  [
+   "Bleak Sisters",
+   "bleak-sisters"
+  ],
+  [
+   "Fallow Moor",
+   "fallow-moor"
+  ],
+  [
+   "Calsen Way",
+   "calsen-way"
+  ],
+  [
+   "Saint Edran’s Way",
+   "saint-edrans-way"
+  ],
+  [
+   "Saint Velian’s Way",
+   "saint-velians-way"
+  ],
+  [
+   "The Nonar Straight",
+   "nonar-straight"
+  ],
+  [
+   "the Nonar Straight",
+   "nonar-straight"
+  ],
+  [
+   "Nonar Straight",
+   "nonar-straight"
+  ],
+  [
+   "The Varsk Delfs",
+   "varsk-delfs"
+  ],
+  [
+   "the Varsk Delfs",
+   "varsk-delfs"
+  ],
+  [
+   "Varsk Delfs",
+   "varsk-delfs"
+  ],
+  [
+   "The Marrowall March",
+   "marrowall-march"
+  ],
+  [
+   "the Marrowall March",
+   "marrowall-march"
+  ],
+  [
+   "Marrowall March",
+   "marrowall-march"
+  ],
+  [
+   "The Ravorn Liberty",
+   "ravorn-liberty"
+  ],
+  [
+   "the Ravorn Liberty",
+   "ravorn-liberty"
+  ],
+  [
+   "Ravorn Liberty",
+   "ravorn-liberty"
+  ],
+  [
+   "The Way of Saint Orran",
+   "way-of-saint-orran"
+  ],
+  [
+   "the Way of Saint Orran",
+   "way-of-saint-orran"
+  ],
+  [
+   "Whin Down",
+   "whin-down"
+  ],
+  [
+   "The Hawk Mile",
+   "hawk-mile"
+  ],
+  [
+   "the Hawk Mile",
+   "hawk-mile"
+  ],
+  [
+   "Hawk Mile",
+   "hawk-mile"
+  ],
+  [
+   "The Septar Street",
+   "septar-street"
+  ],
+  [
+   "the Septar Street",
+   "septar-street"
+  ],
+  [
+   "Septar Street",
+   "septar-street"
+  ],
+  [
+   "The Stoneward Pale",
+   "stoneward-pale"
+  ],
+  [
+   "the Stoneward Pale",
+   "stoneward-pale"
+  ],
+  [
+   "Stoneward Pale",
+   "stoneward-pale"
+  ],
+  [
+   "North Wardlands",
+   "north-wardlands"
+  ],
+  [
+   "The Redward March",
+   "redward-march"
+  ],
+  [
+   "the Redward March",
+   "redward-march"
+  ],
+  [
+   "Redward March",
+   "redward-march"
+  ],
+  [
+   "The Vale of Brackmouth",
+   "vale-of-brackmouth"
+  ],
+  [
+   "the Vale of Brackmouth",
+   "vale-of-brackmouth"
+  ],
+  [
+   "The Vesmar Liberty",
+   "vesmar-liberty"
+  ],
+  [
+   "the Vesmar Liberty",
+   "vesmar-liberty"
+  ],
+  [
+   "Vesmar Liberty",
+   "vesmar-liberty"
+  ],
+  [
+   "Saint Cuthred’s Mile",
+   "saint-cuthreds-mile"
+  ],
+  [
+   "The Way of Ashes",
+   "way-of-ashes"
+  ],
+  [
+   "the Way of Ashes",
+   "way-of-ashes"
+  ],
+  [
+   "Cinder Barrows",
+   "cinder-barrows"
+  ],
+  [
+   "Salt Causeway",
+   "salt-causeway"
+  ],
+  [
+   "The Cross Marches",
+   "cross-marches"
+  ],
+  [
+   "the Cross Marches",
+   "cross-marches"
+  ],
+  [
+   "Cross Marches",
+   "cross-marches"
+  ],
+  [
+   "The Cragpale Watch",
+   "cragpale-watch"
+  ],
+  [
+   "the Cragpale Watch",
+   "cragpale-watch"
+  ],
+  [
+   "Cragpale Watch",
+   "cragpale-watch"
+  ],
+  [
+   "Hazel Chase",
+   "hazel-chase"
+  ],
+  [
+   "The Old Boar Road",
+   "old-boar-road"
+  ],
+  [
+   "the Old Boar Road",
+   "old-boar-road"
+  ],
+  [
+   "Old Boar Road",
+   "old-boar-road"
+  ],
+  [
+   "The Orrangate Shire",
+   "orrangate-shire"
+  ],
+  [
+   "the Orrangate Shire",
+   "orrangate-shire"
+  ],
+  [
+   "Orrangate Shire",
+   "orrangate-shire"
+  ],
+  [
+   "The Hild Seams",
+   "hild-seams"
+  ],
+  [
+   "the Hild Seams",
+   "hild-seams"
+  ],
+  [
+   "Hild Seams",
+   "hild-seams"
+  ],
+  [
+   "The Field of Weir",
+   "field-of-weir"
+  ],
+  [
+   "the Field of Weir",
+   "field-of-weir"
+  ],
+  [
+   "The Fallow Furlongs",
+   "fallow-furlongs"
+  ],
+  [
+   "Fallow Furlongs",
+   "fallow-furlongs"
+  ],
+  [
+   "Hale Causeway",
+   "hale-causeway"
+  ],
+  [
+   "Kelvern Hundred",
+   "kelvern-hundred"
+  ],
+  [
+   "The Wych Hursts",
+   "wych-hursts"
+  ],
+  [
+   "the Wych Hursts",
+   "wych-hursts"
+  ],
+  [
+   "Wych Hursts",
+   "wych-hursts"
+  ],
+  [
+   "The Lych Mile",
+   "lych-mile"
+  ],
+  [
+   "the Lych Mile",
+   "lych-mile"
+  ],
+  [
+   "Lych Mile",
+   "lych-mile"
+  ],
+  [
+   "Thessane Fields",
+   "thessane-fields"
+  ],
+  [
+   "Saint Velian’s Mile",
+   "saint-velians-mile"
+  ],
+  [
+   "The Widow Glebe",
+   "widow-glebe"
+  ],
+  [
+   "the Widow Glebe",
+   "widow-glebe"
+  ],
+  [
+   "Widow Glebe",
+   "widow-glebe"
+  ],
+  [
+   "The Fallow Hills",
+   "fallow-hills"
+  ],
+  [
+   "the Fallow Hills",
+   "fallow-hills"
+  ],
+  [
+   "Fallow Hills",
+   "fallow-hills"
+  ],
+  [
+   "The Flintpale Watch",
+   "flintpale-watch"
+  ],
+  [
+   "the Flintpale Watch",
+   "flintpale-watch"
+  ],
+  [
+   "Flintpale Watch",
+   "flintpale-watch"
+  ],
+  [
+   "Cross Mead",
+   "cross-mead"
+  ],
+  [
+   "Yew Sound",
+   "yew-sound"
+  ],
+  [
+   "The Valosse Shire",
+   "valosse-shire"
+  ],
+  [
+   "the Valosse Shire",
+   "valosse-shire"
+  ],
+  [
+   "Valosse Shire",
+   "valosse-shire"
+  ],
+  [
+   "The Old Fern Road",
+   "old-fern-road"
+  ],
+  [
+   "the Old Fern Road",
+   "old-fern-road"
+  ],
+  [
+   "Old Fern Road",
+   "old-fern-road"
+  ],
+  [
+   "Isarne Fields",
+   "isarne-fields"
+  ],
+  [
+   "Marvane Hundred",
+   "marvane-hundred"
+  ],
+  [
+   "The Old Oak Road",
+   "old-oak-road"
+  ],
+  [
+   "the Old Oak Road",
+   "old-oak-road"
+  ],
+  [
+   "Old Oak Road",
+   "old-oak-road"
+  ],
+  [
+   "The Fern Mile",
+   "fern-mile"
+  ],
+  [
+   "the Fern Mile",
+   "fern-mile"
+  ],
+  [
+   "Fern Mile",
+   "fern-mile"
+  ],
+  [
+   "The Tertane Straight",
+   "tertane-straight"
+  ],
+  [
+   "the Tertane Straight",
+   "tertane-straight"
+  ],
+  [
+   "Tertane Straight",
+   "tertane-straight"
+  ],
+  [
+   "Frost Hollows",
+   "frost-hollows"
+  ],
+  [
+   "Hild’s Ice",
+   "hilds-ice"
+  ],
+  [
+   "The Winter Road",
+   "winter-road"
+  ],
+  [
+   "the Winter Road",
+   "winter-road"
+  ],
+  [
+   "Winter Road",
+   "winter-road"
+  ],
+  [
+   "The Boar Street",
+   "boar-street"
+  ],
+  [
+   "the Boar Street",
+   "boar-street"
+  ],
+  [
+   "Boar Street",
+   "boar-street"
+  ],
+  [
+   "The Bracken Lows",
+   "bracken-lows"
+  ],
+  [
+   "the Bracken Lows",
+   "bracken-lows"
+  ],
+  [
+   "Bracken Lows",
+   "bracken-lows"
+  ],
+  [
+   "The Briar Shore",
+   "briar-shore"
+  ],
+  [
+   "the Briar Shore",
+   "briar-shore"
+  ],
+  [
+   "Briar Shore",
+   "briar-shore"
+  ],
+  [
+   "Skeld Frith",
+   "skeld-frith"
+  ],
+  [
+   "The Grim Wolds",
+   "grim-wolds"
+  ],
+  [
+   "the Grim Wolds",
+   "grim-wolds"
+  ],
+  [
+   "Grim Wolds",
+   "grim-wolds"
+  ],
+  [
+   "Thorn Edge",
+   "thorn-edge"
+  ],
+  [
+   "The Briar Weald",
+   "briar-weald"
+  ],
+  [
+   "the Briar Weald",
+   "briar-weald"
+  ],
+  [
+   "Briar Weald",
+   "briar-weald"
+  ],
+  [
+   "The North Sisters",
+   "north-sisters"
+  ],
+  [
+   "the North Sisters",
+   "north-sisters"
+  ],
+  [
+   "North Sisters",
+   "north-sisters"
+  ],
+  [
+   "The Ash Reaches",
+   "ash-reaches"
+  ],
+  [
+   "the Ash Reaches",
+   "ash-reaches"
+  ],
+  [
+   "Ash Reaches",
+   "ash-reaches"
+  ],
+  [
+   "Cinder Causeway",
+   "cinder-causeway"
+  ],
+  [
+   "Cross Fell",
+   "cross-fell"
+  ],
+  [
+   "The Ironwall March",
+   "ironwall-march"
+  ],
+  [
+   "the Ironwall March",
+   "ironwall-march"
+  ],
+  [
+   "Ironwall March",
+   "ironwall-march"
+  ],
+  [
+   "The Hoar Floes",
+   "hoar-floes"
+  ],
+  [
+   "the Hoar Floes",
+   "hoar-floes"
+  ],
+  [
+   "Hoar Floes",
+   "hoar-floes"
+  ],
+  [
+   "The Widow Teeth",
+   "widow-teeth"
+  ],
+  [
+   "the Widow Teeth",
+   "widow-teeth"
+  ],
+  [
+   "Widow Teeth",
+   "widow-teeth"
+  ],
+  [
+   "Hawk Forest",
+   "hawk-forest"
+  ],
+  [
+   "The Arn Ice",
+   "arn-ice"
+  ],
+  [
+   "the Arn Ice",
+   "arn-ice"
+  ],
+  [
+   "Arn Ice",
+   "arn-ice"
+  ],
+  [
+   "The Cold Graves",
+   "cold-graves"
+  ],
+  [
+   "the Cold Graves",
+   "cold-graves"
+  ],
+  [
+   "Cold Graves",
+   "cold-graves"
+  ],
+  [
+   "The Glass Mile",
+   "glass-mile"
+  ],
+  [
+   "the Glass Mile",
+   "glass-mile"
+  ],
+  [
+   "Glass Mile",
+   "glass-mile"
+  ],
+  [
+   "The Stonebourne Ice",
+   "stonebourne-ice"
+  ],
+  [
+   "the Stonebourne Ice",
+   "stonebourne-ice"
+  ],
+  [
+   "Stonebourne Ice",
+   "stonebourne-ice"
+  ],
+  [
+   "The Oath Iron",
+   "oath-iron"
+  ],
+  [
+   "the Oath Iron",
+   "oath-iron"
+  ],
+  [
+   "Oath Iron",
+   "oath-iron"
+  ],
+  [
+   "The High Crown",
+   "high-crown"
+  ],
+  [
+   "the High Crown",
+   "high-crown"
+  ],
+  [
+   "High Crown",
+   "high-crown"
+  ],
+  [
+   "The Black Charter",
+   "black-charter"
+  ],
+  [
+   "the Black Charter",
+   "black-charter"
+  ],
+  [
+   "Black Charter",
+   "black-charter"
+  ],
+  [
+   "The Red Ledger",
+   "red-ledger"
+  ],
+  [
+   "the Red Ledger",
+   "red-ledger"
+  ],
+  [
+   "Red Ledger",
+   "red-ledger"
+  ],
+  [
+   "The Lender’s Coin",
+   "lenders-coin"
+  ],
+  [
+   "the Lender’s Coin",
+   "lenders-coin"
+  ],
+  [
+   "Lender’s Coin",
+   "lenders-coin"
+  ],
+  [
+   "The Deed of the Twelve",
+   "deed-of-the-twelve"
+  ],
+  [
+   "The Boundary Chain",
+   "boundary-chain"
+  ],
+  [
+   "the Boundary Chain",
+   "boundary-chain"
+  ],
+  [
+   "Boundary Chain",
+   "boundary-chain"
+  ],
+  [
+   "The Road-Book",
+   "road-book"
+  ],
+  [
+   "the Road-Book",
+   "road-book"
+  ],
+  [
+   "Even-Hand",
+   "even-hand"
+  ],
+  [
+   "The Sword of the Order",
+   "sword-of-the-order"
+  ],
+  [
+   "the Sword of the Order",
+   "sword-of-the-order"
+  ],
+  [
+   "The Standing Wall",
+   "standing-wall"
+  ],
+  [
+   "the Standing Wall",
+   "standing-wall"
+  ],
+  [
+   "Standing Wall",
+   "standing-wall"
+  ],
+  [
+   "The Shield of the Hearth-Men",
+   "shield-of-the-hearth-men"
+  ],
+  [
+   "the Shield of the Hearth-Men",
+   "shield-of-the-hearth-men"
+  ],
+  [
+   "The Headsman’s Axe",
+   "headsmans-axe"
+  ],
+  [
+   "the Headsman’s Axe",
+   "headsmans-axe"
+  ],
+  [
+   "Headsman’s Axe",
+   "headsmans-axe"
+  ],
+  [
+   "The Nicked Axe",
+   "nicked-axe"
+  ],
+  [
+   "the Nicked Axe",
+   "nicked-axe"
+  ],
+  [
+   "Nicked Axe",
+   "nicked-axe"
+  ],
+  [
+   "The Sword From the Third Grave",
+   "sword-from-the-third-grave"
+  ],
+  [
+   "the Sword From the Third Grave",
+   "sword-from-the-third-grave"
+  ],
+  [
+   "Sword From the Third Grave",
+   "sword-from-the-third-grave"
+  ],
+  [
+   "The Regicide’s Dirk",
+   "regicides-dirk"
+  ],
+  [
+   "the Regicide’s Dirk",
+   "regicides-dirk"
+  ],
+  [
+   "Regicide’s Dirk",
+   "regicides-dirk"
+  ],
+  [
+   "Saint Sidran’s Sack",
+   "saint-sidrans-sack"
+  ],
+  [
+   "The Penny of Saint Orran",
+   "penny-of-saint-orran"
+  ],
+  [
+   "the Penny of Saint Orran",
+   "penny-of-saint-orran"
+  ],
+  [
+   "The Short Office",
+   "short-office"
+  ],
+  [
+   "the Short Office",
+   "short-office"
+  ],
+  [
+   "Short Office",
+   "short-office"
+  ],
+  [
+   "The Bell of Ravensey",
+   "bell-of-ravensey"
+  ],
+  [
+   "the Bell of Ravensey",
+   "bell-of-ravensey"
+  ],
+  [
+   "The Bone Lantern of Stag Undercroft",
+   "bone-lantern-of-stag-undercroft"
+  ],
+  [
+   "the Bone Lantern of Stag Undercroft",
+   "bone-lantern-of-stag-undercroft"
+  ],
+  [
+   "Hand of Glory",
+   "hand-of-glory"
+  ],
+  [
+   "The Lantern of the Ninth Night",
+   "lantern-of-the-ninth-night"
+  ],
+  [
+   "the Lantern of the Ninth Night",
+   "lantern-of-the-ninth-night"
+  ],
+  [
+   "The Torc of the Ring-Giver",
+   "torc-of-the-ring-giver"
+  ],
+  [
+   "the Torc of the Ring-Giver",
+   "torc-of-the-ring-giver"
+  ],
+  [
+   "The Steward’s Nineteen Keys",
+   "stewards-nineteen-keys"
+  ],
+  [
+   "the Steward’s Nineteen Keys",
+   "stewards-nineteen-keys"
+  ],
+  [
+   "Steward’s Nineteen Keys",
+   "stewards-nineteen-keys"
+  ],
+  [
+   "The Sunstone of Varenth",
+   "sunstone-of-varenth"
+  ],
+  [
+   "the Sunstone of Varenth",
+   "sunstone-of-varenth"
+  ],
+  [
+   "The Restless Boots",
+   "restless-boots"
+  ],
+  [
+   "the Restless Boots",
+   "restless-boots"
+  ],
+  [
+   "Restless Boots",
+   "restless-boots"
+  ],
+  [
+   "The Drowned King’s Ring",
+   "drowned-kings-ring"
+  ],
+  [
+   "the Drowned King’s Ring",
+   "drowned-kings-ring"
+  ],
+  [
+   "Drowned King’s Ring",
+   "drowned-kings-ring"
+  ],
+  [
+   "The Choir Below",
+   "choir-below"
+  ],
+  [
+   "the Choir Below",
+   "choir-below"
+  ],
+  [
+   "The Wych Elm of Kerrock",
+   "wych-elm-of-kerrock"
+  ],
+  [
+   "the Wych Elm of Kerrock",
+   "wych-elm-of-kerrock"
+  ],
+  [
+   "The Second Shadow",
+   "second-shadow"
+  ],
+  [
+   "the Second Shadow",
+   "second-shadow"
+  ],
+  [
+   "The Year King",
+   "year-king"
+  ],
+  [
+   "the Year King",
+   "year-king"
+  ],
+  [
+   "The Door in the Field",
+   "door-in-the-field"
+  ],
+  [
+   "the Door in the Field",
+   "door-in-the-field"
+  ],
+  [
+   "The Rat King",
+   "rat-king"
+  ],
+  [
+   "the Rat King",
+   "rat-king"
+  ],
+  [
+   "The Mill That Grinds at Night",
+   "mill-that-grinds-at-night"
+  ],
+  [
+   "the Mill That Grinds at Night",
+   "mill-that-grinds-at-night"
+  ],
+  [
+   "What Drinks at the Well",
+   "what-drinks-at-the-well"
+  ],
+  [
+   "The Grey Horse of Thull Mere",
+   "grey-horse-of-thull-mere"
+  ],
+  [
+   "the Grey Horse of Thull Mere",
+   "grey-horse-of-thull-mere"
+  ],
+  [
+   "The One Who Wears Your Face",
+   "one-who-wears-your-face"
+  ],
+  [
+   "the One Who Wears Your Face",
+   "one-who-wears-your-face"
+  ],
+  [
+   "The Cradle Cat",
+   "cradle-cat"
+  ],
+  [
+   "the Cradle Cat",
+   "cradle-cat"
+  ],
+  [
+   "The People of Ravensey",
+   "people-of-ravensey"
+  ],
+  [
+   "the People of Ravensey",
+   "people-of-ravensey"
+  ],
+  [
+   "The Lamps of Arness",
+   "lamps-of-arness"
+  ],
+  [
+   "the Lamps of Arness",
+   "lamps-of-arness"
+  ],
+  [
+   "The Whale at Brackmouth",
+   "whale-at-brackmouth"
+  ],
+  [
+   "the Whale at Brackmouth",
+   "whale-at-brackmouth"
+  ],
+  [
+   "The Crew of the Widow’s Dowry",
+   "crew-of-the-widows-dowry"
+  ],
+  [
+   "the Crew of the Widow’s Dowry",
+   "crew-of-the-widows-dowry"
+  ],
+  [
+   "The Man From the Nets",
+   "man-from-the-nets"
+  ],
+  [
+   "the Man From the Nets",
+   "man-from-the-nets"
+  ],
+  [
+   "The Frost on the Arn",
+   "frost-on-the-arn"
+  ],
+  [
+   "the Frost on the Arn",
+   "frost-on-the-arn"
+  ],
+  [
+   "What the Thaw Gave Back",
+   "what-the-thaw-gave-back"
+  ],
+  [
+   "The Sled Without Horses",
+   "sled-without-horses"
+  ],
+  [
+   "the Sled Without Horses",
+   "sled-without-horses"
+  ],
+  [
+   "The Bell Under the Ice",
+   "bell-under-the-ice"
+  ],
+  [
+   "the Bell Under the Ice",
+   "bell-under-the-ice"
+  ],
+  [
+   "The Ninth Night",
+   "ninth-night"
+  ],
+  [
+   "the Ninth Night",
+   "ninth-night"
+  ],
+  [
+   "The Free Company",
+   "free-company"
+  ],
+  [
+   "the Free Company",
+   "free-company"
+  ],
+  [
+   "The Long Watch",
+   "long-watch"
+  ],
+  [
+   "the Long Watch",
+   "long-watch"
+  ],
+  [
+   "The Grey Sisters",
+   "grey-sisters"
+  ],
+  [
+   "The Inquisition",
+   "inquisition"
+  ],
+  [
+   "The New Words",
+   "new-words"
+  ],
+  [
+   "The Ash People",
+   "ash-people"
+  ],
+  [
+   "the Ash People",
+   "ash-people"
+  ],
+  [
+   "The House of the Stag",
+   "house-of-the-stag"
+  ],
+  [
+   "the House of the Stag",
+   "house-of-the-stag"
+  ],
+  [
+   "The House of the Raven",
+   "house-of-the-raven"
+  ],
+  [
+   "the House of the Raven",
+   "house-of-the-raven"
+  ],
+  [
+   "The House of the Eagle",
+   "house-of-the-eagle"
+  ],
+  [
+   "the House of the Eagle",
+   "house-of-the-eagle"
+  ],
+  [
+   "The House of the Brock",
+   "house-of-the-brock"
+  ],
+  [
+   "the House of the Brock",
+   "house-of-the-brock"
+  ],
+  [
+   "The House of the Boar",
+   "house-of-the-boar"
+  ],
+  [
+   "the House of the Boar",
+   "house-of-the-boar"
+  ],
+  [
+   "The Ground Floors",
+   "ground-floors"
+  ],
+  [
+   "the Ground Floors",
+   "ground-floors"
+  ],
+  [
+   "Ground Floors",
+   "ground-floors"
+  ],
+  [
+   "The Leaning Bridge",
+   "leaning-bridge"
+  ],
+  [
+   "the Leaning Bridge",
+   "leaning-bridge"
+  ],
+  [
+   "Leaning Bridge",
+   "leaning-bridge"
+  ],
+  [
+   "The Lists of Ormbrook",
+   "lists-of-ormbrook"
+  ],
+  [
+   "the Lists of Ormbrook",
+   "lists-of-ormbrook"
+  ],
+  [
+   "The Bell Pit",
+   "bell-pit"
+  ],
+  [
+   "the Bell Pit",
+   "bell-pit"
+  ],
+  [
+   "Bell Pit",
+   "bell-pit"
+  ],
+  [
+   "The Drowned Seven",
+   "drowned-seven"
+  ],
+  [
+   "the Drowned Seven",
+   "drowned-seven"
+  ],
+  [
+   "Drowned Seven",
+   "drowned-seven"
+  ],
+  [
+   "The Slag Road",
+   "slag-road"
+  ],
+  [
+   "the Slag Road",
+   "slag-road"
+  ],
+  [
+   "Slag Road",
+   "slag-road"
+  ],
+  [
+   "The Bargain Stone",
+   "bargain-stone"
+  ],
+  [
+   "the Bargain Stone",
+   "bargain-stone"
+  ],
+  [
+   "Bargain Stone",
+   "bargain-stone"
+  ],
+  [
+   "The Dry Well Farms",
+   "dry-well-farms"
+  ],
+  [
+   "the Dry Well Farms",
+   "dry-well-farms"
+  ],
+  [
+   "Dry Well Farms",
+   "dry-well-farms"
+  ],
+  [
+   "The Ship Under the Sand",
+   "ship-under-the-sand"
+  ],
+  [
+   "the Ship Under the Sand",
+   "ship-under-the-sand"
+  ],
+  [
+   "Ship Under the Sand",
+   "ship-under-the-sand"
+  ],
+  [
+   "Hulard’s Trophy Hall",
+   "hulards-trophy-hall"
+  ],
+  [
+   "The Baker’s Loaves",
+   "bakers-loaves"
+  ],
+  [
+   "the Baker’s Loaves",
+   "bakers-loaves"
+  ],
+  [
+   "Baker’s Loaves",
+   "bakers-loaves"
+  ],
+  [
+   "The Tree of Saint Edran",
+   "tree-of-saint-edran"
+  ],
+  [
+   "the Tree of Saint Edran",
+   "tree-of-saint-edran"
+  ],
+  [
+   "The Burned Page",
+   "burned-page"
+  ],
+  [
+   "the Burned Page",
+   "burned-page"
+  ],
+  [
+   "Burned Page",
+   "burned-page"
+  ],
+  [
+   "The Names on Marrowall",
+   "names-on-marrowall"
+  ],
+  [
+   "the Names on Marrowall",
+   "names-on-marrowall"
+  ],
+  [
+   "Names on Marrowall",
+   "names-on-marrowall"
+  ],
+  [
+   "The House of the Red Ledger",
+   "house-of-the-red-ledger"
+  ],
+  [
+   "the House of the Red Ledger",
+   "house-of-the-red-ledger"
+  ],
+  [
+   "The Scaffold Gate",
+   "scaffold-gate"
+  ],
+  [
+   "the Scaffold Gate",
+   "scaffold-gate"
+  ],
+  [
+   "Scaffold Gate",
+   "scaffold-gate"
+  ],
+  [
+   "Slate Mill",
+   "slate-mill"
+  ],
+  [
+   "The Trench of the Wagons",
+   "trench-of-the-wagons"
+  ],
+  [
+   "the Trench of the Wagons",
+   "trench-of-the-wagons"
+  ],
+  [
+   "The Drowned Mile",
+   "drowned-mile"
+  ],
+  [
+   "the Drowned Mile",
+   "drowned-mile"
+  ],
+  [
+   "Drowned Mile",
+   "drowned-mile"
+  ],
+  [
+   "The Fourteen Hulls",
+   "fourteen-hulls"
+  ],
+  [
+   "the Fourteen Hulls",
+   "fourteen-hulls"
+  ],
+  [
+   "Fourteen Hulls",
+   "fourteen-hulls"
+  ],
+  [
+   "Durosse’s Honest Mile",
+   "durosses-honest-mile"
+  ],
+  [
+   "The Tower With a Tree in It",
+   "tower-with-a-tree-in-it"
+  ],
+  [
+   "the Tower With a Tree in It",
+   "tower-with-a-tree-in-it"
+  ],
+  [
+   "Tower With a Tree in It",
+   "tower-with-a-tree-in-it"
+  ],
+  [
+   "The Cold House",
+   "cold-house"
+  ],
+  [
+   "the Cold House",
+   "cold-house"
+  ],
+  [
+   "Cold House",
+   "cold-house"
+  ],
+  [
+   "The Third Horn Stone",
+   "third-horn-stone"
+  ],
+  [
+   "the Third Horn Stone",
+   "third-horn-stone"
+  ],
+  [
+   "Third Horn Stone",
+   "third-horn-stone"
+  ],
+  [
+   "The Outer Stairs",
+   "outer-stairs"
+  ],
+  [
+   "the Outer Stairs",
+   "outer-stairs"
+  ],
+  [
+   "Outer Stairs",
+   "outer-stairs"
+  ],
+  [
+   "Meldar’s Cellars",
+   "meldars-cellars"
+  ],
+  [
+   "The Ice Vault of Ysgar",
+   "ice-vault-of-ysgar"
+  ],
+  [
+   "the Ice Vault of Ysgar",
+   "ice-vault-of-ysgar"
+  ],
+  [
+   "The Black Grass",
+   "black-grass"
+  ],
+  [
+   "the Black Grass",
+   "black-grass"
+  ],
+  [
+   "Black Grass",
+   "black-grass"
+  ],
+  [
+   "The Tannery Wall",
+   "tannery-wall"
+  ],
+  [
+   "the Tannery Wall",
+   "tannery-wall"
+  ],
+  [
+   "Tannery Wall",
+   "tannery-wall"
+  ],
+  [
+   "The Saint’s Bed",
+   "saints-bed"
+  ],
+  [
+   "the Saint’s Bed",
+   "saints-bed"
+  ],
+  [
+   "Saint’s Bed",
+   "saints-bed"
+  ],
+  [
+   "The Swinging Bell",
+   "swinging-bell"
+  ],
+  [
+   "the Swinging Bell",
+   "swinging-bell"
+  ],
+  [
+   "Swinging Bell",
+   "swinging-bell"
+  ],
+  [
+   "The Redward Hinges",
+   "redward-hinges"
+  ],
+  [
+   "the Redward Hinges",
+   "redward-hinges"
+  ],
+  [
+   "Redward Hinges",
+   "redward-hinges"
+  ],
+  [
+   "The Lantern Line",
+   "lantern-line"
+  ],
+  [
+   "the Lantern Line",
+   "lantern-line"
+  ],
+  [
+   "Lantern Line",
+   "lantern-line"
+  ],
+  [
+   "The Loose Stones",
+   "loose-stones"
+  ],
+  [
+   "the Loose Stones",
+   "loose-stones"
+  ],
+  [
+   "Loose Stones",
+   "loose-stones"
+  ],
+  [
+   "The Burnt Middle",
+   "burnt-middle"
+  ],
+  [
+   "the Burnt Middle",
+   "burnt-middle"
+  ],
+  [
+   "Burnt Middle",
+   "burnt-middle"
+  ],
+  [
+   "The Shrine Door",
+   "shrine-door"
+  ],
+  [
+   "the Shrine Door",
+   "shrine-door"
+  ],
+  [
+   "Shrine Door",
+   "shrine-door"
+  ],
+  [
+   "The Thirteen Seats",
+   "thirteen-seats"
+  ],
+  [
+   "the Thirteen Seats",
+   "thirteen-seats"
+  ],
+  [
+   "Thirteen Seats",
+   "thirteen-seats"
+  ],
+  [
+   "The Whale’s Grave",
+   "whales-grave"
+  ],
+  [
+   "the Whale’s Grave",
+   "whales-grave"
+  ],
+  [
+   "Whale’s Grave",
+   "whales-grave"
+  ],
+  [
+   "The Road Into the Sea",
+   "road-into-the-sea"
+  ],
+  [
+   "the Road Into the Sea",
+   "road-into-the-sea"
+  ],
+  [
+   "Road Into the Sea",
+   "road-into-the-sea"
+  ],
+  [
+   "The Three Lamps",
+   "three-lamps"
+  ],
+  [
+   "the Three Lamps",
+   "three-lamps"
+  ],
+  [
+   "Three Lamps",
+   "three-lamps"
+  ],
+  [
+   "The Salt Ships",
+   "salt-ships"
+  ],
+  [
+   "the Salt Ships",
+   "salt-ships"
+  ],
+  [
+   "Salt Ships",
+   "salt-ships"
+  ],
+  [
+   "The Sorted Cellar",
+   "sorted-cellar"
+  ],
+  [
+   "the Sorted Cellar",
+   "sorted-cellar"
+  ],
+  [
+   "Sorted Cellar",
+   "sorted-cellar"
+  ],
+  [
+   "The Pits of Ashstow",
+   "pits-of-ashstow"
+  ],
+  [
+   "the Pits of Ashstow",
+   "pits-of-ashstow"
+  ],
+  [
+   "The King’s Swine-Law Oak",
+   "kings-swine-law-oak"
+  ],
+  [
+   "the King’s Swine-Law Oak",
+   "kings-swine-law-oak"
+  ],
+  [
+   "King’s Swine-Law Oak",
+   "kings-swine-law-oak"
+  ],
+  [
+   "The Mound With the Trough",
+   "mound-with-the-trough"
+  ],
+  [
+   "the Mound With the Trough",
+   "mound-with-the-trough"
+  ],
+  [
+   "Mound With the Trough",
+   "mound-with-the-trough"
+  ],
+  [
+   "The Garden Rim",
+   "garden-rim"
+  ],
+  [
+   "the Garden Rim",
+   "garden-rim"
+  ],
+  [
+   "Garden Rim",
+   "garden-rim"
+  ],
+  [
+   "The Truce Oak",
+   "truce-oak"
+  ],
+  [
+   "the Truce Oak",
+   "truce-oak"
+  ],
+  [
+   "Truce Oak",
+   "truce-oak"
+  ],
+  [
+   "The Tithe Barn",
+   "tithe-barn"
+  ],
+  [
+   "the Tithe Barn",
+   "tithe-barn"
+  ],
+  [
+   "Tithe Barn",
+   "tithe-barn"
+  ],
+  [
+   "The Mill Race",
+   "mill-race"
+  ],
+  [
+   "the Mill Race",
+   "mill-race"
+  ],
+  [
+   "Mill Race",
+   "mill-race"
+  ],
+  [
+   "Old Wendness",
+   "old-wendness"
+  ],
+  [
+   "The Resting Stones",
+   "resting-stones"
+  ],
+  [
+   "the Resting Stones",
+   "resting-stones"
+  ],
+  [
+   "Resting Stones",
+   "resting-stones"
+  ],
+  [
+   "The Turf Table",
+   "turf-table"
+  ],
+  [
+   "the Turf Table",
+   "turf-table"
+  ],
+  [
+   "Turf Table",
+   "turf-table"
+  ],
+  [
+   "The Library of Names",
+   "library-of-names"
+  ],
+  [
+   "the Library of Names",
+   "library-of-names"
+  ],
+  [
+   "The Widows’ Garden",
+   "widows-garden"
+  ],
+  [
+   "the Widows’ Garden",
+   "widows-garden"
+  ],
+  [
+   "Widows’ Garden",
+   "widows-garden"
+  ],
+  [
+   "The Railed Mound",
+   "railed-mound"
+  ],
+  [
+   "the Railed Mound",
+   "railed-mound"
+  ],
+  [
+   "Railed Mound",
+   "railed-mound"
+  ],
+  [
+   "The Closed House of the Vigil",
+   "closed-house-of-the-vigil"
+  ],
+  [
+   "the Closed House of the Vigil",
+   "closed-house-of-the-vigil"
+  ],
+  [
+   "The Stag’s Stair",
+   "stags-stair"
+  ],
+  [
+   "the Stag’s Stair",
+   "stags-stair"
+  ],
+  [
+   "Stag’s Stair",
+   "stags-stair"
+  ],
+  [
+   "The Bench at Boarwatch",
+   "bench-at-boarwatch"
+  ],
+  [
+   "the Bench at Boarwatch",
+   "bench-at-boarwatch"
+  ],
+  [
+   "Bench at Boarwatch",
+   "bench-at-boarwatch"
+  ],
+  [
+   "The Holding Arms",
+   "holding-arms"
+  ],
+  [
+   "the Holding Arms",
+   "holding-arms"
+  ],
+  [
+   "Holding Arms",
+   "holding-arms"
+  ],
+  [
+   "The Barrow Nobody Opened",
+   "barrow-nobody-opened"
+  ],
+  [
+   "the Barrow Nobody Opened",
+   "barrow-nobody-opened"
+  ],
+  [
+   "Barrow Nobody Opened",
+   "barrow-nobody-opened"
+  ],
+  [
+   "The Wall of Oars",
+   "wall-of-oars"
+  ],
+  [
+   "the Wall of Oars",
+   "wall-of-oars"
+  ],
+  [
+   "The Drow Hole",
+   "drow-hole"
+  ],
+  [
+   "the Drow Hole",
+   "drow-hole"
+  ],
+  [
+   "Drow Hole",
+   "drow-hole"
+  ],
+  [
+   "The Gap at Skarde",
+   "gap-at-skarde"
+  ],
+  [
+   "the Gap at Skarde",
+   "gap-at-skarde"
+  ],
+  [
+   "Gap at Skarde",
+   "gap-at-skarde"
+  ],
+  [
+   "The Quiet Ship",
+   "quiet-ship"
+  ],
+  [
+   "the Quiet Ship",
+   "quiet-ship"
+  ],
+  [
+   "Quiet Ship",
+   "quiet-ship"
+  ],
+  [
+   "The Two Camps",
+   "two-camps"
+  ],
+  [
+   "the Two Camps",
+   "two-camps"
+  ],
+  [
+   "Two Camps",
+   "two-camps"
+  ],
+  [
+   "The Bustard Ground",
+   "bustard-ground"
+  ],
+  [
+   "the Bustard Ground",
+   "bustard-ground"
+  ],
+  [
+   "Bustard Ground",
+   "bustard-ground"
+  ],
+  [
+   "The Seven Needles",
+   "seven-needles"
+  ],
+  [
+   "the Seven Needles",
+   "seven-needles"
+  ],
+  [
+   "Seven Needles",
+   "seven-needles"
+  ],
+  [
+   "The Reader’s Stool",
+   "readers-stool"
+  ],
+  [
+   "the Reader’s Stool",
+   "readers-stool"
+  ],
+  [
+   "Reader’s Stool",
+   "readers-stool"
+  ],
+  [
+   "The Clean Galleries",
+   "clean-galleries"
+  ],
+  [
+   "the Clean Galleries",
+   "clean-galleries"
+  ],
+  [
+   "Clean Galleries",
+   "clean-galleries"
+  ],
+  [
+   "The Minster Under the Mere",
+   "minster-under-the-mere"
+  ],
+  [
+   "the Minster Under the Mere",
+   "minster-under-the-mere"
+  ],
+  [
+   "Minster Under the Mere",
+   "minster-under-the-mere"
+  ],
+  [
+   "The Counting Posts",
+   "counting-posts"
+  ],
+  [
+   "the Counting Posts",
+   "counting-posts"
+  ],
+  [
+   "Counting Posts",
+   "counting-posts"
+  ],
+  [
+   "The Warm Ring",
+   "warm-ring"
+  ],
+  [
+   "the Warm Ring",
+   "warm-ring"
+  ],
+  [
+   "Warm Ring",
+   "warm-ring"
+  ],
+  [
+   "The Common Coat",
+   "common-coat"
+  ],
+  [
+   "the Common Coat",
+   "common-coat"
+  ],
+  [
+   "Common Coat",
+   "common-coat"
+  ]
+ ],
+ "taken": {
+  "Lagvar": [
+   "lagvar-half-tide",
+   "lagvar"
+  ],
+  "The Bleak Sisters": [
+   "bleak-sisters",
+   "bleak-sisters-thing",
+   "bleak-sisters-faction"
+  ],
+  "the Bleak Sisters": [
+   "bleak-sisters",
+   "bleak-sisters-thing",
+   "bleak-sisters-faction"
+  ],
+  "The Night Mother": [
+   "night-mother",
+   "night-mother-thing"
+  ],
+  "the Night Mother": [
+   "night-mother",
+   "night-mother-thing"
+  ]
+ }
+}
