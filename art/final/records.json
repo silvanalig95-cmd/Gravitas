@@ -156760,6 +156760,57 @@
       ],
       "saved": "png"
     },
+    "hero/wolf-scarred": {
+      "seed": 2553884480,
+      "prompt": "dark_fantasy_illustration A full-length view of a heavy dark grey wolf with bald scars across its flank and half an ear missing, teeth bared, in a sunken lane between roots and broken stones under a dull red sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. It has been in many fights and is still here. Dull red light from above. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a heavy dark grey wolf with bald scars across its flank and half an ear missing, teeth bared",
+      "setting": "in a sunken lane between roots and broken stones under a dull red sky",
+      "mood": "It has been in many fights and is still here. Dull red light from above.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/wolf-scarred",
+      "painted": "2027-01-02T12:11:20Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "hero/wolf-sea": {
       "seed": 3393305160,
       "prompt": "dark_fantasy_illustration A full-length view of a sleek wet black wolf with round dark eyes and seaweed hanging from its coat, water running off it, on a shingle beach with grey breakers behind it under a greenish storm sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. It came out of the water. Wet black and cold green. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
