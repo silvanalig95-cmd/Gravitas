@@ -192,6 +192,7 @@ Before one step of every second stretch, unannounced. Five of them come from som
 - The fallen hall has one enemy of its own, the Revenant Knight. He is its lord, and the others come from the old road and the battlefield.
 - **Level.** Every fight adds 3 points, a beaten lord 8. 20 points raise all enemies by 1 level (on the map it is 12). A stronger enemy and a lord are 1
   level above the others. A fight you yielded adds its points too: else yielding would be the way to a weak lord.
+- **Later stretches.** From stretch 4 on, every stretch adds 5 % Health to all enemies, and those who can break do so 8 % later, down to 40 % of their usual breaking point (`RULES.late` in `fight.js`). The box of the level says both numbers. Table: `design/BALANCE.md`.
 - **Conditions** lie on a quarter of the ordinary fights in stretches 3 and 4, and from stretch 5 on 60% of them and 35% of the stronger ones. Never on a lord.
 
 ### More cards each round

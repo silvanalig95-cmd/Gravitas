@@ -51,7 +51,7 @@ The forty shillings, the ordeal of the iron, the oath with twelve. A thief caugh
 
 ### War
 
-The best foot soldiers in the land, who fight in line behind a wall of shields and do not like to be shouted at. In 585 there were nine thousand. Sigeric the Elder had six thousand with him at the ford, of whom two thousand never crossed. Wynflaed has twelve hundred on wages and a watch on the coast of three hundred. The horses, two hundred and forty trained chargers, she sold in 598, through Harrowness, to a dealer who did not say for whom. Forty of them stand at Brevor. `[true]` She does not know that.
+The best foot soldiers in the land, who fight in line behind a wall of shields and do not like to be shouted at. In 585 there were nine thousand. Sigeric the Elder had six thousand with him at the ford, of whom two thousand never crossed. Wynflaed has twelve hundred on wages and a watch on the coast of three hundred. The horses, two hundred and sixty trained chargers, she sold in 598, through Harrowness, to a dealer who did not say for whom. Forty of them stand at Brevor. `[true]` She does not know that.
 
 ## The House of the Eagle
 

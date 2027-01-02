@@ -3,7 +3,7 @@
 const ERE = n => `The Saga of the Ere-Dwellers, translated by William Morris and Eiríkr Magnússon, 1892, chapter ${n}`;
 const BURN = { say: 'Burn him', does: ['You lose [8] Health, because the fire will not take him', 'Your Ordeal ends: “You burned him”'], fx: [['body', -8]], to: 'end:burned' };
 module.exports = {
-  id: 'he-will-not-lie-still', kind: 'opening', later: 'return', hero: ['drover', 'stonekeeper', 'executioner', 'reliccarver'], title: 'He will not lie still', asks: 'Your father is dead and walks at night. Bring him to a grave that holds him.', art: 'ordeal-he-will-not-lie-still|a-new-grave|the-churchyard',
+  id: 'he-will-not-lie-still', kind: 'opening', later: 'return', hero: ['drover', 'stonekeeper', 'executioner', 'reliccarver', 'tallyman' /* EXPANSION 5c */], title: 'He will not lie still', asks: 'Your father is dead and walks at night. Bring him to a grave that holds him.', art: 'ordeal-he-will-not-lie-still|a-new-grave|the-churchyard',
   cast: {
     howe: { place: 'village', days: [1, 3] },
     head: { place: 'crossing', days: [3, 6], from: 'howe' },

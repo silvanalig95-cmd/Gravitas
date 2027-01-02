@@ -2,7 +2,7 @@
 // otter's skin, Fafnir, and Regin. The form is told in README.md beside this file.
 const SAGA = 'The Story of the Volsungs, translated by William Morris and Eiríkr Magnússon, 1870, Project Gutenberg 1152, ';
 module.exports = {
-  id: 'the-cursed-gold', kind: 'opening', later: 'run', hero: ['sellsword', 'stonekeeper', 'crone', 'reliccarver'], title: 'The cursed gold', asks: 'Get rid of a hoard that kills everyone who owns it.', art: 'ordeal-the-cursed-gold|the-bones',
+  id: 'the-cursed-gold', kind: 'opening', later: 'run', hero: ['sellsword', 'stonekeeper', 'crone', 'reliccarver', 'tallyman' /* EXPANSION 5c */], title: 'The cursed gold', asks: 'Get rid of a hoard that kills everyone who owns it.', art: 'ordeal-the-cursed-gold|the-bones',
   cast: {
     seer: { place: 'shrine', days: [4, 7] },
     water: { place: 'crossing', days: [2, 5], from: 'seer' },

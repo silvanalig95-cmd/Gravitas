@@ -4,7 +4,7 @@ const GRIMM = 'Bearskin, in Grimms’ Fairy Tales, translated by Margaret Hunt, 
 const WASH = { say: 'Tell him to wash you first', does: ['You fight **The Man in the Green Coat**', 'He has [5] less Health for each person who prays for you'], fight: { foe: 'creditor', name: 'The Man in the Green Coat', last: true, lvl: 0, each: { per: 'measure', term: 'extraBody', n: -5 } }, to: 'end' };
 const KEEP = { say: 'Ask him if you can keep the coat', does: ['He is very pleased', 'Your Ordeal ends: “You still wear it”'], to: 'end:pocket' };
 module.exports = {
-  id: 'the-green-coat', kind: 'opening', hero: ['sergeant', 'deserter', 'executioner', 'penitent', 'drover'], later: 'run', title: 'The green coat', asks: 'A stranger’s coat has money in its pocket. Wear it to the end, and you are free.', art: 'ordeal-the-green-coat|gallows-hill',
+  id: 'the-green-coat', kind: 'opening', hero: ['sergeant', 'deserter', 'executioner', 'penitent', 'drover', 'tallyman' /* EXPANSION 5c */, 'stillmaid' /* EXPANSION 5b */], later: 'run', title: 'The green coat', asks: 'A stranger’s coat has money in its pocket. Wear it to the end, and you are free.', art: 'ordeal-the-green-coat|gallows-hill',
   cast: {
     house: { place: 'town', days: [2, 5] },
     oak: { place: 'shrine', days: [4, 8] },

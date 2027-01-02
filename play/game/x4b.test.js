@@ -26,8 +26,8 @@ function form() { const Gl = D.glossary, seen = {}, tier = { two: [0, 0, 0, 0, 0
     ok(K.up && (K.up.text || K.up.cost != null), id + ': no upgrade'); ok(K.up.text !== K.text, id + ': the upgrade says the same'); ok(!seen[K.name], K.name); seen[K.name] = 1; ok(K.flavour, id + ': no flavour'); ok(E4.PIC[id], id + ': no picture');
     for (const t of [K.text, K.up.text]) if (t) { ok(!/;|—| – |\bBody\b/.test(t), id + ': ' + t); for (const b of t.match(/\*\*[^*]+\*\*/g) || []) ok(Gl[word(b.slice(2, -2))] || /once in a fight|recruit/i.test(b), id + ': ' + b); } }
   eq(Object.keys(pairs).length, 18, 'eighteen pairs'); for (const p in pairs) eq(pairs[p].length, 2, p); ok(!pairs['foul+oath']); eq(tier.two.reduce((a, b) => a + b), 36); eq(tier.none.reduce((a, b) => a + b), 24); ok(NEW.filter(id => !CARDS[id].schools && CARDS[id].cost >= 2).length >= 5, 'dear cards'); eq(tier.none[4], 1, 'one mythic');
-  // a pair that had cards already is no gap: none of the eighteen stands on a card of an older set
-  for (const K of Object.values(CARDS)) if (K.schools && !NEW.includes(K.id)) ok(!pairs[K.schools.slice().sort().join('+')], K.id);
+  // a pair that had cards already is no gap: none of the eighteen stands on a card of an older set (the later sets u5_ and w5_ may add to them)
+  for (const K of Object.values(CARDS)) if (K.schools && !NEW.includes(K.id) && !/^[uw]5_/.test(K.id)) ok(!pairs[K.schools.slice().sort().join('+')], K.id);
   for (const [id, Q] of Object.entries(E4.QUOTES)) { ok(NEW.includes(id) && Q.original && Q.source, id); eq(CARDS[id].flavour, Q.text, id); } return tier; }
 
 // ==== 2 every card, plain and upgraded: what it does is held against what it says ====

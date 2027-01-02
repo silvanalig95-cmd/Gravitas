@@ -125,6 +125,23 @@ Object.assign(ICONS, { 's-wolf': F('M6 .9L8 2.2 10 .9 10.9 3.5 14.7 2.7 15.1 4.9
   claim: F('M2 1.4C4.8 5 5.4 9.700 4.100 14.500 2.300 10.700 1.500 6 2 1.400Z', 'M7 1C10 5 10.700 10 9.200 15.300 7.200 11 6.400 6 7 1Z', 'M12 1.400C14.800 5 15.400 9.700 14.100 14.500 12.300 10.700 11.500 6 12 1.400Z') });
 Object.assign(HUE, { 's-wolf': 'wolf', change: 'wolf', claim: 'wolf' });
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5c begin: The Bones: the school's mark (a knucklebone), Spend, Turn, Venus, Dogs (two ones), and the Stake (a pile with what is put on it) ====
+Object.assign(ICONS, { 's-bones': F('M2.700 2.600C4.400 1.400 6 3.200 8 3.200S11.600 1.400 13.300 2.600 15.200 6.200 14.300 8 15 12.200 13.300 13.400 10 12.800 8 12.800 4.400 14.600 2.700 13.400 .8 9.800 1.700 8 1 3.800 2.700 2.600ZM5 5.800C6 7 10 7 11 5.800V7.200C10 8.400 6 8.400 5 7.200Z'),
+  bonespend: F('M3.400 1C4.900 .2 6.300 1.500 8 1.500S11.100 .2 12.600 1 14.200 3.700 13.400 5 14 8.200 12.600 9 9.700 8.500 8 8.500 4.900 9.800 3.400 9 1.800 6.300 2.600 5 2 1.800 3.400 1Z', 'M7 10.200H9V12H11.400L8 15.600 4.600 12H7Z'), boneturn: F('M8 .6L12.200 4.600H3.800Z', 'M8 15.400L3.800 11.400H12.200Z', 'M2 5.900H14V10.100H2ZM4 7.400V8.600H12V7.400Z'),
+  venus: F('M8 .8a4.700 4.700 0 1 0 0 9.400 4.700 4.700 0 0 0 0-9.400ZM8 3a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5Z', 'M6.900 10.700H9.100V12H11.200V14H9.100V15.600H6.900V14H4.800V12H6.900Z'), dogs: F('M.8 4.300H7.300V11.700H.8ZM4.050 6.600a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800Z', 'M8.700 4.300H15.200V11.700H8.700ZM11.950 6.600a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800Z'),
+  stake: F('M8 .8L11.400 4.200 8 7.600 4.600 4.200Z', 'M3.400 8.400H12.600V11H3.400Z', 'M1.800 12H14.200V14.800H1.800Z') });
+Object.assign(HUE, { 's-bones': 'bones', bonespend: 'bones', boneturn: 'bones', venus: 'bones', dogs: 'bones', stake: 'bones' });
+// ==== EXPANSION 5c end ====
+// ==== EXPANSION 5b begin: the school's mark (a still), the Kettle, Pour (a pot tipped over), the three ingredients (a sprig, a crystal, a heap that smokes) and the Flask ====
+Object.assign(ICONS, { 's-still': F('M5.2 1.1C7.800 1.100 8.900 2.700 10.300 4.400L15.300 10.700 14.100 11.700 9.300 6.700 8 6.300C9.900 7.100 11 8.800 11 10.800 11 13.300 8.700 15 5.800 15S.6 13.300 .6 10.800C.6 8.900 1.700 7.200 3.500 6.500V2.800C3.500 1.800 4.200 1.100 5.200 1.100Z', 'M12.500 12.700H15.300V15H12.500Z'),
+  kettle: F(['M3.100 5.200C3.100 .700 12.900 .700 12.900 5.200', 1.300], 'M1 5.600H15V7.300H14.100C14.100 10.900 12.900 13 11.100 13.900L11.700 15.600H9.800L9.400 14.500H6.600L6.200 15.600H4.300L4.900 13.900C3.100 13 1.900 10.900 1.900 7.300H1Z'),
+  pour: F('M1.300 5.900L9.100 1.300 9.900 2.600 9.300 3C11 6.300 10.300 9 7.900 10.400S2.900 10.400 2.400 7Z', 'M12.700 7.200C14 9.300 14.900 10.700 14.900 12.100A2.200 2.200 0 0 1 10.500 12.100C10.500 10.700 11.400 9.300 12.700 7.200Z'),
+  herb: F(['M8 15.500V5', 1.300], 'M7.600 13C4.500 13.200 2.400 11.500 1.800 8.500 5 8.300 7.100 10 7.600 13Z', 'M8.400 13C11.500 13.200 13.600 11.500 14.200 8.500 11 8.300 8.900 10 8.400 13Z', 'M7.600 8.200C5.100 8.200 3.500 6.800 3.100 4.400 5.600 4.400 7.200 5.800 7.600 8.200Z', 'M8.400 8.200C10.900 8.200 12.500 6.800 12.900 4.400 10.400 4.400 8.800 5.800 8.400 8.200Z', 'M8 5.100C6.500 3.700 6.500 2 8 .500 9.500 2 9.500 3.700 8 5.100Z'),
+  salt: F('M8 .900L14.300 4.300 8 7.700 1.700 4.300Z', 'M1.100 5.500L7.400 8.900V15.500L1.100 12.100Z', 'M14.900 5.500L8.600 8.900V15.500L14.900 12.100Z'),
+  ash: F('M.800 15C2.500 11.700 5 10 8 10S13.500 11.700 15.200 15Z', ['M5.700 8.500C4 6.900 7.100 5.400 5.500 2.700', 1.300], ['M9.700 8.500C7.900 6.400 11.700 4.400 9.800 1.100', 1.300]),
+  flask: F('M6.100 .700H9.900V2.400H9.300V5.500C11.800 6.300 13 8.200 13 10.600 13 13.500 11.100 15.300 8 15.300S3 13.500 3 10.600C3 8.200 4.200 6.300 6.700 5.500V2.400H6.100ZM4.900 10.400C5.900 9.900 6.900 10.700 8 10.700S10.100 9.900 11.100 10.400C10.900 8.700 9.900 7.400 8 7.100 6.100 7.400 5.100 8.700 4.900 10.400Z') });
+Object.assign(HUE, { 's-still': 'still', kettle: 'still', pour: 'still', flask: 'still', herb: 'herb', salt: 'salt', ash: 'ashes' });
+// ==== EXPANSION 5b end ====
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -370,8 +387,9 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
     case 'broken': add('Broken: half', p.n); break;
     case 'wf': add(p.name, p.n); break;   // WOLFSKIN B (added line)
+    case 'poppy': add('Poppy Heads, this round', p.n); break;   // EXPANSION 5b (added line)
     case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
-    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a wolf (the bear’s skin)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a wolf (the raven’s skin)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
+    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a bear (wolf form)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a raven (wolf form)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: a quarter less', p.n); break;   // WOLFSKIN (added line)
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -425,7 +443,9 @@ function standFor(id) { const D = (root.Run && root.Run.D) || {}, r = ((D.wander
 // THE PAIRS: a character, be it one with a story of its own or one made for a pair of schools. Until hero/<id> is painted it stands there in the painting of somebody else (stand). As a wolf (hero/<id>-wolf) it has
 // a painting of its own, or else the wolf that is always its own (wolf: hero/wolf-<kind>), or else the Wolfcoat's.
 const heroRec = id => { const D = (root.Run && root.Run.D) || {}; return (D.heroes || {})[id] || (D.pairs || {})[id] || null; };
-const heroStand = id => { const w = /^(.+)-wolf$/.exec(id), H = heroRec(w ? w[1] : id); return !H ? [] : w ? [H.wolf && H.wolf !== 'own' ? 'hero/wolf-' + H.wolf : '', 'hero/wolfcoat-wolf'] : [H.stand]; };
+// The three skins of The Wolfskin that are no wolf's have a painting each, whoever wears them (hero/skin-bear, hero/skin-raven, hero/skin-old); until it is painted, the one of the card that gives the skin stands there.
+const SKINS = { 'skin-bear': 'card/ws_gundrask-wolf', 'skin-raven': 'card/ws_kraddik-wolf', 'skin-old': 'card/ws_murth-wolf' };
+const heroStand = id => { if (SKINS[id]) return [SKINS[id]]; const w = /^(.+)-wolf$/.exec(id), H = heroRec(w ? w[1] : id); return !H ? [] : w ? [H.wolf && H.wolf !== 'own' ? 'hero/wolf-' + H.wolf : '', 'hero/wolfcoat-wolf'] : [H.stand]; };
 // name: 'enemy/tollmen' ('foe/tollmen' is the same thing). key: a caller's own key in place of the run's seed (see above).
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
   if ((!p || !p.file) && kind === 'enemy') { const n = standFor(name.slice(i + 1)), f = n && final(n, key); return f ? Object.assign({}, f, { name: own, kind }) : null; }
@@ -514,14 +534,17 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
     if (box && box.classList) { box.classList.remove('noart'); if (box.classList.contains('kit-fig')) { box.classList.add('final'); const bw0 = box.offsetWidth; box.classList.toggle('slight', bw0 > 0 && bw0 < 110); box.classList.toggle('mid', bw0 >= 110 && bw0 < 190); const hc = cv.previousElementSibling; if (hc && hc.classList.contains('kit-halo')) hc.remove(); } }
     cut(cv); }
   const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || (f.kind === 'follower' && ih > iw))));
+  const wide = cw > 0 && ch > 0 && !!box && !!box.classList && box.classList.contains('k-scene') && box.classList.contains('wide');   // runs out into the window: the fade is painted into the picture, so that no edge of a mask can show
   let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); if (f.box) { sx = iw * hold(f.box[0], f.box[2], sw / iw); sy = ih * hold(f.box[1], f.box[3], sh / ih, true); } }
+  else if (wide) { const r = Math.max(cw / iw, ch / ih); sw = Math.min(iw, cw / r); sh = Math.min(ih, ch / r); const b = f.box || [.5, .5, .5, .5]; sx = iw * hold(b[0], b[2], sw / iw); sy = ih * hold(b[1], b[3], sh / ih, true); }
   else if (f.box && cw && ch && !cv.closest('.c-win')) aim(cv, f.box, cw / iw, ch / ih);
   // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to about 1.36)
   const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
-  const ed = box && box.dataset ? box.dataset.ed || '' : '', key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy), ed].join('|'); if (cv._key === key) return;
+  const ed = box && box.dataset ? box.dataset.ed || '' : '', key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy), ed, wide ? 'fade' : ''].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
   const full = toned(r, level), src = smaller(r, String(level), full, bw * iw / (sw * (full.width || iw))), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); if (ed && root.EditionLook) root.EditionLook.paint(ed, g, bw, bh, f.src); cv._key = key; }
+  if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); if (ed && root.EditionLook) root.EditionLook.paint(ed, g, bw, bh, f.src); if (wide) fade(g, bw, bh); cv._key = key; }
+function fade(g, w, h) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; for (const [x, y, stops] of [[w, 0, [[0, 0], [.02, 0], [.12, .14], [.28, .5], [.44, .87], [.56, 1], [1, 1]]], [0, h, [[0, 1], [.56, 1], [.8, .5], [.98, 0], [1, 0]]]]) { const l = g.createLinearGradient(0, 0, x, y); for (const [at, a] of stops) l.addColorStop(at, `rgba(0, 0, 0, ${a})`); g.fillStyle = l; g.fillRect(0, 0, w, h); } g.globalCompositeOperation = 'source-over'; }
 // Where a picture is cut, its figure stays in view (GRAVITAS_FOCUS, data/focus.js: where the figure stands, in thousandths). a, b: from where to where it stands; part: how much
 // of the picture is seen, both of 1. A figure that fits stands in the middle; of one that does not, the upper part is shown (top), or its middle. Returns where the cut begins.
 function hold(a, b, part, top) { a /= 1000; b /= 1000; const s = top && b - a > part * .94 ? a - part * .05 : (a + b - part) / 2; return Math.max(0, Math.min(1 - part, s)); }
@@ -825,11 +848,19 @@ Object.assign(COUNTED, { unspent: n => `${n} Effort you have not spent`, mirror:
   rendered: n => some(n, 'Burden') + ' the enemy has taken', sold: n => some(n, 'sale') + ' to this enemy', sworn: n => some(n, 'card') + ' counted: Oath cards in your deck and Litany cards played', tallyAll: n => some(n, 'card') + ' you played in this fight', bestAttr: n => `Your highest attribute ${n}`,
   paidThird: n => `${some(n, 'time')} 3 coin paid`, theirOdd: n => some(n, 'card') + ' of the enemy this round that is no attack and no Guard card', laidDown: n => some(n, 'Burden') + ' set aside' });
 // ==== EXPANSION 3C end ====
+// ==== EXPANSION 5b begin: what the numbers of The Alembic count ====
+Object.assign(COUNTED, { stIn: n => some(n, 'ingredient') + ' in the Kettle', stHerbs: n => `${n} Herb in the Kettle`, stSalts: n => `${n} Salt in the Kettle`, stAshes: n => `${n} Ash in the Kettle`, stStood: n => `The brew has stood ${some(n, 'round')}`, stKinds: n => some(n, 'kind') + ' of ingredient in the Kettle',
+  pouredHerbs: n => `${n} Herb poured`, pouredSalts: n => `${n} Salt poured`, pouredAshes: n => `${n} Ash poured`, poured: n => some(n, 'ingredient') + ' poured', stPours: n => `You have poured ${some(n, 'time')} in this fight` });
+// ==== EXPANSION 5b end ====
 // ==== WOLFSKIN begin: what the numbers of The Wolfskin count, and the mark of a card with two sides ====
 Object.assign(COUNTED, { claim: n => `The Claim stands at ${n}`, claimNow: n => `${n} Health the Claim took from you this round`, claimAll: n => `${n} Health the Claim has taken from you in this fight`, turnedNow: n => some(n, 'card') + ' turned over in your hand this round', changes: n => `You have changed ${some(n, 'time')} in this fight`,
   changesNow: n => `You have changed ${some(n, 'time')} this round`, humanRounds: n => some(n, 'round') + ' of this fight ended as a human', wolfRounds: n => some(n, 'round') + ' of this fight ended as a wolf', foeClaim: n => `The enemy’s Claim stands at ${n}` });
 const twoMark = (K, t) => { const O = K.other && X() && X().CARDS[K.other]; return O ? `<span class="c-two${K.side === 'wolf' ? ' wolf' : ''}"${t({ h: 'A card with two sides', i: 'change', k: K.side === 'wolf' ? 'This is its wolf side' : 'This is its human side', t: `The other side is ${O.name}. This card turns over when you change form.` })}>${icon('change')}</span>` : ''; };
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5c begin: what the numbers of The Bones count ====
+Object.assign(COUNTED, { bones: n => some(n, 'bone') + ' before you', boneSum: n => `Your bones add up to ${n}`, boneLow: n => `Your lowest bone shows ${n}`, boneHigh: n => `Your highest bone shows ${n}`, bone: n => `The bone shows ${n}`, boneKinds: n => some(n, 'different side') + ' on your bones', ones: n => some(n, 'bone') + ' with 1', sixes: n => some(n, 'bone') + ' with 6',
+  lows: n => some(n, 'bone') + ' with 1 or 3', threesNow: n => some(n, 'bone') + ' with 3', bonesOff: n => some(n, 'bone') + ' spent this round', bonesSpent: n => `Bones spent in this fight: ${n} in all`, venuses: n => some(n, 'round') + ' with a Venus', riteStood: n => some(n, 'round') + ' your Rite has stood', stakesLost: n => some(n, 'Stake') + ' lost in this fight', theirBones: n => `The enemy’s bones add up to ${n}` });
+// ==== EXPANSION 5c end ====
 // How far the painting runs on under the words, and which part of it stands above them, by the lines of the text: a long text leaves the painting little room of its own, so there it runs further and is moved up (kit.css, .c-art)
 const reach = n => { const t = Math.max(0, Math.min(1, (n - 3.5) / 3.5)); return `--un:${Math.round(96 + 36 * t)}px;--up:${Math.round(28 + 72 * t)}%`; };
 // An Ally shows who it is: its painting is moved up until the figure stands above the words (kit.css, .fig), its head never above the edge of the card

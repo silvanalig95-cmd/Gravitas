@@ -3,7 +3,7 @@
 const SAGA = 'The Story of Burnt Njal, translated by George Webbe Dasent, 1861, Project Gutenberg 597, ';
 const onward = 'Then go to {hall}, {hall.days} away, where their leader lives';
 module.exports = {
-  id: 'the-burning', kind: 'opening', later: 'return', hero: ['sworn', 'sergeant', 'penitent'], title: 'The burning', asks: 'Find the men who burned your house with everyone in it.', art: 'ordeal-the-burning|the-bone-fire',
+  id: 'the-burning', kind: 'opening', later: 'return', hero: ['sworn', 'sergeant', 'penitent', 'stillmaid' /* EXPANSION 5b */], title: 'The burning', asks: 'Find the men who burned your house with everyone in it.', art: 'ordeal-the-burning|the-bone-fire',
   cast: {
     court: { place: 'town', days: [5, 7] },
     hall: { place: 'town', days: [3, 5], from: 'court' },

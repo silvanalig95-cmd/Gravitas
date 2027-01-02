@@ -63,14 +63,14 @@ function givenName(t) { return String(t == null ? '' : t).replace(/[^\p{L}\p{M}'
 function fullName(given, what) { return given ? given + ' ' + what.charAt(0).toLowerCase() + what.slice(1) : what; }
 // THE PAIRS: a character with a story of its own, or one of those that are made for a pair of schools and play in the Gauntlet only (design/characters)
 const heroOf = id => (D.heroes || {})[id] || (D.pairs || {})[id] || null;
-// What a character begins with: one thing of its list (H.items). o.item: the id of one of them, or 'any': the dice decide, apart from those of the run. Without it the character has what always was its own (the first of the list for one of a pair): so the tests and the simulator know what they have
-function itemOf(H, seed, item) { const l = H.items || []; if (item === 'any' && l.length) { let h = Math.imul((seed | 0) ^ 0x5bd1e995, 0x2c1b3c6d) >>> 0; h = Math.imul(h ^ (h >>> 13), 0x297a2d39) >>> 0; return l[((h ^ (h >>> 16)) >>> 0) % l.length]; } return l.includes(item) ? item : H.pair ? l[0] : null; }
-function newRun(seed, hero, o) { const H = heroOf(hero); if (!H) throw new Error('No such character: ' + hero); const item = itemOf(H, seed, o && o.item), kind = item ? D.gear[item] ? 'gear' : D.followers[item] ? 'followers' : 'traits' : '', own = k => item ? kind === k ? [item] : [] : H[k] || []; const given = givenName(o && o.given);
+// What a character begins with: what is always its own (H.always), and beside it one more thing of its list (H.items). o.item: the id of the one the player chose, or 'any': the dice decide, apart from those of the run. Without it there is no second thing: so the tests and the simulator know what they have
+function itemOf(H, seed, item) { const l = H.items || []; if (item === 'any' && l.length) { let h = Math.imul((seed | 0) ^ 0x5bd1e995, 0x2c1b3c6d) >>> 0; h = Math.imul(h ^ (h >>> 13), 0x297a2d39) >>> 0; return l[((h ^ (h >>> 16)) >>> 0) % l.length]; } return l.includes(item) ? item : null; }
+function newRun(seed, hero, o) { const H = heroOf(hero); if (!H) throw new Error('No such character: ' + hero); const item = itemOf(H, seed, o && o.item), had = [H.always, item].filter(Boolean), own = k => H.always ? had.filter(i => D[k][i]) : H[k] || []; const given = givenName(o && o.given);
   const S = { v: 5, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
     me: { hero, name: fullName(given, H.name), given: given || null, what: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: own('followers').slice(), traits: own('traits').slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
-  for (const g of own('gear')) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; if (item) S.begins = item;   // what chance gave you at the start: the first sheet of the run says it
-  refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
+  for (const g of own('gear')) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; if (item) S.begins = item;   // what was chosen at the start
+  refresh(S); S.me.nerve = S.me.nerveMax; S.me.body = S.me.max; /* what you begin with may raise it */ return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
 function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, stats: Object.assign({}, st), score: st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; delete S.after; }
 
 // ---- what things cost and what is offered ----
@@ -1516,7 +1516,8 @@ Object.assign(ERRANDS.kinds.hunt.as, { 'wf-inside': '{m}, who says he is a wolf'
 { const marked = S => S.me.traits.map(t => D.traits[t]).filter(Boolean), kitOf = T => T.kit || {}, shift0 = priceShift, toll0 = coToll, won0 = coWon, terms0 = coTerms;
   priceShift = function (S, X, o) { const l = shift0(S, X, o); for (const T of marked(S)) if (kitOf(T).price) l.push({ name: T.name, n: kitOf(T).price }); return l; };
   coToll = function (S, d) { if (toll0(S, d)) return true; const T = marked(S).find(T => kitOf(T).noToll); if (!T) return false; if (S.map.busy) S.map.busy.free = true; push(S, { kind: 'result', title: d.title || 'A crossing', text: `A toll of ${d.toll.coin} coin is asked here, but not of you (${T.name}). You cross, and the crossing is free for the rest of the run.`, out: [] }); return true; };
-  coWon = function (S, F, how, c, out) { won0(S, F, how, c, out); for (const T of marked(S)) { const n = kitOf(T).spoils; if (n) { out.push({ say: `${T.name}: ${n > 0 ? 'you gain' : 'you lose'} ${Math.abs(n)} coin.` }); apply(S, [['coin', n]], out); } } };
+  coWon = function (S, F, how, c, out) { won0(S, F, how, c, out); for (const T of marked(S)) { const n = kitOf(T).spoils; if (n) { out.push({ say: `${T.name}: ${n > 0 ? 'you gain' : 'you lose'} ${Math.abs(n)} coin.` }); apply(S, [['coin', n]], out); }
+    const h = Math.min(kitOf(T).mends || 0, S.me.max - S.me.body); if (h > 0 && S.me.body > 0) { S.me.body += h; out.push({ say: `${T.name}: ${h} Health back.` }); } /* HALLMARKS */ } };
   coTerms = function (S, n, t, foe) { terms0(S, n, t, foe); for (const T of marked(S)) for (const k in T.terms || {}) { const v = T.terms[k]; t[k] = typeof v !== 'number' ? t[k] == null ? v : t[k] : k === 'answer' ? Math.min(t[k] || v, v) : (t[k] || 0) + v; } }; }
 // ==== EXPANSION 4A end ====
 

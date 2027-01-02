@@ -22,9 +22,15 @@ HEROES.push('drover'); OWN.drover = { trait: 'the-same-road', make: { name: 'The
 // ==== EXPANSION 3C end ====
 // EXPANSION 3B: the eleventh, The Relic-Carver (design/cards/expansion-3b.js)
 HEROES.push('reliccarver'); OWN.reliccarver = { gear: 'the-bone-box', make: { name: 'The Bone Box', slot: 'pack', tier: 1, price: 20, line: 'Knives, wax, and nine sheep bones.', text: 'Adds **One More Finger** to your deck' } };
+// ==== EXPANSION 5c begin ====
+HEROES.push('tallyman'); OWN.tallyman = { gear: 'kb-old-mans-bones', make: { name: 'The Old Man’s Bones', slot: 'pack', tier: 1, price: 20, line: 'Four knucklebones, brown with use.', text: 'Adds **Out of the Bag** to your deck' } };   // The Tallyman, with The Bones (design/cards/the-bones.js)
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin ====
 HEROES.push('wolfcoat'); OWN.wolfcoat = { gear: 'the-wolf-belt', make: { name: 'The Wolf Belt', slot: 'pack', tier: 1, price: 20, line: 'A hand’s breadth of grey hide. Its owner keeps it rolled up, with a stone on top.', text: 'Adds **The Belt, Done Up** to your deck' } };   // The Wolfcoat, with The Wolfskin (design/cards/wolfskin.js)
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5b begin ====
+HEROES.push('stillmaid'); OWN.stillmaid = { gear: 'the-silver-spoon', make: { name: 'The Silver Spoon', slot: 'pack', tier: 1, price: 20, line: 'The only thing out of that house which did not melt.', text: 'Adds **The Silver Spoon** to your deck' } };   // The Alchemist, with The Alembic (design/cards/still-room.js)
+// ==== EXPANSION 5b end ====
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -36,7 +42,9 @@ for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes
   if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); }
   if (own.follower) { if (!followers[own.follower]) broken.push(`${h}: no follower "${own.follower}".`); H.followers.push(own.follower); } if (own.deck) H.deck = own.deck(H.deck); }
 // ==== THE PAIRS begin: a character for every other pair of schools, for the Gauntlet only (design/characters), and what every character may begin with: one thing of a list, drawn when the run begins ====
+for (const h of HEROES) if (C.ORIGINS[h].stand) heroes[h].stand = C.ORIGINS[h].stand;   // EXPANSION 5b (added line): a painted stand-in, until the character's own picture is painted
 const PC = require('../../../design/characters/characters.js'), pairs = PC.pairs(SCHOOLS); for (const h of HEROES) { heroes[h].items = (PC.ITEMS[h] || []).slice(); heroes[h].wolf = PC.WOLF_OF[h]; }
+const MARKS = require('../../../design/characters/hallmarks.js');
 for (const id in pairs) { const k = Object.keys(C.ORIGINS).find(h => heroes[h] && pairs[id].schools.some(s => heroes[h].schools.includes(s))); pairs[id].fig = k ? heroes[k].fig : 'warden'; }   // only where no painting can be loaded
 // ==== THE PAIRS end ====
 const places = {};
@@ -244,6 +252,9 @@ const VO = require('../../../design/cards/voices.js');
 for (const id of GRAVES.deaths.SPARE.concat(GRAVES.deaths.NOSEAT)) if (!foes[id]) broken.push(`data/deaths.js: “${id}” is no enemy of this build.`);
 // ---- end of THE DEATHS ----
 // ---- write ----
+// what each of them always has (H.always), and of its list what the player may choose beside it: no second thing for the same place on the body, and no second follower where there is room for one
+for (const [h, H] of Object.entries(heroes).concat(Object.entries(pairs))) { const a = H.always = MARKS.FIXED[h], T = MARKS.TRAITS[a], own = 'own-' + h; if (T) traits[a] = T; if (MARKS.TRAITS[own]) traits[own] = MARKS.TRAITS[own]; if (!a || !(gear[a] || traits[a] || followers[a])) { broken.push(`${h} has nothing that is always its own (design/characters/hallmarks.js): ${a}`); continue; }
+  const room = 1 + Math.floor((H.attr.presence || 0) / 2) + ((T && T.kit && T.kit.room) || 0); H.items = H.items.filter(i => i !== a && !(gear[a] && gear[i] && gear[i].slot === gear[a].slot) && !(followers[a] && followers[i] && room < 2)); if (H.items.length < 3) broken.push(`${h} can choose among ${H.items.length} things only.`); }
 for (const [h, H] of Object.entries(heroes).concat(Object.entries(pairs))) for (const it of H.items) if (!gear[it] && !traits[it] && !followers[it]) broken.push(`${h} may begin with "${it}", and there is no such thing.`);   // THE PAIRS (added line)
 const data = { made: null, heroes, pairs, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords, glossary };
 data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, VO.HEROES[h] || {}])) };   // given to the fight rules by install()
@@ -288,6 +299,16 @@ Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the l
     // ==== EXPANSION 4B begin: the lines under its cards that are from a real work carry their mark, like every borrowed line ====
     for (const q of Object.values(require('../../../design/cards/expansion-4b.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short)).sort((a, b) => b.short.length - a.short.length)[0]; if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of expansion 4B names a work that is not in the library's list: ${q.source}`); }
     // ==== EXPANSION 4B end ====
+    // ==== EXPANSION 5F begin: the same for its cards ====
+    for (const q of Object.values(require('../../../design/cards/expansion-5f.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short.replace(/^The Story of /, ''))).sort((a, b) => b.short.length - a.short.length)[0]; if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of expansion 5F names a work that is not in the library's list: ${q.source}`); }
+    // ==== EXPANSION 5F end ====
+    // ==== EXPANSION 5b begin: the same for the lines under the cards of The Alembic (design/cards/still-room.js) ====
+    for (const q of Object.values(require('../../../design/cards/still-room.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.find(w => n ? w.id === n : q.source.startsWith(w.title.split(',')[0])); if (w) { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } else broken.push(`A line of The Alembic names a work that is not in the library's list: ${q.source}`); }
+    // ==== EXPANSION 5b end ====
+    // ==== EXPANSION 5G begin: the same for the lines under its cards ====
+    for (const q of Object.values(require('../../../design/cards/expansion-5g.js').QUOTES)) { const n = (q.source.match(/Project Gutenberg (\d+)/) || [])[1], w = works.filter(w => n ? w.id === n : w.short && q.source.includes(w.short)).sort((a, b) => b.short.length - a.short.length)[0];
+      if (!w) broken.push(`The work “${q.source}” is not in the library's list (design/writing/library/sources.json), so the game cannot name it.`); else { from.add(w.id); borrowed.push([q.text, w.id, q.original]); } }
+    // ==== EXPANSION 5G end ====
   const said = []; for (const c of (data.voices && data.voices.credits) || []) { const w = works.find(w => w.url === c.link); if (w) from.add(w.id); else said.push({ title: c.work, by: c.by, link: c.link }); }   // the voice lines have a list of works of their own (design/cards/voices-sources.js)
   const person = t => { let role = (t.match(/\[([^\]]*)\]/) || [])[1] || ''; t = t.replace(/\[[^\]]*\]/g, '').replace(/\(([^)]*)\)/g, '').trim(); const q = t.split(/,\s*/).filter(x => x && !/^\??-?\d|^-\d|^active|\d{3,4}\??-/.test(x)); if (q.length > 1) t = [q[2], q[1], q[0]].filter(Boolean).join(' '); else t = q[0] || ''; return { t: t.replace(/\s+/g, ' ').trim(), role: /ranslat/.test(role) ? 'translated by' : /ditor/.test(role) ? 'edited by' : role ? '' : 'by' }; };
   const by = w => { if (!w.by || !/\d{3,4}|\[/.test(w.by) || !/^[^,;]+, [^;]*(;|\[|\d|$)/.test(w.by) || /translated by|edited by|ed\. /.test(w.by)) return w.by || ''; const P = w.by.split(/;\s*/).map(person).filter(x => x.t && x.role), of = r => P.filter(x => x.role === r).map(x => x.t); return [of('by').join(' and '), ...['translated by', 'edited by'].map(r => of(r).length ? `${r} ${of(r).join(' and ')}` : '')].filter(Boolean).join(', '); };
@@ -298,7 +319,7 @@ Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the l
     for (const L of books) { const w = works.find(w => w.url === src[L.source].link); borrowed.push([L.text.replace(/^\{[\w-]+\} /, ''), w ? w.id : src[L.source].work, L.original, L.at]); }
     for (const [t, id, original, verse] of borrowed) { const w = works.find(w => w.id === id), i = at(w ? titleOf(w) : id); if (i < 0) { broken.push(`“${t}”: its work (${id}) is not among those that are named in the game.`); continue; } const e = data.from[t.replace(/^\*|\*$/g, '')] = [i]; if (flat(t) !== flat(original)) e[1] = original; if (verse) { e[1] = e[1] || 0; e[2] = verse; } } }
   data.lines = lines; if (n + inst) notes.push(`${n} lines from works of others stand beside our own, for ${Object.keys(lines).length} things; ${inst} longer texts of ours have given way to theirs.`); }
-const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes, voices: DATA.voices }); Run.use({ heroes: DATA.heroes, pairs: DATA.pairs, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
+const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes, voices: DATA.voices, marks: DATA.traits }); Run.use({ heroes: DATA.heroes, pairs: DATA.pairs, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
 fs.writeFileSync(path.join(__dirname, 'game.js'), js);
 // ---- KEEPERS (added block): the data of the keepers is installed after the rest, so that the line above stays as it is ----
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// The keepers, the days of a town and the strangers (build.js, the block KEEPERS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ keepers: DATA.keepers, days: DATA.days, road: DATA.road, strangers: DATA.strangers }); return DATA; };\n})(typeof self !== 'undefined' ? self : this);\n`);

@@ -35,9 +35,14 @@ function attach(E, api) {   // E: what the run hands over; api: its list of func
   const NONE = 'No road leads there, except through the seat of a lord.';
   function roads(S, id) { if (!on(S) || !siteOf(S, id) || id === S.map.at) return null; const quick = road(S, id, false); if (!quick) return { to: id, quick: null, calm: null, why: NONE }; const c = quick.held.length ? road(S, id, true) : null; return { to: id, quick, calm: c && c.held.length < quick.held.length ? c : null, why: null }; }
 
-  function order(S) { const o = on(S) && S.map.order; if (!o || o.to === S.map.at || !siteOf(S, o.to)) return null; const R = roads(S, o.to), w = R && ((o.calm && R.calm) || R.quick), s = siteOf(S, o.to), name = E.know(S, o.to) >= 2 && s.name ? s.name : null; if (!w) return { to: o.to, name, calm: !!o.calm, next: null, why: NONE };
+  // The way that was drawn is kept to its end, as long as it is open and no longer than any other: two ways of the same length do not take turns
+  function kept(S, o, w) { const i = w && o.way ? o.way.indexOf(S.map.at) : -1; if (i < 0 || o.way[o.way.length - 1] !== o.to) return w; const W = E.worldOf(S), sites = o.way.slice(i), edges = [];
+    for (let j = 1; j < sites.length; j++) { const x = W.sites[sites[j]], k = (W.sites[sites[j - 1]].edges || []).find(k => W.edges[k].a === sites[j] || W.edges[k].b === sites[j]); if (k == null || (j < sites.length - 1 && x.kind === 'lord' && E.heldSeat(S, x))) return w; edges.push(k); }
+    const days = edges.reduce((a, k) => a + E.daysOf(S, W.edges[k]), 0), mid = sites.slice(1, -1), held = mid.filter(x => knownHeld(S, x)); if (days > w.days || held.length > w.held.length) return w;
+    return { days, stops: edges.length, sites, edges, held, dark: mid.filter(x => E.know(S, x) < 2).length }; }
+  function order(S) { const o = on(S) && S.map.order; if (!o || o.to === S.map.at || !siteOf(S, o.to)) return null; const R = roads(S, o.to), w = R && kept(S, o, (o.calm && R.calm) || R.quick), s = siteOf(S, o.to), name = E.know(S, o.to) >= 2 && s.name ? s.name : null; if (!w) return { to: o.to, name, calm: !!o.calm, next: null, why: NONE };
     const n = w.sites[1], e = E.worldOf(S).edges[w.edges[0]]; return Object.assign({ to: o.to, name, calm: !!o.calm, why: null }, w, { next: { site: n, days: E.daysOf(S, e), way: e.kind || 'road', known: E.know(S, n), held: knownHeld(S, n) } }); }
-  function setOrder(S, id, calm) { const R = E.idleNow(S) && roads(S, id); if (!R || !R.quick) return false; S.map.order = { to: id }; if (calm && R.calm) S.map.order.calm = 1; return true; }
+  function setOrder(S, id, calm) { const R = E.idleNow(S) && roads(S, id); if (!R || !R.quick) return false; S.map.order = { to: id, way: (calm && R.calm || R.quick).sites }; if (calm && R.calm) S.map.order.calm = 1; return true; }
   const dropOrder = S => { if (!on(S) || !S.map.order) return false; delete S.map.order; return true; };
   let going = false;
   function goOn(S) { const o = E.idleNow(S) ? order(S) : null; if (!o || !o.next) return false; going = true; try { return api.travel(S, o.next.site); } finally { going = false; } }

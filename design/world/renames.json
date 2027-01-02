@@ -399,7 +399,7 @@
   { "kind": "thing", "old": "the Hazelbourne", "new": "the Nesk", "sound": "old", "on": "river", "where": "Sevar" },
   { "kind": "thing", "old": "the Wolfbourne", "new": "keep", "sound": "plain", "reason": "cards of the next batch use the name", "on": "river", "where": "the Varsk March" },
   { "kind": "thing", "old": "Mirewater", "new": "keep", "sound": "high", "reason": "a small water named for how it looks", "on": "river", "where": "Aldricmark" },
-  { "kind": "thing", "old": "the Kettle", "new": "the Ourn", "sound": "old", "on": "river", "where": "the See" },
+  { "kind": "thing", "old": "the Kettle", "new": "the Ourn", "done": "EXPANSION 5b: the Kettle is now the word of a rule (The Alembic), so the script no longer looks for the old name of this river", "sound": "old", "on": "river", "where": "the See" },
   { "kind": "thing", "old": "the Yarrow", "new": "the Varsk", "sound": "old", "reason": "the river at Dorvel: the March is still called after it", "on": "river", "where": "Sevar" },
   { "kind": "thing", "old": "the Hale Burn", "new": "keep", "sound": "plain", "reason": "a name of the Old Folk already", "on": "river", "where": "Hendreth" },
   { "kind": "thing", "old": "Palewater", "new": "keep", "sound": "plain", "reason": "a small water named for how it looks", "on": "river", "where": "Hendreth" },
@@ -556,6 +556,9 @@
   { "kind": "person", "old": "Philene", "new": "keep", "sound": "church", "reason": "a saint, out of the book", "where": "a card" },
   { "kind": "thing", "old": "Halvel", "new": "keep", "sound": "road-east", "reason": "a bridge of the road-makers", "where": "a card" },
   { "kind": "village", "old": "Polrethan", "new": "keep", "sound": "hill", "reason": "of the hills", "where": "a card" },
+  { "kind": "thing", "old": "Halvard", "new": "keep", "sound": "sea", "reason": "a battering ram", "where": "a card" },
+  { "kind": "thing", "old": "Thesk", "new": "keep", "sound": "old", "reason": "a standing stone of the Old Folk", "where": "a card" },
+  { "kind": "person", "old": "Brynka", "new": "keep", "sound": "north", "reason": "a mother of thirteen", "where": "a card" },
   { "kind": "person", "old": "Harka", "new": "keep", "sound": "north", "reason": "of the March", "where": "a pursuer" },
   { "kind": "person", "old": "Madoss", "new": "keep", "sound": "hill", "reason": "of the hills", "where": "a pursuer" },
   { "kind": "person", "old": "Bastane", "new": "keep", "sound": "road-west", "reason": "of the western road towns", "where": "a pursuer" },
@@ -594,6 +597,7 @@
   { "kind": "person", "old": "Jarna", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a king’s mother, some say" },
   { "kind": "person", "old": "Thurvek", "new": "keep", "sound": "old", "reason": "new with the Wolfskin: dead, and known for his girdle" },
   { "kind": "person", "old": "Ulf", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: it is an ordinary name, and means wolf" },
-  { "kind": "thing", "old": "Rauka", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a wolf that eats out of your hand" }
+  { "kind": "thing", "old": "Rauka", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a wolf that eats out of your hand" },
+  { "kind": "person", "old": "Ulverra", "new": "keep", "sound": "high", "reason": "new with The Alembic: whose black pot hung over no fire" }
  ]
 }

@@ -1,0 +1,30 @@
+/* Gravitas — the Kettle of The Alembic on the fight screen (ui/kettle-view.js): the pot seen from above. Its places lie around the button that pours it; the embers outside are the rounds it has stood. */
+.gv .gv-kettle { position: relative; box-sizing: border-box; padding: 5px 5px 7px; }
+.gv .gv-kettle .bowl { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; cursor: help; }
+.gv .gv-kettle .bowl > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
+.gv .gv-kettle .stood { position: absolute; inset: 0; border-radius: 50%; }
+/* an ingredient: its sign and what it counts for now */
+.gv .gv-kettle .pl { position: absolute; display: flex; align-items: center; justify-content: center; gap: 2cqw; width: 34cqw; height: 27cqw; transform: translate(-50%, -50%); cursor: help; }
+.gv .gv-kettle .pl .ic { font-size: 13cqw; } .gv .gv-kettle .pl .bnum { font: 700 19cqw/1 var(--numc); font-feature-settings: 'lnum' 1; color: #fff; text-shadow: 0 1px 2px #000; }
+.gv .gv-kettle .pl.herb .ic { color: #a9cc83; } .gv .gv-kettle .pl.salt .ic { color: #f1eadb; } .gv .gv-kettle .pl.ash .ic { color: #c0abe6; }
+.gv .gv-kettle :is(.n5, .n6) .pl { flex-direction: column; gap: 0; width: 24cqw; height: 29cqw; } .gv .gv-kettle :is(.n5, .n6) .pl .ic { font-size: 11cqw; } .gv .gv-kettle :is(.n5, .n6) .pl .bnum { font-size: 16.5cqw; }
+/* the button in the middle */
+.gv .gv-kettle .relw { position: absolute; left: 50%; top: 50%; width: 34cqw; height: 34cqw; transform: translate(-50%, -50%); }
+.gv .gv-kettle .rel { appearance: none; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; border-radius: 50%; cursor: pointer; color: #14171c; background: linear-gradient(135deg, #f0dba6, #c9a467 55%, #8a6f40); box-shadow: inset 0 0 0 1.4cqw #c9a467, inset 0 0 0 2.2cqw #14171c66; }
+.gv .gv-kettle .rel b { font: 700 8.4cqw/1 'Cinzel', serif; letter-spacing: .03em; } .gv .gv-kettle .rel .eff { display: inline-flex; align-items: center; justify-content: center; width: 11cqw; height: 11cqw; font: 700 10.5cqw/1 var(--numc); font-feature-settings: 'lnum' 1; font-style: normal; color: #f6e7bf; background: #14171c; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.gv .gv-kettle .rel:hover:not(:disabled) { background: linear-gradient(135deg, #fbeec6, #dcbb7c 55%, #a3864f); } .gv .gv-kettle .rel:focus-visible { outline: 2px solid #f0dba6; outline-offset: 1px; }
+.gv .gv-kettle .rel:disabled { cursor: help; color: #8d919a; background: #1b1f26; box-shadow: inset 0 0 0 1.4cqw #343b47; } .gv .gv-kettle .rel:disabled .eff { color: #8d919a; background: #0d0f13; }
+/* what it does if it is poured now */
+.gv .gv-kettle .out { display: flex; align-items: center; justify-content: center; gap: 1px 9px; flex-wrap: wrap; min-height: 22px; margin-top: 5px; cursor: help; } .gv .gv-kettle .o { display: inline-flex; align-items: center; gap: 3px; } .gv .gv-kettle .o .ic { font-size: 14px; } .gv .gv-kettle .o .bnum { font: 800 20px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); } .gv .gv-kettle .out .none { font-size: 10px; color: var(--muted); }
+.gv .gv-kettle .note { display: flex; align-items: flex-start; gap: 5px; margin: 3px 3px 0; font-size: 12.5px; line-height: 1.2; color: var(--muted); cursor: help; } .gv .gv-kettle .note .ic { flex: none; font-size: 12px; margin-top: 2px; } .gv .gv-kettle .note b { color: var(--title); font-weight: 700; }
+.gv .gv-kettle.would { border-color: var(--acc); } .gv .gv-kettle.would .rim { stroke: #fff2c9; stroke-width: 2.2; }
+/* beside a Rite, an Ally or a form: the pot stands at the left, what it does at its right */
+.gv .gv-kettle.lying { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; } .gv .gv-kettle.lying .bowl { flex: none; width: 104px; } .gv .gv-kettle.lying .foot { flex: 1; min-width: 0; } .gv .gv-kettle.lying .out { margin: 0; justify-content: flex-start; gap: 4px 12px; } .gv .gv-kettle.lying .note { margin: 5px 0 0; }
+.gv .gv-plates.narrow .gv-kettle.lying .out { flex-direction: column; align-items: flex-start; gap: 3px; }
+.gv .gv-plates.tight .gv-kettle.lying .bowl { width: 92px; } .gv .gv-plates.tiny .gv-kettle.lying .bowl { width: 82px; } .gv .gv-plates.tiny .gv-kettle .note { display: none; } .gv .gv-plates.least .gv-kettle.lying { padding: 3px 8px 3px 5px; } .gv .gv-plates.least .gv-kettle.lying .bowl { width: 74px; } .gv .gv-plates.tiny .gv-kettle.lying .o .bnum { font-size: 17px; }
+/* the choice of an ingredient: three large buttons, each with its sign and what it does */
+.gv .gv-ask .btn.ingrb { background: #0d0f13; color: var(--title); box-shadow: inset 0 0 0 1px #d9b56c; } .gv .gv-ask .btn.ingrb:hover { background: #262b35; }
+.gv .gv-ask .ingr { display: inline-flex; align-items: center; gap: 9px; } .gv .gv-ask .ingr .ic { font-size: 24px; } .gv .gv-ask .ingr small { display: inline-flex; align-items: center; gap: 3px; font: 700 16px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; opacity: .85; } .gv .gv-ask .ingr small .ic { font-size: 14px; }
+.gv .gv-flask { display: inline-flex; align-items: center; gap: 3px; } .gv .gv-flask .ic { font-size: 1.05em; }
+/* the Flask between the fights, under your Nerve (ui/run-view.js, flaskRow) */
+.flask-in { display: inline-flex; gap: 5px; font-size: 17px; }

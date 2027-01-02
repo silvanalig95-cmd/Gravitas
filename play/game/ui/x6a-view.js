@@ -1,5 +1,5 @@
 // Gravitas — what the page shows of the people and things of the Journey in the Gauntlet (expansion 6, part A; the rules: x6a.js). Read by ui/gauntlet-view.js, which asks for:
-//   today(M, off)     the day of a market, in a line under its name · band(M, off, v) a day that offers something, and a stranger beside the market, each with what they offer · modal(M, v, laid) the sheets of somebody who waits (M.g begins with 'g6-'), and what came of them
+//   face(o)           the figure that stands for somebody · modal(M, v, laid) the sheets of somebody who waits (M.g begins with 'g6-'), and what came of them
 //   ways(M, laid)     the ways around a fight with somebody who is after you
 //   lay(v)            once: what gear, followers, and traits say here, where their own words speak of the map (data/x6a.js, KIT)
 (function (root) {
@@ -9,15 +9,8 @@ if (!K.icons.g6lord && typeof K.kinds.lord[0] === 'string') K.icons.g6lord = `<p
 
 // whoever has a picture of their own is shown with it, else the figure that stands for them
 const face = o => o.who && K.final('figure/' + o.who) ? o.who : o.stand || o.who, withFace = (M, f) => { const was = M.who, n = M.stand && M.stand.indexOf('/') > 0 ? null : face(M); M.who = n; try { let h = f(); if (!n && M.stand) { const s = K.scene(M.stand); if (s) h = h.replace(/(<div class="rv-sheet [^"]*">)/, (_, a) => a + s); } return h; } finally { M.who = was; } };
-const small = (o, w, h) => { const f = face(o); return f ? K.plate('figure', f, w, h) : `<span class="gsort">${K.kind('stranger', 'big')}</span>`; }, marked = (o, w, h) => K.trade('stranger', face(o) ? small(o, w, h) : '').replace('k-who t-', 'k-who flat t-');   // with the sign at the foot of the picture
+const small = (o, w, h) => { const f = face(o); return f ? K.plate('figure', f, w, h) : `<span class="gsort">${K.kind('stranger', 'big')}</span>`; };
 
-// ---- a market: its day above those who stand there, and a stranger beside them ----
-const mine = (off, k) => off.map((o, j) => [o, j]).filter(([o]) => o.x6 === k), drawn = (l, v) => `<div class="g6offers n${Math.min(4, l.length)}">${l.map(([o, j]) => v.offer(o, j)).join('')}</div>`;
-// a day that only has a rule stands in one line under the name of the market. One that offers something has a band of its own
-const today = (M, off) => M.day && !mine(off, 'day').length ? `<p class="text g6today"><b>${esc(M.day.name)}.</b> <i>${esc(M.day.line)}</i>${M.day.does ? ' ' + M.day.does.split('\n').map(x => K.rich(x)).join(' · ') : ''}</p>` : '';
-function band(M, off, v) { const d = M.day, s = M.stranger, a = mine(off, 'day'), b = mine(off, 'stranger');
-  return (d && a.length ? `<section class="g6band day"><header><span class="gsort">${K.kind('today', 'big')}</span><div><span class="t-label">Today</span><h4>${esc(d.name)}</h4><p class="fl">${esc(d.line)}</p>${d.does ? K.lines(d.does, { tips: true }) : ''}</div></header>${drawn(a, v)}</section>` : '')
-    + (s ? `<section class="g6band who"><header>${marked(s, 66, 70)}<div><span class="t-label">${b.length > 1 ? 'You may choose one' : 'Beside the market'}</span><h4>${esc(s.name)}</h4><p class="fl">${esc(s.line)}</p></div></header>${drawn(b, v)}</section>` : ''); }
 
 // ---- somebody waits ----
 const buttons = laid => laid().match(/<button type="button" class="opt[\s\S]*?<\/button>/g) || [];   // the options as the sheet of an event draws them
@@ -33,5 +26,5 @@ const ways = (M, laid) => `<div class="g6ways"><span class="t-label">Or without 
 
 // what gear, followers, and traits say while a run of the Gauntlet is on the page
 function lay(v) { const here = () => !!(v.S && v.S.g && !(v.S.g.x6 || {}).plain); for (const l of [D().gear, D().followers, D().traits]) for (const id in l) { const T = l[id], own = T.text; if (!own || X.X6.words(own) === own) continue; const mine = X.X6.words(own); Object.defineProperty(T, 'text', { get: () => here() ? mine : own, set() {}, enumerable: true, configurable: true }); } }
-root.X6AView = { today, band, modal, ways, lay };
+root.X6AView = { face, modal, ways, lay };
 })(typeof self !== 'undefined' ? self : this);

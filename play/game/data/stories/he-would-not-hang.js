@@ -3,7 +3,7 @@
 const BERRY = 'My Experiences as an Executioner by James Berry, 1892, Project Gutenberg 46579, chapter VII, “Two Terrible Experiences”', FIRST = 'My Experiences as an Executioner by James Berry, 1892, Project Gutenberg 46579, chapter III, “My First Execution”';
 const HANGED = { does: ['You gain [30] coin', '**Guilt** is added to your deck', 'Your Ordeal ends: “It held this time”'], fx: [['coin', 30], ['burden', 'guilt']], to: 'end:hanged' };
 module.exports = {
-  id: 'he-would-not-hang', kind: 'opening', later: 'return', hero: ['executioner', 'sergeant'], title: 'He would not hang', asks: 'Take a man who could not be hanged to be judged again.', art: 'ordeal-he-would-not-hang|you-saw-it-done',
+  id: 'he-would-not-hang', kind: 'opening', later: 'return', hero: ['executioner', 'sergeant', 'tallyman' /* EXPANSION 5c */], title: 'He would not hang', asks: 'Take a man who could not be hanged to be judged again.', art: 'ordeal-he-would-not-hang|you-saw-it-done',
   cast: {
     court: { place: 'town', days: [4, 6] },
     hill: { place: 'town', days: [2, 4], from: 'court' },

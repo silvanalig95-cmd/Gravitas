@@ -39,11 +39,11 @@ dies: I shall stand now.
 @revenant-knight f: The watch is not relieved. | m: Six thousand years. You?
 
 # foldkeeper
-pick: The dog left in the first winter. He had understood.
+pick: The dog knows. He stays for the sheep.
 start: They are counted. All of them. Now there is you. / You smell of wool. Not yours, I think.
 hurt: The ram does that in the autumn.
 blow: That is what the ewes never see. / I eat what comes for them. That is how it began.
-wins: Eleven years, and not one sheep. / The dog will not come near me. He is right.
+wins: Eleven years, and not one sheep. / The dog looks the other way. He is right.
 low: Shut the fold. Then let me out.
 dies: Count them again. Please.
 @shewolf m: *They look at each other across the fold. Neither of them is hungry enough.*

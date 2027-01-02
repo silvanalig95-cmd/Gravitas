@@ -56,6 +56,12 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 :root { --sym-wolf: #c4a79b; } .sym-wolf { color: var(--sym-wolf); }
 .card .c-two { display: inline-flex; align-items: center; margin-left: .5em; color: var(--sym-wolf); cursor: help; } .card .c-two .ic { font-size: 1.25em; vertical-align: 0; } .card .c-two.wolf .ic { transform: scaleX(-1); }
 /* ==== WOLFSKIN end ==== */
+/* EXPANSION 5c (added line): the colour of The Bones, old bone */
+:root { --sym-bones: #dfc99a; } .sym-bones { color: var(--sym-bones); }
+/* ==== EXPANSION 5b begin: The Alembic, in the red-violet of poppy water, and its three ingredients ==== */
+:root { --sym-still: #cc8ba6; --sym-herb: #9ccb6c; --sym-salt: #e9eef2; --sym-ashes: #aea3bd; } .sym-still { color: var(--sym-still); } .sym-herb { color: var(--sym-herb); } .sym-salt { color: var(--sym-salt); } .sym-ashes { color: var(--sym-ashes); }
+.sc-still { --sc: var(--sym-still); }
+/* ==== EXPANSION 5b end ==== */
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }

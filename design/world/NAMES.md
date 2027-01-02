@@ -55,6 +55,8 @@ The designer ruled, after the register was settled: names should not all be Engl
 - **The sea** (`sea`). The crews from over the water.
   Short and hard, one or two syllables, doubled consonants. Endings *-vik, -grim, -de, -and, -il, -on*.
   Thrand, Ketil, Hakon; Garvik, Skarde, Kolgrim, Brodd Lodge, Skeld Frith. Tavrel is not one of them: he is the king’s brother, and was named in the king’s house.
+- **The Knocker-folk.** The people in the rock. They keep the given names of old miners: one or two syllables, shut with *-el, -en, -tz, -ke, -old*. They name no places: a gallery is called after the mine above it.
+  Lippold, Hensel, Lutz, Nolte, Warnke, Rabold.
 - **Plain speech** (`plain`). What a thing is called by those who use it. English, as before: Stoneward, Coldmuster, Marrowall, Redham, the Lych Mile, the Dry Stones, the Wych Chain, and every road.
 
 **What changed, by kind.** 205 of the 517 names in the table were made again. With the high-tongue names of persons, which were never English words, a little under half of all names now mean nothing to the reader.
@@ -94,7 +96,7 @@ The designer ruled, after the register was settled: names should not all be Engl
 
 **To add a name.** Decide whose it is, and take the sound from the list above. Take one of the free names at the end of section 1, or build one and hold it against rule 4. Add a row to `renames.json` (for a new thing, `old` is its name and `new` is `keep`), and a row to the register below. To change a name that is in the game, change `new` in its row and run `node design/world/apply-renames.js`: it changes every file, bakes the map, moves the picture key `site/<name>`, and prints what it could not reach. A sentence that leaned on the old meaning has to be put right by hand, and the row says so in `reason`.
 
-**The player’s own name.** `character-names.json` holds, for each character, the names a player is offered: about a hundred each. They were written anew on 31 December 2026, because the old ones all sounded alike (nearly every name of the Sergeant ended in *-vent* or *-ace*). A list still has the colour of where its character comes from, but most names in it are real ones of the Middle Ages, of different lengths, beginnings, and endings: the Sworn from the north, the Sellsword from ports all over (Italian, Slavic, Iberian, northern), the Penitent with the names of Breton, Cornish, and Irish saints, the Huntsman in the high tongue, the Executioner from the towns of the Empire, the Crone with old village names, the Sergeant from the League with French and Occitan ones, the Deserter out of the book (Greek, Armenian, Georgian, Hebrew), the Bounds-Walker with Frankish and Frisian ones, the Stone-Keeper with names from the Baltic, Finland, Wales, and Ireland, the Drover from the hills with Scottish ones, the Relic-Carver with Latin and Italian ones, the Wolfcoat with names from Norway, Iceland, and Sweden, many of them with the wolf or the bear in them. A few carry a byname (Old Wat, Silent Urs). The names fit the painting and the voice of the character: eleven are men, the Crone and the Stone-Keeper are women. None is the name of somebody in the game, and none stands in two lists.
+**The player’s own name.** `character-names.json` holds, for each character, the names a player is offered: about a hundred each. They were written anew on 31 December 2026, because the old ones all sounded alike (nearly every name of the Sergeant ended in *-vent* or *-ace*). A list still has the colour of where its character comes from, but most names in it are real ones of the Middle Ages, of different lengths, beginnings, and endings: the Sworn from the north, the Sellsword from ports all over (Italian, Slavic, Iberian, northern), the Penitent with the names of Breton, Cornish, and Irish saints, the Huntsman in the high tongue, the Executioner from the towns of the Empire, the Crone with old village names, the Sergeant from the League with French and Occitan ones, the Deserter out of the book (Greek, Armenian, Georgian, Hebrew), the Bounds-Walker with Frankish and Frisian ones, the Stone-Keeper with names from the Baltic, Finland, Wales, and Ireland, the Drover from the hills with Scottish ones, the Relic-Carver with Latin and Italian ones, the Wolfcoat with names from Norway, Iceland, and Sweden, many of them with the wolf or the bear in them, the Tallyman with the names of old miners from the Harz and the Ore Mountains. A few carry a byname (Old Wat, Silent Urs). The names fit the painting and the voice of the character: twelve are men, the Crone and the Stone-Keeper are women. None is the name of somebody in the game, and none stands in two lists.
 
 **The name of a hunted enemy.** A hunt names its quarry (`ERRANDS.kinds.hunt` in `play/game/run.js`), and the name must fit what the enemy is. `as` gives every enemy of every kind of land a pattern: a man is a man’s name and a byname (*Benvel the Lame*), a woman a woman’s (*Melosse Red-Hand*), a band its leader’s (*Narfi’s Hounds*), the Church’s people their office (*Father Rufinan*, *Sister Galis*), the child on the road *the child they called …*, a beast what the country calls it (*the boar Old Tusk*, *Three-Toes and the pack*), the dead who they were (*the wight of King Beornstan*). `own` lists the enemies hunted under their own name: those that have one (Ceolwulf, the Grave-Bride) and those nobody would name (the Carrion Birds, the Lampreys). The name is drawn from `stock`, in the sound of the realm the site lies in: Sevar east, the League west, Varsk north, Aldricmark and the Barrow Realm the high tongue, Hendreth the hills, Thessane the Church, the Reaver Coast the sea. An enemy that brings its own sound keeps it everywhere: clergy are named in the Church’s sound, reavers in the sea’s, knights, officers, and the barrow dead in the high tongue. The stock holds 14 men’s and 10 women’s names for each sound, none of them in the register, in the player’s lists, or one letter from either; none is a ruler’s name. `run.test.js` fails if a new enemy is in neither list.
 
@@ -275,6 +277,7 @@ The designer ruled, after the register was settled: names should not all be Engl
 | Thurvek | person, dead | not known | Dead three times. The girdle was cut off him the third time. The Wolfskin | new |
 | Ulf | person | any inn, until supper | The best of company, until it is dark. The Wolfskin | new |
 | Rauka | a wolf, or a dog | the road | Has stopped pretending. The Wolfskin | new |
+| Ulverra | person, or the place where the pot was found | not known | Her black pot hung over no fire. It was hot when they found it. The Alembic | new |
 
 ### Names dealt by the seat
 
@@ -380,7 +383,7 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The old blood price for a free man: forty shillings. | everywhere |
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
-**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thesk. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek, Halvard. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* none left. *The road-makers, east:* Halvel. *The road-makers, west:* none left. *The book tongue:* none left. *The north:* Jarna. *The hills:* none left. *The sea:* Skorvald, Hrodir, Thurvek. *The high tongue, men:* none left. *The high tongue, women:* none left. *Reavers, from over the water:* Thorgar, Ulf. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
 
 <!-- EXPANSION 4B begin -->
 **Taken from that list by the cards of expansion 4, part B** (`design/cards/expansion-4b.js`):
@@ -392,6 +395,26 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | Halvel | place, a bridge | Two bridges, one built on the back of the other. The Twice-Built Bridge of Halvel. | new |
 | Polrethan | place, a village in Hendreth | A hut above it has a loom that nobody owns. The Loom at Polrethan. | new |
 <!-- EXPANSION 4B end -->
+
+<!-- EXPANSION 5F begin -->
+**New names, on the cards of expansion 5, part F** (`design/cards/expansion-5f.js`):
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Eyvar | person, a blood sister | When her sworn brother broke his word, she paid his share as well as her own. Eyvar Paid for Both. | new |
+| Gamli | person, a giant | Was told to let nobody through a pass, and sits there. Gamli in the Pass. | new |
+| Melorane | person, a dancing master of the League | Made the star of six swords that holds without a nail. The Six Swords of Melorane. | new |
+| The Noon Bell | bell, of Valosse | The tower there has no bell. The Council had it taken down in 548, after the riot that began at the noon stroke (`lore/realm-valosse.md`). The Noon Bell of Valosse. | the lore |
+<!-- EXPANSION 5F end -->
+<!-- EXPANSION 5G begin -->
+**Given away by the cards of expansion 5, part G** (`design/cards/expansion-5g.js`). Halvard and Thesk come from that list, Brynka is new, in the sound of the north:
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Halvard | a battering ram | Has an iron man’s face, and has never said no. The Ram Called Halvard. | new |
+| Thesk | place, a standing stone of the Old Folk | Was raised by one. Nobody believes it. The Stone at Thesk. | new |
+| Brynka | person, a mother | Had thirteen, and buried the smallest on a Tuesday. Brynka’s Thirteenth. | new |
+<!-- EXPANSION 5G end -->
 
 ## 2. Bosses with a fixed seat
 

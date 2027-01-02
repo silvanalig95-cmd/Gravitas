@@ -200,6 +200,16 @@ Object.assign(GLOSSARY, {
   cursed: { name: 'Cursed', icon: 'curse', colour: 'violet', text: 'A cursed piece of gear cannot be taken off, sold, or replaced once you wear it. No other gear goes into its slot. Every shrine frees you of it for 12 coin: you lose the piece, and the slot is empty again.' },
 });
 // ---- EXPANSION 3B end ----
+// ==== EXPANSION 5c begin (design/cards/the-bones.js): the words of The Bones ====
+Object.assign(GLOSSARY, {
+  'spend a bone': { name: 'Spend', icon: 'bonespend', colour: 'bones', text: 'You use a bone up. It no longer lies before you this round and counts for nothing else. At the start of the next round you throw it again.' },
+  'turn a bone': { name: 'Turn', icon: 'boneturn', colour: 'bones', text: 'You lay a bone on its other side. 1 becomes 6, 3 becomes 4, 4 becomes 3, and 6 becomes 1.' },
+  venus: { name: 'Venus', icon: 'venus', colour: 'bones', text: 'You have a Venus while your bones show all 4 sides: 1, 3, 4, and 6. Bones you have spent do not count.' },
+  dogs: { name: 'Dogs', icon: 'dogs', colour: 'bones', text: 'You have Dogs while 2 or more of your bones show 1. Bones you have spent do not count.' },
+  'a stake': { name: 'Stake', icon: 'stake', colour: 'bones', text: 'You throw, and you win or lose what the card says. Each side of a bone, 1, 3, 4, and 6, falls as often as any other.' },
+  'the bones': { name: 'The bones', icon: 's-bones', colour: 'bones', text: 'At the start of each round you throw 4 knucklebones, if your deck holds a card of The Bones. Each shows 1, 3, 4, or 6. Some cards Spend a bone, and others count what the bones show. Once a round you can also use a bone without a card: you Turn it, or you pay 1 Effort, Spend it, and gain as much Guard as it shows.' },
+});
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin (design/cards/wolfskin.js): the two words of The Wolfskin ====
 Object.assign(GLOSSARY, {
   change: { name: 'Change', icon: 'change', colour: 'wolf', text: 'You take your other form, human or wolf. Every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give a quarter less Guard, rounded up. You begin every fight as a human.',
@@ -207,5 +217,17 @@ Object.assign(GLOSSARY, {
   claim: { name: 'Claim', icon: 'claim', colour: 'wolf', text: 'The Claim of the skin on you, a number. It rises by 1 at the end of each round you end as a wolf. When you become a human again, you lose that much Health and the Claim falls to 0. When the fight ends, you lose that much Health as well, but you always keep at least 1.' },
 });
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5b begin (design/cards/still-room.js): the Kettle, what goes into it, and the word that empties it. The numbers are RULES.kettle in fight.js ====
+Object.assign(GLOSSARY, {
+  kettle: { name: 'Kettle', icon: 'kettle', colour: 'still', text: 'It stands beside you as soon as a card of The Alembic is in your deck. It holds 4 ingredients. What is added when it is full is lost. Once a round you can pour it for 1 Effort. The brew steeps: for each round it has stood, each Herb and each Salt counts for 1 more, and each Ash for 1 more every 2 rounds, for up to 4 rounds. What you add late counts as much as the rest. If you lose 8 Health or more in one round, the ingredient you added last spills. What is left in it after a won fight goes into your Flask, and is in the Kettle when the next fight begins.',
+    brief: 'It holds 4 ingredients. Each round the brew stands, it gets stronger, for up to 4 rounds. If you lose 8 Health or more in one round, the ingredient you added last spills.', foe: 'The enemy’s Kettle. What is in it gets stronger with each round it stands, and takes effect when the enemy pours.' },
+  pour: { name: 'Pour', icon: 'pour', colour: 'still', text: 'Everything in the Kettle takes effect at once, and the Kettle is empty. First its Guard, then its Hex, then its damage. All its damage is one single hit, which the enemy’s Guard and Armour stop once. It is no attack: nothing that makes your attacks stronger makes it stronger.',
+    brief: 'Everything in the Kettle takes effect at once, and the Kettle is empty. All its damage is one single hit.' },
+  herb: { name: 'Herb', icon: 'herb', colour: 'herb', text: 'An ingredient. When you pour, it gives you 6 Guard, and 1 more for each round the brew has stood, up to 4 more.' },
+  salt: { name: 'Salt', icon: 'salt', colour: 'salt', text: 'An ingredient. When you pour, it deals 6 damage, and 1 more for each round the brew has stood, up to 4 more.' },
+  ash: { name: 'Ash', icon: 'ash', colour: 'ashes', text: 'An ingredient. When you pour, the enemy gains 2 Hex, and 1 more for every 2 rounds the brew has stood, up to 2 more.' },
+  flask: { name: 'Flask', icon: 'flask', colour: 'still', text: 'What is left in the Kettle when the enemy is slain or broken goes into your Flask by itself. It is in the Kettle when the next fight begins, and begins to steep anew. You keep nothing when you yield or flee.' },
+});
+// ==== EXPANSION 5b end ====
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

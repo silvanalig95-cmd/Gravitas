@@ -136,7 +136,7 @@ function cutAt(f, chId, title, o) { o = o || {}; const B = BOOK[f]; if (!B) retu
   const secs = sections(B, lv); const intro = []; for (const b of secs.intro) { if (b.t === 'h') { use(ch, b); if (b.l === 1 && b !== secs.intro[0]) group = b.s; } else intro.push(b); } chapterIntro(ch, intro); ch.h1 = (B.find(b => b.t === 'h') || {}).s;
   let a0 = null; for (const s of secs) { const name = plainTitle(s.t); if (o.skip && o.skip(name, s, ch)) continue; const a = art({ t: (o.names && o.names[s.t]) || name, k: o.k || 'chapter' }); a.file = f; use(a, s.h); head(f, s.t, a); head(f, name, a); intoChapter(ch, group, a); let cur = a;
     for (const b of s.body) { if (b.t === 'h' && b.l < lv) { use(ch, b); group = b.s; cur = null; continue; } if (!cur) { use(ch, b); const g = ch.groups.find(x => x.t === group) || (ch.groups.push({ t: group, items: [] }), ch.groups[ch.groups.length - 1]); (g.intro = g.intro || []).push({ b }); head(f, group, ch, slug(group)); continue; }
-      if (b.t === 'h') { if (o.own && o.own[b.s]) { cur = art({ id: o.own[b.s].id, t: o.own[b.s].t, k: o.k || 'chapter' }); cur.file = f; use(cur, b); head(f, b.s, cur); intoChapter(ch, group, cur); continue; } const an = slug(plainTitle(b.s)); put(cur, b, { h: b.l, an }); head(f, b.s, cur, an); cur.toc.push([an, plainTitle(b.s), b.l > 3 ? 1 : 0]); } else put(cur, b); } } return ch; }
+      if (b.t === 'h') { if (o.own && o.own[b.s]) { cur = art({ id: o.own[b.s].id, t: o.own[b.s].t, k: o.k || 'chapter' }); cur.file = f; use(cur, b); head(f, b.s, cur); intoChapter(ch, group, cur); if (o.own[b.s].part) { cur.parent = a.id; if (!a.parts2) { a.parts2 = []; a.body.push({ partlist: true }); } a.parts2.push(cur.id); } continue; } if (cur.parent === a.id) cur = a; const an = slug(plainTitle(b.s)); put(cur, b, { h: b.l, an }); head(f, b.s, cur, an); cur.toc.push([an, plainTitle(b.s), b.l > 3 ? 1 : 0]); } else put(cur, b); } } return ch; }
 cutAt('history', 'history', 'History', { names: C.names.history, own: { 'The nine days': { id: 'the-long-night', t: 'The nine days of the Long Night' } } });
 cutAt('houses', 'houses', 'The houses', { k: 'house' });
 cutAt('factions', 'factions', 'Factions, companies, orders, and trades', { level: 3, k: 'faction' });
@@ -151,6 +151,6 @@ cutAt('relics-and-things', 'relics', 'Relics and things', { level: 3, k: 'relic'
 cutAt('life', 'life', 'Life');
 cutAt('tensions', 'tensions', 'What pulls at the land today', { k: 'tension' });
 cutAt('trade-and-roads', 'trade', 'Trade and roads');
-cutAt('wars-and-treaties', 'wars', 'Wars and treaties');
+cutAt('wars-and-treaties', 'wars', 'Wars and treaties', { own: C.battles });
 for (const f of files) if (!C.known.includes(f)) cutAt(f, slug(f), (BOOK[f].find(b => b.t === 'h') || { s: f }).s);
 require('./assemble.js')({ M, C, W, SITES, LANDS, LANDART, PL, PERSON, ARTS, ORDER, CH, HEADS, BOOK, ledger, notes, art, key, slug, words, HERE, REPO, PYTHON, UP, sections, say, intoChapter, use, put, edits, files });

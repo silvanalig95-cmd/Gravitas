@@ -9,4 +9,5 @@ const stands = (look, where) => /\b(?:stand|standing|stands|running|at a run|sit
 for (const c of LIST) out['hero/' + c.id] = { subject: c.look, setting: stands(c.look, c.setting), mood: c.mood };
 for (const c of LIST) if (c.wolf === 'own') { const w = OWN[c.id]; if (!w) throw new Error('no wolf for ' + c.id); out[`hero/${c.id}-wolf`] = { subject: w[0], setting: w[1], mood: w[2] }; }
 for (const [k, w] of Object.entries(P.WOLVES)) out['hero/wolf-' + k] = { subject: w[1], setting: w[2], mood: w[3] };
+for (const [k, w] of Object.entries(P.SKINS)) out['hero/skin-' + k] = { subject: w[1], setting: w[2], mood: w[3] };
 const to = path.join(__dirname, '../../art/studio/data/prompts/characters.json'); fs.writeFileSync(to, JSON.stringify(out, null, 1) + '\n'); console.log(Object.keys(out).length - 1, 'prompts written');

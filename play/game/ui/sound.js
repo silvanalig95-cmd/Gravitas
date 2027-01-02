@@ -146,6 +146,8 @@
       case 'breaks': play('foe-breaks'); break; case 'block': case 'held': play('guard-up'); break; case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
       case 'wheel': case 'tally': case 'ajar': play('card-draw', { gain: .6 }); break; case 'swapped': play('guard-up'); break; case 'sold': play('quill'); break;   // EXPANSION 3C (added line)
       case 'change': play(e.wolf ? 'steps' : 'card-draw', { gain: .5 }); break; case 'turnover': play('card-draw', { gain: .5 }); break;   // WOLFSKIN (added line)
+      case 'bones': if (e.how !== 'foe') play('coin-out', { gain: .45 }); break; case 'boneturn': case 'boneoff': play('card-draw', { gain: .45 }); break; case 'stake': play(e.won ? 'coin-in' : 'coin-out', { gain: .6 }); break;   // EXPANSION 5c (added line)
+      case 'brew': case 'flask': play('drink', { gain: e.over ? .4 : .6 }); break; case 'pour': case 'spill': play('water', { gain: .7 }); break; case 'steep': play('fire', { gain: .4 }); break;   // EXPANSION 5b (added line)
       case 'low': play('low-health'); break; default: break; } }
   // gone: a broken enemy gets away, or you let it go. That it broke was heard when it broke.
   const fall = (how, gone) => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : gone ? 'steps' : 'foe-breaks'); };

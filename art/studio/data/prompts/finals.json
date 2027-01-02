@@ -1,0 +1,465 @@
+{
+ "_thread": "The final bosses of the Gauntlet (design/cards/finals.js): six who are painted already, each with five to eight cards of its own. Every one is described with the words of its picture in figures.json and x3a-figures.json; the cards show what it does, seen from where the player stands. The last form (enemy/…-form3) is the same figure, one step further.",
+ "enemy/fz-hollowking-form3": {
+  "subject": "a hollow king, an empty suit of mail and black plate with its rotted dark blue mantle slipped from one shoulder, bareheaded with only darkness above the open collar, both gauntlets laid on the pommel of a broad old sword held upright before its chest",
+  "setting": "in a long bare hall beside an empty stone chair, with a plain iron crown lying on a table behind it, tall narrow windows and a red evening sky beyond them",
+  "mood": "He has taken it off. Low red evening light through tall windows, and nothing at all over the collar."
+ },
+ "enemy/fz-palerider-form3": {
+  "subject": "a pale rider, a tall thin bloodless man with long white hair blown to one side, in a herald’s long tabard bleached of all colour, holding up an hourglass whose sand has run out, his other bare hand held out open towards us",
+  "setting": "on a snowbound track before the gate of a small town, with a gaunt white horse standing behind him without a rider, under a low white snow sky",
+  "mood": "Courteous, and no longer waiting. Flat white snow-light, and a glass with nothing in the upper half."
+ },
+ "enemy/fz-choirbelow-form3": {
+  "subject": "three drowned singers standing waist-deep in black water, in sodden black habits and cowls hung with water weed, their swollen pale faces lifted and their mouths wide open, the front one with both arms raised like someone who leads a choir",
+  "setting": "under the broken dome of a sunken abbey, with a great bell hanging low behind them and water running down the walls, a green light coming from under the water",
+  "mood": "It is the last one, and they sing it for somebody. Green light from below on wet faces."
+ },
+ "enemy/fz-ninthnight-form3": {
+  "subject": "a towering black shape like a man in a long torn mantle, bent down so that its head is level with a doorway, nine pale lights burning in the dark where a face would be, one long thin hand closed round the doorpost",
+  "setting": "before the open door of a small snowbound farmhouse, with one lantern burning on the floor inside, under a black sky without stars",
+  "mood": "It has found the house. One yellow lantern, nine cold lights, and the door between them."
+ },
+ "enemy/fz-weepingsaint-form3": {
+  "subject": "a walking statue of weathered limestone, a veiled woman taller than a man, spotted with lichen, her stone veil broken away over one eye, striding forward with her skirts of stone lifted in one fist and a long stone staff in the other hand",
+  "setting": "on a boundary bank between two stubble fields, with a row of leaning boundary stones behind her and a dull yellow storm sky",
+  "mood": "She knows to the yard what is hers. Heavy yellow light before a storm, and deep footprints behind her."
+ },
+ "enemy/fz-ashenhost-form3": {
+  "subject": "three of the burned dead walking forward in a close rank, charred black and cracked grey like burnt logs, red embers showing in the cracks, ash blowing from their shoulders, the front one with both palms held out towards us",
+  "setting": "in the open gate of a burned town, with the doors torn down behind them and more of them standing in the smoke, under a low red sky full of ash",
+  "mood": "There were three hundred of them, and the gate is open now. Red light from behind through drifting ash."
+ },
+ "card/fz_onyourknees": {
+  "shot": "below",
+  "who": "one",
+  "light": "window",
+  "subject": "an empty suit of mail and black plate in a rotted dark blue mantle, only darkness above its open collar and a plain iron crown hanging over the darkness, standing on the steps of a stone chair and bringing a broad old sword down with both gauntlets",
+  "setting": "in a tall bare hall, with white daylight falling in through one high window behind it",
+  "mood": "He does not raise his voice. He has none. White daylight on black plate."
+ },
+ "card/fz_swearagain": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an empty suit of mail and black plate in a rotted dark blue mantle, only darkness above its open collar and a plain iron crown hanging over the darkness, leaning forward from a stone chair and holding out a bare iron gauntlet, palm down, for somebody to kiss",
+  "setting": "in a dark audience hall, with two low braziers burning at its sides",
+  "mood": "You have sworn already. He would like to hear it again. Red brazier light on iron fingers."
+ },
+ "card/fz_mailattable": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "an empty suit of mail and black plate in a rotted dark blue mantle, only darkness above its open collar and a plain iron crown hanging over the darkness, sitting very upright at the head of a long table behind a pewter plate nobody has touched",
+  "setting": "in a dark hall with one thick candle on the table and rows of empty benches",
+  "mood": "He had one mail for war and one for meals. Candlelight on iron rings."
+ },
+ "card/fz_seeingtoit": {
+  "shot": "back",
+  "who": "many",
+  "light": "window",
+  "subject": "an old councillor in a red gown seen from behind, his cap held in both hands behind his back, and far before him at the end of a long hall an empty suit of mail sitting crowned in a stone chair",
+  "setting": "in a long bare hall, with pale winter daylight falling in from one side",
+  "mood": "The question was who comes after. That was twenty-one years ago. Pale light, and a long way to the chair."
+ },
+ "card/fz_hiscopies": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "two plain iron crowns standing side by side on an anvil, one old and rusted, the other still glowing dull red at the rim",
+  "setting": "in a dark smithy with a low bed of embers behind it",
+  "mood": "Two kings had copies made, and each of them wore the copy. Red ember light on black iron."
+ },
+ "card/fz_hereward": {
+  "shot": "ally",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a huge broad old doorkeeper in a dented iron hat and a faded blue coat with a grey beard down to his belt, standing in front of a shut oak door and holding a long axe upright before him",
+  "setting": "at the door of a stone hall at the end of the day, under a violet dusk sky",
+  "mood": "Nobody has told him that he may go. Violet dusk, and one old man who fills the door."
+ },
+ "card/fz_datenoname": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a stonecutter in a dusty brown apron swinging a heavy iron hammer down beside a tall grave slab, and five paces behind him a hollow suit of black mail in a dark blue mantle, watching",
+  "setting": "in a walled burial yard of cut grass, under a low orange evening sun and long thin clouds",
+  "mood": "They have cut the day already. Long orange light over stone dust."
+ },
+ "card/fz_putiton": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "an empty suit of mail and black plate in a rotted dark blue mantle, only darkness above its open collar and a plain iron crown hanging over the darkness, standing very near and holding out a second iron crown to us on both open gauntlets",
+  "setting": "in a stone hall with a tall window of white daylight behind it",
+  "mood": "Somebody has to. White light from behind, and an iron ring that would fit."
+ },
+ "card/fz_s_years": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "storm",
+  "subject": "a hollow king in black mail and a dark blue mantle, sitting crowned in a stone chair on a hilltop, and below him on both sides long rows of kneeling people who have grass growing on their backs",
+  "setting": "on a bare hill under a racing storm-grey sky torn open by one pale gap",
+  "mood": "They knelt down when he sat down. Cold grey storm light, and grass on twenty-one years of backs."
+ },
+ "card/fz_t_crown": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dawn",
+  "subject": "a hand in a worn brown leather glove lifting a plain rough iron crown from the seat of an empty stone chair, a spider’s thread still hung between two of its points",
+  "setting": "on a bare hilltop, under a pale yellow dawn sky with thin high cloud",
+  "mood": "It weighs more than it looks. First yellow light on black iron."
+ },
+ "card/fz_thanksyou": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "a tall thin bloodless man with long white hair, in a herald’s long tabard bleached of all colour, bowing a little from the waist with one gloved hand laid on his chest, his pale eyes on us",
+  "setting": "on a snow-covered bridge in falling snow, with a gaunt white horse dim behind his shoulder",
+  "mood": "He is always polite. He has been given the way. Even white snow-light."
+ },
+ "card/fz_writesdown": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a tall thin bloodless man with long white hair, in a herald’s long tabard bleached of all colour, sitting at a trestle table with a goose quill in his gloved hand, a long pale ribbon of vellum running over the table and down to the floor",
+  "setting": "in an empty toll house, with a small window of cold white daylight beside him",
+  "mood": "It is a long strip, and he starts at the top. Cold daylight on a white hand."
+ },
+ "card/fz_costhimaday": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "a tall thin bloodless man with long white hair, in a herald’s long tabard bleached of all colour, holding up one arm with his long sleeve spread before him like a shield, and behind him a gaunt white horse sunk to its chest in a drift",
+  "setting": "on a pass road in deep snow, under a low pearl-grey sky",
+  "mood": "A day is a great deal, he says. Pale snow-light with no shadows."
+ },
+ "card/fz_gravesdug": {
+  "shot": "above",
+  "who": "one",
+  "light": "fog",
+  "subject": "a pale rider with long white hair in a bleached tabard, standing on the grass beside a straight row of seven open graves, looking up at us from below with an hourglass in his hand",
+  "setting": "in a wet meadow before a village fence, in thick white morning fog",
+  "mood": "Seven were ordered. Nobody will say by whom. White fog, and seven black holes in the grass."
+ },
+ "card/fz_noprints": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a long snow-covered field without one footprint in it, and at the far end of it a small gaunt white horse standing saddled",
+  "setting": "before a dark wood in new snow, under a yellow-grey sky heavy with snow",
+  "mood": "He has come all that way. Clean snow, in yellow-grey light."
+ },
+ "card/fz_behindhim": {
+  "shot": "ally",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a gaunt white horse standing large and near with a pale long-haired rider in a bleached tabard, and close behind him in the saddle a small figure in a grey hood holding on to his waist",
+  "setting": "on a frozen road at nightfall, under a green-blue dusk sky with one star",
+  "mood": "He does not turn round. He does not say who it is. Green dusk, and thin arms round a pale coat."
+ },
+ "card/fz_s_time": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a tall thin bloodless man with long white hair, in a herald’s long tabard bleached of all colour, holding an hourglass out to us at the full length of his arm, the last thread of dark sand falling in it",
+  "setting": "on a stone causeway over grey water, under a pale overcast sky",
+  "mood": "It was enough for other people. Flat grey light, and one thread of dark sand."
+ },
+ "card/fz_t_glass": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "an old woman in a blue kerchief sitting at a table with her chin on her folded arms, and before her on a white cloth an hourglass lying on its side, its sand resting half in each bulb",
+  "setting": "in a whitewashed kitchen, in clear morning daylight from a stone window",
+  "mood": "It does not run like that. Nobody had tried. Clear morning light through old glass."
+ },
+ "card/fz_singback": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fire",
+  "subject": "a double row of drowned singers in sodden black habits and cowls hung with water weed, standing in black water with their pale faces turned to us and their mouths open",
+  "setting": "in the choir stalls of a flooded crypt lit by a ledge of burning candles",
+  "mood": "You had only hummed it. Candlelight, doubled in black water."
+ },
+ "card/fz_yourstall": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "window",
+  "subject": "one empty carved oak stall in a long row of carved oak stalls, dry and swept and with a folded black habit laid over its seat, and black water standing in all the others",
+  "setting": "in a sunken abbey church, with a shaft of green daylight falling in through a broken roof",
+  "mood": "It has been kept free. Green daylight on dry wood."
+ },
+ "card/fz_bellunder": {
+  "shot": "above",
+  "who": "one",
+  "light": "night",
+  "subject": "a great bronze bell deep under black water, and a drowned singer in a black habit beside it, both hands on the bell rope, looking up through the water at us",
+  "setting": "in the flooded nave of a sunken abbey, under a night sky far above the water, with a cold blue gleam from below",
+  "mood": "It has not been rung since. One feels it in the knees first. Cold blue light under water."
+ },
+ "card/fz_allatonce": {
+  "shot": "below",
+  "who": "many",
+  "light": "fire",
+  "subject": "drowned singers in sodden black habits rising out of black water on every side and leaning in over us, their swollen pale faces all open-mouthed",
+  "setting": "under the low vault of a flooded crypt, with torchlight running over the wet stones",
+  "mood": "There is no first voice any more. Torchlight on wet stone and open mouths."
+ },
+ "card/fz_novice": {
+  "shot": "ally",
+  "who": "one",
+  "light": "window",
+  "subject": "a very young nun with a round grave face in a wet white veil and a grey habit, standing waist-deep in dark water and holding a burning taper before her chest",
+  "setting": "in a drowned chapel, with a pale daylight coming down through a hole in the roof behind her",
+  "mood": "She could have gone up with the others. Pale daylight, and a small warm flame."
+ },
+ "card/fz_versehigher": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a drowned precentor, an old man in a sodden black habit with water weed in his grey beard, lifting one long hand slowly upward with his mouth wide open",
+  "setting": "on the steps of a sunken church, in cold white fog over black water",
+  "mood": "It gets higher with every verse. White fog, and a hand that does not stop rising."
+ },
+ "card/fz_thirdstep": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a worn stone stair leading down out of a bright grey doorway, black water standing over its lowest steps, and wet footprints coming up out of it towards us",
+  "setting": "in the porch of a ruined abbey under a pale overcast sky",
+  "mood": "Yesterday it stood on the second. Grey daylight on wet stone."
+ },
+ "card/fz_holdthenote": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "three drowned singers in black habits hung with water weed standing shoulder to shoulder with their eyes shut and their mouths open, water running from their sleeves",
+  "setting": "in a flooded crypt before a wall of small burning candles",
+  "mood": "They have no need to breathe. Gold candlelight on wet black cloth."
+ },
+ "card/fz_s_missing": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "a row of drowned singers in black habits seen from behind, all with their heads turned to one empty place in the row, and beyond them a great fallen bell",
+  "setting": "in a flooded abbey choir, with candles burning on both sides",
+  "mood": "Forty-three, and a place. All of them know whose it is. Weak yellow candlelight."
+ },
+ "card/fz_t_part": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a thick choir book lying open on a wet stone desk, its leaves brown and rippled, and a hand in a grey sleeve holding a small candle over the lower half of the page where nothing stands",
+  "setting": "in the corner of a dark chapel, in the light of one candle",
+  "mood": "There is a line left free for it. One small flame over rippled leaves."
+ },
+ "card/fz_countswho": {
+  "shot": "through",
+  "who": "one",
+  "light": "night",
+  "subject": "a towering black shape like a man in a long torn mantle, nine small pale lights burning where a face would be, stooping in a village street and looking in at us through a small window",
+  "setting": "outside a dark room with frost flowers on the panes, with a snowy street under a black night sky behind it",
+  "mood": "It is not looking for anybody. It counts. Nine cold lights behind frost."
+ },
+ "card/fz_voiceyouknow": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a young woman in a yellow shawl sitting on the floor with her back against a barred plank door, one hand over her own mouth, and a line of blue night light under the door behind her",
+  "setting": "inside a low farmhouse room lit by a hearth of red embers",
+  "mood": "It says your name as your mother said it. Red embers inside, blue light under the door."
+ },
+ "card/fz_nextdoor": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "two snow-covered farmhouses side by side, smoke rising from the one in front, and the other behind it dark, its door standing open and snow blown in over the sill",
+  "setting": "in a snowbound hamlet under a cold pink and grey dawn sky",
+  "mood": "Yesterday there was smoke. Cold pink light on new snow."
+ },
+ "card/fz_standsatbed": {
+  "shot": "deed",
+  "who": "two",
+  "light": "night",
+  "subject": "a towering black shape like a man in a long torn mantle, nine small pale lights burning where a face would be, standing upright beside a wooden bed in which an old man in a white nightcap sits with the blanket drawn up to his chin",
+  "setting": "in a low attic room, with blue snow-light falling in through the open shutter",
+  "mood": "It has all night. Blue snow-light, and a blanket."
+ },
+ "card/fz_bendsdown": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a towering black shape like a man in a long torn mantle, nine small pale lights burning where a face would be, bending far down over us from the height of the roof beams, its long thin hands on both sides",
+  "setting": "in a low attic room, seen from the pillow, with a blue winter night behind its shoulders",
+  "mood": "And now it is near enough. Nine pale lights, close, and nothing between them."
+ },
+ "card/fz_snowinside": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a patched brown blanket on a wooden bed with fresh snow lying over its folds, and one long thin hollow pressed into the snow",
+  "setting": "in a farmhouse room, with a grey winter daylight from an open door",
+  "mood": "Nobody had opened anything. Grey winter light on snow that should not be there."
+ },
+ "card/fz_s_house": {
+  "shot": "pair",
+  "who": "two",
+  "light": "night",
+  "subject": "a towering black shape like a man in a long torn mantle, nine small pale lights burning where a face would be, twice as high as the houses, standing in the gap between two small snow-covered houses, and far off a man in a brown hood with a lantern, who has stopped",
+  "setting": "at the end of a village street in deep snow, under a black sky without stars",
+  "mood": "It is standing where the house was. Cold lights over dark roofs."
+ },
+ "card/fz_t_strokes": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a farm woman in a red shawl holding an old weathered doorpost upright before her in both arms, with eight deep cuts in it one above the other, painted over many times in red and white",
+  "setting": "at the side of an open farmhouse door, in low golden morning sun over snow",
+  "mood": "It knew where it had been. Low gold light in old cuts."
+ },
+ "card/fz_grainsold": {
+  "shot": "deed",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a weathered limestone statue of a veiled woman, taller than a man, spotted with lichen, dark stains running down from its carved eyes, standing in the doorway of an empty granary with an overturned stone bowl in one hand, and two carters in brown hoods backing away from her",
+  "setting": "before a timber granary on a bare field, under a dull white overcast sky",
+  "mood": "It was given to her for the poor, and it was sold in spring. Dull white daylight on wet stone."
+ },
+ "card/fz_headturns": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a weathered limestone statue of a veiled woman, taller than a man, spotted with lichen, dark stains running down from its carved eyes, seen from very near, its head turned over its shoulder towards us while the body still faces the altar",
+  "setting": "in a small whitewashed chapel, with clear daylight falling from a side window",
+  "mood": "It makes a sound like a millstone. Clear daylight on white walls, and two dark wet lines."
+ },
+ "card/fz_nohusband": {
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a weathered limestone statue of a veiled woman, taller than a man, spotted with lichen, dark stains running down from its carved eyes, swinging a heavy stone fist down at us, clods of ploughed earth on its stone skirts",
+  "setting": "on a ploughed field under a bright cold blue sky with small white clouds",
+  "mood": "Three came to ask for her hand, and meant the land. Hard bright daylight on pale stone."
+ },
+ "card/fz_secondhorse": {
+  "shot": "back",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a veiled woman of grey stone seen from behind, one arm lifted to point over the land, and before her a stable boy in a yellow smock running off between two fields",
+  "setting": "on a low hill over stubble fields, in a low orange morning sun",
+  "mood": "The first horse fell at noon. Long orange light, and a boy who runs."
+ },
+ "card/fz_inaday": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a veiled woman of weathered grey stone riding a heavy brown horse at full gallop straight towards us, her stone veil streaming stiffly behind her",
+  "setting": "on a boundary track between stubble fields, with a low red evening sun behind her",
+  "mood": "As much as she could ride round in a day. She rode round all of it. Red light and flying stubble."
+ },
+ "card/fz_boundstone": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a tall rough boundary stone standing in a ploughed field at the end of a fresh deep furrow it has dragged behind it",
+  "setting": "on open ploughland under a pale green dawn sky with thin mist on the ground",
+  "mood": "In the evening it stood by the willow. Green dawn light on turned earth."
+ },
+ "card/fz_s_thisfar": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a weathered limestone statue of a veiled woman, taller than a man, spotted with lichen, dark stains running down from its carved eyes, standing in the middle of a field track with one heavy stone hand held up flat towards us",
+  "setting": "between two leaning boundary stones, under a black and yellow thunder sky",
+  "mood": "She says it once. Yellow storm light on a stone palm."
+ },
+ "card/fz_t_bowl": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "a wide shallow stone bowl filled to the brim with golden grain, a smaller one standing empty beside it",
+  "setting": "on a low stone wall before a green field, under a clear blue summer sky",
+  "mood": "After it there was a smaller one. Full summer light on grain."
+ },
+ "card/fz_alongthewall": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "window",
+  "subject": "a long row of the burned dead sitting side by side on the ground along a wall with their hands on their knees, charred black and cracked grey like burnt logs",
+  "setting": "in a long vaulted cellar, with a little grey daylight falling in through a grating",
+  "mood": "They sat like that when it was opened. Grey light from a grating, and sixty pairs of hands."
+ },
+ "card/fz_hotkey": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "one of the burned dead, charred black and cracked grey, in a few scorched tatters, holding out a large iron key to us that glows dull orange in its palm",
+  "setting": "before a cellar door in the red light of a fire behind it",
+  "mood": "It fits. Nobody could hold it. Orange light from a key."
+ },
+ "card/fz_thirdhour": {
+  "shot": "back",
+  "who": "one",
+  "light": "night",
+  "subject": "a town watchman in a brown hood seen from behind, his lantern hanging low in one hand, looking down a lane of steep timber houses at a long low tannery with a small orange light in a single window",
+  "setting": "beside a dark river under a deep blue night sky with a half moon",
+  "mood": "The watch had just gone by. Blue moonlight, and one window."
+ },
+ "card/fz_tannery": {
+  "shot": "below",
+  "who": "many",
+  "light": "fire",
+  "subject": "the burned dead stepping towards us out of a wall of flame, charred black and cracked grey, glowing red in the cracks, hides burning on racks beside them",
+  "setting": "in the yard of a burning tannery at night, with sparks going up into a black sky",
+  "mood": "It began there, and it did not stay there. Orange fire from behind, and black shapes in front."
+ },
+ "card/fz_extraplace": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "one of the burned dead, a woman charred black and cracked grey like a burnt log with ash sifting from her hair, setting a wooden plate down on a long table and looking up at us",
+  "setting": "in a vaulted cellar with a small hearth fire behind her",
+  "mood": "They always lay one more than they are. Small warm firelight on black hands."
+ },
+ "card/fz_soot": {
+  "shot": "deed",
+  "who": "two",
+  "light": "storm",
+  "subject": "one of the burned dead, charred black and cracked grey, blowing a thick cloud of soot out of its cupped hands towards us, and behind it a second one standing still",
+  "setting": "in the street of a burned town, with black rafters on both sides under a brown storm sky",
+  "mood": "One coughs for a week, and then one does not. Brown light through soot."
+ },
+ "card/fz_barred": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "an old carter in a green cap standing with his arms hanging before a low iron-bound cellar door, a thick beam still laid across it in two iron hooks, the wood round its edges burned black",
+  "setting": "at the foot of a stone stair, with pale daylight coming down from the street",
+  "mood": "The bar was on the outside. Pale light on scorched oak."
+ },
+ "card/fz_s_gates": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dawn",
+  "subject": "hundreds of the burned dead, charred black and cracked grey, coming in a slow dense crowd through the open gate of a burned town towards us, ash blowing over them",
+  "setting": "on a paved road before a broken gatehouse, under a dull red dawn sky",
+  "mood": "Three hundred went down, and not one of them burned. Dull red dawn through ash."
+ },
+ "card/fz_t_meldar": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a whole walled town seen from high above at night, its roofs burning in one ring of orange fire round a dark market square",
+  "setting": "on a black plain beside a river that gives back the light",
+  "mood": "One night, and a wind from the east. Orange fire on black water."
+ },
+ "card/fz_cinders": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "an open hand in a scorched leather glove with a small heap of glowing red cinders lying in the palm, thin smoke rising from it",
+  "setting": "before a dark heap of burned beams in the last red light of a fire",
+  "mood": "They are still warm. They were warm last year. Red glow on black leather."
+ }
+}

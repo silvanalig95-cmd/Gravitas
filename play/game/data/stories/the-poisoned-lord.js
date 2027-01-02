@@ -3,7 +3,7 @@
 const CHILD = 'The English and Scottish Popular Ballads, edited by Francis James Child, 1882, Project Gutenberg 44969, ', RANDAL = CHILD + 'no. 12 A, “Lord Randal”', EDWARD = CHILD + 'no. 13 B, “Edward”';
 const SILENT = { does: ['You gain [35] coin', '**Guilt** is added to your deck', 'Your Ordeal ends: “You said nothing”'], fx: [['coin', 35], ['burden', 'guilt']], to: 'end:silent' };
 module.exports = {
-  id: 'the-poisoned-lord', kind: 'opening', later: 'return', hero: ['executioner', 'crone', 'sworn'], title: 'The poisoned lord', asks: 'Bring a poisoned man home to his mother.', art: 'ordeal-the-poisoned-lord|man-holding-his-belly',
+  id: 'the-poisoned-lord', kind: 'opening', later: 'return', hero: ['executioner', 'crone', 'sworn', 'stillmaid' /* EXPANSION 5b */], title: 'The poisoned lord', asks: 'Bring a poisoned man home to his mother.', art: 'ordeal-the-poisoned-lord|man-holding-his-belly',
   cast: {
     home: { place: 'town', days: [5, 7] },
     bride: { place: 'town', days: [2, 4], from: 'home' },

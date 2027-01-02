@@ -100,7 +100,7 @@ Rules Aldricmark. Seat Brackmouth. Aldric’s blood by its own count. `[known]`
 
 **The dowry.** [[persons#Eadgyth]] went north in 569 with two thousand marks, a bed, and eight women. There was no wedding. Aldricmark has asked for the money back every year since 571, and has had every year a receipt for the letter. It is entered in both courts’ books as good. `[true]`
 
-**The copy.** Sigeric the Elder had a crown made at Vesmar to be crowned with. `[known]` that two kings have had copies of Ormund’s crown made. It was in the cart that did not reach the ford. Beorhtsige brought it home. Wynflaed has had the stones taken out and paid the coast watch with them. The boy does not know. `[true]`
+**The copy.** Sigeric the Elder had a crown made at Vesmar to be crowned with. `[known]` that two kings have had copies of Ormund’s crown made. He had it with him, and it was lost in the ford. In the spring of 598 a boy found it and kept rabbits in it, and Beorhtsige brought it home. Wynflaed has had the stones taken out and paid the coast watch with them. The boy does not know. `[true]`
 
 ## The House of the Brock
 

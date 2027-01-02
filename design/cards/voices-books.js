@@ -343,6 +343,12 @@ volsungs('ally wolfcoat; road.lost wolfcoat', 'Why did you not call on me?', 'Wh
 volsungs('wins wolfcoat; retort wolfcoat', 'I did not want to call for help for eleven men.', 'I was loth to call for thy help for the slaying of eleven men.');
 volsungs('fled wolfcoat', 'Each went his way.', 'each went his way;');
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5c begin: The Tallyman ====
+proverbs('ally tallyman; road.joins tallyman', 'Counting often makes good friends.', 'Oft counting makes good friends.');
+proverbs('answer tallyman; road.coin tallyman', 'A wrong count is no payment.', 'Wrong count is no payment.');
+proverbs('start tallyman; road.trader tallyman', 'He who eats, let him pay.', 'he that eats, let him pay.');
+from('timon')('again tallyman; rival tallyman', 'How goes our reckoning?', 'How goes our reckoning?');
+// ==== EXPANSION 5c end ====
 
 // ================================================================ The Poetic Edda ================================================================
 edda('pick boundswalker; road.first boundswalker', 'He who wanders wide must have wits. All is easy at home.', 'Wits must he have who wanders wide, But all is easy at home;');

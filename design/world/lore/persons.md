@@ -1038,7 +1038,7 @@ An abbot in two graves. He got up in one of them. `[known]` He had been chosen b
 ### Sidran
 *born 318 · died 381 · saint, or a thief*
 
-Stole Velian. `[known]` He had come as a pilgrim, with a true sorrow: his abbey was poor, and its last relic had been shown to be a goat’s. He carried the sack for sixty miles and talked to it the whole way. In his old age he offered to give it back. By that time there were an inn, a fair, and forty households that lived on it, and his own brothers would not let him out. `[true]`
+Stole Velian. `[known]` He had come as a pilgrim, with a true sorrow: his abbey was poor, and its last relic had been shown to be a goat’s. He carried the sack for forty-eight days and talked to it the whole way. In his old age he offered to give it back. By that time there were an inn, a fair, and forty households that lived on it, and his own brothers would not let him out. `[true]`
 
 ### Cuthred
 *born 262 · died 331 · saint*

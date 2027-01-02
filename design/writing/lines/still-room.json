@@ -1,0 +1,98 @@
+[
+ {
+  "at": "cards/st_grey/flavour",
+  "text": "Every man must eat a peck of ashes before he dies.",
+  "original": "Every man must eat a peck of ashes before he dies.",
+  "source": "39281"
+ },
+ {
+  "at": "cards/st_water/flavour",
+  "text": "Whether you boil snow or pound it, you will have only water from it.",
+  "original": "Whether you boil snow or pound it, you will have but water from it.",
+  "source": "39281"
+ },
+ {
+  "at": "cards/st_cup/flavour",
+  "text": "Take two spoonfuls of this in the morning, and at night, cold.",
+  "original": "Take of this two spoonfuls in the morning, and at night cold.",
+  "source": "16441"
+ },
+ {
+  "at": "cards/st_lid/flavour",
+  "text": "Stop it up close, and do not drink of it till after nine months.",
+  "original": "Then stop it up close, and drink not of it till after nine months.",
+  "source": "16441"
+ },
+ {
+  "at": "cards/st_skim/flavour",
+  "text": "And as the scum rises, take it off clean.",
+  "original": "And as the scum riseth, take it off clean",
+  "source": "16441"
+ },
+ {
+  "at": "cards/st_poppy/flavour",
+  "text": "Mix them together, and take them at the time of rest.",
+  "original": "mingle them together, and take them at the time of rest.",
+  "source": "14377"
+ },
+ {
+  "at": "cards/st_slow/flavour",
+  "text": "Boil it softly over a gentle fire, and skim it.",
+  "original": "After this boil it softly over a gentle fire, and scum it.",
+  "source": "16441"
+ },
+ {
+  "at": "cards/st_poison/flavour",
+  "text": "As you brew, so must you drink.",
+  "original": "As ye brew sae ye maun drink.",
+  "source": "26150"
+ },
+ {
+  "at": "cards/st_fever/flavour",
+  "text": "If he has a fever, let him drink it in water.",
+  "original": "If he have fever, let … drink it in water.",
+  "source": "leechdoms"
+ },
+ {
+  "at": "cards/st_eyes/flavour",
+  "text": "For a mist of the eyes: salt, burnt and rubbed fine, and mixed with honey.",
+  "original": "For mist of eyes, salt burnt and rubbed fine and mixed with … honey",
+  "source": "leechdoms"
+ },
+ {
+  "at": "cards/st_wound/flavour",
+  "text": "Mix it thoroughly with salt, and smear him with that.",
+  "original": "mingle thoroughly with salt, smear with that.",
+  "source": "leechdoms"
+ },
+ {
+  "at": "cards/st_quint/flavour",
+  "text": "The longer you keep it, the better it will be.",
+  "original": "The longer you keep it, the better it will be.",
+  "source": "16441"
+ },
+ {
+  "at": "cards/st_fresh/flavour",
+  "text": "Sup it as hot as you may.",
+  "original": "sup as thou hottest may.",
+  "source": "leechdoms"
+ },
+ {
+  "at": "cards/st_yarrow/flavour",
+  "text": "Take yarrow and leechwort, and boil them in butter.",
+  "original": "take yarrow and leechwort, boil in butter.",
+  "source": "leechdoms"
+ },
+ {
+  "at": "cards/st_soup/flavour",
+  "text": "And there was no harm in the pot.",
+  "original": "And there was no harm in the pot.",
+  "source": "10"
+ },
+ {
+  "at": "cards/st_stir/flavour",
+  "text": "Break the honey with bare arms, till it is well dissolved.",
+  "original": "breaking the honey with stripped arms, till it be well dissolved",
+  "source": "16441"
+ }
+]

@@ -342,6 +342,28 @@ A card with two sides carries a small half disc in its type line (`.c-two`); `ma
 side that is not painted yet shows the painting of its human side.
 <!-- WOLFSKIN end -->
 
+<!-- EXPANSION 5c begin -->
+**The bones** (The Bones; the rules are the block EXPANSION 5c in `fight.js`, and `Fight.bonesOf(S)` is what the page draws; the block EXPANSION 5c in `fight-view.js`).
+Whoever throws has a row of bones to the right of the Effort, on the same line: a small label (“Venus” or “Dogs”), the bones, the sum where a card in the hand asks for it, the count of To Ninety-Nine
+(“61 / 99”), and the last stake. The drawing is in `bones-view.js` and nowhere else: `BonesView.html(o)` draws the row from one plain object, `BonesView.size(o)` says how large it will be, `BonesView.dice(list)`
+draws a few small bones inside a button, and `BonesView.move(row, event, rect)` plays one event on the bones that lie there. To give the bones another look, replace these four; the rest asks for nothing else.
+
+    html({ bones: [{ id, n, sides, spent, lit, can, sel, keep, split, temp }], name: 'Venus' | 'Dogs' | '', sum, count, of, stake, choose, tips })
+
+`lit`: the card under the pointer would use it. `can`: it may be clicked now. `sel`: it is chosen. Up to 8 bones lie there (`BonesView.MOST`); from six on they stand closer, and the Effort moves to the left.
+A bone you click outside of a question opens its small box: turn it, or spend it for Guard (once a round), and with A Steady Hand lay it as you like. While a card asks, its bones are the buttons: `one` answers
+at once, `any` marks them and the button answers (Space), `side` is asked at the bone it is about, `throw` shows both throws. Number keys choose, Esc takes back. Hovering an answer shows it on both bars.
+The entry `bones` in `anims.js` switches the movement of a throw and a turn off.
+<!-- EXPANSION 5c end -->
+<!-- EXPANSION 5b begin -->
+**The Kettle** (The Alembic; the rules are the block EXPANSION 5b in `fight.js`, and `Fight.kettleOf(S)` is what the page knows). The plate is drawn in `ui/kettle-view.js` and styled in `ui/kettle-view.css`, and nowhere else:
+`KettleView.kettleHtml(o)` makes the plate from one plain object (its fields stand at the head of the file), `KettleView.kettleSize(W, alone)` says how wide it is. The block EXPANSION 5b in `fight-view.js` makes that object (`kettleView`), puts the
+plate into the column of the plates, and listens to it: the button `data-do="pour"` and the key P pour. Alone in the column the plate is narrow; beside a form, a Rite, an Ally or a companion with cards it carries the class `lying` and lies down.
+While a round plays, the plate shows what each event says is in the Kettle (`V.kettle`). The pointer on the button, or on a card that pours, shows on the enemy's Health bar what the Pour takes, and on your own what it would save you at the end of
+the round (`Fight.previewPour`). A question about ingredients shows a large button for each with its sign and what it counts for now; the keys 1, 2, 3 choose. The Kettle of an enemy who brews is a mark under that enemy. What is in the Flask stands
+on the last sheet of a fight and, between fights, under your Nerve (`flaskRow` in `run-view.js`).
+<!-- EXPANSION 5b end -->
+
 **A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
 the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
 round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what
@@ -426,6 +448,18 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
   nothing may be left out to make room. So there is a list of layouts from roomy to tight (`M4`: one stand with cards, several, or none), and `marketFit` takes the first in which the sheet does not
   have to scroll, or the one that scrolls least. An offer is one row: sign, name, what it does, price, button. The buttons of neighbours stand on one line, because the text above them takes the room that is left over.
 - **The strip at the top gives way**: its signs shrink from 36 to 21 pixels, and the name of the stretch goes on two lines, before anything lies over anything else.
+
+### The choice of a character (pairs-view.js, pairs-view.css; the Journey's own choice stays in run-view.js)
+
+`pairs-view.js` draws the Gauntlet's choice: the schools to choose two of at the left, the painting in the middle, and at the right name, line, quote, Health and coin, schools, attributes, the first cards as coloured
+chips, **Always begins with** (`H.always`) and **Choose one more** (`H.items`, three to five). A school that does not go with the chosen one is dimmed and says why on hover. `data-do`: `school:<id>`, `item:<id>`,
+`anybody` (chance), `allopen` / `allshut` (the window with every character), `alls:<school>`, `allf:<other|fresh>`, `begin`.
+
+### Markets (stands-view.js, stands-view.css)
+
+A market is a list of its people at the left and one of them open at the right. Each row shows the large sign of the trade, the name, and one small plate for each offer with its kind and price; an offer you cannot have
+is dimmed, and a person with nothing for you is grey and says so (*You cannot pay*, *Nothing for you*, *Nothing left*, *Gone*). The stranger, a day with offers, and a place you hear of stand below under *Here today*.
+`data-do`: `stand:<key>` opens, `buy:<offer>` takes. Nothing scrolls at 1534x862, 1534x740, and 1366x657 (measured on 33 stored markets).
 
 ## The law of the land on the map screens (map-view.js, run-view.js)
 

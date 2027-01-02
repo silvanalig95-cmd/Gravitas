@@ -93,6 +93,37 @@ Before and now were measured on different random decks, 140 and 220 fights each,
 
 Enemies that were too easy got more Health and no stronger attacks. Stronger attacks would break the rule that no round takes a character from full Health to dead (`plans.test.js`).
 
+## Changing by hand (The Wolfskin, 2 January)
+
+Changing form by hand cost 2 Effort out of 3 and was almost never worth it. The same 50 fights, with the same decks and the same dice:
+
+| Cost by hand | Health kept | Won | Rounds | Damage a round | Changes by hand in a fight |
+|---|---|---|---|---|---|
+| 2 Effort (before) | 76.3 % | 98 % | 4.5 | 22.6 | 0.68 |
+| **1 Effort (now)** | **80.0 %** | 100 % | 4.0 | 25.0 | 1.48 |
+| 0 Effort | 83.9 % | 100 % | 3.5 | 29.0 | 2.24 |
+
+The difference between the first two rows is +3.7 points, give or take 2.6. The school had been about 5 points behind the others, so this brings it close to them. What made changing cheaper before is now free: the raven's skin, and both Belt cards for the rest of the round. Guard in wolf form had been raised from 50 % to 75 % the day before.
+
+## When an enemy breaks, and how long it holds out (2 January)
+
+Enemies that can run broke too early, and late in a Gauntlet they died too quickly. Three changes, and none to Fear cards:
+
+- The default breaking point of everybody who can run is a fifth lower (`BREAKS` in `design/cards/tempers.js`, .85 to .68): in the middle at 30 % of their Health, before at 37 %. Last stands stay where they were (about 20 %).
+- From stretch 4 of a Gauntlet on, every stretch adds 5 % Health to all enemies and takes 8 % off the breaking point, down to 40 % of the default at the lowest (`RULES.late` in `play/game/fight.js`).
+- Fear still raises the breaking point by 1 each, up to 60 % of the enemy's Health.
+
+| Stretch | Health in the middle, before | now | Breaks at, before | now |
+|---|---|---|---|---|
+| 1 | 42 | 42 | 37 % | 30 % |
+| 3 | 57 | 57 | 37 % | 30 % |
+| 4 | 65 | 68 | 37 % | 28 % |
+| 6 | 79 | 91 | 37 % | 23 % |
+| 8 | 93 | 116 | 37 % | 18 % |
+| 10 | 107 | 144 | 37 % | 13 % |
+
+Measured on 206 fights with every one of the thirteen characters, levels 1 to 9, each fought twice from the same seed, once with the old and once with the new breaking point (without the extra Health of later stretches): the player keeps 79.0% of their Health instead of 80.8% (−1.8 ± 1.5), a fight lasts 4.0 rounds instead of 3.7, and it ends with a broken enemy in 39% of the cases instead of 50%. At level 9 the difference is −4.7 ± 3.8, and the Executioner, who lives on Fear, loses the most (86.3 to 81.0, −5.4 ± 4.8), which is to be watched in the next comparison.
+
 ## Looked at and left alone
 
 - **Coffin Nail** (−13) is cursed, and **the Moneylender's Bruiser** (−10) is the price of a loan.

@@ -815,7 +815,7 @@ Places that stood once. None of them is on the map of today, and no text may sen
 | **Old Wendness** | the Wych Hursts | 560 | under the mill lake of Wendness |
 | **Nether Halecote** | the burnt middle, two days north of Iron Ring | 593 | [[persons#Godgifu]]’s village. Forty people are left. They have the church key, the font on a cart, and the boundary stones, and mean to set it up again exactly as it was. They cannot agree on where the pond had been |
 | **Ashwick**, **Hallow**, **Thornwick**, **Long Barley**, **Kingsbread** | the burnt middle | 593 | five names out of eleven hundred. The complete list was made by [[persons#Waltheof]]’s clerk, and it takes a day to read it out. He has it read on the first of November |
-| **Saint Hild’s Abbey** | the Hild Seams, by Cragseam | 588 | `[known]` sank |
+| **Saint Hild’s Abbey** | the Hild Seams, by Cragseam | 591 | `[known]` sank |
 | **Scarstow** | Whin Down | 536 | burned by the king of Sevar because of a tax that had already been paid |
 | **The Old Mere fair** | the Hoar Floes | last held in 555 | ice |
 | **Arnkirk**, **Seven Hearths**, **Low Barn** | the farms on the Arn | left in 559 | houses with roofs of snow and everything in its place |

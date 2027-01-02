@@ -470,6 +470,34 @@ The cards of `design/cards/expansion-4b.js`. The rules live in one block of `fig
 New counter: `ownBlood`, the Health your own cards have cost you in this fight.
 <!-- EXPANSION 4B end -->
 
+<!-- EXPANSION 5F begin -->
+## Expansion 5, part F: seventy more cards of two schools
+
+The cards of `design/cards/expansion-5f.js`. The rules live in `play/game/x5f.js`, which `fight.js` calls once (block `EXPANSION 5F`). `x5f.test.js` plays every card in both forms, with its condition met and not met.
+
+| Pledge | Broken when |
+|---|---|
+| `['pledge', 'heavy', 0, fx]` | You end next round without having played a Heavy card |
+| `['pledge', 'stance', 0, fx]` | The last card you play next round has no Stance effect that happens |
+| `['keepPledges']` | No Pledge, an effect: every Pledge you have made is kept at once and is gone |
+
+| Field of a card in play | Does |
+|---|---|
+| `lasts: { plays: { q, fx, most } }` | Each time you play a card and the question `q` then holds (`justHeavy`, `justLitany`, …): `fx`, so many times a round at most. Not for the card itself when it is laid down |
+| `lasts: { clause: [per, most] }` | So much Hex on the enemy counts as 1 Oath in your deck, so many Oaths at most |
+| `lasts: { prince: true }` | Health your own cards cost you does not keep you from being Unmarked |
+
+| Effect | Does |
+|---|---|
+| `['power', 'bothPay']` | For the fight: a Pledge you break costs its Health and counts as kept all the same |
+| `['power', 'notAsked']` | For the fight: what you play as a wolf breaks no Pledge, and does not count for one |
+| `['cheapAttacks', n]` | The attack cards in your hand cost n Effort less this round |
+| `['litanyFrom', counter, most, per]` | Counts as 1 Litany card played for each `per` of the counter (1 if it is left out), `most` at most |
+| `lessPer: [counter, per, most]` | The third number is new: the most Effort the card can cost less |
+
+New questions: `pledged` (a Pledge is to be kept this round), `anyPledge`, `keptNow` (one was kept this round; asked when the round ends), `justHeavy`, `justLitany` (the card just played), `heavyOnOpen` (a Heavy card just played while the enemy is Open or Weakened), `foeBledNow`, `unstruck` and `unstruckLast` (no attack of the enemy took Health this round, last round), `fewLast` (2 cards or fewer last round), `stanceLast` (a Stance effect happened last round), `noLitany`. New counters: `knownShown` (Known cards the enemy shows), `litanyHand`, `foulOther` (the other Foul cards played this round).
+<!-- EXPANSION 5F end -->
+
 <!-- EXPANSION 4F begin -->
 ## The run of the Gauntlet (expansion 4, part F)
 
@@ -608,6 +636,117 @@ What stands around the school: ten enemies (`design/cards/wolfskin-foes.js`), ni
 **On the map.** A follower's `wish.nights`: so many nights in camp, betrayed by a paid bed. A trait's `shut` (kinds of place that sell you nothing), `townHeal`, `lets` (Health for an enemy that got away or was let go). Gear with `saves.max`: what it costs after a fight in which it kept you alive. `school: 'wolf'` in an event's `need.card` and in `remove`.
 <!-- WOLFSKIN B end -->
 
+<!-- EXPANSION 5c begin -->
+## The Bones
+
+The cards and The Tallyman are in `design/cards/the-bones.js`, what he says in `design/cards/the-bones-voices.js`. The rules live in one block of `fight.js` headed `EXPANSION 5c`, what the bots know of them in one block of `sim.js` with the same heading. `the-bones.test.js` holds every card to the numbers in its own words; with `--heroes`, `--decks`, `--cards`, and `--throws` it measures.
+
+**The rule.** Whoever has a card of the Bones in the deck throws `RULES.bones` (4) knucklebones at the start of each round, after the draw. Each shows 1, 3, 4, or 6; the side underneath is 7 less that number. **Spend** uses a bone up for this round, **Turn** lays it on its other side. **Venus**: all four sides lie there. **Dogs**: two or more ones. A spent bone counts for nothing: no pair, no Venus, no sum.
+**Without a card**, once a round, one of two things: a bone is turned, or a bone is spent for `RULES.boneGuard` (1) Effort and gives its number in Guard. That is what the bones are worth to a deck with a single card of the Bones.
+**The sides** fall equally often (`RULES.boneOdds`, here `[1, 1, 1, 1]`).
+**Saved.** The bones are part of the fight (`fight.kb`) and have a chance of their own (`kb.seed`), made from the seed of the fight. A fight that is loaded throws what it would have thrown, and the cards drawn do not hang on the throws.
+**At most** `RULES.bonesMost` (8) bones lie there at once.
+
+| State | Is |
+|---|---|
+| `fight.kb.b` | The bones: `{ id, n, spent, keep, held, split, temp }`. `n` the side that lies up, `keep` not thrown again next round, `held` the round it was kept for, `split` shows both its sides and counts as 7, `temp` thrown in addition for this round |
+| `fight.kb` | also `seed`, `ids`, `more` (bones more in each round), `sum` (the numbers of all bones spent in this fight), `count` (To Ninety-Nine, or `null`), `venus` and `venusAt` (rounds with a Venus, and the last one), `won` and `lost` (stakes), `still` and `ones` (the round in which nothing is thrown again, in which everything shows 1), `last` (the last stake: `{ round, id, kind, was, me, off, foe, won }`), `foe` (the enemy's bones: `{ at: round, l: [n, ..] }`) |
+| `fight.turn.kb*` | of this round: `kbUsed` (`'turn'` or `'guard'`, the use without a card), `kbOff` (bones spent), `kbN` (the number of the bone a card is spending), `kbMute` (your attacks deal nothing) |
+| `fight.wonBy` | `'bones'` where the fight was won by To Ninety-Nine or Throw for the Field. The enemy counts as slain |
+
+| Field of a card | Does |
+|---|---|
+| `bones: true` | A card of another school that makes its holder throw (Out of the Bag) |
+| `lasts: { house }` `lasts: { spent: fx }` | Only spent bones are thrown again · happens for each bone you spend |
+| `venus: n` on a Rite | It counts n rounds more in each round in which you have a Venus |
+| `throws: n` on an enemy's card | As it is laid down, n bones are thrown for the enemy. They lie there for the round, and everybody throws in such a fight, with or without a card of the Bones |
+| `loads: { to, foul }` on an enemy's card | All of the enemy's bones show `to`, and `foul` instead while you hold a Foul card |
+
+| Effect | Does |
+|---|---|
+| `['kbSpend', which, fx]` | You spend one bone, then fx. `which`: a side, a list of sides, `'low'` (1, 3), `'middle'` (3, 4), `'high'` (4, 6), or `null`. In fx the counter `bone` is its number |
+| `['kbEvery', which, fx, null, once]` | Every bone that shows it is spent, fx for each, or once for all of them (`once`; then `threesNow` is how many there were) |
+| `['kbAny', most, fx]` | As many as you like (`most` at the most, or `null`), fx for each |
+| `['kbTurn', how, fx]` | `1`: one you choose, `'any'`: as many as you like, `'all'`, `'low'`: all that show 4 or 6, `'high'`: all that show 1 or 3. fx comes after it and sees the bones as they lie then |
+| `['kbAgain', how, fx]` | Thrown again: `1`, `'any'`, `'all'` |
+| `['kbKeep']` `['kbStill']` | One bone, or none at all, is thrown again next round |
+| `['kbCup']` | All are thrown again, and you keep the old throw or the new one |
+| `['kbMore', n, round]` | n bones more for the rest of the fight, or for this round |
+| `['kbLay', 'one']` `['kbLay', 'all']` | You lay a bone, or each of them, on the side you like |
+| `['kbSplit']` `['kbOnes']` | A bone splits · next round everything you throw shows 1 |
+| `['kbStake', kind, won, lost]` | `'one'`: you throw a bone, and 4 or 6 wins. `'both'`: you and the enemy throw one, and yours wins if it is not lower. `'rose'`: one of your bones is thrown again and wins if it shows more than before. `'field'`: each throws 4, and the higher sum wins; `'field5'`: you throw 5 |
+| `['kbMute']` `['kbHalf']` | Your attacks deal nothing for the rest of the round · you lose half your Health |
+| `['kbCount', from]` `['kbWin']` | The count of To Ninety-Nine begins · you win the fight |
+| `['power', 'kbFriend']` `['power', 'kbSteady']` | Two throws for each stake, and the better counts · 1 Nerve lays a bone as you like |
+
+**Questions:** `bone`, `hasOne`, `hasThree`, `hasFour`, `hasSix`, `lowBone`, `midBone`, `pair`, `threeAlike`, `venus`, `dogs`, `bonesGone` (all spent), `kbWhole`, `boneRoom`, `stakeLost`, `bonesAhead` and `bonesBehind` (your sum against the enemy's throw), `never`.
+**Counters:** `bones`, `boneSum`, `boneLow`, `boneHigh`, `boneKinds`, `ones`, `sixes`, `lows` (1 or 3), `threesNow`, `bone`, `bonesOff` (spent this round), `bonesSpent` (their sum in this fight), `venuses`, `stakesLost`, `theirBones`, `riteStood`.
+An event or a piece of gear can use all of them where it has an `fx` or an `if`. They ask about your bones also where an enemy's card uses them.
+
+**An enemy who throws.** His card says so with `throws`, and its effects ask how the two throws compare. What lies there when his card takes effect counts, so turning, laying, and throwing again still change it, and a bone you have spent is missing. The two cards of The Three-Fingered Player (`design/cards/expansion-5.md`) can be written like this:
+
+```js
+// Play Me for It: four bones are thrown for each of you. The higher throw takes 2 Effort from the other next round
+{ throws: 4, fx: [['if', 'bonesAhead', [['effortNext', 2]], [['if', 'bonesBehind', [['effortNext', -2]]]]]] }   // an enemy with a plan has no Effort to lose: what it loses when your throw is higher is still to be decided
+// Loaded, of Course: all his bones show 6, and 1 while you hold a Foul card
+{ throws: 4, loads: { to: 6, foul: 1 }, fx: [['hit', [0, 'theirBones', 1]]] }
+```
+
+`Fight.bonesOf(S).foe` is the list of what he threw. Nothing draws it yet.
+
+**For the page:** `Fight.bonesOf(S)` gives everything the row says, or `null`. `Fight.useBone(S, 'turn' | 'guard' | 'nerve', id)` is the use without a card, `Fight.boneWhy(S, what)` says why it is closed. `Fight.bonesFor(S, card)` lists the bones a card would use or that fulfil what it asks for. A question about bones is `fight.ask` with `ask.bones`: `'one'`, `'any'` (`ask.none`: no bone is an answer too), `'side'` (`ask.at`, and `ask.left` more after it), `'throw'` (each option has `throw: [[id, n], ..]`); the other options name their bones in `bones`, and `Fight.choose(S, [option.uid])` answers. `Fight.previewPick(S, uid)` is what an answer would do. `Fight.previewPlay` never tells how a throw will fall: it says `maybe`, and `upto` where a question would follow.
+Events: `bones` `{ how: 'round' | 'again' | 'cup' | 'more' | 'foe', l: [{ id, n }] }`, `boneturn` `{ l: [{ id, from, to, turned }] }`, `boneoff` `{ id, n }`, `bonekeep` `{ id }`, `bonesplit` `{ id }`, `venus`, `dogs`, and `stake` `{ kind, me, foe, was, won }`.
+
+**One for the Pot** is written and waits for a Kettle (The Alembic, school still): `WAITS.kb_pot` in `design/cards/the-bones.js`. Give `cards()` an api with `KETTLE: true` as soon as the school `still` and the effect `['brew', 'herb' | 'salt' | 'ash']` are there.
+<!-- EXPANSION 5c end -->
+<!-- EXPANSION 5b begin -->
+## The Alembic
+
+The cards and The Alchemist are in `design/cards/still-room.js`, what she says in `design/cards/still-room-voices.js`. The rules live in one block of `fight.js` headed `EXPANSION 5b`, the numbers in `RULES.kettle` (also `Fight.KETTLE`), the plate in `ui/kettle-view.js`. `still-room.test.js` plays every card in both forms; with `--heroes`, `--decks`, `--cards`, `--partner` and `--runs` it repeats the playtest.
+
+**The rule.** Whoever has a card of The Alembic in the deck (or a piece of gear with `kettle: true` in its kit) has a **Kettle** with four places. Cards add ingredients: a **Herb** gives 6 Guard, a **Salt** deals 6 damage, an **Ash** gives the enemy 2 Hex. **Pour**: everything in the Kettle takes effect and is used up, first the Guard, then the Hex, then the damage. Once a round you may pour without a card for 1 Effort. At the end of each round a brew that is not empty steeps: each Herb and each Salt counts for 1 more, each Ash for 1 more after every second round, for four rounds at most. If you lose 8 Health or more in a round, the ingredient you added last spills. What is in the Kettle when the enemy is slain or broken goes into your **Flask** and is in the Kettle when the next fight begins.
+
+What was decided where the design left it open: the count of rounds belongs to the whole brew, so an ingredient that is added late counts as much as the first one, and the count begins anew only when the Kettle is empty. What is added to a full Kettle is lost. The Salt of one Pour is one single hit and no attack: Guard and Armour meet it once, and nothing that helps attacks or Guard cards (attributes, Edge, Stance, Opening) adds to it. Weariness of the fight dulls it like every other effect. What comes out of the Flask begins to steep anew. The Flask works in the Gauntlet as in a journey. If you yield or leave, it is lost. The Kettle never has more than six places.
+
+| State | Is |
+|---|---|
+| `fight.st` | `{ in, stood, cap, pours, spilt, over, from, last, again, never, once }`. `in`: `'herb'`, `'salt'`, `'ash'` in the order they were added. `stood`: rounds. `over`: how many ran over. `from`: how many came out of the Flask. `last`: the last Pour `{ n, herbs, salts, ashes, one, three, stood, guard, dmg, hex }`. `again`: what takes effect once more when the next round begins. `never`: nothing spills, and it stays from fight to fight. `once`: so many Pours in a fight |
+| `fight.foe.st` | The same for an enemy who brews, see below |
+| `fight.turn.stPoured` | Pours of this round, by a card or not |
+| `me.flask` | `{ in: [...], stood }` or nothing. An event, a follower or a trait may set it between two fights, for instance `{ in: ['herb', 'herb'], stood: 0 }` |
+| `me.kit.kettle` | True: you have a Kettle without a card of the school |
+
+| Field of a card | Does |
+|---|---|
+| `lasts: { stHolds: n }` | While it is in play the Kettle has n more places |
+| `lasts: { stSlow: n }` | The brew steeps n rounds more at the end of each round |
+| `lasts: { stStay: 1 }` | Each time you pour, 1 ingredient of your choice is not used up |
+| `lasts: { stRuns: n }` | What spills or runs over takes effect at once and counts for n more (an Ash for a third of n) |
+| `lasts: { stFull: [a, b] }` | A full Kettle pours by itself when the round ends, before the enemy's cards; each Herb and Salt counts for a more, each Ash for b |
+| `stNever: n` | The Kettle never spills, what is in it stays from fight to fight (it steeps anew in each), and it can be poured n times in a fight |
+
+| Effect | Does |
+|---|---|
+| `['stAdd', kind, n]` | Adds n of `'herb'`, `'salt'`, `'ash'`, or `'random'` |
+| `['stChoose', n, { not, each, inside, apart }]` | Adds n ingredients of your choice. `not`: kinds that are not offered. `each`: how many of the chosen kind. `inside`: only kinds that are in the Kettle. `apart`: each of them another kind |
+| `['stMissing']` `['stFill']` | One of each kind that is not in it; fills it with what you choose |
+| `['stPour', { only, herb, salt, ash, more, if, through, again, then }]` | Pours. `only`: `'choose'` or a kind, one ingredient, the rest stays. `herb`, `salt`, `ash`: each counts for so much more. `more: [a, b]`, `if`: a more for each Herb and Salt and b for each Ash, if the brew is `one` kind, all `three`, `fresh`, or `few` (2 or fewer). `through`: Guard does not block the damage. `again`: true or a question, the same brew takes effect once more when the next round begins. `then`: effects that follow |
+| `['stSteep', n]` | The brew counts as if it had stood n rounds more |
+| `['stSpill', n]` `['stEmpty']` `['stTake', kind]` | The last n spill; all of it is gone; one is taken out (without a kind: you choose) |
+| `['stBottle']` | All of it goes into the Flask, whatever becomes of the fight |
+| `['stLid']` `['stBank', n]` | Nothing spills this round; n rounds more at the end of this round, if you do not pour |
+| `['stEase', n]` `['stRend', n]` | Each of the enemy's attacks deals n less this round; the enemy loses n Armour for the fight |
+| `['stMend', n]` `['stFeed', n]` `['stLitany', n]` `['stSoup']` | n Wounds or Dreads are set aside for the fight; n Health for each follower; so many Litany cards; each Companion card played later this round adds an ingredient |
+| `['power', 'stStone']` | For the rest of the fight each ingredient counts as all three kinds |
+
+**Questions:** `stFull`, `stEmpty`, `stFresh` (it has not stood a round), `stOne`, `stThree`, `pouredThree` (the last Pour had all three).
+**Counters:** `stIn`, `stHerbs`, `stSalts`, `stAshes`, `stKinds`, `stRoom` (free places), `stStood`, `stPours` (this fight), `stPoured` (this round), `stSpilt`, and of the last Pour `poured`, `pouredHerbs`, `pouredSalts`, `pouredAshes`.
+
+**An enemy that brews.** The same effects in the `fx` of an enemy's card work on `foe.st`: `['stAdd', 'salt', 2]` adds, `['stPour']` pours (its Herbs give the enemy Guard, its Salts deal you damage that your Guard blocks, its Ashes give you Hex). Its brew steeps with yours. It loses the ingredient it added last in every round in which it loses `foe.st.spillAt` Health or more (8 if it is not set; 99: it never spills), so the player can spoil a brew by hitting hard. `stChoose` adds a random one for an enemy. `foe.st.stHolds`, `stSlow`, `stStay`, `stRuns` do for it what the Lasting cards do for you. All of these may stand in the data of the enemy, for instance `kettle: { in: ['ash'], spillAt: 99, stHolds: 2 }`; then it has its Kettle from the first round on. The questions and counters above read its own Kettle when an enemy's card or plan asks. Under the enemy a mark says what is in its Kettle and what it would do. For the Kettle of an enemy that stands at the seat of the player (Mother Quill, "The Kettle Is Hers"): a card of the enemy may take from yours with `S.fight.st.in`, which needs one new effect.
+
+**For the page:** `Fight.kettleOf(S, at, who)` gives everything the plate says, or `null` (`at`: `[in, stood]`, the same for another brew; `who`: `'foe'`). `Fight.pour(S)` pours without a card, `Fight.pourWhy(S)` says why that cannot be done, `Fight.pourCost(S)` what it costs. `Fight.previewPour(S, uid)` plays the Pour (without a uid: the one beside the character) on a copy and says what both lose. The options of a question about ingredients carry `kettle: kind`; their `uid` is 1, 2, 3 for Herb, Salt, Ash. Events: `brew` `{ who, k, n }` or `{ over }`, `{ out }`, `{ empty }`; `pour` `{ who, by, n, guard, dmg, hex, stood }` or `{ again }`, `{ lost }`; `spill` `{ who, k }`; `steep` `{ who, n, stood }`; `flask` `{ n, end }`. Each of them carries `st: [in, stood]`, what is in the Kettle afterwards.
+<!-- EXPANSION 5b end -->
+
 ## Expansion 6, part A: effects of a run that stand in for the map
 
 Effects of `run.js`, not of a card. In the Gauntlet the table `TURNS` (`data/x6a.js`; `design/gauntlet/GAUNTLET.md`, THE PEOPLE OF THE ROAD) puts them in the place of an effect that needs the map. It is
@@ -628,3 +767,32 @@ table a row if it has none.
 | `['g6left', deed, a]` | A deed of the land you have left | `law lots` |
 | `['g6off', how]` | There is no fight with whoever is after you | |
 | `['g6took', kind, id, option, deed]` | Remembers whom you met and what you chose. Shows nothing | |
+
+<!-- EXPANSION 5G begin -->
+## Expansion 5, part G: cards of two schools
+
+The cards of `design/cards/expansion-5g.js`. The rules live in `x5g.js`, which `fight.js` loads in its block `EXPANSION 5G`. `x5g.test.js` plays every card in both forms, with its conditions met and not met.
+
+| Field of a card | Does |
+|---|---|
+| `aches: true` | The card counts the Health you lose while it is in your hand (counter `gathered`). Playing it begins the count anew |
+| `heavy: fx` | On a Rite: happens each time you play a Heavy card while the Rite stands |
+| `lasts: { heavy: fx }` | The same on a card in play |
+| `lasts: { stance: fx }` | Happens each time a Stance effect happens, whether at the end of a round or at once |
+| `twoStances: true` | On a Rite: while it stands, the Stance effects at the end of a round happen once more |
+
+| Effect | Does |
+|---|---|
+| `['riteNow']` | Your Rite does at once what it does each round |
+| `['holdType', type]` | The cards of that type in your hand count as Held this round |
+| `['lastOnceMore', type]` | The last card you played this round takes effect again, if it is of that type |
+| `['standAgain', n]` | The Ally that fell stands again with n Health, out of whatever pile its card lies in. Nothing happens if another Ally stands |
+| `['dusk', q, fx]` | When the round ends, after the enemy’s cards: fx, if q then holds. The same as in expansion 5, part E; installed here only if it is missing |
+| `['winBack', n]` | n may now be a number that grows, as in `['hit', …]` |
+| `['power', 'alight', n]` | For the fight: each time you lose Health, the enemy gains as much Fear, n a round at most |
+| `['power', 'goesBad', n]` | For the fight: each time the enemy loses Health to Bleed, it gains n Hex |
+| `['power', 'tenYears', 1]` | For the fight: a Stance effect happens when the card is played, and not at the end of the round; each time you lose 1 Health |
+
+New questions: `strikesNext` (among the cards the enemy will play next round, as you see them now, is an attack), `endedCurse` (the last card you played in the round before was a Curse card).
+New counters: `knownShown` (Known cards the enemy shows), `leftThen` (other cards in your hand; on a Wind-up, the cards that were in it when you ended the round), `handOthers` (other cards in your hand), and `bledLast` and `litanyNow` if expansion 5, part E, is not there.
+<!-- EXPANSION 5G end -->

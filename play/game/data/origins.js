@@ -116,6 +116,8 @@ const LINES = {
   // ---- people of the road ----
   'road|Stores with the stamp filed off': 'You bought army stores that had been stolen.',
   'road|Take another’s penance': 'You were paid to take on somebody else’s guilt.',
+  'road|Take a warrant': 'You took a warrant from the judge, and promised to bring in the one it names.',
+  'road|Take a letter off her': 'You took a letter from a rider, and promised to deliver it.',
   // ---- Ordeals ----
   'death-has-sent-for-you|Take his purse': 'You were on your way to your own death, and robbed a man on the road.',
   'forty-in-the-snow|Take it': 'You ate what the others needed to get home through the snow.',

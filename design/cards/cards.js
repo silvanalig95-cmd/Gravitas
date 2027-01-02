@@ -1492,9 +1492,21 @@ const DOUBTS = [
 // ==== EXPANSION 4B begin ====
 { const X4 = typeof require === 'function' ? require('./expansion-4b.js') : root.Expansion4b; if (X4) { X4.cards({ c, ENGINE }); if (X4.repairs) X4.repairs({ c, CARDS, ORDER }); } }   // 60 cards and the repair of fourteen older ones (design/cards/expansion-4b.js)
 // ==== EXPANSION 4B end ====
+// ==== EXPANSION 5c begin ====
+{ const KB = typeof require === 'function' ? require('./the-bones.js') : root.TheBones; if (KB) KB.cards({ c, school, KEYWORDS, ORIGINS, ENGINE, KETTLE: true }); }   // The Bones (design/cards/the-bones.js): 42 cards, a mythic, and The Tallyman
+// ==== EXPANSION 5c end ====
 // ==== WOLFSKIN begin ====
 { const WS = typeof require === 'function' ? require('./wolfskin.js') : root.Wolfskin; if (WS) WS.cards({ c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE }); }   // The Wolfskin (design/cards/wolfskin.js): 48 cards with two sides, and The Wolfcoat
 // ==== WOLFSKIN end ====
+// ==== EXPANSION 5F begin ====
+{ const X5 = typeof require === 'function' ? require('./expansion-5f.js') : root.Expansion5f; if (X5) X5.cards({ c }); }   // 70 cards of two schools (design/cards/expansion-5f.js); what they need of a fight: play/game/x5f.js
+// ==== EXPANSION 5F end ====
+// ==== EXPANSION 5b begin ====
+{ const SR = typeof require === 'function' ? require('./still-room.js') : root.StillRoom; if (SR) SR.cards({ c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE }); }   // The Alembic (design/cards/still-room.js): 44 cards and The Alchemist
+// ==== EXPANSION 5b end ====
+// ==== EXPANSION 5G begin ====
+{ const X5 = typeof require === 'function' ? require('./expansion-5g.js') : root.Expansion5g; if (X5) X5.cards({ c, ENGINE }); }   // 71 cards of two schools, for 38 pairs (design/cards/expansion-5g.js)
+// ==== EXPANSION 5G end ====
 const api = { KEYWORDS, WORDING, RATES, SCHOOLS, CARDS, ORDER, MYTHIC_RULES, REMOVED, ALIASES, ORIGINS, REWARDS, PROCESS, DOUBTS };
 api.EXP1 = x.all;   // expansion 1: for each new card, what it meets and what it is for
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Cards = api;
